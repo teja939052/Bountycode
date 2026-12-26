@@ -1,0 +1,3788 @@
+{
+  "schema_version": 1,
+  "batch": 203,
+  "family": "parametric:pipe-net-rate-capacity",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-001",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "easy",
+      "question": "A tank holds 50 litres. Starting empty, an inlet adds 12 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "50",
+        "10",
+        "5",
+        "6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Net inflow is 12−2=10 L/min. Time = 50/10=5 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "50"
+            },
+            {
+              "label": "Inflow",
+              "value": "12"
+            },
+            {
+              "label": "Leak",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "50"
+              },
+              {
+                "label": "Inflow",
+                "value": "12"
+              },
+              {
+                "label": "Leak",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 12−2=10 L/min. Time = 50/10=5 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 50 litres. Starting empty, an inlet adds 12 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "50"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A tank holds 50 litres. Starting empty, an inlet adds 12 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "50",
+                    "10",
+                    "5",
+                    "6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net inflow is 12−2=10 L/min. Time = 50/10=5 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-002",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "easy",
+      "question": "A tank holds 60 litres. Starting empty, an inlet adds 13 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "60",
+        "10",
+        "7",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "Net inflow is 13−3=10 L/min. Time = 60/10=6 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "60"
+            },
+            {
+              "label": "Inflow",
+              "value": "13"
+            },
+            {
+              "label": "Leak",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "60"
+              },
+              {
+                "label": "Inflow",
+                "value": "13"
+              },
+              {
+                "label": "Leak",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 13−3=10 L/min. Time = 60/10=6 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 60 litres. Starting empty, an inlet adds 13 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "60"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A tank holds 60 litres. Starting empty, an inlet adds 13 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "60",
+                    "10",
+                    "7",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net inflow is 13−3=10 L/min. Time = 60/10=6 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-003",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "easy",
+      "question": "A tank holds 70 litres. Starting empty, an inlet adds 14 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "7",
+        "70",
+        "10",
+        "8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7",
+      "explanation": "Net inflow is 14−4=10 L/min. Time = 70/10=7 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "70"
+            },
+            {
+              "label": "Inflow",
+              "value": "14"
+            },
+            {
+              "label": "Leak",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "70"
+              },
+              {
+                "label": "Inflow",
+                "value": "14"
+              },
+              {
+                "label": "Leak",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 14−4=10 L/min. Time = 70/10=7 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 70 litres. Starting empty, an inlet adds 14 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "70"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A tank holds 70 litres. Starting empty, an inlet adds 14 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "7",
+                    "70",
+                    "10",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net inflow is 14−4=10 L/min. Time = 70/10=7 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-004",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "easy",
+      "question": "A tank holds 80 litres. Starting empty, an inlet adds 15 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "80",
+        "8",
+        "10",
+        "9"
+      ],
+      "correct_index": 1,
+      "correct_answer": "8",
+      "explanation": "Net inflow is 15−5=10 L/min. Time = 80/10=8 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "80"
+            },
+            {
+              "label": "Inflow",
+              "value": "15"
+            },
+            {
+              "label": "Leak",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "80"
+              },
+              {
+                "label": "Inflow",
+                "value": "15"
+              },
+              {
+                "label": "Leak",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 15−5=10 L/min. Time = 80/10=8 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 80 litres. Starting empty, an inlet adds 15 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "80"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A tank holds 80 litres. Starting empty, an inlet adds 15 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "80",
+                    "8",
+                    "10",
+                    "9"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net inflow is 15−5=10 L/min. Time = 80/10=8 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-005",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "easy",
+      "question": "A tank holds 90 litres. Starting empty, an inlet adds 16 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "90",
+        "10",
+        "9",
+        "11"
+      ],
+      "correct_index": 2,
+      "correct_answer": "9",
+      "explanation": "Net inflow is 16−6=10 L/min. Time = 90/10=9 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "90"
+            },
+            {
+              "label": "Inflow",
+              "value": "16"
+            },
+            {
+              "label": "Leak",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "90"
+              },
+              {
+                "label": "Inflow",
+                "value": "16"
+              },
+              {
+                "label": "Leak",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 16−6=10 L/min. Time = 90/10=9 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 90 litres. Starting empty, an inlet adds 16 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "90"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A tank holds 90 litres. Starting empty, an inlet adds 16 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "90",
+                    "10",
+                    "9",
+                    "11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net inflow is 16−6=10 L/min. Time = 90/10=9 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-006",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "easy",
+      "question": "A tank holds 150 litres. Starting empty, an inlet adds 17 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "150",
+        "15",
+        "11",
+        "10"
+      ],
+      "correct_index": 3,
+      "correct_answer": "10",
+      "explanation": "Net inflow is 17−2=15 L/min. Time = 150/15=10 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "150"
+            },
+            {
+              "label": "Inflow",
+              "value": "17"
+            },
+            {
+              "label": "Leak",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "150"
+              },
+              {
+                "label": "Inflow",
+                "value": "17"
+              },
+              {
+                "label": "Leak",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 17−2=15 L/min. Time = 150/15=10 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 150 litres. Starting empty, an inlet adds 17 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "150"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A tank holds 150 litres. Starting empty, an inlet adds 17 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "150",
+                    "15",
+                    "11",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net inflow is 17−2=15 L/min. Time = 150/15=10 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-007",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "easy",
+      "question": "A tank holds 165 litres. Starting empty, an inlet adds 18 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "11",
+        "165",
+        "15",
+        "12"
+      ],
+      "correct_index": 0,
+      "correct_answer": "11",
+      "explanation": "Net inflow is 18−3=15 L/min. Time = 165/15=11 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "165"
+            },
+            {
+              "label": "Inflow",
+              "value": "18"
+            },
+            {
+              "label": "Leak",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "165"
+              },
+              {
+                "label": "Inflow",
+                "value": "18"
+              },
+              {
+                "label": "Leak",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 18−3=15 L/min. Time = 165/15=11 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 165 litres. Starting empty, an inlet adds 18 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "165"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A tank holds 165 litres. Starting empty, an inlet adds 18 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "11",
+                    "165",
+                    "15",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net inflow is 18−3=15 L/min. Time = 165/15=11 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-008",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "easy",
+      "question": "A tank holds 75 litres. Starting empty, an inlet adds 19 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "75",
+        "5",
+        "15",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Net inflow is 19−4=15 L/min. Time = 75/15=5 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "75"
+            },
+            {
+              "label": "Inflow",
+              "value": "19"
+            },
+            {
+              "label": "Leak",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "75"
+              },
+              {
+                "label": "Inflow",
+                "value": "19"
+              },
+              {
+                "label": "Leak",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 19−4=15 L/min. Time = 75/15=5 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 75 litres. Starting empty, an inlet adds 19 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "75"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A tank holds 75 litres. Starting empty, an inlet adds 19 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "75",
+                    "5",
+                    "15",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net inflow is 19−4=15 L/min. Time = 75/15=5 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-009",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "easy",
+      "question": "A tank holds 90 litres. Starting empty, an inlet adds 20 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "90",
+        "15",
+        "6",
+        "7"
+      ],
+      "correct_index": 2,
+      "correct_answer": "6",
+      "explanation": "Net inflow is 20−5=15 L/min. Time = 90/15=6 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "90"
+            },
+            {
+              "label": "Inflow",
+              "value": "20"
+            },
+            {
+              "label": "Leak",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "90"
+              },
+              {
+                "label": "Inflow",
+                "value": "20"
+              },
+              {
+                "label": "Leak",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 20−5=15 L/min. Time = 90/15=6 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 90 litres. Starting empty, an inlet adds 20 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "90"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A tank holds 90 litres. Starting empty, an inlet adds 20 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "90",
+                    "15",
+                    "6",
+                    "7"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net inflow is 20−5=15 L/min. Time = 90/15=6 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-010",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "easy",
+      "question": "A tank holds 105 litres. Starting empty, an inlet adds 21 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "105",
+        "15",
+        "8",
+        "7"
+      ],
+      "correct_index": 3,
+      "correct_answer": "7",
+      "explanation": "Net inflow is 21−6=15 L/min. Time = 105/15=7 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "105"
+            },
+            {
+              "label": "Inflow",
+              "value": "21"
+            },
+            {
+              "label": "Leak",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "105"
+              },
+              {
+                "label": "Inflow",
+                "value": "21"
+              },
+              {
+                "label": "Leak",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 21−6=15 L/min. Time = 105/15=7 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 105 litres. Starting empty, an inlet adds 21 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "105"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A tank holds 105 litres. Starting empty, an inlet adds 21 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "105",
+                    "15",
+                    "8",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net inflow is 21−6=15 L/min. Time = 105/15=7 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-011",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 160 litres. Starting empty, an inlet adds 22 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "8",
+        "160",
+        "20",
+        "9"
+      ],
+      "correct_index": 0,
+      "correct_answer": "8",
+      "explanation": "Net inflow is 22−2=20 L/min. Time = 160/20=8 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "160"
+            },
+            {
+              "label": "Inflow",
+              "value": "22"
+            },
+            {
+              "label": "Leak",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "160"
+              },
+              {
+                "label": "Inflow",
+                "value": "22"
+              },
+              {
+                "label": "Leak",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 22−2=20 L/min. Time = 160/20=8 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 160 litres. Starting empty, an inlet adds 22 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "160"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A tank holds 160 litres. Starting empty, an inlet adds 22 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "8",
+                    "160",
+                    "20",
+                    "9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net inflow is 22−2=20 L/min. Time = 160/20=8 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-012",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 180 litres. Starting empty, an inlet adds 23 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "180",
+        "9",
+        "20",
+        "10"
+      ],
+      "correct_index": 1,
+      "correct_answer": "9",
+      "explanation": "Net inflow is 23−3=20 L/min. Time = 180/20=9 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "180"
+            },
+            {
+              "label": "Inflow",
+              "value": "23"
+            },
+            {
+              "label": "Leak",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "180"
+              },
+              {
+                "label": "Inflow",
+                "value": "23"
+              },
+              {
+                "label": "Leak",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 23−3=20 L/min. Time = 180/20=9 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 180 litres. Starting empty, an inlet adds 23 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "180"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A tank holds 180 litres. Starting empty, an inlet adds 23 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "180",
+                    "9",
+                    "20",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net inflow is 23−3=20 L/min. Time = 180/20=9 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-013",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 200 litres. Starting empty, an inlet adds 24 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "200",
+        "20",
+        "10",
+        "11"
+      ],
+      "correct_index": 2,
+      "correct_answer": "10",
+      "explanation": "Net inflow is 24−4=20 L/min. Time = 200/20=10 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "200"
+            },
+            {
+              "label": "Inflow",
+              "value": "24"
+            },
+            {
+              "label": "Leak",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "200"
+              },
+              {
+                "label": "Inflow",
+                "value": "24"
+              },
+              {
+                "label": "Leak",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 24−4=20 L/min. Time = 200/20=10 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 200 litres. Starting empty, an inlet adds 24 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "200"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A tank holds 200 litres. Starting empty, an inlet adds 24 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "200",
+                    "20",
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net inflow is 24−4=20 L/min. Time = 200/20=10 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-014",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 220 litres. Starting empty, an inlet adds 25 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "220",
+        "20",
+        "12",
+        "11"
+      ],
+      "correct_index": 3,
+      "correct_answer": "11",
+      "explanation": "Net inflow is 25−5=20 L/min. Time = 220/20=11 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "220"
+            },
+            {
+              "label": "Inflow",
+              "value": "25"
+            },
+            {
+              "label": "Leak",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "220"
+              },
+              {
+                "label": "Inflow",
+                "value": "25"
+              },
+              {
+                "label": "Leak",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 25−5=20 L/min. Time = 220/20=11 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 220 litres. Starting empty, an inlet adds 25 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "220"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A tank holds 220 litres. Starting empty, an inlet adds 25 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "220",
+                    "20",
+                    "12",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net inflow is 25−5=20 L/min. Time = 220/20=11 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-015",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 100 litres. Starting empty, an inlet adds 26 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "5",
+        "100",
+        "20",
+        "6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "5",
+      "explanation": "Net inflow is 26−6=20 L/min. Time = 100/20=5 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "100"
+            },
+            {
+              "label": "Inflow",
+              "value": "26"
+            },
+            {
+              "label": "Leak",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "100"
+              },
+              {
+                "label": "Inflow",
+                "value": "26"
+              },
+              {
+                "label": "Leak",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 26−6=20 L/min. Time = 100/20=5 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 100 litres. Starting empty, an inlet adds 26 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "100"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "26"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A tank holds 100 litres. Starting empty, an inlet adds 26 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "5",
+                    "100",
+                    "20",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net inflow is 26−6=20 L/min. Time = 100/20=5 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-016",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 150 litres. Starting empty, an inlet adds 27 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "150",
+        "6",
+        "25",
+        "7"
+      ],
+      "correct_index": 1,
+      "correct_answer": "6",
+      "explanation": "Net inflow is 27−2=25 L/min. Time = 150/25=6 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "150"
+            },
+            {
+              "label": "Inflow",
+              "value": "27"
+            },
+            {
+              "label": "Leak",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "150"
+              },
+              {
+                "label": "Inflow",
+                "value": "27"
+              },
+              {
+                "label": "Leak",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 27−2=25 L/min. Time = 150/25=6 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 150 litres. Starting empty, an inlet adds 27 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "150"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A tank holds 150 litres. Starting empty, an inlet adds 27 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "150",
+                    "6",
+                    "25",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net inflow is 27−2=25 L/min. Time = 150/25=6 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-017",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 175 litres. Starting empty, an inlet adds 28 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "175",
+        "25",
+        "7",
+        "8"
+      ],
+      "correct_index": 2,
+      "correct_answer": "7",
+      "explanation": "Net inflow is 28−3=25 L/min. Time = 175/25=7 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "175"
+            },
+            {
+              "label": "Inflow",
+              "value": "28"
+            },
+            {
+              "label": "Leak",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "175"
+              },
+              {
+                "label": "Inflow",
+                "value": "28"
+              },
+              {
+                "label": "Leak",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 28−3=25 L/min. Time = 175/25=7 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 175 litres. Starting empty, an inlet adds 28 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "175"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A tank holds 175 litres. Starting empty, an inlet adds 28 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "175",
+                    "25",
+                    "7",
+                    "8"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net inflow is 28−3=25 L/min. Time = 175/25=7 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-018",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 200 litres. Starting empty, an inlet adds 29 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "200",
+        "25",
+        "9",
+        "8"
+      ],
+      "correct_index": 3,
+      "correct_answer": "8",
+      "explanation": "Net inflow is 29−4=25 L/min. Time = 200/25=8 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "200"
+            },
+            {
+              "label": "Inflow",
+              "value": "29"
+            },
+            {
+              "label": "Leak",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "200"
+              },
+              {
+                "label": "Inflow",
+                "value": "29"
+              },
+              {
+                "label": "Leak",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 29−4=25 L/min. Time = 200/25=8 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 200 litres. Starting empty, an inlet adds 29 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "200"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "29"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A tank holds 200 litres. Starting empty, an inlet adds 29 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "200",
+                    "25",
+                    "9",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net inflow is 29−4=25 L/min. Time = 200/25=8 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-019",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 225 litres. Starting empty, an inlet adds 30 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "9",
+        "225",
+        "25",
+        "10"
+      ],
+      "correct_index": 0,
+      "correct_answer": "9",
+      "explanation": "Net inflow is 30−5=25 L/min. Time = 225/25=9 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "225"
+            },
+            {
+              "label": "Inflow",
+              "value": "30"
+            },
+            {
+              "label": "Leak",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "225"
+              },
+              {
+                "label": "Inflow",
+                "value": "30"
+              },
+              {
+                "label": "Leak",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 30−5=25 L/min. Time = 225/25=9 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 225 litres. Starting empty, an inlet adds 30 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "225"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A tank holds 225 litres. Starting empty, an inlet adds 30 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "9",
+                    "225",
+                    "25",
+                    "10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net inflow is 30−5=25 L/min. Time = 225/25=9 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-020",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 250 litres. Starting empty, an inlet adds 31 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "250",
+        "10",
+        "25",
+        "11"
+      ],
+      "correct_index": 1,
+      "correct_answer": "10",
+      "explanation": "Net inflow is 31−6=25 L/min. Time = 250/25=10 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "250"
+            },
+            {
+              "label": "Inflow",
+              "value": "31"
+            },
+            {
+              "label": "Leak",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "250"
+              },
+              {
+                "label": "Inflow",
+                "value": "31"
+              },
+              {
+                "label": "Leak",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 31−6=25 L/min. Time = 250/25=10 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 250 litres. Starting empty, an inlet adds 31 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "250"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A tank holds 250 litres. Starting empty, an inlet adds 31 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "250",
+                    "10",
+                    "25",
+                    "11"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net inflow is 31−6=25 L/min. Time = 250/25=10 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-021",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 330 litres. Starting empty, an inlet adds 32 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "330",
+        "30",
+        "11",
+        "12"
+      ],
+      "correct_index": 2,
+      "correct_answer": "11",
+      "explanation": "Net inflow is 32−2=30 L/min. Time = 330/30=11 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "330"
+            },
+            {
+              "label": "Inflow",
+              "value": "32"
+            },
+            {
+              "label": "Leak",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "330"
+              },
+              {
+                "label": "Inflow",
+                "value": "32"
+              },
+              {
+                "label": "Leak",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 32−2=30 L/min. Time = 330/30=11 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 330 litres. Starting empty, an inlet adds 32 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "330"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "32"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A tank holds 330 litres. Starting empty, an inlet adds 32 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "330",
+                    "30",
+                    "11",
+                    "12"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net inflow is 32−2=30 L/min. Time = 330/30=11 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-022",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 150 litres. Starting empty, an inlet adds 33 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "150",
+        "30",
+        "6",
+        "5"
+      ],
+      "correct_index": 3,
+      "correct_answer": "5",
+      "explanation": "Net inflow is 33−3=30 L/min. Time = 150/30=5 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "150"
+            },
+            {
+              "label": "Inflow",
+              "value": "33"
+            },
+            {
+              "label": "Leak",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "150"
+              },
+              {
+                "label": "Inflow",
+                "value": "33"
+              },
+              {
+                "label": "Leak",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 33−3=30 L/min. Time = 150/30=5 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 150 litres. Starting empty, an inlet adds 33 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "150"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "33"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A tank holds 150 litres. Starting empty, an inlet adds 33 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "150",
+                    "30",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net inflow is 33−3=30 L/min. Time = 150/30=5 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-023",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 180 litres. Starting empty, an inlet adds 34 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "6",
+        "180",
+        "30",
+        "7"
+      ],
+      "correct_index": 0,
+      "correct_answer": "6",
+      "explanation": "Net inflow is 34−4=30 L/min. Time = 180/30=6 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "180"
+            },
+            {
+              "label": "Inflow",
+              "value": "34"
+            },
+            {
+              "label": "Leak",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "180"
+              },
+              {
+                "label": "Inflow",
+                "value": "34"
+              },
+              {
+                "label": "Leak",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 34−4=30 L/min. Time = 180/30=6 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 180 litres. Starting empty, an inlet adds 34 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "180"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "34"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A tank holds 180 litres. Starting empty, an inlet adds 34 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "6",
+                    "180",
+                    "30",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net inflow is 34−4=30 L/min. Time = 180/30=6 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-024",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 210 litres. Starting empty, an inlet adds 35 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "210",
+        "7",
+        "30",
+        "8"
+      ],
+      "correct_index": 1,
+      "correct_answer": "7",
+      "explanation": "Net inflow is 35−5=30 L/min. Time = 210/30=7 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "210"
+            },
+            {
+              "label": "Inflow",
+              "value": "35"
+            },
+            {
+              "label": "Leak",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "210"
+              },
+              {
+                "label": "Inflow",
+                "value": "35"
+              },
+              {
+                "label": "Leak",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 35−5=30 L/min. Time = 210/30=7 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 210 litres. Starting empty, an inlet adds 35 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "210"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "35"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A tank holds 210 litres. Starting empty, an inlet adds 35 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "210",
+                    "7",
+                    "30",
+                    "8"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net inflow is 35−5=30 L/min. Time = 210/30=7 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-025",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 240 litres. Starting empty, an inlet adds 36 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "240",
+        "30",
+        "8",
+        "9"
+      ],
+      "correct_index": 2,
+      "correct_answer": "8",
+      "explanation": "Net inflow is 36−6=30 L/min. Time = 240/30=8 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "240"
+            },
+            {
+              "label": "Inflow",
+              "value": "36"
+            },
+            {
+              "label": "Leak",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "240"
+              },
+              {
+                "label": "Inflow",
+                "value": "36"
+              },
+              {
+                "label": "Leak",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 36−6=30 L/min. Time = 240/30=8 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 240 litres. Starting empty, an inlet adds 36 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "240"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A tank holds 240 litres. Starting empty, an inlet adds 36 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "240",
+                    "30",
+                    "8",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net inflow is 36−6=30 L/min. Time = 240/30=8 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-026",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 315 litres. Starting empty, an inlet adds 37 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "315",
+        "35",
+        "10",
+        "9"
+      ],
+      "correct_index": 3,
+      "correct_answer": "9",
+      "explanation": "Net inflow is 37−2=35 L/min. Time = 315/35=9 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "315"
+            },
+            {
+              "label": "Inflow",
+              "value": "37"
+            },
+            {
+              "label": "Leak",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "315"
+              },
+              {
+                "label": "Inflow",
+                "value": "37"
+              },
+              {
+                "label": "Leak",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 37−2=35 L/min. Time = 315/35=9 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 315 litres. Starting empty, an inlet adds 37 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "315"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "37"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A tank holds 315 litres. Starting empty, an inlet adds 37 litres/min and a leak drains 2 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "315",
+                    "35",
+                    "10",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net inflow is 37−2=35 L/min. Time = 315/35=9 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "35"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-027",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 350 litres. Starting empty, an inlet adds 38 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "10",
+        "350",
+        "35",
+        "11"
+      ],
+      "correct_index": 0,
+      "correct_answer": "10",
+      "explanation": "Net inflow is 38−3=35 L/min. Time = 350/35=10 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "350"
+            },
+            {
+              "label": "Inflow",
+              "value": "38"
+            },
+            {
+              "label": "Leak",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "350"
+              },
+              {
+                "label": "Inflow",
+                "value": "38"
+              },
+              {
+                "label": "Leak",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 38−3=35 L/min. Time = 350/35=10 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 350 litres. Starting empty, an inlet adds 38 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "350"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "38"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A tank holds 350 litres. Starting empty, an inlet adds 38 litres/min and a leak drains 3 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "10",
+                    "350",
+                    "35",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net inflow is 38−3=35 L/min. Time = 350/35=10 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "35"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-028",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 385 litres. Starting empty, an inlet adds 39 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "385",
+        "11",
+        "35",
+        "12"
+      ],
+      "correct_index": 1,
+      "correct_answer": "11",
+      "explanation": "Net inflow is 39−4=35 L/min. Time = 385/35=11 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "385"
+            },
+            {
+              "label": "Inflow",
+              "value": "39"
+            },
+            {
+              "label": "Leak",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "385"
+              },
+              {
+                "label": "Inflow",
+                "value": "39"
+              },
+              {
+                "label": "Leak",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 39−4=35 L/min. Time = 385/35=11 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 385 litres. Starting empty, an inlet adds 39 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "385"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "39"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A tank holds 385 litres. Starting empty, an inlet adds 39 litres/min and a leak drains 4 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "385",
+                    "11",
+                    "35",
+                    "12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net inflow is 39−4=35 L/min. Time = 385/35=11 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "35"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-029",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 175 litres. Starting empty, an inlet adds 40 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "175",
+        "35",
+        "5",
+        "6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Net inflow is 40−5=35 L/min. Time = 175/35=5 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "175"
+            },
+            {
+              "label": "Inflow",
+              "value": "40"
+            },
+            {
+              "label": "Leak",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "175"
+              },
+              {
+                "label": "Inflow",
+                "value": "40"
+              },
+              {
+                "label": "Leak",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 40−5=35 L/min. Time = 175/35=5 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 175 litres. Starting empty, an inlet adds 40 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "175"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A tank holds 175 litres. Starting empty, an inlet adds 40 litres/min and a leak drains 5 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "175",
+                    "35",
+                    "5",
+                    "6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net inflow is 40−5=35 L/min. Time = 175/35=5 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "35"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pipe-net-rate-capacity-030",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "A tank holds 210 litres. Starting empty, an inlet adds 41 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+      "title": "Tank filling with leakage",
+      "options": [
+        "210",
+        "35",
+        "7",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "Net inflow is 41−6=35 L/min. Time = 210/35=6 min.",
+      "hints": [
+        "Subtract the leakage rate, then divide capacity by the net rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pipe-net-rate-capacity",
+      "proposed_lesson_id": "aptitude.pipes_cisterns.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Capacity",
+              "value": "210"
+            },
+            {
+              "label": "Inflow",
+              "value": "41"
+            },
+            {
+              "label": "Leak",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the leakage rate, then divide capacity by the net rate.",
+            "cells": [
+              {
+                "label": "Capacity",
+                "value": "210"
+              },
+              {
+                "label": "Inflow",
+                "value": "41"
+              },
+              {
+                "label": "Leak",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Tank filling with leakage",
+          "goal": "Net inflow is 41−6=35 L/min. Time = 210/35=6 min.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank holds 210 litres. Starting empty, an inlet adds 41 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Capacity",
+                      "value": "210"
+                    },
+                    {
+                      "label": "Inflow",
+                      "value": "41"
+                    },
+                    {
+                      "label": "Leak",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A tank holds 210 litres. Starting empty, an inlet adds 41 litres/min and a leak drains 6 litres/min whenever water is present. Both run continuously. How many minutes until full?",
+                  "options": [
+                    "210",
+                    "35",
+                    "7",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net inflow is 41−6=35 L/min. Time = 210/35=6 min.",
+                  "next_state": [
+                    {
+                      "label": "Net rate",
+                      "value": "35"
+                    },
+                    {
+                      "label": "Minutes",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@ Raw answer keys remain server-only. Call public_lesson_content on the result.
 from copy import deepcopy
 from typing import Any
 from app.content.lesson_access import lesson_skill_id
+from app.content.lesson_example_visual import example_visual
 
 
 DSA_LANGUAGES = ("c", "cpp", "python", "java")
@@ -120,6 +121,12 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
                           "step_type": "explain", "title": transfer.get("title") or "Transfer",
                           "content": "Apply the mechanism in a different situation. " + transfer["problem"] +
                                      "\n\nExplain your reasoning before checking understanding. This is ungraded practice."})
+    # Only source-linked worked examples without a dedicated teaching lab use this replay.
+    if isinstance(example, dict) and not example.get("teaching_cases") and not example.get("code"):
+        visual = example_visual(raw)
+        worked = next((step for step in steps if step["step_id"] == lesson_id + ":example"), None)
+        if visual and worked:
+            worked["example_visual"] = visual
     assessment = raw.get("assessment")
     questions = assessment.get("questions", []) if isinstance(assessment, dict) else assessment
     if not isinstance(questions, list) or not questions:

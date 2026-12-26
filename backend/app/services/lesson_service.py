@@ -216,7 +216,13 @@ async def get_public_lesson(lesson_id: str) -> Optional[dict]:
     if not lesson_available(raw, lesson_id, preview=preview_enabled()):
         return None
     try:
-        return adapt_for_lesson_player(raw, lesson_id)
+        lesson = adapt_for_lesson_player(raw, lesson_id)
+        if lesson_id.startswith("kinetic."):
+            from app.content.curriculum.checkpoint_preview import checkpoint_preview
+            checkpoint = checkpoint_preview(lesson_id, get_lesson_dict, preview=preview_enabled())
+            if checkpoint is not None:
+                lesson["five_module_checkpoint"] = checkpoint
+        return lesson
     except (ValueError, TypeError, AttributeError):
         return None
 

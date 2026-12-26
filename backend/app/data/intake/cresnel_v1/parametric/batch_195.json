@@ -1,0 +1,2308 @@
+{
+  "schema_version": 1,
+  "batch": 195,
+  "family": "parametric:cpp-value-copy-members",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-001",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{3, 7}; Pair b = a; b.x += 2; b.y += 2; std::cout << b.y; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "9",
+        "3",
+        "7",
+        "5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "9",
+      "explanation": "a retains (3, 7); b becomes (5, 9). Reading b.y gives 9.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "3, 7"
+            },
+            {
+              "label": "b after copy",
+              "value": "3, 7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3, 7"
+              },
+              {
+                "label": "b after copy",
+                "value": "3, 7"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (3, 7); b becomes (5, 9). Reading b.y gives 9.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{3, 7}; Pair b = a; b.x += 2; b.y += 2; std::cout << b.y; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "3, 7"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "3, 7"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{3, 7}; Pair b = a; b.x += 2; b.y += 2; std::cout << b.y; Output?",
+                  "options": [
+                    "9",
+                    "3",
+                    "7",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "a retains (3, 7); b becomes (5, 9). Reading b.y gives 9.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "3, 7"
+                    },
+                    {
+                      "label": "b",
+                      "value": "5, 9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-002",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{4, 8}; Pair b = a; b.x += 3; b.y += 3; std::cout << a.x; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "8",
+        "4",
+        "7",
+        "11"
+      ],
+      "correct_index": 1,
+      "correct_answer": "4",
+      "explanation": "a retains (4, 8); b becomes (7, 11). Reading a.x gives 4.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "4, 8"
+            },
+            {
+              "label": "b after copy",
+              "value": "4, 8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4, 8"
+              },
+              {
+                "label": "b after copy",
+                "value": "4, 8"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (4, 8); b becomes (7, 11). Reading a.x gives 4.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{4, 8}; Pair b = a; b.x += 3; b.y += 3; std::cout << a.x; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "4, 8"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "4, 8"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{4, 8}; Pair b = a; b.x += 3; b.y += 3; std::cout << a.x; Output?",
+                  "options": [
+                    "8",
+                    "4",
+                    "7",
+                    "11"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "a retains (4, 8); b becomes (7, 11). Reading a.x gives 4.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "4, 8"
+                    },
+                    {
+                      "label": "b",
+                      "value": "7, 11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-003",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{5, 9}; Pair b = a; b.x += 4; b.y += 4; std::cout << b.y; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "5",
+        "9",
+        "13",
+        "14"
+      ],
+      "correct_index": 2,
+      "correct_answer": "13",
+      "explanation": "a retains (5, 9); b becomes (9, 13). Reading b.y gives 13.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "5, 9"
+            },
+            {
+              "label": "b after copy",
+              "value": "5, 9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5, 9"
+              },
+              {
+                "label": "b after copy",
+                "value": "5, 9"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (5, 9); b becomes (9, 13). Reading b.y gives 13.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{5, 9}; Pair b = a; b.x += 4; b.y += 4; std::cout << b.y; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "5, 9"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "5, 9"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{5, 9}; Pair b = a; b.x += 4; b.y += 4; std::cout << b.y; Output?",
+                  "options": [
+                    "5",
+                    "9",
+                    "13",
+                    "14"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "a retains (5, 9); b becomes (9, 13). Reading b.y gives 13.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "5, 9"
+                    },
+                    {
+                      "label": "b",
+                      "value": "9, 13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-004",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{6, 10}; Pair b = a; b.x += 5; b.y += 5; std::cout << a.x; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "10",
+        "11",
+        "15",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "a retains (6, 10); b becomes (11, 15). Reading a.x gives 6.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "6, 10"
+            },
+            {
+              "label": "b after copy",
+              "value": "6, 10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6, 10"
+              },
+              {
+                "label": "b after copy",
+                "value": "6, 10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (6, 10); b becomes (11, 15). Reading a.x gives 6.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{6, 10}; Pair b = a; b.x += 5; b.y += 5; std::cout << a.x; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "6, 10"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "6, 10"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{6, 10}; Pair b = a; b.x += 5; b.y += 5; std::cout << a.x; Output?",
+                  "options": [
+                    "10",
+                    "11",
+                    "15",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "a retains (6, 10); b becomes (11, 15). Reading a.x gives 6.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "6, 10"
+                    },
+                    {
+                      "label": "b",
+                      "value": "11, 15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-005",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{7, 11}; Pair b = a; b.x += 6; b.y += 6; std::cout << b.y; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "17",
+        "7",
+        "11",
+        "13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "17",
+      "explanation": "a retains (7, 11); b becomes (13, 17). Reading b.y gives 17.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "7, 11"
+            },
+            {
+              "label": "b after copy",
+              "value": "7, 11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7, 11"
+              },
+              {
+                "label": "b after copy",
+                "value": "7, 11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (7, 11); b becomes (13, 17). Reading b.y gives 17.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{7, 11}; Pair b = a; b.x += 6; b.y += 6; std::cout << b.y; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "7, 11"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "7, 11"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{7, 11}; Pair b = a; b.x += 6; b.y += 6; std::cout << b.y; Output?",
+                  "options": [
+                    "17",
+                    "7",
+                    "11",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "a retains (7, 11); b becomes (13, 17). Reading b.y gives 17.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "7, 11"
+                    },
+                    {
+                      "label": "b",
+                      "value": "13, 17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-006",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{8, 12}; Pair b = a; b.x += 2; b.y += 2; std::cout << a.x; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "12",
+        "8",
+        "10",
+        "14"
+      ],
+      "correct_index": 1,
+      "correct_answer": "8",
+      "explanation": "a retains (8, 12); b becomes (10, 14). Reading a.x gives 8.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "8, 12"
+            },
+            {
+              "label": "b after copy",
+              "value": "8, 12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8, 12"
+              },
+              {
+                "label": "b after copy",
+                "value": "8, 12"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (8, 12); b becomes (10, 14). Reading a.x gives 8.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{8, 12}; Pair b = a; b.x += 2; b.y += 2; std::cout << a.x; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "8, 12"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "8, 12"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{8, 12}; Pair b = a; b.x += 2; b.y += 2; std::cout << a.x; Output?",
+                  "options": [
+                    "12",
+                    "8",
+                    "10",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "a retains (8, 12); b becomes (10, 14). Reading a.x gives 8.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "8, 12"
+                    },
+                    {
+                      "label": "b",
+                      "value": "10, 14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-007",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{9, 13}; Pair b = a; b.x += 3; b.y += 3; std::cout << b.y; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "9",
+        "13",
+        "16",
+        "12"
+      ],
+      "correct_index": 2,
+      "correct_answer": "16",
+      "explanation": "a retains (9, 13); b becomes (12, 16). Reading b.y gives 16.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "9, 13"
+            },
+            {
+              "label": "b after copy",
+              "value": "9, 13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9, 13"
+              },
+              {
+                "label": "b after copy",
+                "value": "9, 13"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (9, 13); b becomes (12, 16). Reading b.y gives 16.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{9, 13}; Pair b = a; b.x += 3; b.y += 3; std::cout << b.y; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "9, 13"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "9, 13"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{9, 13}; Pair b = a; b.x += 3; b.y += 3; std::cout << b.y; Output?",
+                  "options": [
+                    "9",
+                    "13",
+                    "16",
+                    "12"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "a retains (9, 13); b becomes (12, 16). Reading b.y gives 16.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "9, 13"
+                    },
+                    {
+                      "label": "b",
+                      "value": "12, 16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-008",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{10, 14}; Pair b = a; b.x += 4; b.y += 4; std::cout << a.x; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "14",
+        "18",
+        "11",
+        "10"
+      ],
+      "correct_index": 3,
+      "correct_answer": "10",
+      "explanation": "a retains (10, 14); b becomes (14, 18). Reading a.x gives 10.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "10, 14"
+            },
+            {
+              "label": "b after copy",
+              "value": "10, 14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10, 14"
+              },
+              {
+                "label": "b after copy",
+                "value": "10, 14"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (10, 14); b becomes (14, 18). Reading a.x gives 10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{10, 14}; Pair b = a; b.x += 4; b.y += 4; std::cout << a.x; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "10, 14"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "10, 14"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{10, 14}; Pair b = a; b.x += 4; b.y += 4; std::cout << a.x; Output?",
+                  "options": [
+                    "14",
+                    "18",
+                    "11",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "a retains (10, 14); b becomes (14, 18). Reading a.x gives 10.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "10, 14"
+                    },
+                    {
+                      "label": "b",
+                      "value": "14, 18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-009",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{11, 15}; Pair b = a; b.x += 5; b.y += 5; std::cout << b.y; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "20",
+        "11",
+        "15",
+        "16"
+      ],
+      "correct_index": 0,
+      "correct_answer": "20",
+      "explanation": "a retains (11, 15); b becomes (16, 20). Reading b.y gives 20.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "11, 15"
+            },
+            {
+              "label": "b after copy",
+              "value": "11, 15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11, 15"
+              },
+              {
+                "label": "b after copy",
+                "value": "11, 15"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (11, 15); b becomes (16, 20). Reading b.y gives 20.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{11, 15}; Pair b = a; b.x += 5; b.y += 5; std::cout << b.y; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "11, 15"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "11, 15"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{11, 15}; Pair b = a; b.x += 5; b.y += 5; std::cout << b.y; Output?",
+                  "options": [
+                    "20",
+                    "11",
+                    "15",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "a retains (11, 15); b becomes (16, 20). Reading b.y gives 20.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "11, 15"
+                    },
+                    {
+                      "label": "b",
+                      "value": "16, 20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-010",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{12, 16}; Pair b = a; b.x += 6; b.y += 6; std::cout << a.x; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "16",
+        "12",
+        "18",
+        "22"
+      ],
+      "correct_index": 1,
+      "correct_answer": "12",
+      "explanation": "a retains (12, 16); b becomes (18, 22). Reading a.x gives 12.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "12, 16"
+            },
+            {
+              "label": "b after copy",
+              "value": "12, 16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12, 16"
+              },
+              {
+                "label": "b after copy",
+                "value": "12, 16"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (12, 16); b becomes (18, 22). Reading a.x gives 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{12, 16}; Pair b = a; b.x += 6; b.y += 6; std::cout << a.x; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "12, 16"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "12, 16"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{12, 16}; Pair b = a; b.x += 6; b.y += 6; std::cout << a.x; Output?",
+                  "options": [
+                    "16",
+                    "12",
+                    "18",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "a retains (12, 16); b becomes (18, 22). Reading a.x gives 12.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "12, 16"
+                    },
+                    {
+                      "label": "b",
+                      "value": "18, 22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-011",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{13, 17}; Pair b = a; b.x += 2; b.y += 2; std::cout << b.y; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "13",
+        "17",
+        "19",
+        "15"
+      ],
+      "correct_index": 2,
+      "correct_answer": "19",
+      "explanation": "a retains (13, 17); b becomes (15, 19). Reading b.y gives 19.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "13, 17"
+            },
+            {
+              "label": "b after copy",
+              "value": "13, 17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13, 17"
+              },
+              {
+                "label": "b after copy",
+                "value": "13, 17"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (13, 17); b becomes (15, 19). Reading b.y gives 19.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{13, 17}; Pair b = a; b.x += 2; b.y += 2; std::cout << b.y; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "13, 17"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "13, 17"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{13, 17}; Pair b = a; b.x += 2; b.y += 2; std::cout << b.y; Output?",
+                  "options": [
+                    "13",
+                    "17",
+                    "19",
+                    "15"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "a retains (13, 17); b becomes (15, 19). Reading b.y gives 19.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "13, 17"
+                    },
+                    {
+                      "label": "b",
+                      "value": "15, 19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-012",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{14, 18}; Pair b = a; b.x += 3; b.y += 3; std::cout << a.x; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "18",
+        "17",
+        "21",
+        "14"
+      ],
+      "correct_index": 3,
+      "correct_answer": "14",
+      "explanation": "a retains (14, 18); b becomes (17, 21). Reading a.x gives 14.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "14, 18"
+            },
+            {
+              "label": "b after copy",
+              "value": "14, 18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14, 18"
+              },
+              {
+                "label": "b after copy",
+                "value": "14, 18"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (14, 18); b becomes (17, 21). Reading a.x gives 14.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{14, 18}; Pair b = a; b.x += 3; b.y += 3; std::cout << a.x; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "14, 18"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "14, 18"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{14, 18}; Pair b = a; b.x += 3; b.y += 3; std::cout << a.x; Output?",
+                  "options": [
+                    "18",
+                    "17",
+                    "21",
+                    "14"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "a retains (14, 18); b becomes (17, 21). Reading a.x gives 14.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "14, 18"
+                    },
+                    {
+                      "label": "b",
+                      "value": "17, 21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-013",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{15, 19}; Pair b = a; b.x += 4; b.y += 4; std::cout << b.y; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "23",
+        "15",
+        "19",
+        "24"
+      ],
+      "correct_index": 0,
+      "correct_answer": "23",
+      "explanation": "a retains (15, 19); b becomes (19, 23). Reading b.y gives 23.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "15, 19"
+            },
+            {
+              "label": "b after copy",
+              "value": "15, 19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15, 19"
+              },
+              {
+                "label": "b after copy",
+                "value": "15, 19"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (15, 19); b becomes (19, 23). Reading b.y gives 23.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{15, 19}; Pair b = a; b.x += 4; b.y += 4; std::cout << b.y; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "15, 19"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "15, 19"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{15, 19}; Pair b = a; b.x += 4; b.y += 4; std::cout << b.y; Output?",
+                  "options": [
+                    "23",
+                    "15",
+                    "19",
+                    "24"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "a retains (15, 19); b becomes (19, 23). Reading b.y gives 23.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "15, 19"
+                    },
+                    {
+                      "label": "b",
+                      "value": "19, 23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-014",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{16, 20}; Pair b = a; b.x += 5; b.y += 5; std::cout << a.x; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "20",
+        "16",
+        "21",
+        "25"
+      ],
+      "correct_index": 1,
+      "correct_answer": "16",
+      "explanation": "a retains (16, 20); b becomes (21, 25). Reading a.x gives 16.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "16, 20"
+            },
+            {
+              "label": "b after copy",
+              "value": "16, 20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16, 20"
+              },
+              {
+                "label": "b after copy",
+                "value": "16, 20"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (16, 20); b becomes (21, 25). Reading a.x gives 16.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{16, 20}; Pair b = a; b.x += 5; b.y += 5; std::cout << a.x; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "16, 20"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "16, 20"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{16, 20}; Pair b = a; b.x += 5; b.y += 5; std::cout << a.x; Output?",
+                  "options": [
+                    "20",
+                    "16",
+                    "21",
+                    "25"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "a retains (16, 20); b becomes (21, 25). Reading a.x gives 16.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "16, 20"
+                    },
+                    {
+                      "label": "b",
+                      "value": "21, 25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-015",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{17, 21}; Pair b = a; b.x += 6; b.y += 6; std::cout << b.y; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "17",
+        "21",
+        "27",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "27",
+      "explanation": "a retains (17, 21); b becomes (23, 27). Reading b.y gives 27.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "17, 21"
+            },
+            {
+              "label": "b after copy",
+              "value": "17, 21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17, 21"
+              },
+              {
+                "label": "b after copy",
+                "value": "17, 21"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (17, 21); b becomes (23, 27). Reading b.y gives 27.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{17, 21}; Pair b = a; b.x += 6; b.y += 6; std::cout << b.y; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "17, 21"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "17, 21"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{17, 21}; Pair b = a; b.x += 6; b.y += 6; std::cout << b.y; Output?",
+                  "options": [
+                    "17",
+                    "21",
+                    "27",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "a retains (17, 21); b becomes (23, 27). Reading b.y gives 27.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "17, 21"
+                    },
+                    {
+                      "label": "b",
+                      "value": "23, 27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-016",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{18, 22}; Pair b = a; b.x += 2; b.y += 2; std::cout << a.x; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "22",
+        "20",
+        "24",
+        "18"
+      ],
+      "correct_index": 3,
+      "correct_answer": "18",
+      "explanation": "a retains (18, 22); b becomes (20, 24). Reading a.x gives 18.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "18, 22"
+            },
+            {
+              "label": "b after copy",
+              "value": "18, 22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18, 22"
+              },
+              {
+                "label": "b after copy",
+                "value": "18, 22"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (18, 22); b becomes (20, 24). Reading a.x gives 18.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{18, 22}; Pair b = a; b.x += 2; b.y += 2; std::cout << a.x; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "18, 22"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "18, 22"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{18, 22}; Pair b = a; b.x += 2; b.y += 2; std::cout << a.x; Output?",
+                  "options": [
+                    "22",
+                    "20",
+                    "24",
+                    "18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "a retains (18, 22); b becomes (20, 24). Reading a.x gives 18.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "18, 22"
+                    },
+                    {
+                      "label": "b",
+                      "value": "20, 24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-017",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{19, 23}; Pair b = a; b.x += 3; b.y += 3; std::cout << b.y; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "26",
+        "19",
+        "23",
+        "22"
+      ],
+      "correct_index": 0,
+      "correct_answer": "26",
+      "explanation": "a retains (19, 23); b becomes (22, 26). Reading b.y gives 26.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "19, 23"
+            },
+            {
+              "label": "b after copy",
+              "value": "19, 23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19, 23"
+              },
+              {
+                "label": "b after copy",
+                "value": "19, 23"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (19, 23); b becomes (22, 26). Reading b.y gives 26.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{19, 23}; Pair b = a; b.x += 3; b.y += 3; std::cout << b.y; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "19, 23"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "19, 23"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{19, 23}; Pair b = a; b.x += 3; b.y += 3; std::cout << b.y; Output?",
+                  "options": [
+                    "26",
+                    "19",
+                    "23",
+                    "22"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "a retains (19, 23); b becomes (22, 26). Reading b.y gives 26.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "19, 23"
+                    },
+                    {
+                      "label": "b",
+                      "value": "22, 26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-018",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{20, 24}; Pair b = a; b.x += 4; b.y += 4; std::cout << a.x; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "24",
+        "20",
+        "28",
+        "21"
+      ],
+      "correct_index": 1,
+      "correct_answer": "20",
+      "explanation": "a retains (20, 24); b becomes (24, 28). Reading a.x gives 20.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "20, 24"
+            },
+            {
+              "label": "b after copy",
+              "value": "20, 24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20, 24"
+              },
+              {
+                "label": "b after copy",
+                "value": "20, 24"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (20, 24); b becomes (24, 28). Reading a.x gives 20.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{20, 24}; Pair b = a; b.x += 4; b.y += 4; std::cout << a.x; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "20, 24"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "20, 24"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{20, 24}; Pair b = a; b.x += 4; b.y += 4; std::cout << a.x; Output?",
+                  "options": [
+                    "24",
+                    "20",
+                    "28",
+                    "21"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "a retains (20, 24); b becomes (24, 28). Reading a.x gives 20.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "20, 24"
+                    },
+                    {
+                      "label": "b",
+                      "value": "24, 28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-019",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{21, 25}; Pair b = a; b.x += 5; b.y += 5; std::cout << b.y; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "21",
+        "25",
+        "30",
+        "26"
+      ],
+      "correct_index": 2,
+      "correct_answer": "30",
+      "explanation": "a retains (21, 25); b becomes (26, 30). Reading b.y gives 30.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "21, 25"
+            },
+            {
+              "label": "b after copy",
+              "value": "21, 25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21, 25"
+              },
+              {
+                "label": "b after copy",
+                "value": "21, 25"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (21, 25); b becomes (26, 30). Reading b.y gives 30.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{21, 25}; Pair b = a; b.x += 5; b.y += 5; std::cout << b.y; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "21, 25"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "21, 25"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{21, 25}; Pair b = a; b.x += 5; b.y += 5; std::cout << b.y; Output?",
+                  "options": [
+                    "21",
+                    "25",
+                    "30",
+                    "26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "a retains (21, 25); b becomes (26, 30). Reading b.y gives 30.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "21, 25"
+                    },
+                    {
+                      "label": "b",
+                      "value": "26, 30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-020",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: struct Pair { int x; int y; }; Pair a{22, 26}; Pair b = a; b.x += 6; b.y += 6; std::cout << a.x; Output?",
+      "title": "Object value member copying",
+      "options": [
+        "26",
+        "28",
+        "32",
+        "22"
+      ],
+      "correct_index": 3,
+      "correct_answer": "22",
+      "explanation": "a retains (22, 26); b becomes (28, 32). Reading a.x gives 22.",
+      "hints": [
+        "A copied int member belongs to a separate object."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-value-copy-members",
+      "proposed_lesson_id": "cpp.copy_constructor.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "22, 26"
+            },
+            {
+              "label": "b after copy",
+              "value": "22, 26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22, 26"
+              },
+              {
+                "label": "b after copy",
+                "value": "22, 26"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Object value member copying",
+          "goal": "a retains (22, 26); b becomes (28, 32). Reading a.x gives 22.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: struct Pair { int x; int y; }; Pair a{22, 26}; Pair b = a; b.x += 6; b.y += 6; std::cout << a.x; Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "22, 26"
+                    },
+                    {
+                      "label": "b after copy",
+                      "value": "22, 26"
+                    }
+                  ],
+                  "prompt": "C++: struct Pair { int x; int y; }; Pair a{22, 26}; Pair b = a; b.x += 6; b.y += 6; std::cout << a.x; Output?",
+                  "options": [
+                    "26",
+                    "28",
+                    "32",
+                    "22"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "a retains (22, 26); b becomes (28, 32). Reading a.x gives 22.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "22, 26"
+                    },
+                    {
+                      "label": "b",
+                      "value": "28, 32"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1826 @@
+[
+  {
+    "slug": "kinetic.expansion01.sql.001.v1",
+    "lesson_id": "kinetic.expansion01.sql.001.v1",
+    "planning_id": "extension01.sql.001",
+    "version": "1.0.0",
+    "skill_id": "sql.queries",
+    "srs_concept_tag": "sql.queries",
+    "title": "Window offsets with LAG",
+    "domain": "sql",
+    "description": "A window offset compares a row with another row in its partition without reducing the number of rows. Ordering must be deterministic; the first row has no predecessor unless a default is supplied.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain window offsets with lag using the stated example.",
+      "For two shops, trace LAG and change on three dates each. Add tied dates and specify a deterministic secondary ordering."
+    ],
+    "concept_explanation": {
+      "title": "Window offsets with LAG",
+      "text": "A window offset compares a row with another row in its partition without reducing the number of rows. Ordering must be deterministic; the first row has no predecessor unless a default is supplied."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Daily sales in order: 20, 35, 25. Compute change using sales - LAG(sales) OVER (ORDER BY day).",
+      "explanation": "The changes are NULL, 15, -10. LAG returns a previous value, not the previous difference."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.sql.001.v1.practice",
+        "question": "For ordered sales 8, 11, 7, what is the third change?",
+        "options": [
+          "-4",
+          "4",
+          "7",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Which value is in the preceding row?",
+          "A window offset compares a row with another row in its partition without reducing the number of rows. Ordering must be deterministic; the first row has no predecessor unless a default is supplied."
+        ],
+        "explanation": "Subtract the second value 11 from 7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.sql.001.v1.check",
+        "question": "Partition by shop; shop B's first row is 9 after shop A's last row 12. What is B's change without a default?",
+        "options": [
+          "-3",
+          "NULL",
+          "9",
+          "0"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Locate the partition containing the current row.",
+          "A window offset compares a row with another row in its partition without reducing the number of rows. Ordering must be deterministic; the first row has no predecessor unless a default is supplied."
+        ],
+        "explanation": "The window cannot cross the partition boundary."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "For two shops, trace LAG and change on three dates each. Add tied dates and specify a deterministic secondary ordering."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.sql.002.v1",
+    "lesson_id": "kinetic.expansion01.sql.002.v1",
+    "planning_id": "extension01.sql.002",
+    "version": "1.0.0",
+    "skill_id": "sql.queries",
+    "srs_concept_tag": "sql.queries",
+    "title": "Window frames and peer rows",
+    "domain": "sql",
+    "description": "A window's frame controls which rows an aggregate includes. ROWS counts physical ordered rows; a RANGE frame can include all peers sharing an ordering value.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain window frames and peer rows using the stated example.",
+      "Construct a payroll running total with equal dates and compare both frames; explain which frame matches daily cumulative totals."
+    ],
+    "concept_explanation": {
+      "title": "Window frames and peer rows",
+      "text": "A window's frame controls which rows an aggregate includes. ROWS counts physical ordered rows; a RANGE frame can include all peers sharing an ordering value."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Rows (id, score, amount): (1,10,2),(2,10,3),(3,20,4). Compare SUM(amount) OVER (ORDER BY score RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) with ROWS ordered by score,id.",
+      "explanation": "RANGE totals are 5,5,9; deterministic ROWS totals are 2,5,9. Equal scores share a peer group."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.sql.002.v1.practice",
+        "question": "Amounts 4 and 6 have the same score. What total does RANGE give each of those first peers?",
+        "options": [
+          "4",
+          "10",
+          "6",
+          "0"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify all rows with equal ordering values.",
+          "A window's frame controls which rows an aggregate includes. ROWS counts physical ordered rows; a RANGE frame can include all peers sharing an ordering value."
+        ],
+        "explanation": "Both peers are included in the frame."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.sql.002.v1.check",
+        "question": "With ROWS ordered by score,id and first two amounts 7,2, what is the first running total?",
+        "options": [
+          "2",
+          "9",
+          "7",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Follow the unique order.",
+          "A window's frame controls which rows an aggregate includes. ROWS counts physical ordered rows; a RANGE frame can include all peers sharing an ordering value."
+        ],
+        "explanation": "Only the first physical row is included."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Construct a payroll running total with equal dates and compare both frames; explain which frame matches daily cumulative totals."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.sql.003.v1",
+    "lesson_id": "kinetic.expansion01.sql.003.v1",
+    "planning_id": "extension01.sql.003",
+    "version": "1.0.0",
+    "skill_id": "sql.queries",
+    "srs_concept_tag": "sql.queries",
+    "title": "Top N per group with deterministic ties",
+    "domain": "sql",
+    "description": "Rank within each group before filtering. ROW_NUMBER chooses a fixed number with a unique tie-breaker; DENSE_RANK includes all tied distinct ranks.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain top n per group with deterministic ties using the stated example.",
+      "Write a query for the two highest salary levels per team, then change the requirement to exactly two people per team."
+    ],
+    "concept_explanation": {
+      "title": "Top N per group with deterministic ties",
+      "text": "Rank within each group before filtering. ROW_NUMBER chooses a fixed number with a unique tie-breaker; DENSE_RANK includes all tied distinct ranks."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Dept X salaries: Ada 100, Ben 100, Chen 80. Use ROW_NUMBER ordered by salary DESC,name and filter rn <= 1 in an outer query.",
+      "explanation": "Ada is selected. DENSE_RANK <= 1 instead selects Ada and Ben."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.sql.003.v1.practice",
+        "question": "A department has scores 9,9,8. How many rows does DENSE_RANK <= 1 return?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish a rank from a row position.",
+          "Rank within each group before filtering. ROW_NUMBER chooses a fixed number with a unique tie-breaker; DENSE_RANK includes all tied distinct ranks."
+        ],
+        "explanation": "Both 9 scores have rank 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.sql.003.v1.check",
+        "question": "Two departments each have at least three employees; ROW_NUMBER PARTITION BY dept <= 2 returns how many?",
+        "options": [
+          "1",
+          "2",
+          "6",
+          "4"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Count departments separately.",
+          "Rank within each group before filtering. ROW_NUMBER chooses a fixed number with a unique tie-breaker; DENSE_RANK includes all tied distinct ranks."
+        ],
+        "explanation": "Two rows per partition, not two overall."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Write a query for the two highest salary levels per team, then change the requirement to exactly two people per team."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.sql.004.v1",
+    "lesson_id": "kinetic.expansion01.sql.004.v1",
+    "planning_id": "extension01.sql.004",
+    "version": "1.0.0",
+    "skill_id": "sql.queries",
+    "srs_concept_tag": "sql.queries",
+    "title": "Recursive CTE termination",
+    "domain": "sql",
+    "description": "A recursive CTE builds successive results from an anchor and a recursive term. A stopping predicate or cycle control is necessary when using UNION ALL.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain recursive cte termination using the stated example.",
+      "Design an employee hierarchy traversal with a depth cap and explicit visited path; explain what happens when a cycle is encountered."
+    ],
+    "concept_explanation": {
+      "title": "Recursive CTE termination",
+      "text": "A recursive CTE builds successive results from an anchor and a recursive term. A stopping predicate or cycle control is necessary when using UNION ALL."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "WITH RECURSIVE nums(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM nums WHERE n<4) SELECT n FROM nums ORDER BY n.",
+      "explanation": "The result is 1,2,3,4. The row 4 cannot generate 5 because its predicate is false."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.sql.004.v1.practice",
+        "question": "Anchor 2; add 2 while n<7. What is the largest generated n?",
+        "options": [
+          "10",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Trace generation, not just filtering of output.",
+          "A recursive CTE builds successive results from an anchor and a recursive term. A stopping predicate or cycle control is necessary when using UNION ALL."
+        ],
+        "explanation": "The predicate checks the previous row, so 6 generates 8."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.sql.004.v1.check",
+        "question": "A hierarchy has A→B and B→A. UNION ALL traverses successors with no visited control. What is the risk?",
+        "options": [
+          "Repeated recursion without termination",
+          "Every node appears exactly once",
+          "The anchor is removed",
+          "The query necessarily returns no rows"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Trace two complete turns around the cycle.",
+          "A recursive CTE builds successive results from an anchor and a recursive term. A stopping predicate or cycle control is necessary when using UNION ALL."
+        ],
+        "explanation": "The cycle keeps generating rows; an engine limit may abort it."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Design an employee hierarchy traversal with a depth cap and explicit visited path; explain what happens when a cycle is encountered."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.sql.005.v1",
+    "lesson_id": "kinetic.expansion01.sql.005.v1",
+    "planning_id": "extension01.sql.005",
+    "version": "1.0.0",
+    "skill_id": "sql.constraints",
+    "srs_concept_tag": "sql.constraints",
+    "title": "Atomic upsert under unique-key conflicts",
+    "domain": "sql",
+    "description": "An upsert uses a uniqueness constraint to decide whether a single statement inserts or handles a conflict. A preliminary SELECT alone cannot prevent two concurrent inserts.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain atomic upsert under unique-key conflicts using the stated example.",
+      "Compare DO NOTHING and DO UPDATE for a signup flow; identify which fields may legitimately change and which must remain immutable."
+    ],
+    "concept_explanation": {
+      "title": "Atomic upsert under unique-key conflicts",
+      "text": "An upsert uses a uniqueness constraint to decide whether a single statement inserts or handles a conflict. A preliminary SELECT alone cannot prevent two concurrent inserts."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A table has UNIQUE(email). Two requests insert the same email using PostgreSQL INSERT ... ON CONFLICT(email) DO NOTHING.",
+      "explanation": "At most one row with that email exists; one insertion can succeed and the other is skipped. Other errors can still occur."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.sql.005.v1.practice",
+        "question": "What database mechanism makes conflicting email insertion detectable?",
+        "options": [
+          "A unique constraint on email",
+          "A frontend disabled button",
+          "A SELECT before every INSERT",
+          "A nonunique index alone"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Which mechanism owns the invariant?",
+          "An upsert uses a uniqueness constraint to decide whether a single statement inserts or handles a conflict. A preliminary SELECT alone cannot prevent two concurrent inserts."
+        ],
+        "explanation": "Uniqueness is enforced by the database even across concurrent transactions."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.sql.005.v1.check",
+        "question": "If ON CONFLICT DO NOTHING is used on an existing email, what happens to its stored name?",
+        "options": [
+          "It is always overwritten",
+          "It stays unchanged",
+          "It becomes NULL",
+          "The existing row is deleted"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Separate conflict detection from conflict action.",
+          "An upsert uses a uniqueness constraint to decide whether a single statement inserts or handles a conflict. A preliminary SELECT alone cannot prevent two concurrent inserts."
+        ],
+        "explanation": "DO NOTHING does not update the conflicting row."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Compare DO NOTHING and DO UPDATE for a signup flow; identify which fields may legitimately change and which must remain immutable."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.dbms.006.v1",
+    "lesson_id": "kinetic.expansion01.dbms.006.v1",
+    "planning_id": "extension01.dbms.006",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.databases",
+    "srs_concept_tag": "cs_fundamentals.databases",
+    "title": "Read replica lag and read-your-writes",
+    "domain": "dbms",
+    "description": "An asynchronously replicated read server may lag behind a committed write on the primary. Route consistency-sensitive reads appropriately instead of assuming replication is instantaneous.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain read replica lag and read-your-writes using the stated example.",
+      "Sketch checkout and analytics read paths and define how the system detects stale replicas."
+    ],
+    "concept_explanation": {
+      "title": "Read replica lag and read-your-writes",
+      "text": "An asynchronously replicated read server may lag behind a committed write on the primary. Route consistency-sensitive reads appropriately instead of assuming replication is instantaneous."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Primary commits order #7; replica has applied only through order #6. A confirmation endpoint immediately reads replica.",
+      "explanation": "The new order may be absent despite the successful commit; a primary read or suitable consistency token can provide the required guarantee."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.dbms.006.v1.practice",
+        "question": "Which read is safest immediately after a successful primary write when replica progress is unknown?",
+        "options": [
+          "Read any replica at random",
+          "Read the primary",
+          "Read a cached old response",
+          "Wait zero time and assume replication"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Distinguish durability from replica visibility.",
+          "An asynchronously replicated read server may lag behind a committed write on the primary. Route consistency-sensitive reads appropriately instead of assuming replication is instantaneous."
+        ],
+        "explanation": "The primary has the committed write; a replica may lag."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.dbms.006.v1.check",
+        "question": "A reporting page tolerates 30 seconds of staleness. Replica lag is 2 seconds. What is a reasonable choice?",
+        "options": [
+          "Disable replication",
+          "Require serializable writes on every report",
+          "Use the replica subject to the staleness contract",
+          "Return fabricated fresh data"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare measured lag to the allowed bound.",
+          "An asynchronously replicated read server may lag behind a committed write on the primary. Route consistency-sensitive reads appropriately instead of assuming replication is instantaneous."
+        ],
+        "explanation": "The observed lag fits the stated tolerance, assuming the system enforces it."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Sketch checkout and analytics read paths and define how the system detects stale replicas."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.dbms.007.v1",
+    "lesson_id": "kinetic.expansion01.dbms.007.v1",
+    "planning_id": "extension01.dbms.007",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.databases",
+    "srs_concept_tag": "cs_fundamentals.databases",
+    "title": "Connection pool saturation",
+    "domain": "dbms",
+    "description": "A pool bounds simultaneous database connections. Requests wait when every connection is checked out; increasing application workers does not create database capacity.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain connection pool saturation using the stated example.",
+      "Trace a batch of 12 requests through a pool of 3; propose a timeout and show how shorter transactions change waiting time."
+    ],
+    "concept_explanation": {
+      "title": "Connection pool saturation",
+      "text": "A pool bounds simultaneous database connections. Requests wait when every connection is checked out; increasing application workers does not create database capacity."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A pool has 4 connections, each held for 100 ms per request. Eight requests arrive together; ignore other overhead.",
+      "explanation": "Four run immediately and four wait roughly 100 ms. Idealized service capacity is 40 requests/s."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.dbms.007.v1.practice",
+        "question": "A pool of 5 has all connections checked out. What happens to the sixth request under a bounded waiting policy?",
+        "options": [
+          "It automatically completes",
+          "It always opens an unlimited connection",
+          "It waits or times out",
+          "The database duplicates a row"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Count available slots.",
+          "A pool bounds simultaneous database connections. Requests wait when every connection is checked out; increasing application workers does not create database capacity."
+        ],
+        "explanation": "The pool enforces the connection cap."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.dbms.007.v1.check",
+        "question": "A pool of 10 holds each connection for 200 ms on average. Approximate ideal throughput?",
+        "options": [
+          "2000 requests/s",
+          "5 requests/s",
+          "200 requests/s",
+          "50 requests/s"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Convert milliseconds to seconds.",
+          "A pool bounds simultaneous database connections. Requests wait when every connection is checked out; increasing application workers does not create database capacity."
+        ],
+        "explanation": "10 / 0.2 = 50 per second under the stated assumptions."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Trace a batch of 12 requests through a pool of 3; propose a timeout and show how shorter transactions change waiting time."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.os.008.v1",
+    "lesson_id": "kinetic.expansion01.os.008.v1",
+    "planning_id": "extension01.os.008",
+    "version": "1.0.0",
+    "skill_id": "os.disk_scheduling",
+    "srs_concept_tag": "os.disk_scheduling",
+    "title": "Disk scheduling seek distance",
+    "domain": "os",
+    "description": "For a simplified rotating-disk model, total seek movement is the sum of absolute changes in head position. Policy choice can affect fairness and travel.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain disk scheduling seek distance using the stated example.",
+      "Compare FIFO and nearest-first on a new queue; explain how continuous near-head requests could delay a distant request."
+    ],
+    "concept_explanation": {
+      "title": "Disk scheduling seek distance",
+      "text": "For a simplified rotating-disk model, total seek movement is the sum of absolute changes in head position. Policy choice can affect fairness and travel."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Head 50; FIFO requests 10,90,60. Movement = 40+80+30 = 150 tracks.",
+      "explanation": "Nearest-first would select 60,90,10 under these distances and move 10+30+80=120. This is a simplified model, not an SSD latency estimate."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.os.008.v1.practice",
+        "question": "Head 40; FIFO requests 70,20. Total movement?",
+        "options": [
+          "90",
+          "30",
+          "50",
+          "80"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Include movement from each previous position.",
+          "For a simplified rotating-disk model, total seek movement is the sum of absolute changes in head position. Policy choice can affect fairness and travel."
+        ],
+        "explanation": "|70−40|+|20−70|=80."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.os.008.v1.check",
+        "question": "Head 40; pending 10,45,90. Which request does shortest seek time first choose?",
+        "options": [
+          "45",
+          "10",
+          "90",
+          "All simultaneously"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Compare absolute distances from 40.",
+          "For a simplified rotating-disk model, total seek movement is the sum of absolute changes in head position. Policy choice can affect fairness and travel."
+        ],
+        "explanation": "45 is five tracks away, the smallest distance."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Compare FIFO and nearest-first on a new queue; explain how continuous near-head requests could delay a distant request."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.os.009.v1",
+    "lesson_id": "kinetic.expansion01.os.009.v1",
+    "planning_id": "extension01.os.009",
+    "version": "1.0.0",
+    "skill_id": "os.segmentation",
+    "srs_concept_tag": "os.segmentation",
+    "title": "Segment base and limit validation",
+    "domain": "os",
+    "description": "A segment uses a base and length; an offset is valid only if 0 ≤ offset < length. Translation adds the base after validating the bounds.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain segment base and limit validation using the stated example.",
+      "Draw two segments with different bases and lengths; trace valid and invalid logical addresses."
+    ],
+    "concept_explanation": {
+      "title": "Segment base and limit validation",
+      "text": "A segment uses a base and length; an offset is valid only if 0 ≤ offset < length. Translation adds the base after validating the bounds."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Base 1000, length 80. Offset 79 maps to 1079; offset 80 is invalid.",
+      "explanation": "The limit is a length, not the largest permitted offset."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.os.009.v1.practice",
+        "question": "Base 400, length 20, offset 12. Physical address?",
+        "options": [
+          "412",
+          "420",
+          "32",
+          "Invalid"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Check validity before adding.",
+          "A segment uses a base and length; an offset is valid only if 0 ≤ offset < length. Translation adds the base after validating the bounds."
+        ],
+        "explanation": "400+12=412 and 12<20."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.os.009.v1.check",
+        "question": "Base 900, length 40, offset 40. What happens?",
+        "options": [
+          "Address 940 is valid",
+          "Bounds violation",
+          "Address 900",
+          "Offset becomes -1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Check the strict inequality.",
+          "A segment uses a base and length; an offset is valid only if 0 ≤ offset < length. Translation adds the base after validating the bounds."
+        ],
+        "explanation": "The valid offsets end at 39."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Draw two segments with different bases and lengths; trace valid and invalid logical addresses."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.os.010.v1",
+    "lesson_id": "kinetic.expansion01.os.010.v1",
+    "planning_id": "extension01.os.010",
+    "version": "1.0.0",
+    "skill_id": "os.file_systems",
+    "srs_concept_tag": "os.file_systems",
+    "title": "File descriptor versus open file description",
+    "domain": "os",
+    "description": "A process file descriptor is an integer handle. Duplicated descriptors can refer to one open file description and share its current offset; separately opening a file can create independent offsets.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain file descriptor versus open file description using the stated example.",
+      "Draw descriptor tables for duplicate versus separate opens and trace a series of successful reads."
+    ],
+    "concept_explanation": {
+      "title": "File descriptor versus open file description",
+      "text": "A process file descriptor is an integer handle. Duplicated descriptors can refer to one open file description and share its current offset; separately opening a file can create independent offsets."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "On POSIX, fd= open(file,...); fd2=dup(fd). Read 3 bytes through fd and then 2 through fd2.",
+      "explanation": "The second read starts at offset 3, so the shared offset becomes 5, assuming successful reads."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.os.010.v1.practice",
+        "question": "A duplicated descriptor shares which state with its original?",
+        "options": [
+          "Descriptor integer value",
+          "Current file offset",
+          "Every process's descriptor table",
+          "The file path string in all processes"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object the handles refer to.",
+          "A process file descriptor is an integer handle. Duplicated descriptors can refer to one open file description and share its current offset; separately opening a file can create independent offsets."
+        ],
+        "explanation": "Both reference the same open file description."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.os.010.v1.check",
+        "question": "Two independent opens begin at offset 0. One reads 4 bytes. What is the other's offset, assuming no other operations?",
+        "options": [
+          "8",
+          "4",
+          "0",
+          "Undefined in every case"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish duplicate from independent open.",
+          "A process file descriptor is an integer handle. Duplicated descriptors can refer to one open file description and share its current offset; separately opening a file can create independent offsets."
+        ],
+        "explanation": "Separate open file descriptions have separate offsets."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Draw descriptor tables for duplicate versus separate opens and trace a series of successful reads."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.cn.011.v1",
+    "lesson_id": "kinetic.expansion01.cn.011.v1",
+    "planning_id": "extension01.cn.011",
+    "version": "1.0.0",
+    "skill_id": "networking.http_https",
+    "srs_concept_tag": "networking.http_https",
+    "title": "HTTP caching validators and 304 responses",
+    "domain": "cn",
+    "description": "An ETag is a representation validator. A conditional GET with If-None-Match can receive 304 Not Modified when the stored representation is still valid.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain http caching validators and 304 responses using the stated example.",
+      "Trace two GET requests, an update, and a third GET; distinguish freshness from validation."
+    ],
+    "concept_explanation": {
+      "title": "HTTP caching validators and 304 responses",
+      "text": "An ETag is a representation validator. A conditional GET with If-None-Match can receive 304 Not Modified when the stored representation is still valid."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Client cached body with ETag v1; sends If-None-Match: v1; server still has v1.",
+      "explanation": "Server may respond 304 without a new body; the client reuses its cached representation."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.cn.011.v1.practice",
+        "question": "What should a client typically do with a valid cached representation after a 304?",
+        "options": [
+          "Delete every cache entry",
+          "Treat the response as an empty new resource",
+          "Reuse the cached body",
+          "Resend the request as POST"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Is 304 a new representation?",
+          "An ETag is a representation validator. A conditional GET with If-None-Match can receive 304 Not Modified when the stored representation is still valid."
+        ],
+        "explanation": "304 indicates the conditional retrieval did not need a new representation."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.cn.011.v1.check",
+        "question": "The current ETag changes to v2; a normal conditional GET sends v1. What response should return the changed representation if retrieval succeeds?",
+        "options": [
+          "204 always",
+          "304 with no body",
+          "401 always",
+          "200 with the new body"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare the tags.",
+          "An ETag is a representation validator. A conditional GET with If-None-Match can receive 304 Not Modified when the stored representation is still valid."
+        ],
+        "explanation": "The validator no longer matches; the new representation is needed."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Trace two GET requests, an update, and a third GET; distinguish freshness from validation."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.cn.012.v1",
+    "lesson_id": "kinetic.expansion01.cn.012.v1",
+    "planning_id": "extension01.cn.012",
+    "version": "1.0.0",
+    "skill_id": "networking.http_https",
+    "srs_concept_tag": "networking.http_https",
+    "title": "HTTP timeout versus server-side completion",
+    "domain": "cn",
+    "description": "A client timeout means no response was observed within its deadline, not necessarily that the server failed to perform the operation.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain http timeout versus server-side completion using the stated example.",
+      "Draw a timeline for timeout before and after commit; design safe recovery for each."
+    ],
+    "concept_explanation": {
+      "title": "HTTP timeout versus server-side completion",
+      "text": "A client timeout means no response was observed within its deadline, not necessarily that the server failed to perform the operation."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Client sends POST to create an order. Server commits at 800 ms; client deadline is 500 ms.",
+      "explanation": "The client sees timeout but the order may exist. An idempotency contract or status lookup is needed before unsafe retry."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.cn.012.v1.practice",
+        "question": "After a POST timeout, which statement is justified?",
+        "options": [
+          "The server never received the request",
+          "The database definitely rolled back",
+          "The operation definitely succeeded",
+          "The operation outcome may be unknown"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Separate network result from business result.",
+          "A client timeout means no response was observed within its deadline, not necessarily that the server failed to perform the operation."
+        ],
+        "explanation": "A timeout is an observation about waiting, not proof of the server state."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.cn.012.v1.check",
+        "question": "A create endpoint accepts a stable idempotency key. What should a retry for the same logical operation use?",
+        "options": [
+          "The same key",
+          "A different random key each time",
+          "No key",
+          "The user's password as a key"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the logical operation.",
+          "A client timeout means no response was observed within its deadline, not necessarily that the server failed to perform the operation."
+        ],
+        "explanation": "A stable operation identity lets the server recognize a replay."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Draw a timeline for timeout before and after commit; design safe recovery for each."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.cn.013.v1",
+    "lesson_id": "kinetic.expansion01.cn.013.v1",
+    "planning_id": "extension01.cn.013",
+    "version": "1.0.0",
+    "skill_id": "networking.firewalls",
+    "srs_concept_tag": "networking.firewalls",
+    "title": "CORS preflight versus authentication",
+    "domain": "cn",
+    "description": "Cross-origin browser rules may require an OPTIONS preflight. CORS determines whether the browser permits a cross-origin interaction; it does not authenticate the user.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain cors preflight versus authentication using the stated example.",
+      "Trace an allowed preflight and rejected unauthorized POST; specify the expected status and what the UI should report."
+    ],
+    "concept_explanation": {
+      "title": "CORS preflight versus authentication",
+      "text": "Cross-origin browser rules may require an OPTIONS preflight. CORS determines whether the browser permits a cross-origin interaction; it does not authenticate the user."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A frontend on app.example sends JSON POST with Authorization to api.example. The browser sends OPTIONS first.",
+      "explanation": "Allowed origin, method and headers must be returned where required. The actual POST still needs authentication and authorization."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.cn.013.v1.practice",
+        "question": "A preflight is allowed. Does this prove the user may modify another user's record?",
+        "options": [
+          "No, resource authorization is still required",
+          "Yes, the origin is a user identity",
+          "Yes, OPTIONS proves ownership",
+          "Yes, every POST is now trusted"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Which layer knows the resource owner?",
+          "Cross-origin browser rules may require an OPTIONS preflight. CORS determines whether the browser permits a cross-origin interaction; it does not authenticate the user."
+        ],
+        "explanation": "CORS is a browser policy, not object-level authorization."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.cn.013.v1.check",
+        "question": "A request from a non-browser client ignores CORS. What must protect the endpoint?",
+        "options": [
+          "The browser's console",
+          "Server-side authentication and authorization",
+          "A frontend origin check alone",
+          "The OPTIONS request alone"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the server's independent trust boundary.",
+          "Cross-origin browser rules may require an OPTIONS preflight. CORS determines whether the browser permits a cross-origin interaction; it does not authenticate the user."
+        ],
+        "explanation": "Clients can call servers without browser enforcement."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Trace an allowed preflight and rejected unauthorized POST; specify the expected status and what the UI should report."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.cn.014.v1",
+    "lesson_id": "kinetic.expansion01.cn.014.v1",
+    "planning_id": "extension01.cn.014",
+    "version": "1.0.0",
+    "skill_id": "networking.load_balancing",
+    "srs_concept_tag": "networking.load_balancing",
+    "title": "Health checks and load balancer routing",
+    "domain": "cn",
+    "description": "A load balancer can stop sending new traffic to unhealthy instances. Health should reflect ability to serve the intended requests, not merely whether a process exists.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain health checks and load balancer routing using the stated example.",
+      "Design separate liveness and readiness checks for a small API and reason about losing one instance."
+    ],
+    "concept_explanation": {
+      "title": "Health checks and load balancer routing",
+      "text": "A load balancer can stop sending new traffic to unhealthy instances. Health should reflect ability to serve the intended requests, not merely whether a process exists."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Three instances A,B,C; B fails readiness due to a lost required dependency.",
+      "explanation": "With health-aware routing, new requests go to A and C after failure detection. In-flight requests may still fail."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.cn.014.v1.practice",
+        "question": "One of three equal instances is removed; 60 new requests distribute evenly. How many reach each remaining instance?",
+        "options": [
+          "20",
+          "30",
+          "60",
+          "10"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count only eligible instances.",
+          "A load balancer can stop sending new traffic to unhealthy instances. Health should reflect ability to serve the intended requests, not merely whether a process exists."
+        ],
+        "explanation": "60/2=30; remaining capacity is more heavily loaded."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.cn.014.v1.check",
+        "question": "A process is alive but cannot connect to its required database. Which check should detect inability to serve?",
+        "options": [
+          "Client font check",
+          "A logo asset check only",
+          "Readiness check",
+          "A CPU model check"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish alive from ready.",
+          "A load balancer can stop sending new traffic to unhealthy instances. Health should reflect ability to serve the intended requests, not merely whether a process exists."
+        ],
+        "explanation": "Readiness represents ability to accept relevant traffic."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Design separate liveness and readiness checks for a small API and reason about losing one instance."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.git_se.015.v1",
+    "lesson_id": "kinetic.expansion01.git_se.015.v1",
+    "planning_id": "extension01.git_se.015",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.api_design",
+    "srs_concept_tag": "software_engineering.api_design",
+    "title": "Idempotency keys and replay conflicts",
+    "domain": "git_se",
+    "description": "A server can associate an operation key with its outcome and request fingerprint, so retries return the same result rather than repeat effects. A changed payload with the same key should follow an explicit conflict policy.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain idempotency keys and replay conflicts using the stated example.",
+      "Sketch a transaction and uniqueness constraint for replay-safe order creation, including same-key concurrent requests."
+    ],
+    "concept_explanation": {
+      "title": "Idempotency keys and replay conflicts",
+      "text": "A server can associate an operation key with its outcome and request fingerprint, so retries return the same result rather than repeat effects. A changed payload with the same key should follow an explicit conflict policy."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Payment-like demo endpoint: request key k1 and amount 10 commits; response is lost. Retry with k1 and amount 10.",
+      "explanation": "Return the recorded result without creating another operation; concurrent requests must be handled atomically."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.git_se.015.v1.practice",
+        "question": "Which key strategy is appropriate for a retry of the same logical create?",
+        "options": [
+          "Use an empty key for every user",
+          "Generate a new key on every attempt",
+          "Reuse the original operation key",
+          "Use the amount alone"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify sameness across transport attempts.",
+          "A server can associate an operation key with its outcome and request fingerprint, so retries return the same result rather than repeat effects. A changed payload with the same key should follow an explicit conflict policy."
+        ],
+        "explanation": "Stable operation identity allows safe replay."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.git_se.015.v1.check",
+        "question": "Key k1 previously represented amount 10; a request reuses k1 with amount 20. What should a fingerprint-aware API do?",
+        "options": [
+          "Overwrite the original receipt",
+          "Silently replay an unrelated amount",
+          "Create both effects under the same key",
+          "Reject the conflicting reuse"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare request fingerprints.",
+          "A server can associate an operation key with its outcome and request fingerprint, so retries return the same result rather than repeat effects. A changed payload with the same key should follow an explicit conflict policy."
+        ],
+        "explanation": "Changed parameters do not describe the original logical operation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Sketch a transaction and uniqueness constraint for replay-safe order creation, including same-key concurrent requests."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.git_se.016.v1",
+    "lesson_id": "kinetic.expansion01.git_se.016.v1",
+    "planning_id": "extension01.git_se.016",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.api_design",
+    "srs_concept_tag": "software_engineering.api_design",
+    "title": "Optimistic concurrency with version checks",
+    "domain": "git_se",
+    "description": "A version precondition prevents silent lost updates by accepting a write only if the stored version still matches the reader's version.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain optimistic concurrency with version checks using the stated example.",
+      "Trace two editors updating different fields and describe a safe merge flow versus an accidental overwrite."
+    ],
+    "concept_explanation": {
+      "title": "Optimistic concurrency with version checks",
+      "text": "A version precondition prevents silent lost updates by accepting a write only if the stored version still matches the reader's version."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A and B both read v3. A updates using v3; database increments to v4. B submits an update expecting v3.",
+      "explanation": "B's write is rejected as stale, so B must reload or merge rather than overwrite A."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.git_se.016.v1.practice",
+        "question": "After A has saved v4, which expected version can B use to submit a fresh reviewed update?",
+        "options": [
+          "Any version",
+          "3",
+          "0",
+          "4"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Read the latest stored state.",
+          "A version precondition prevents silent lost updates by accepting a write only if the stored version still matches the reader's version."
+        ],
+        "explanation": "The current version must match the precondition."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.git_se.016.v1.check",
+        "question": "What must make the version check and update indivisible?",
+        "options": [
+          "An atomic conditional update or transaction",
+          "A disabled button in one browser",
+          "A delay before saving",
+          "A comment in the frontend"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Locate the shared authoritative state.",
+          "A version precondition prevents silent lost updates by accepting a write only if the stored version still matches the reader's version."
+        ],
+        "explanation": "Two concurrent writers must not both pass a stale precondition."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Trace two editors updating different fields and describe a safe merge flow versus an accidental overwrite."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.git_se.017.v1",
+    "lesson_id": "kinetic.expansion01.git_se.017.v1",
+    "planning_id": "extension01.git_se.017",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.monitoring_logging",
+    "srs_concept_tag": "software_engineering.monitoring_logging",
+    "title": "Latency percentiles and tail behavior",
+    "domain": "git_se",
+    "description": "A latency percentile describes a distribution, not its mean. Under nearest-rank p95, sort N observations and choose position ceil(0.95N).",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain latency percentiles and tail behavior using the stated example.",
+      "Compute nearest-rank p50, p95 and max for a small trace and explain why measuring only averages can miss problems."
+    ],
+    "concept_explanation": {
+      "title": "Latency percentiles and tail behavior",
+      "text": "A latency percentile describes a distribution, not its mean. Under nearest-rank p95, sort N observations and choose position ceil(0.95N)."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "20 requests: 18 at 10 ms, one at 100 ms, one at 1000 ms. p95 is the 19th value, 100 ms.",
+      "explanation": "The maximum is 1000 ms; p95 is not the maximum or mean."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.git_se.017.v1.practice",
+        "question": "100 sorted observations: first 94 ≤20 ms, 95th=80 ms, remaining ≥100 ms. What is nearest-rank p95?",
+        "options": [
+          "80 ms",
+          "20 ms",
+          "100 ms",
+          "95 ms"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Find the one-based rank.",
+          "A latency percentile describes a distribution, not its mean. Under nearest-rank p95, sort N observations and choose position ceil(0.95N)."
+        ],
+        "explanation": "ceil(.95*100)=95."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.git_se.017.v1.check",
+        "question": "Two services have identical mean latency but different p99. Which statistic describes the slower tail?",
+        "options": [
+          "Mean alone",
+          "p99",
+          "Request count alone",
+          "Median alone"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the distribution region.",
+          "A latency percentile describes a distribution, not its mean. Under nearest-rank p95, sort N observations and choose position ceil(0.95N)."
+        ],
+        "explanation": "A high percentile reflects the tail more directly."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Compute nearest-rank p50, p95 and max for a small trace and explain why measuring only averages can miss problems."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.git_se.018.v1",
+    "lesson_id": "kinetic.expansion01.git_se.018.v1",
+    "planning_id": "extension01.git_se.018",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.monitoring_logging",
+    "srs_concept_tag": "software_engineering.monitoring_logging",
+    "title": "Structured logs and request correlation",
+    "domain": "git_se",
+    "description": "Structured log fields allow filtering and correlation across components. A request ID links events without requiring logging sensitive payloads.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain structured logs and request correlation using the stated example.",
+      "Design three structured events for a failed API request and identify which fields must be redacted."
+    ],
+    "concept_explanation": {
+      "title": "Structured logs and request correlation",
+      "text": "Structured log fields allow filtering and correlation across components. A request ID links events without requiring logging sensitive payloads."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Gateway and API both emit request_id=r7; one logs upstream latency, the other logs a database timeout.",
+      "explanation": "Filter on r7 to reconstruct the request path while excluding secrets and unnecessary personal data."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.git_se.018.v1.practice",
+        "question": "What field best links two services' logs for one request?",
+        "options": [
+          "The server's wallpaper",
+          "A propagated request ID",
+          "The user's password",
+          "Only the calendar month"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Find a nonsecret identifier common to both events.",
+          "Structured log fields allow filtering and correlation across components. A request ID links events without requiring logging sensitive payloads."
+        ],
+        "explanation": "A shared correlation identifier follows the operation."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.git_se.018.v1.check",
+        "question": "Which should be omitted or redacted before logging?",
+        "options": [
+          "Nonsecret request ID",
+          "HTTP status code",
+          "Bearer access token",
+          "Duration in milliseconds"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish diagnostic metadata from secrets.",
+          "Structured log fields allow filtering and correlation across components. A request ID links events without requiring logging sensitive payloads."
+        ],
+        "explanation": "Access tokens are credentials and must not leak into logs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Design three structured events for a failed API request and identify which fields must be redacted."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.git_se.019.v1",
+    "lesson_id": "kinetic.expansion01.git_se.019.v1",
+    "planning_id": "extension01.git_se.019",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_integration",
+    "srs_concept_tag": "software_engineering.testing_integration",
+    "title": "Fault injection and graceful degradation",
+    "domain": "git_se",
+    "description": "A controlled local test can simulate a dependency failure and assert bounded, predictable behavior. A successful happy path does not prove resilience.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain fault injection and graceful degradation using the stated example.",
+      "Define three local failure injections for an optional service and a critical persistence service; specify what must never be reported as saved."
+    ],
+    "concept_explanation": {
+      "title": "Fault injection and graceful degradation",
+      "text": "A controlled local test can simulate a dependency failure and assert bounded, predictable behavior. A successful happy path does not prove resilience."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A recommendation service times out. A lesson page can still display the lesson and label recommendations unavailable.",
+      "explanation": "The optional dependency failure should not falsely certify readiness or prevent the core lesson from loading."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.git_se.019.v1.practice",
+        "question": "An optional recommendations API fails. Which is a sensible response?",
+        "options": [
+          "Return invented recommendations as measured",
+          "Mark every student mastered",
+          "Show the core lesson and label recommendations unavailable",
+          "Crash the entire page"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Separate essential and optional dependencies.",
+          "A controlled local test can simulate a dependency failure and assert bounded, predictable behavior. A successful happy path does not prove resilience."
+        ],
+        "explanation": "A graceful fallback preserves unrelated functionality without fabricating data."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.git_se.019.v1.check",
+        "question": "Which test proves that the fallback path actually runs?",
+        "options": [
+          "Assert that a file exists",
+          "Only test a successful dependency response",
+          "Check a CSS color",
+          "Inject a timeout and assert the visible fallback"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Test the real error condition.",
+          "A controlled local test can simulate a dependency failure and assert bounded, predictable behavior. A successful happy path does not prove resilience."
+        ],
+        "explanation": "The failure must be exercised and observable."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Define three local failure injections for an optional service and a critical persistence service; specify what must never be reported as saved."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.git_se.020.v1",
+    "lesson_id": "kinetic.expansion01.git_se.020.v1",
+    "planning_id": "extension01.git_se.020",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.cloud_fundamentals",
+    "srs_concept_tag": "software_engineering.cloud_fundamentals",
+    "title": "Resource sizing from throughput and concurrency",
+    "domain": "git_se",
+    "description": "For a stable system, Little's law relates average in-flight work L, arrival rate λ, and average time W: L=λW. It is not a worst-case bound.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain resource sizing from throughput and concurrency using the stated example.",
+      "Estimate average in-flight work for a class of students submitting simultaneously; explain why a burst test is still necessary."
+    ],
+    "concept_explanation": {
+      "title": "Resource sizing from throughput and concurrency",
+      "text": "For a stable system, Little's law relates average in-flight work L, arrival rate λ, and average time W: L=λW. It is not a worst-case bound."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "An API averages 50 requests/s and 0.2 s end-to-end time. L=10 requests in flight on average.",
+      "explanation": "This helps estimate workload, but burst arrivals, tails and resource bottlenecks still need load tests."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.git_se.020.v1.practice",
+        "question": "At 80 requests/s and average duration 0.25 s, average in-flight requests?",
+        "options": [
+          "0.003125",
+          "320",
+          "80",
+          "20"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Use seconds consistently.",
+          "For a stable system, Little's law relates average in-flight work L, arrival rate λ, and average time W: L=λW. It is not a worst-case bound."
+        ],
+        "explanation": "80×0.25=20."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.git_se.020.v1.check",
+        "question": "If mean in-flight count is 20 at 100 requests/s, average time is?",
+        "options": [
+          "0.2 s",
+          "5 s",
+          "20 s",
+          "2000 s"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Rearrange the formula.",
+          "For a stable system, Little's law relates average in-flight work L, arrival rate λ, and average time W: L=λW. It is not a worst-case bound."
+        ],
+        "explanation": "W=L/λ=20/100=0.2."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Estimate average in-flight work for a class of students submitting simultaneously; explain why a burst test is still necessary."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.quant.021.v1",
+    "lesson_id": "kinetic.expansion01.quant.021.v1",
+    "planning_id": "extension01.quant.021",
+    "version": "1.0.0",
+    "skill_id": "aptitude.data_interpretation",
+    "srs_concept_tag": "aptitude.data_interpretation",
+    "title": "Weighted growth across different baselines",
+    "domain": "quant",
+    "description": "Aggregate growth is total change divided by total original value, not the unweighted average of subgroup growth rates.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain weighted growth across different baselines using the stated example.",
+      "Invent a three-department table where the simple average of growth rates differs from overall growth; show both."
+    ],
+    "concept_explanation": {
+      "title": "Weighted growth across different baselines",
+      "text": "Aggregate growth is total change divided by total original value, not the unweighted average of subgroup growth rates."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Team A grows 100→120, team B 400→440. Combined base=500; change=60; growth=12%.",
+      "explanation": "The larger original group has more influence than the smaller group."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.quant.021.v1.practice",
+        "question": "A grows 50→60 and B 150→165. Combined growth?",
+        "options": [
+          "12.5%",
+          "15%",
+          "25%",
+          "10%"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Sum original values first.",
+          "Aggregate growth is total change divided by total original value, not the unweighted average of subgroup growth rates."
+        ],
+        "explanation": "(10+15)/200=12.5%."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.quant.021.v1.check",
+        "question": "A rises 200→240 and B falls 800→760. Combined percentage change?",
+        "options": [
+          "15%",
+          "0%",
+          "-5%",
+          "20%"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Compare the total before and after.",
+          "Aggregate growth is total change divided by total original value, not the unweighted average of subgroup growth rates."
+        ],
+        "explanation": "Total remains 1000."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Invent a three-department table where the simple average of growth rates differs from overall growth; show both."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.quant.022.v1",
+    "lesson_id": "kinetic.expansion01.quant.022.v1",
+    "planning_id": "extension01.quant.022",
+    "version": "1.0.0",
+    "skill_id": "aptitude.quantitative",
+    "srs_concept_tag": "aptitude.quantitative",
+    "title": "Break-even under fixed and variable costs",
+    "domain": "quant",
+    "description": "With fixed cost F, unit variable cost v and unit price p, break-even units are ceil(F/(p−v)) when p>v.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain break-even under fixed and variable costs using the stated example.",
+      "Compare two business plans with different fixed and unit costs and determine which has lower break-even volume."
+    ],
+    "concept_explanation": {
+      "title": "Break-even under fixed and variable costs",
+      "text": "With fixed cost F, unit variable cost v and unit price p, break-even units are ceil(F/(p−v)) when p>v."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Fixed cost ₹900, variable ₹20, price ₹50. Contribution ₹30; 30 sales cover the fixed cost.",
+      "explanation": "If p≤v, no finite positive sales count covers positive fixed costs in this simplified model."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.quant.022.v1.practice",
+        "question": "Fixed ₹500, price ₹45, variable ₹20. Minimum break-even sales?",
+        "options": [
+          "10",
+          "20",
+          "25",
+          "12"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Find contribution per unit.",
+          "With fixed cost F, unit variable cost v and unit price p, break-even units are ceil(F/(p−v)) when p>v."
+        ],
+        "explanation": "500/(45−20)=20."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.quant.022.v1.check",
+        "question": "Fixed ₹101, price ₹15, variable ₹5. Minimum whole units to avoid a loss?",
+        "options": [
+          "6",
+          "10",
+          "11",
+          "101"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A fraction of a unit cannot be sold here.",
+          "With fixed cost F, unit variable cost v and unit price p, break-even units are ceil(F/(p−v)) when p>v."
+        ],
+        "explanation": "101/10=10.1, so round upward."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Compare two business plans with different fixed and unit costs and determine which has lower break-even volume."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.reasoning.023.v1",
+    "lesson_id": "kinetic.expansion01.reasoning.023.v1",
+    "planning_id": "extension01.reasoning.023",
+    "version": "1.0.0",
+    "skill_id": "reasoning.constraint_satisfaction",
+    "srs_concept_tag": "reasoning.constraint_satisfaction",
+    "title": "Find a second feasible solution before claiming uniqueness",
+    "domain": "reasoning",
+    "description": "A puzzle is uniquely solved only when no other assignment satisfies every constraint. One valid solution proves feasibility, not uniqueness.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain find a second feasible solution before claiming uniqueness using the stated example.",
+      "Design a three-person ordering puzzle with exactly two solutions; add one clue that eliminates only one solution."
+    ],
+    "concept_explanation": {
+      "title": "Find a second feasible solution before claiming uniqueness",
+      "text": "A puzzle is uniquely solved only when no other assignment satisfies every constraint. One valid solution proves feasibility, not uniqueness."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A,B,C occupy slots 1,2,3. A before B, C not in slot 2. Valid orders include A B C and C A B.",
+      "explanation": "The clues do not uniquely determine C. A second satisfying assignment is a counterexample to uniqueness."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.reasoning.023.v1.practice",
+        "question": "A before B with three people and no other clues. Does a valid ordering A B C prove uniqueness?",
+        "options": [
+          "Only if A is first",
+          "Yes",
+          "No",
+          "Only if B is second"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Try moving the unconstrained person.",
+          "A puzzle is uniquely solved only when no other assignment satisfies every constraint. One valid solution proves feasibility, not uniqueness."
+        ],
+        "explanation": "C A B is also valid."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.reasoning.023.v1.check",
+        "question": "A before B, B before C in three distinct slots. How many valid orders?",
+        "options": [
+          "6",
+          "2",
+          "3",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Chain both inequalities.",
+          "A puzzle is uniquely solved only when no other assignment satisfies every constraint. One valid solution proves feasibility, not uniqueness."
+        ],
+        "explanation": "Transitivity requires A B C."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Design a three-person ordering puzzle with exactly two solutions; add one clue that eliminates only one solution."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion01.verbal.024.v1",
+    "lesson_id": "kinetic.expansion01.verbal.024.v1",
+    "planning_id": "extension01.verbal.024",
+    "version": "1.0.0",
+    "skill_id": "verbal.reading_comprehension",
+    "srs_concept_tag": "verbal.reading_comprehension",
+    "title": "Separate a recommendation from its supporting evidence",
+    "domain": "verbal",
+    "description": "A passage may provide evidence, then recommend an action. Evidence can support a recommendation without proving that it is the only possible action.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain separate a recommendation from its supporting evidence using the stated example.",
+      "Write a brief report containing an observation, limitation and recommendation; label each and avoid unsupported generalization."
+    ],
+    "concept_explanation": {
+      "title": "Separate a recommendation from its supporting evidence",
+      "text": "A passage may provide evidence, then recommend an action. Evidence can support a recommendation without proving that it is the only possible action."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Passage: In a 20-person pilot, average completion time fell from 12 to 10 minutes. The author recommends another trial before rollout.",
+      "explanation": "The observation is a measured reduction in the pilot; the recommendation is further testing, not a proven universal improvement."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion01.verbal.024.v1.practice",
+        "question": "Which is the recommendation?",
+        "options": [
+          "The original mean was 12 minutes",
+          "Completion time fell by two minutes",
+          "The pilot included 20 people",
+          "Conduct another trial"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the action proposed.",
+          "A passage may provide evidence, then recommend an action. Evidence can support a recommendation without proving that it is the only possible action."
+        ],
+        "explanation": "A recommendation describes what should happen next."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion01.verbal.024.v1.check",
+        "question": "A pilot improved one department's speed. What inference is justified without wider evidence?",
+        "options": [
+          "The pilot showed improvement in that department",
+          "All departments will improve",
+          "No department will improve",
+          "The new process has no drawbacks"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Check the scope of the observation.",
+          "A passage may provide evidence, then recommend an action. Evidence can support a recommendation without proving that it is the only possible action."
+        ],
+        "explanation": "The evidence is limited to the measured group."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Write a brief report containing an observation, limitation and recommendation; label each and avoid unsupported generalization."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  }
+]

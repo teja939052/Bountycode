@@ -13,6 +13,8 @@ from app.models.identity import User
 from app.services.question_store import get_grading_question
 from app.services.question_release import public_question
 from app.services.cognitive_evidence import record_exposure
+from app.services.practice_visuals import practice_visuals
+from app.services.practice_walkthrough import practice_review
 
 PREFIX = "released-practice:"
 STATE = "formative_practice"
@@ -35,7 +37,11 @@ def _view(row, q):
     used = int((row.hints_used or {}).get("count", 0))
     hints = [h for h in q.get("hints", []) if isinstance(h, str) and h.strip()] if isinstance(q.get("hints"), list) else []
     result = (row.step_results or {}).get("verdict")
+    visuals = practice_visuals(q, hints_used=used, answered=result is not None and result.get("status") == "accepted")
+    review = practice_review(q, row) if result is not None else None
     return {
+        **({"review": review} if review is not None else {}),
+        **({"visuals": visuals} if visuals is not None else {}),
         "session_id": str(row.id), "question": {
             "id": q["id"], "version": q["version"], "encounter_id": str(row.id),
             "prompt": public["question"], "format": "single",

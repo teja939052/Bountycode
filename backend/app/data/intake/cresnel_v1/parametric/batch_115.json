@@ -1,0 +1,3088 @@
+{
+  "schema_version": 1,
+  "batch": 115,
+  "family": "parametric:graph-topological-indegree",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-graph-topological-indegree-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..4 has edges from each other vertex to 4 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "4",
+        "1",
+        "5",
+        "6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "4",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "5"
+            },
+            {
+              "label": "Destination",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "5"
+              },
+              {
+                "label": "Destination",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..4 has edges from each other vertex to 4 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..4 has edges from each other vertex to 4 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "4",
+                    "1",
+                    "5",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 4"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..5 has edges from each other vertex to 5 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..5 has edges from each other vertex to 5 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "1",
+                    "6",
+                    "7",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 5"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..5 has edges from each other vertex to 5 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "1",
+        "6",
+        "7",
+        "5"
+      ],
+      "correct_index": 3,
+      "correct_answer": "5",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "6"
+            },
+            {
+              "label": "Destination",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "6"
+              },
+              {
+                "label": "Destination",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..5 has edges from each other vertex to 5 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..5 has edges from each other vertex to 5 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "1",
+                    "6",
+                    "7",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 5"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..6 has edges from each other vertex to 6 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..6 has edges from each other vertex to 6 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "7",
+                    "8",
+                    "6",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 6"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..6 has edges from each other vertex to 6 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "6",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "7"
+            },
+            {
+              "label": "Destination",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "7"
+              },
+              {
+                "label": "Destination",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..6 has edges from each other vertex to 6 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..6 has edges from each other vertex to 6 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "7",
+                    "8",
+                    "6",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 6"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..7 has edges from each other vertex to 7 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..7 has edges from each other vertex to 7 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "9",
+                    "7",
+                    "1",
+                    "8"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 7"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..7 has edges from each other vertex to 7 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "9",
+        "7",
+        "1",
+        "8"
+      ],
+      "correct_index": 1,
+      "correct_answer": "7",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "8"
+            },
+            {
+              "label": "Destination",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "8"
+              },
+              {
+                "label": "Destination",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..7 has edges from each other vertex to 7 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..7 has edges from each other vertex to 7 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "9",
+                    "7",
+                    "1",
+                    "8"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 7"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..8 has edges from each other vertex to 8 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..8 has edges from each other vertex to 8 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "8",
+                    "1",
+                    "9",
+                    "10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 8"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..8 has edges from each other vertex to 8 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "8",
+        "1",
+        "9",
+        "10"
+      ],
+      "correct_index": 0,
+      "correct_answer": "8",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "9"
+            },
+            {
+              "label": "Destination",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "9"
+              },
+              {
+                "label": "Destination",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..8 has edges from each other vertex to 8 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..8 has edges from each other vertex to 8 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "8",
+                    "1",
+                    "9",
+                    "10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 8"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..9 has edges from each other vertex to 9 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..9 has edges from each other vertex to 9 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "1",
+                    "10",
+                    "11",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 9"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..9 has edges from each other vertex to 9 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "1",
+        "10",
+        "11",
+        "9"
+      ],
+      "correct_index": 3,
+      "correct_answer": "9",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "10"
+            },
+            {
+              "label": "Destination",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "10"
+              },
+              {
+                "label": "Destination",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..9 has edges from each other vertex to 9 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..9 has edges from each other vertex to 9 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "1",
+                    "10",
+                    "11",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 9"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..10 has edges from each other vertex to 10 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..10 has edges from each other vertex to 10 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "11",
+                    "12",
+                    "10",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..10 has edges from each other vertex to 10 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "11",
+        "12",
+        "10",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "10",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "11"
+            },
+            {
+              "label": "Destination",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "11"
+              },
+              {
+                "label": "Destination",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..10 has edges from each other vertex to 10 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..10 has edges from each other vertex to 10 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "11",
+                    "12",
+                    "10",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..11 has edges from each other vertex to 11 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..11 has edges from each other vertex to 11 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "13",
+                    "11",
+                    "1",
+                    "12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..11 has edges from each other vertex to 11 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "13",
+        "11",
+        "1",
+        "12"
+      ],
+      "correct_index": 1,
+      "correct_answer": "11",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "12"
+            },
+            {
+              "label": "Destination",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "12"
+              },
+              {
+                "label": "Destination",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..11 has edges from each other vertex to 11 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..11 has edges from each other vertex to 11 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "13",
+                    "11",
+                    "1",
+                    "12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..12 has edges from each other vertex to 12 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..12 has edges from each other vertex to 12 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "12",
+                    "1",
+                    "13",
+                    "14"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..12 has edges from each other vertex to 12 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "12",
+        "1",
+        "13",
+        "14"
+      ],
+      "correct_index": 0,
+      "correct_answer": "12",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "13"
+            },
+            {
+              "label": "Destination",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "13"
+              },
+              {
+                "label": "Destination",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..12 has edges from each other vertex to 12 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..12 has edges from each other vertex to 12 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "12",
+                    "1",
+                    "13",
+                    "14"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..13 has edges from each other vertex to 13 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..13 has edges from each other vertex to 13 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "1",
+                    "14",
+                    "15",
+                    "13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..13 has edges from each other vertex to 13 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "1",
+        "14",
+        "15",
+        "13"
+      ],
+      "correct_index": 3,
+      "correct_answer": "13",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "14"
+            },
+            {
+              "label": "Destination",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "14"
+              },
+              {
+                "label": "Destination",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..13 has edges from each other vertex to 13 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..13 has edges from each other vertex to 13 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "1",
+                    "14",
+                    "15",
+                    "13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..14 has edges from each other vertex to 14 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..14 has edges from each other vertex to 14 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "15",
+                    "16",
+                    "14",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..14 has edges from each other vertex to 14 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "15",
+        "16",
+        "14",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "14",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "15"
+            },
+            {
+              "label": "Destination",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "15"
+              },
+              {
+                "label": "Destination",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..14 has edges from each other vertex to 14 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..14 has edges from each other vertex to 14 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "15",
+                    "16",
+                    "14",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..15 has edges from each other vertex to 15 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..15 has edges from each other vertex to 15 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "17",
+                    "15",
+                    "1",
+                    "16"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..15 has edges from each other vertex to 15 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "17",
+        "15",
+        "1",
+        "16"
+      ],
+      "correct_index": 1,
+      "correct_answer": "15",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "16"
+            },
+            {
+              "label": "Destination",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "16"
+              },
+              {
+                "label": "Destination",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..15 has edges from each other vertex to 15 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..15 has edges from each other vertex to 15 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "17",
+                    "15",
+                    "1",
+                    "16"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..16 has edges from each other vertex to 16 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..16 has edges from each other vertex to 16 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "16",
+                    "1",
+                    "17",
+                    "18"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..16 has edges from each other vertex to 16 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "16",
+        "1",
+        "17",
+        "18"
+      ],
+      "correct_index": 0,
+      "correct_answer": "16",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "17"
+            },
+            {
+              "label": "Destination",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "17"
+              },
+              {
+                "label": "Destination",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..16 has edges from each other vertex to 16 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..16 has edges from each other vertex to 16 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "16",
+                    "1",
+                    "17",
+                    "18"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..17 has edges from each other vertex to 17 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..17 has edges from each other vertex to 17 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "1",
+                    "18",
+                    "19",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..17 has edges from each other vertex to 17 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "1",
+        "18",
+        "19",
+        "17"
+      ],
+      "correct_index": 3,
+      "correct_answer": "17",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "18"
+            },
+            {
+              "label": "Destination",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "18"
+              },
+              {
+                "label": "Destination",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..17 has edges from each other vertex to 17 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..17 has edges from each other vertex to 17 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "1",
+                    "18",
+                    "19",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..18 has edges from each other vertex to 18 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..18 has edges from each other vertex to 18 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "19",
+                    "20",
+                    "18",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..18 has edges from each other vertex to 18 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "19",
+        "20",
+        "18",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "18",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "19"
+            },
+            {
+              "label": "Destination",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "19"
+              },
+              {
+                "label": "Destination",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..18 has edges from each other vertex to 18 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..18 has edges from each other vertex to 18 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "19",
+                    "20",
+                    "18",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..19 has edges from each other vertex to 19 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..19 has edges from each other vertex to 19 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "21",
+                    "19",
+                    "1",
+                    "20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..19 has edges from each other vertex to 19 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "21",
+        "19",
+        "1",
+        "20"
+      ],
+      "correct_index": 1,
+      "correct_answer": "19",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "20"
+            },
+            {
+              "label": "Destination",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "20"
+              },
+              {
+                "label": "Destination",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..19 has edges from each other vertex to 19 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..19 has edges from each other vertex to 19 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "21",
+                    "19",
+                    "1",
+                    "20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..20 has edges from each other vertex to 20 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..20 has edges from each other vertex to 20 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "20",
+                    "1",
+                    "21",
+                    "22"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..20 has edges from each other vertex to 20 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "20",
+        "1",
+        "21",
+        "22"
+      ],
+      "correct_index": 0,
+      "correct_answer": "20",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "21"
+            },
+            {
+              "label": "Destination",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "21"
+              },
+              {
+                "label": "Destination",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..20 has edges from each other vertex to 20 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..20 has edges from each other vertex to 20 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "20",
+                    "1",
+                    "21",
+                    "22"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..21 has edges from each other vertex to 21 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..21 has edges from each other vertex to 21 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "1",
+                    "22",
+                    "23",
+                    "21"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..21 has edges from each other vertex to 21 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "1",
+        "22",
+        "23",
+        "21"
+      ],
+      "correct_index": 3,
+      "correct_answer": "21",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "22"
+            },
+            {
+              "label": "Destination",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "22"
+              },
+              {
+                "label": "Destination",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..21 has edges from each other vertex to 21 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..21 has edges from each other vertex to 21 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "1",
+                    "22",
+                    "23",
+                    "21"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..22 has edges from each other vertex to 22 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..22 has edges from each other vertex to 22 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "23",
+                    "24",
+                    "22",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..22 has edges from each other vertex to 22 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "23",
+        "24",
+        "22",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "22",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "23"
+            },
+            {
+              "label": "Destination",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "23"
+              },
+              {
+                "label": "Destination",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..22 has edges from each other vertex to 22 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..22 has edges from each other vertex to 22 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "23",
+                    "24",
+                    "22",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..23 has edges from each other vertex to 23 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..23 has edges from each other vertex to 23 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "25",
+                    "23",
+                    "1",
+                    "24"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph 0..23 has edges from each other vertex to 23 only. How many vertices initially have indegree zero?",
+      "title": "graph topological indegree",
+      "options": [
+        "25",
+        "23",
+        "1",
+        "24"
+      ],
+      "correct_index": 1,
+      "correct_answer": "23",
+      "explanation": "Only the common destination has incoming edges.",
+      "hints": [
+        "Count incoming edges."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-topological-indegree",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "24"
+            },
+            {
+              "label": "Destination",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Count incoming edges.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "24"
+              },
+              {
+                "label": "Destination",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph topological indegree",
+          "goal": "Only the common destination has incoming edges.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph 0..23 has edges from each other vertex to 23 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..23 has edges from each other vertex to 23 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "25",
+                    "23",
+                    "1",
+                    "24"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Directed graph 0..4 has edges from each other vertex to 4 only. How many vertices initially have indegree zero?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Directed graph 0..4 has edges from each other vertex to 4 only. How many vertices initially have indegree zero?",
+                  "options": [
+                    "4",
+                    "1",
+                    "5",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the common destination has incoming edges.",
+                  "next_state": [
+                    {
+                      "label": "Indegrees",
+                      "value": "0, 0, 0, 0, 4"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

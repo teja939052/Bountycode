@@ -1,0 +1,3908 @@
+{
+  "schema_version": 1,
+  "batch": 224,
+  "family": "parametric:fenwick-inclusive-range",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "easy",
+      "question": "A one-based Fenwick sum tree stores [2, 5, 8, 11, 14, 17, 20]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "26",
+        "19",
+        "25",
+        "24"
+      ],
+      "correct_index": 3,
+      "correct_answer": "24",
+      "explanation": "prefix(4)=26; prefix(1)=2. Difference 24.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[2, 5, 8, 11, 14, 17, 20]"
+            },
+            {
+              "label": "Left",
+              "value": "2"
+            },
+            {
+              "label": "Right",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[2, 5, 8, 11, 14, 17, 20]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(4)=26; prefix(1)=2. Difference 24.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [2, 5, 8, 11, 14, 17, 20]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[2, 5, 8, 11, 14, 17, 20]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [2, 5, 8, 11, 14, 17, 20]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+                  "options": [
+                    "26",
+                    "19",
+                    "25",
+                    "24"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "prefix(4)=26; prefix(1)=2. Difference 24.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "26"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "easy",
+      "question": "A one-based Fenwick sum tree stores [3, 6, 9, 12, 15, 18, 21]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "36",
+        "45",
+        "27",
+        "42"
+      ],
+      "correct_index": 0,
+      "correct_answer": "36",
+      "explanation": "prefix(5)=45; prefix(2)=9. Difference 36.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[3, 6, 9, 12, 15, 18, 21]"
+            },
+            {
+              "label": "Left",
+              "value": "3"
+            },
+            {
+              "label": "Right",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[3, 6, 9, 12, 15, 18, 21]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(5)=45; prefix(2)=9. Difference 36.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [3, 6, 9, 12, 15, 18, 21]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[3, 6, 9, 12, 15, 18, 21]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [3, 6, 9, 12, 15, 18, 21]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+                  "options": [
+                    "36",
+                    "45",
+                    "27",
+                    "42"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "prefix(5)=45; prefix(2)=9. Difference 36.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "45"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "easy",
+      "question": "A one-based Fenwick sum tree stores [4, 7, 10, 13, 16, 19, 22]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "69",
+        "48",
+        "35",
+        "58"
+      ],
+      "correct_index": 1,
+      "correct_answer": "48",
+      "explanation": "prefix(6)=69; prefix(3)=21. Difference 48.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[4, 7, 10, 13, 16, 19, 22]"
+            },
+            {
+              "label": "Left",
+              "value": "4"
+            },
+            {
+              "label": "Right",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[4, 7, 10, 13, 16, 19, 22]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(6)=69; prefix(3)=21. Difference 48.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [4, 7, 10, 13, 16, 19, 22]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[4, 7, 10, 13, 16, 19, 22]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [4, 7, 10, 13, 16, 19, 22]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+                  "options": [
+                    "69",
+                    "48",
+                    "35",
+                    "58"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "prefix(6)=69; prefix(3)=21. Difference 48.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "69"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "easy",
+      "question": "A one-based Fenwick sum tree stores [5, 8, 11, 14, 17, 20, 23]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "38",
+        "25",
+        "33",
+        "34"
+      ],
+      "correct_index": 2,
+      "correct_answer": "33",
+      "explanation": "prefix(4)=38; prefix(1)=5. Difference 33.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[5, 8, 11, 14, 17, 20, 23]"
+            },
+            {
+              "label": "Left",
+              "value": "2"
+            },
+            {
+              "label": "Right",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[5, 8, 11, 14, 17, 20, 23]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(4)=38; prefix(1)=5. Difference 33.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [5, 8, 11, 14, 17, 20, 23]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[5, 8, 11, 14, 17, 20, 23]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [5, 8, 11, 14, 17, 20, 23]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+                  "options": [
+                    "38",
+                    "25",
+                    "33",
+                    "34"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "prefix(4)=38; prefix(1)=5. Difference 33.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "38"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "33"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "easy",
+      "question": "A one-based Fenwick sum tree stores [6, 9, 12, 15, 18, 21, 24]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "60",
+        "33",
+        "54",
+        "45"
+      ],
+      "correct_index": 3,
+      "correct_answer": "45",
+      "explanation": "prefix(5)=60; prefix(2)=15. Difference 45.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[6, 9, 12, 15, 18, 21, 24]"
+            },
+            {
+              "label": "Left",
+              "value": "3"
+            },
+            {
+              "label": "Right",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[6, 9, 12, 15, 18, 21, 24]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(5)=60; prefix(2)=15. Difference 45.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [6, 9, 12, 15, 18, 21, 24]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[6, 9, 12, 15, 18, 21, 24]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [6, 9, 12, 15, 18, 21, 24]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+                  "options": [
+                    "60",
+                    "33",
+                    "54",
+                    "45"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "prefix(5)=60; prefix(2)=15. Difference 45.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "60"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "easy",
+      "question": "A one-based Fenwick sum tree stores [7, 10, 13, 16, 19, 22, 25]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "57",
+        "87",
+        "41",
+        "70"
+      ],
+      "correct_index": 0,
+      "correct_answer": "57",
+      "explanation": "prefix(6)=87; prefix(3)=30. Difference 57.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[7, 10, 13, 16, 19, 22, 25]"
+            },
+            {
+              "label": "Left",
+              "value": "4"
+            },
+            {
+              "label": "Right",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[7, 10, 13, 16, 19, 22, 25]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(6)=87; prefix(3)=30. Difference 57.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [7, 10, 13, 16, 19, 22, 25]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[7, 10, 13, 16, 19, 22, 25]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [7, 10, 13, 16, 19, 22, 25]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+                  "options": [
+                    "57",
+                    "87",
+                    "41",
+                    "70"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "prefix(6)=87; prefix(3)=30. Difference 57.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "87"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "57"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "easy",
+      "question": "A one-based Fenwick sum tree stores [8, 11, 14, 17, 20, 23, 26]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "50",
+        "42",
+        "31",
+        "43"
+      ],
+      "correct_index": 1,
+      "correct_answer": "42",
+      "explanation": "prefix(4)=50; prefix(1)=8. Difference 42.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[8, 11, 14, 17, 20, 23, 26]"
+            },
+            {
+              "label": "Left",
+              "value": "2"
+            },
+            {
+              "label": "Right",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[8, 11, 14, 17, 20, 23, 26]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(4)=50; prefix(1)=8. Difference 42.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [8, 11, 14, 17, 20, 23, 26]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[8, 11, 14, 17, 20, 23, 26]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [8, 11, 14, 17, 20, 23, 26]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+                  "options": [
+                    "50",
+                    "42",
+                    "31",
+                    "43"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "prefix(4)=50; prefix(1)=8. Difference 42.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "50"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "easy",
+      "question": "A one-based Fenwick sum tree stores [9, 12, 15, 18, 21, 24, 27]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "75",
+        "39",
+        "54",
+        "66"
+      ],
+      "correct_index": 2,
+      "correct_answer": "54",
+      "explanation": "prefix(5)=75; prefix(2)=21. Difference 54.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[9, 12, 15, 18, 21, 24, 27]"
+            },
+            {
+              "label": "Left",
+              "value": "3"
+            },
+            {
+              "label": "Right",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[9, 12, 15, 18, 21, 24, 27]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(5)=75; prefix(2)=21. Difference 54.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [9, 12, 15, 18, 21, 24, 27]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[9, 12, 15, 18, 21, 24, 27]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [9, 12, 15, 18, 21, 24, 27]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+                  "options": [
+                    "75",
+                    "39",
+                    "54",
+                    "66"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "prefix(5)=75; prefix(2)=21. Difference 54.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "75"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "54"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "easy",
+      "question": "A one-based Fenwick sum tree stores [10, 13, 16, 19, 22, 25, 28]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "105",
+        "47",
+        "82",
+        "66"
+      ],
+      "correct_index": 3,
+      "correct_answer": "66",
+      "explanation": "prefix(6)=105; prefix(3)=39. Difference 66.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[10, 13, 16, 19, 22, 25, 28]"
+            },
+            {
+              "label": "Left",
+              "value": "4"
+            },
+            {
+              "label": "Right",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[10, 13, 16, 19, 22, 25, 28]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(6)=105; prefix(3)=39. Difference 66.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [10, 13, 16, 19, 22, 25, 28]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[10, 13, 16, 19, 22, 25, 28]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [10, 13, 16, 19, 22, 25, 28]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+                  "options": [
+                    "105",
+                    "47",
+                    "82",
+                    "66"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "prefix(6)=105; prefix(3)=39. Difference 66.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "105"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "39"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "66"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "easy",
+      "question": "A one-based Fenwick sum tree stores [11, 14, 17, 20, 23, 26, 29]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "51",
+        "62",
+        "37",
+        "52"
+      ],
+      "correct_index": 0,
+      "correct_answer": "51",
+      "explanation": "prefix(4)=62; prefix(1)=11. Difference 51.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[11, 14, 17, 20, 23, 26, 29]"
+            },
+            {
+              "label": "Left",
+              "value": "2"
+            },
+            {
+              "label": "Right",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[11, 14, 17, 20, 23, 26, 29]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(4)=62; prefix(1)=11. Difference 51.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [11, 14, 17, 20, 23, 26, 29]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[11, 14, 17, 20, 23, 26, 29]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [11, 14, 17, 20, 23, 26, 29]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+                  "options": [
+                    "51",
+                    "62",
+                    "37",
+                    "52"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "prefix(4)=62; prefix(1)=11. Difference 51.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "62"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "51"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [12, 15, 18, 21, 24, 27, 30]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "90",
+        "63",
+        "45",
+        "78"
+      ],
+      "correct_index": 1,
+      "correct_answer": "63",
+      "explanation": "prefix(5)=90; prefix(2)=27. Difference 63.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[12, 15, 18, 21, 24, 27, 30]"
+            },
+            {
+              "label": "Left",
+              "value": "3"
+            },
+            {
+              "label": "Right",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[12, 15, 18, 21, 24, 27, 30]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(5)=90; prefix(2)=27. Difference 63.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [12, 15, 18, 21, 24, 27, 30]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[12, 15, 18, 21, 24, 27, 30]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [12, 15, 18, 21, 24, 27, 30]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+                  "options": [
+                    "90",
+                    "63",
+                    "45",
+                    "78"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "prefix(5)=90; prefix(2)=27. Difference 63.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "90"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "63"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [13, 16, 19, 22, 25, 28, 31]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "123",
+        "53",
+        "75",
+        "94"
+      ],
+      "correct_index": 2,
+      "correct_answer": "75",
+      "explanation": "prefix(6)=123; prefix(3)=48. Difference 75.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[13, 16, 19, 22, 25, 28, 31]"
+            },
+            {
+              "label": "Left",
+              "value": "4"
+            },
+            {
+              "label": "Right",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[13, 16, 19, 22, 25, 28, 31]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(6)=123; prefix(3)=48. Difference 75.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [13, 16, 19, 22, 25, 28, 31]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[13, 16, 19, 22, 25, 28, 31]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [13, 16, 19, 22, 25, 28, 31]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+                  "options": [
+                    "123",
+                    "53",
+                    "75",
+                    "94"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "prefix(6)=123; prefix(3)=48. Difference 75.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "123"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "75"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [14, 17, 20, 23, 26, 29, 32]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "74",
+        "43",
+        "61",
+        "60"
+      ],
+      "correct_index": 3,
+      "correct_answer": "60",
+      "explanation": "prefix(4)=74; prefix(1)=14. Difference 60.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[14, 17, 20, 23, 26, 29, 32]"
+            },
+            {
+              "label": "Left",
+              "value": "2"
+            },
+            {
+              "label": "Right",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[14, 17, 20, 23, 26, 29, 32]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(4)=74; prefix(1)=14. Difference 60.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [14, 17, 20, 23, 26, 29, 32]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[14, 17, 20, 23, 26, 29, 32]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [14, 17, 20, 23, 26, 29, 32]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+                  "options": [
+                    "74",
+                    "43",
+                    "61",
+                    "60"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "prefix(4)=74; prefix(1)=14. Difference 60.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "74"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [15, 18, 21, 24, 27, 30, 33]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "72",
+        "105",
+        "51",
+        "90"
+      ],
+      "correct_index": 0,
+      "correct_answer": "72",
+      "explanation": "prefix(5)=105; prefix(2)=33. Difference 72.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[15, 18, 21, 24, 27, 30, 33]"
+            },
+            {
+              "label": "Left",
+              "value": "3"
+            },
+            {
+              "label": "Right",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[15, 18, 21, 24, 27, 30, 33]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(5)=105; prefix(2)=33. Difference 72.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [15, 18, 21, 24, 27, 30, 33]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[15, 18, 21, 24, 27, 30, 33]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [15, 18, 21, 24, 27, 30, 33]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+                  "options": [
+                    "72",
+                    "105",
+                    "51",
+                    "90"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "prefix(5)=105; prefix(2)=33. Difference 72.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "105"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "33"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "72"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [16, 19, 22, 25, 28, 31, 34]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "141",
+        "84",
+        "59",
+        "106"
+      ],
+      "correct_index": 1,
+      "correct_answer": "84",
+      "explanation": "prefix(6)=141; prefix(3)=57. Difference 84.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[16, 19, 22, 25, 28, 31, 34]"
+            },
+            {
+              "label": "Left",
+              "value": "4"
+            },
+            {
+              "label": "Right",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[16, 19, 22, 25, 28, 31, 34]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(6)=141; prefix(3)=57. Difference 84.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [16, 19, 22, 25, 28, 31, 34]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[16, 19, 22, 25, 28, 31, 34]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [16, 19, 22, 25, 28, 31, 34]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+                  "options": [
+                    "141",
+                    "84",
+                    "59",
+                    "106"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "prefix(6)=141; prefix(3)=57. Difference 84.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "141"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "57"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "84"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [17, 20, 23, 26, 29, 32, 35]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "86",
+        "49",
+        "69",
+        "70"
+      ],
+      "correct_index": 2,
+      "correct_answer": "69",
+      "explanation": "prefix(4)=86; prefix(1)=17. Difference 69.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[17, 20, 23, 26, 29, 32, 35]"
+            },
+            {
+              "label": "Left",
+              "value": "2"
+            },
+            {
+              "label": "Right",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[17, 20, 23, 26, 29, 32, 35]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(4)=86; prefix(1)=17. Difference 69.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [17, 20, 23, 26, 29, 32, 35]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[17, 20, 23, 26, 29, 32, 35]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [17, 20, 23, 26, 29, 32, 35]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+                  "options": [
+                    "86",
+                    "49",
+                    "69",
+                    "70"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "prefix(4)=86; prefix(1)=17. Difference 69.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "86"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "69"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [18, 21, 24, 27, 30, 33, 36]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "120",
+        "57",
+        "102",
+        "81"
+      ],
+      "correct_index": 3,
+      "correct_answer": "81",
+      "explanation": "prefix(5)=120; prefix(2)=39. Difference 81.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[18, 21, 24, 27, 30, 33, 36]"
+            },
+            {
+              "label": "Left",
+              "value": "3"
+            },
+            {
+              "label": "Right",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[18, 21, 24, 27, 30, 33, 36]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(5)=120; prefix(2)=39. Difference 81.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [18, 21, 24, 27, 30, 33, 36]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[18, 21, 24, 27, 30, 33, 36]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [18, 21, 24, 27, 30, 33, 36]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+                  "options": [
+                    "120",
+                    "57",
+                    "102",
+                    "81"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "prefix(5)=120; prefix(2)=39. Difference 81.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "120"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "39"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "81"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [19, 22, 25, 28, 31, 34, 37]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "93",
+        "159",
+        "65",
+        "118"
+      ],
+      "correct_index": 0,
+      "correct_answer": "93",
+      "explanation": "prefix(6)=159; prefix(3)=66. Difference 93.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[19, 22, 25, 28, 31, 34, 37]"
+            },
+            {
+              "label": "Left",
+              "value": "4"
+            },
+            {
+              "label": "Right",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[19, 22, 25, 28, 31, 34, 37]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(6)=159; prefix(3)=66. Difference 93.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [19, 22, 25, 28, 31, 34, 37]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[19, 22, 25, 28, 31, 34, 37]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [19, 22, 25, 28, 31, 34, 37]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+                  "options": [
+                    "93",
+                    "159",
+                    "65",
+                    "118"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "prefix(6)=159; prefix(3)=66. Difference 93.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "159"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "66"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "93"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [20, 23, 26, 29, 32, 35, 38]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "98",
+        "78",
+        "55",
+        "79"
+      ],
+      "correct_index": 1,
+      "correct_answer": "78",
+      "explanation": "prefix(4)=98; prefix(1)=20. Difference 78.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[20, 23, 26, 29, 32, 35, 38]"
+            },
+            {
+              "label": "Left",
+              "value": "2"
+            },
+            {
+              "label": "Right",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[20, 23, 26, 29, 32, 35, 38]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(4)=98; prefix(1)=20. Difference 78.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [20, 23, 26, 29, 32, 35, 38]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[20, 23, 26, 29, 32, 35, 38]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [20, 23, 26, 29, 32, 35, 38]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+                  "options": [
+                    "98",
+                    "78",
+                    "55",
+                    "79"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "prefix(4)=98; prefix(1)=20. Difference 78.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "98"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "78"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [21, 24, 27, 30, 33, 36, 39]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "135",
+        "63",
+        "90",
+        "114"
+      ],
+      "correct_index": 2,
+      "correct_answer": "90",
+      "explanation": "prefix(5)=135; prefix(2)=45. Difference 90.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[21, 24, 27, 30, 33, 36, 39]"
+            },
+            {
+              "label": "Left",
+              "value": "3"
+            },
+            {
+              "label": "Right",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[21, 24, 27, 30, 33, 36, 39]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(5)=135; prefix(2)=45. Difference 90.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [21, 24, 27, 30, 33, 36, 39]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[21, 24, 27, 30, 33, 36, 39]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [21, 24, 27, 30, 33, 36, 39]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+                  "options": [
+                    "135",
+                    "63",
+                    "90",
+                    "114"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "prefix(5)=135; prefix(2)=45. Difference 90.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "135"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "45"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "90"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-021",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [22, 25, 28, 31, 34, 37, 40]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "177",
+        "71",
+        "130",
+        "102"
+      ],
+      "correct_index": 3,
+      "correct_answer": "102",
+      "explanation": "prefix(6)=177; prefix(3)=75. Difference 102.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[22, 25, 28, 31, 34, 37, 40]"
+            },
+            {
+              "label": "Left",
+              "value": "4"
+            },
+            {
+              "label": "Right",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[22, 25, 28, 31, 34, 37, 40]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(6)=177; prefix(3)=75. Difference 102.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [22, 25, 28, 31, 34, 37, 40]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[22, 25, 28, 31, 34, 37, 40]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [22, 25, 28, 31, 34, 37, 40]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+                  "options": [
+                    "177",
+                    "71",
+                    "130",
+                    "102"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "prefix(6)=177; prefix(3)=75. Difference 102.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "177"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "75"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "102"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-022",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [23, 26, 29, 32, 35, 38, 41]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "87",
+        "110",
+        "61",
+        "88"
+      ],
+      "correct_index": 0,
+      "correct_answer": "87",
+      "explanation": "prefix(4)=110; prefix(1)=23. Difference 87.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[23, 26, 29, 32, 35, 38, 41]"
+            },
+            {
+              "label": "Left",
+              "value": "2"
+            },
+            {
+              "label": "Right",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[23, 26, 29, 32, 35, 38, 41]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(4)=110; prefix(1)=23. Difference 87.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [23, 26, 29, 32, 35, 38, 41]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[23, 26, 29, 32, 35, 38, 41]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [23, 26, 29, 32, 35, 38, 41]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+                  "options": [
+                    "87",
+                    "110",
+                    "61",
+                    "88"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "prefix(4)=110; prefix(1)=23. Difference 87.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "110"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "87"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-023",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [24, 27, 30, 33, 36, 39, 42]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "150",
+        "99",
+        "69",
+        "126"
+      ],
+      "correct_index": 1,
+      "correct_answer": "99",
+      "explanation": "prefix(5)=150; prefix(2)=51. Difference 99.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[24, 27, 30, 33, 36, 39, 42]"
+            },
+            {
+              "label": "Left",
+              "value": "3"
+            },
+            {
+              "label": "Right",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[24, 27, 30, 33, 36, 39, 42]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(5)=150; prefix(2)=51. Difference 99.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [24, 27, 30, 33, 36, 39, 42]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[24, 27, 30, 33, 36, 39, 42]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [24, 27, 30, 33, 36, 39, 42]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+                  "options": [
+                    "150",
+                    "99",
+                    "69",
+                    "126"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "prefix(5)=150; prefix(2)=51. Difference 99.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "150"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "51"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "99"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-024",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [25, 28, 31, 34, 37, 40, 43]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "195",
+        "77",
+        "111",
+        "142"
+      ],
+      "correct_index": 2,
+      "correct_answer": "111",
+      "explanation": "prefix(6)=195; prefix(3)=84. Difference 111.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[25, 28, 31, 34, 37, 40, 43]"
+            },
+            {
+              "label": "Left",
+              "value": "4"
+            },
+            {
+              "label": "Right",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[25, 28, 31, 34, 37, 40, 43]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(6)=195; prefix(3)=84. Difference 111.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [25, 28, 31, 34, 37, 40, 43]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[25, 28, 31, 34, 37, 40, 43]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [25, 28, 31, 34, 37, 40, 43]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+                  "options": [
+                    "195",
+                    "77",
+                    "111",
+                    "142"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "prefix(6)=195; prefix(3)=84. Difference 111.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "195"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "84"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "111"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-025",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [26, 29, 32, 35, 38, 41, 44]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "122",
+        "67",
+        "97",
+        "96"
+      ],
+      "correct_index": 3,
+      "correct_answer": "96",
+      "explanation": "prefix(4)=122; prefix(1)=26. Difference 96.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[26, 29, 32, 35, 38, 41, 44]"
+            },
+            {
+              "label": "Left",
+              "value": "2"
+            },
+            {
+              "label": "Right",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[26, 29, 32, 35, 38, 41, 44]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(4)=122; prefix(1)=26. Difference 96.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [26, 29, 32, 35, 38, 41, 44]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[26, 29, 32, 35, 38, 41, 44]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [26, 29, 32, 35, 38, 41, 44]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+                  "options": [
+                    "122",
+                    "67",
+                    "97",
+                    "96"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "prefix(4)=122; prefix(1)=26. Difference 96.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "122"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "26"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "96"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-026",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [27, 30, 33, 36, 39, 42, 45]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "108",
+        "165",
+        "75",
+        "138"
+      ],
+      "correct_index": 0,
+      "correct_answer": "108",
+      "explanation": "prefix(5)=165; prefix(2)=57. Difference 108.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[27, 30, 33, 36, 39, 42, 45]"
+            },
+            {
+              "label": "Left",
+              "value": "3"
+            },
+            {
+              "label": "Right",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[27, 30, 33, 36, 39, 42, 45]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(5)=165; prefix(2)=57. Difference 108.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [27, 30, 33, 36, 39, 42, 45]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[27, 30, 33, 36, 39, 42, 45]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [27, 30, 33, 36, 39, 42, 45]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+                  "options": [
+                    "108",
+                    "165",
+                    "75",
+                    "138"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "prefix(5)=165; prefix(2)=57. Difference 108.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "165"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "57"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "108"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-027",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [28, 31, 34, 37, 40, 43, 46]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "213",
+        "120",
+        "83",
+        "154"
+      ],
+      "correct_index": 1,
+      "correct_answer": "120",
+      "explanation": "prefix(6)=213; prefix(3)=93. Difference 120.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[28, 31, 34, 37, 40, 43, 46]"
+            },
+            {
+              "label": "Left",
+              "value": "4"
+            },
+            {
+              "label": "Right",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[28, 31, 34, 37, 40, 43, 46]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(6)=213; prefix(3)=93. Difference 120.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [28, 31, 34, 37, 40, 43, 46]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[28, 31, 34, 37, 40, 43, 46]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [28, 31, 34, 37, 40, 43, 46]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+                  "options": [
+                    "213",
+                    "120",
+                    "83",
+                    "154"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "prefix(6)=213; prefix(3)=93. Difference 120.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "213"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "93"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "120"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-028",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [29, 32, 35, 38, 41, 44, 47]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "134",
+        "73",
+        "105",
+        "106"
+      ],
+      "correct_index": 2,
+      "correct_answer": "105",
+      "explanation": "prefix(4)=134; prefix(1)=29. Difference 105.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[29, 32, 35, 38, 41, 44, 47]"
+            },
+            {
+              "label": "Left",
+              "value": "2"
+            },
+            {
+              "label": "Right",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[29, 32, 35, 38, 41, 44, 47]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(4)=134; prefix(1)=29. Difference 105.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [29, 32, 35, 38, 41, 44, 47]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[29, 32, 35, 38, 41, 44, 47]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [29, 32, 35, 38, 41, 44, 47]. prefix(k) sums positions 1 through k. What is prefix(4) − prefix(1), the sum on [2,4]?",
+                  "options": [
+                    "134",
+                    "73",
+                    "105",
+                    "106"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "prefix(4)=134; prefix(1)=29. Difference 105.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "134"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "29"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "105"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-029",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [30, 33, 36, 39, 42, 45, 48]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "180",
+        "81",
+        "150",
+        "117"
+      ],
+      "correct_index": 3,
+      "correct_answer": "117",
+      "explanation": "prefix(5)=180; prefix(2)=63. Difference 117.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[30, 33, 36, 39, 42, 45, 48]"
+            },
+            {
+              "label": "Left",
+              "value": "3"
+            },
+            {
+              "label": "Right",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[30, 33, 36, 39, 42, 45, 48]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(5)=180; prefix(2)=63. Difference 117.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [30, 33, 36, 39, 42, 45, 48]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[30, 33, 36, 39, 42, 45, 48]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [30, 33, 36, 39, 42, 45, 48]. prefix(k) sums positions 1 through k. What is prefix(5) − prefix(2), the sum on [3,5]?",
+                  "options": [
+                    "180",
+                    "81",
+                    "150",
+                    "117"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "prefix(5)=180; prefix(2)=63. Difference 117.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "180"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "63"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "117"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-030",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fenwick_tree",
+      "difficulty": "medium",
+      "question": "A one-based Fenwick sum tree stores [31, 34, 37, 40, 43, 46, 49]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+      "title": "Range sum from Fenwick prefixes",
+      "options": [
+        "129",
+        "231",
+        "89",
+        "166"
+      ],
+      "correct_index": 0,
+      "correct_answer": "129",
+      "explanation": "prefix(6)=231; prefix(3)=102. Difference 129.",
+      "hints": [
+        "An inclusive range subtracts the prefix ending just before its left endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fenwick_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:fenwick-inclusive-range",
+      "proposed_lesson_id": "dsa.fenwick_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fenwick_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[31, 34, 37, 40, 43, 46, 49]"
+            },
+            {
+              "label": "Left",
+              "value": "4"
+            },
+            {
+              "label": "Right",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[31, 34, 37, 40, 43, 46, 49]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Range sum from Fenwick prefixes",
+          "goal": "prefix(6)=231; prefix(3)=102. Difference 129.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A one-based Fenwick sum tree stores [31, 34, 37, 40, 43, 46, 49]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[31, 34, 37, 40, 43, 46, 49]"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A one-based Fenwick sum tree stores [31, 34, 37, 40, 43, 46, 49]. prefix(k) sums positions 1 through k. What is prefix(6) − prefix(3), the sum on [4,6]?",
+                  "options": [
+                    "129",
+                    "231",
+                    "89",
+                    "166"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "prefix(6)=231; prefix(3)=102. Difference 129.",
+                  "next_state": [
+                    {
+                      "label": "Right prefix",
+                      "value": "231"
+                    },
+                    {
+                      "label": "Before-left prefix",
+                      "value": "102"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "129"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

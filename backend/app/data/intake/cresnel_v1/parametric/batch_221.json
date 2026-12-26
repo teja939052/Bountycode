@@ -1,0 +1,3542 @@
+{
+  "schema_version": 1,
+  "batch": 221,
+  "family": "parametric:pseudo-filtered-accumulator",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "easy",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [2, 3, 4, 5, 6, 7]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "12, 3",
+        "27, 6",
+        "3, 12",
+        "12, 6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "12, 3",
+      "explanation": "Selected values: 2, 4, 6. Their sum is 12; there are 3 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[2, 3, 4, 5, 6, 7]"
+            },
+            {
+              "label": "Divisor",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[2, 3, 4, 5, 6, 7]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 2, 4, 6. Their sum is 12; there are 3 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [2, 3, 4, 5, 6, 7]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[2, 3, 4, 5, 6, 7]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [2, 3, 4, 5, 6, 7]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "12, 3",
+                    "27, 6",
+                    "3, 12",
+                    "12, 6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Selected values: 2, 4, 6. Their sum is 12; there are 3 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "2, 4, 6"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "easy",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [3, 5, 7, 9, 11, 13]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "48, 6",
+        "12, 2",
+        "2, 12",
+        "12, 6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "12, 2",
+      "explanation": "Selected values: 3, 9. Their sum is 12; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[3, 5, 7, 9, 11, 13]"
+            },
+            {
+              "label": "Divisor",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[3, 5, 7, 9, 11, 13]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 3, 9. Their sum is 12; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [3, 5, 7, 9, 11, 13]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[3, 5, 7, 9, 11, 13]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [3, 5, 7, 9, 11, 13]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "48, 6",
+                    "12, 2",
+                    "2, 12",
+                    "12, 6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Selected values: 3, 9. Their sum is 12; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "3, 9"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "easy",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [4, 7, 10, 13, 16, 19]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "69, 6",
+        "2, 20",
+        "20, 2",
+        "20, 6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "20, 2",
+      "explanation": "Selected values: 4, 16. Their sum is 20; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[4, 7, 10, 13, 16, 19]"
+            },
+            {
+              "label": "Divisor",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[4, 7, 10, 13, 16, 19]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 4, 16. Their sum is 20; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [4, 7, 10, 13, 16, 19]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[4, 7, 10, 13, 16, 19]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [4, 7, 10, 13, 16, 19]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "69, 6",
+                    "2, 20",
+                    "20, 2",
+                    "20, 6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Selected values: 4, 16. Their sum is 20; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "4, 16"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "easy",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [5, 6, 7, 8, 9, 10]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "45, 6",
+        "2, 15",
+        "15, 6",
+        "15, 2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "15, 2",
+      "explanation": "Selected values: 5, 10. Their sum is 15; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[5, 6, 7, 8, 9, 10]"
+            },
+            {
+              "label": "Divisor",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[5, 6, 7, 8, 9, 10]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 5, 10. Their sum is 15; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [5, 6, 7, 8, 9, 10]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[5, 6, 7, 8, 9, 10]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [5, 6, 7, 8, 9, 10]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "45, 6",
+                    "2, 15",
+                    "15, 6",
+                    "15, 2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Selected values: 5, 10. Their sum is 15; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "5, 10"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "easy",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [6, 8, 10, 12, 14, 16]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "6, 66",
+        "67, 6",
+        "66, 6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "66, 6",
+      "explanation": "Selected values: 6, 8, 10, 12, 14, 16. Their sum is 66; there are 6 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[6, 8, 10, 12, 14, 16]"
+            },
+            {
+              "label": "Divisor",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[6, 8, 10, 12, 14, 16]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 6, 8, 10, 12, 14, 16. Their sum is 66; there are 6 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [6, 8, 10, 12, 14, 16]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[6, 8, 10, 12, 14, 16]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [6, 8, 10, 12, 14, 16]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "6, 66",
+                    "67, 6",
+                    "66, 6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Selected values: 6, 8, 10, 12, 14, 16. Their sum is 66; there are 6 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "6, 8, 10, 12, 14, 16"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "66"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "easy",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [7, 10, 13, 16, 19, 22]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "87, 6",
+        "0, 0",
+        "0, 6",
+        "1, 0"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0, 0",
+      "explanation": "Selected values: none. Their sum is 0; there are 0 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[7, 10, 13, 16, 19, 22]"
+            },
+            {
+              "label": "Divisor",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[7, 10, 13, 16, 19, 22]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: none. Their sum is 0; there are 0 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [7, 10, 13, 16, 19, 22]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[7, 10, 13, 16, 19, 22]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [7, 10, 13, 16, 19, 22]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "87, 6",
+                    "0, 0",
+                    "0, 6",
+                    "1, 0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Selected values: none. Their sum is 0; there are 0 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "none"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "easy",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [8, 9, 10, 11, 12, 13]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "63, 6",
+        "2, 20",
+        "20, 2",
+        "20, 6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "20, 2",
+      "explanation": "Selected values: 8, 12. Their sum is 20; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[8, 9, 10, 11, 12, 13]"
+            },
+            {
+              "label": "Divisor",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[8, 9, 10, 11, 12, 13]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 8, 12. Their sum is 20; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [8, 9, 10, 11, 12, 13]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[8, 9, 10, 11, 12, 13]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [8, 9, 10, 11, 12, 13]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "63, 6",
+                    "2, 20",
+                    "20, 2",
+                    "20, 6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Selected values: 8, 12. Their sum is 20; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "8, 12"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "easy",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [9, 11, 13, 15, 17, 19]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "84, 6",
+        "1, 15",
+        "15, 6",
+        "15, 1"
+      ],
+      "correct_index": 3,
+      "correct_answer": "15, 1",
+      "explanation": "Selected values: 15. Their sum is 15; there are 1 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[9, 11, 13, 15, 17, 19]"
+            },
+            {
+              "label": "Divisor",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[9, 11, 13, 15, 17, 19]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 15. Their sum is 15; there are 1 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [9, 11, 13, 15, 17, 19]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[9, 11, 13, 15, 17, 19]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [9, 11, 13, 15, 17, 19]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "84, 6",
+                    "1, 15",
+                    "15, 6",
+                    "15, 1"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Selected values: 15. Their sum is 15; there are 1 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "easy",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [10, 13, 16, 19, 22, 25]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "48, 3",
+        "105, 6",
+        "3, 48",
+        "48, 6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "48, 3",
+      "explanation": "Selected values: 10, 16, 22. Their sum is 48; there are 3 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[10, 13, 16, 19, 22, 25]"
+            },
+            {
+              "label": "Divisor",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[10, 13, 16, 19, 22, 25]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 10, 16, 22. Their sum is 48; there are 3 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [10, 13, 16, 19, 22, 25]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[10, 13, 16, 19, 22, 25]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [10, 13, 16, 19, 22, 25]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "48, 3",
+                    "105, 6",
+                    "3, 48",
+                    "48, 6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Selected values: 10, 16, 22. Their sum is 48; there are 3 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "10, 16, 22"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "easy",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [11, 12, 13, 14, 15, 16]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "81, 6",
+        "27, 2",
+        "2, 27",
+        "27, 6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "27, 2",
+      "explanation": "Selected values: 12, 15. Their sum is 27; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[11, 12, 13, 14, 15, 16]"
+            },
+            {
+              "label": "Divisor",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[11, 12, 13, 14, 15, 16]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 12, 15. Their sum is 27; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [11, 12, 13, 14, 15, 16]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[11, 12, 13, 14, 15, 16]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [11, 12, 13, 14, 15, 16]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "81, 6",
+                    "27, 2",
+                    "2, 27",
+                    "27, 6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Selected values: 12, 15. Their sum is 27; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "12, 15"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [12, 14, 16, 18, 20, 22]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "102, 6",
+        "3, 48",
+        "48, 3",
+        "48, 6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "48, 3",
+      "explanation": "Selected values: 12, 16, 20. Their sum is 48; there are 3 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[12, 14, 16, 18, 20, 22]"
+            },
+            {
+              "label": "Divisor",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[12, 14, 16, 18, 20, 22]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 12, 16, 20. Their sum is 48; there are 3 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [12, 14, 16, 18, 20, 22]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[12, 14, 16, 18, 20, 22]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [12, 14, 16, 18, 20, 22]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "102, 6",
+                    "3, 48",
+                    "48, 3",
+                    "48, 6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Selected values: 12, 16, 20. Their sum is 48; there are 3 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "12, 16, 20"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [13, 16, 19, 22, 25, 28]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "123, 6",
+        "1, 25",
+        "25, 6",
+        "25, 1"
+      ],
+      "correct_index": 3,
+      "correct_answer": "25, 1",
+      "explanation": "Selected values: 25. Their sum is 25; there are 1 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[13, 16, 19, 22, 25, 28]"
+            },
+            {
+              "label": "Divisor",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[13, 16, 19, 22, 25, 28]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 25. Their sum is 25; there are 1 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [13, 16, 19, 22, 25, 28]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[13, 16, 19, 22, 25, 28]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [13, 16, 19, 22, 25, 28]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "123, 6",
+                    "1, 25",
+                    "25, 6",
+                    "25, 1"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Selected values: 25. Their sum is 25; there are 1 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [14, 15, 16, 17, 18, 19]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "48, 3",
+        "99, 6",
+        "3, 48",
+        "48, 6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "48, 3",
+      "explanation": "Selected values: 14, 16, 18. Their sum is 48; there are 3 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[14, 15, 16, 17, 18, 19]"
+            },
+            {
+              "label": "Divisor",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[14, 15, 16, 17, 18, 19]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 14, 16, 18. Their sum is 48; there are 3 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [14, 15, 16, 17, 18, 19]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[14, 15, 16, 17, 18, 19]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [14, 15, 16, 17, 18, 19]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "48, 3",
+                    "99, 6",
+                    "3, 48",
+                    "48, 6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Selected values: 14, 16, 18. Their sum is 48; there are 3 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "14, 16, 18"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [15, 17, 19, 21, 23, 25]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "120, 6",
+        "36, 2",
+        "2, 36",
+        "36, 6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "36, 2",
+      "explanation": "Selected values: 15, 21. Their sum is 36; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[15, 17, 19, 21, 23, 25]"
+            },
+            {
+              "label": "Divisor",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[15, 17, 19, 21, 23, 25]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 15, 21. Their sum is 36; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [15, 17, 19, 21, 23, 25]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[15, 17, 19, 21, 23, 25]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [15, 17, 19, 21, 23, 25]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "120, 6",
+                    "36, 2",
+                    "2, 36",
+                    "36, 6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Selected values: 15, 21. Their sum is 36; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "15, 21"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [16, 19, 22, 25, 28, 31]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "141, 6",
+        "2, 44",
+        "44, 2",
+        "44, 6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "44, 2",
+      "explanation": "Selected values: 16, 28. Their sum is 44; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[16, 19, 22, 25, 28, 31]"
+            },
+            {
+              "label": "Divisor",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[16, 19, 22, 25, 28, 31]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 16, 28. Their sum is 44; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [16, 19, 22, 25, 28, 31]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[16, 19, 22, 25, 28, 31]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [16, 19, 22, 25, 28, 31]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "141, 6",
+                    "2, 44",
+                    "44, 2",
+                    "44, 6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Selected values: 16, 28. Their sum is 44; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "16, 28"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "44"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [17, 18, 19, 20, 21, 22]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "117, 6",
+        "1, 20",
+        "20, 6",
+        "20, 1"
+      ],
+      "correct_index": 3,
+      "correct_answer": "20, 1",
+      "explanation": "Selected values: 20. Their sum is 20; there are 1 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[17, 18, 19, 20, 21, 22]"
+            },
+            {
+              "label": "Divisor",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[17, 18, 19, 20, 21, 22]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 20. Their sum is 20; there are 1 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [17, 18, 19, 20, 21, 22]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[17, 18, 19, 20, 21, 22]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [17, 18, 19, 20, 21, 22]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "117, 6",
+                    "1, 20",
+                    "20, 6",
+                    "20, 1"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Selected values: 20. Their sum is 20; there are 1 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [18, 20, 22, 24, 26, 28]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "6, 138",
+        "139, 6",
+        "138, 6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "138, 6",
+      "explanation": "Selected values: 18, 20, 22, 24, 26, 28. Their sum is 138; there are 6 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[18, 20, 22, 24, 26, 28]"
+            },
+            {
+              "label": "Divisor",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[18, 20, 22, 24, 26, 28]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 18, 20, 22, 24, 26, 28. Their sum is 138; there are 6 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [18, 20, 22, 24, 26, 28]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[18, 20, 22, 24, 26, 28]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [18, 20, 22, 24, 26, 28]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "6, 138",
+                    "139, 6",
+                    "138, 6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Selected values: 18, 20, 22, 24, 26, 28. Their sum is 138; there are 6 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "18, 20, 22, 24, 26, 28"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "138"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [19, 22, 25, 28, 31, 34]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "159, 6",
+        "0, 0",
+        "0, 6",
+        "1, 0"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0, 0",
+      "explanation": "Selected values: none. Their sum is 0; there are 0 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[19, 22, 25, 28, 31, 34]"
+            },
+            {
+              "label": "Divisor",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[19, 22, 25, 28, 31, 34]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: none. Their sum is 0; there are 0 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [19, 22, 25, 28, 31, 34]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[19, 22, 25, 28, 31, 34]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [19, 22, 25, 28, 31, 34]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "159, 6",
+                    "0, 0",
+                    "0, 6",
+                    "1, 0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Selected values: none. Their sum is 0; there are 0 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "none"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [20, 21, 22, 23, 24, 25]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "135, 6",
+        "2, 44",
+        "44, 2",
+        "44, 6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "44, 2",
+      "explanation": "Selected values: 20, 24. Their sum is 44; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[20, 21, 22, 23, 24, 25]"
+            },
+            {
+              "label": "Divisor",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[20, 21, 22, 23, 24, 25]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 20, 24. Their sum is 44; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [20, 21, 22, 23, 24, 25]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[20, 21, 22, 23, 24, 25]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [20, 21, 22, 23, 24, 25]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "135, 6",
+                    "2, 44",
+                    "44, 2",
+                    "44, 6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Selected values: 20, 24. Their sum is 44; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "20, 24"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "44"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [21, 23, 25, 27, 29, 31]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "156, 6",
+        "1, 25",
+        "25, 6",
+        "25, 1"
+      ],
+      "correct_index": 3,
+      "correct_answer": "25, 1",
+      "explanation": "Selected values: 25. Their sum is 25; there are 1 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[21, 23, 25, 27, 29, 31]"
+            },
+            {
+              "label": "Divisor",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[21, 23, 25, 27, 29, 31]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 25. Their sum is 25; there are 1 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [21, 23, 25, 27, 29, 31]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[21, 23, 25, 27, 29, 31]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [21, 23, 25, 27, 29, 31]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "156, 6",
+                    "1, 25",
+                    "25, 6",
+                    "25, 1"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Selected values: 25. Their sum is 25; there are 1 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-021",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [22, 25, 28, 31, 34, 37]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "84, 3",
+        "177, 6",
+        "3, 84",
+        "84, 6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "84, 3",
+      "explanation": "Selected values: 22, 28, 34. Their sum is 84; there are 3 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[22, 25, 28, 31, 34, 37]"
+            },
+            {
+              "label": "Divisor",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[22, 25, 28, 31, 34, 37]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 22, 28, 34. Their sum is 84; there are 3 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [22, 25, 28, 31, 34, 37]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[22, 25, 28, 31, 34, 37]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [22, 25, 28, 31, 34, 37]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "84, 3",
+                    "177, 6",
+                    "3, 84",
+                    "84, 6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Selected values: 22, 28, 34. Their sum is 84; there are 3 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "22, 28, 34"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "84"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-022",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [23, 24, 25, 26, 27, 28]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "153, 6",
+        "51, 2",
+        "2, 51",
+        "51, 6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "51, 2",
+      "explanation": "Selected values: 24, 27. Their sum is 51; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[23, 24, 25, 26, 27, 28]"
+            },
+            {
+              "label": "Divisor",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[23, 24, 25, 26, 27, 28]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 24, 27. Their sum is 51; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [23, 24, 25, 26, 27, 28]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[23, 24, 25, 26, 27, 28]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [23, 24, 25, 26, 27, 28]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "153, 6",
+                    "51, 2",
+                    "2, 51",
+                    "51, 6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Selected values: 24, 27. Their sum is 51; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "24, 27"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "51"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-023",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [24, 26, 28, 30, 32, 34]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "174, 6",
+        "3, 84",
+        "84, 3",
+        "84, 6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "84, 3",
+      "explanation": "Selected values: 24, 28, 32. Their sum is 84; there are 3 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[24, 26, 28, 30, 32, 34]"
+            },
+            {
+              "label": "Divisor",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[24, 26, 28, 30, 32, 34]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 24, 28, 32. Their sum is 84; there are 3 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [24, 26, 28, 30, 32, 34]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[24, 26, 28, 30, 32, 34]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [24, 26, 28, 30, 32, 34]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "174, 6",
+                    "3, 84",
+                    "84, 3",
+                    "84, 6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Selected values: 24, 28, 32. Their sum is 84; there are 3 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "24, 28, 32"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "84"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-024",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [25, 28, 31, 34, 37, 40]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "195, 6",
+        "2, 65",
+        "65, 6",
+        "65, 2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "65, 2",
+      "explanation": "Selected values: 25, 40. Their sum is 65; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[25, 28, 31, 34, 37, 40]"
+            },
+            {
+              "label": "Divisor",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[25, 28, 31, 34, 37, 40]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 25, 40. Their sum is 65; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [25, 28, 31, 34, 37, 40]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[25, 28, 31, 34, 37, 40]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [25, 28, 31, 34, 37, 40]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "195, 6",
+                    "2, 65",
+                    "65, 6",
+                    "65, 2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Selected values: 25, 40. Their sum is 65; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "25, 40"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "65"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-025",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [26, 27, 28, 29, 30, 31]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "84, 3",
+        "171, 6",
+        "3, 84",
+        "84, 6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "84, 3",
+      "explanation": "Selected values: 26, 28, 30. Their sum is 84; there are 3 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[26, 27, 28, 29, 30, 31]"
+            },
+            {
+              "label": "Divisor",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[26, 27, 28, 29, 30, 31]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 26, 28, 30. Their sum is 84; there are 3 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [26, 27, 28, 29, 30, 31]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[26, 27, 28, 29, 30, 31]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [26, 27, 28, 29, 30, 31]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "84, 3",
+                    "171, 6",
+                    "3, 84",
+                    "84, 6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Selected values: 26, 28, 30. Their sum is 84; there are 3 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "26, 28, 30"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "84"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-026",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [27, 29, 31, 33, 35, 37]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "192, 6",
+        "60, 2",
+        "2, 60",
+        "60, 6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "60, 2",
+      "explanation": "Selected values: 27, 33. Their sum is 60; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[27, 29, 31, 33, 35, 37]"
+            },
+            {
+              "label": "Divisor",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[27, 29, 31, 33, 35, 37]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 27, 33. Their sum is 60; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [27, 29, 31, 33, 35, 37]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[27, 29, 31, 33, 35, 37]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [27, 29, 31, 33, 35, 37]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "192, 6",
+                    "60, 2",
+                    "2, 60",
+                    "60, 6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Selected values: 27, 33. Their sum is 60; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "27, 33"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "60"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-027",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [28, 31, 34, 37, 40, 43]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "213, 6",
+        "2, 68",
+        "68, 2",
+        "68, 6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "68, 2",
+      "explanation": "Selected values: 28, 40. Their sum is 68; there are 2 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[28, 31, 34, 37, 40, 43]"
+            },
+            {
+              "label": "Divisor",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[28, 31, 34, 37, 40, 43]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 28, 40. Their sum is 68; there are 2 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [28, 31, 34, 37, 40, 43]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[28, 31, 34, 37, 40, 43]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [28, 31, 34, 37, 40, 43]: IF x MOD 4=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "213, 6",
+                    "2, 68",
+                    "68, 2",
+                    "68, 6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Selected values: 28, 40. Their sum is 68; there are 2 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "28, 40"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "68"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-028",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [29, 30, 31, 32, 33, 34]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "189, 6",
+        "1, 30",
+        "30, 6",
+        "30, 1"
+      ],
+      "correct_index": 3,
+      "correct_answer": "30, 1",
+      "explanation": "Selected values: 30. Their sum is 30; there are 1 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[29, 30, 31, 32, 33, 34]"
+            },
+            {
+              "label": "Divisor",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[29, 30, 31, 32, 33, 34]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 30. Their sum is 30; there are 1 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [29, 30, 31, 32, 33, 34]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[29, 30, 31, 32, 33, 34]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [29, 30, 31, 32, 33, 34]: IF x MOD 5=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "189, 6",
+                    "1, 30",
+                    "30, 6",
+                    "30, 1"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Selected values: 30. Their sum is 30; there are 1 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-029",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [30, 32, 34, 36, 38, 40]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "6, 210",
+        "211, 6",
+        "210, 6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "210, 6",
+      "explanation": "Selected values: 30, 32, 34, 36, 38, 40. Their sum is 210; there are 6 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[30, 32, 34, 36, 38, 40]"
+            },
+            {
+              "label": "Divisor",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[30, 32, 34, 36, 38, 40]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: 30, 32, 34, 36, 38, 40. Their sum is 210; there are 6 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [30, 32, 34, 36, 38, 40]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[30, 32, 34, 36, 38, 40]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [30, 32, 34, 36, 38, 40]: IF x MOD 2=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "6, 210",
+                    "211, 6",
+                    "210, 6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Selected values: 30, 32, 34, 36, 38, 40. Their sum is 210; there are 6 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "30, 32, 34, 36, 38, 40"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "210"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-030",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "Pseudocode: s←0; c←0; FOR x IN [31, 34, 37, 40, 43, 46]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+      "title": "Trace conditional sums and counts",
+      "options": [
+        "231, 6",
+        "0, 0",
+        "0, 6",
+        "1, 0"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0, 0",
+      "explanation": "Selected values: none. Their sum is 0; there are 0 selected values.",
+      "hints": [
+        "Only update both variables when the divisibility test is true."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-filtered-accumulator",
+      "proposed_lesson_id": "pseudocode.accumulators.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "[31, 34, 37, 40, 43, 46]"
+            },
+            {
+              "label": "Divisor",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[31, 34, 37, 40, 43, 46]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace conditional sums and counts",
+          "goal": "Selected values: none. Their sum is 0; there are 0 selected values.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: s←0; c←0; FOR x IN [31, 34, 37, 40, 43, 46]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "[31, 34, 37, 40, 43, 46]"
+                    },
+                    {
+                      "label": "Divisor",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Pseudocode: s←0; c←0; FOR x IN [31, 34, 37, 40, 43, 46]: IF x MOD 3=0 THEN s←s+x; c←c+1; END IF; END FOR; PRINT s,c. Output?",
+                  "options": [
+                    "231, 6",
+                    "0, 0",
+                    "0, 6",
+                    "1, 0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Selected values: none. Their sum is 0; there are 0 selected values.",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "none"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

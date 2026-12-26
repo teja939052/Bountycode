@@ -1,0 +1,2768 @@
+{
+  "schema_version": 1,
+  "batch": 122,
+  "family": "parametric:pseudo-while-halving",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-while-halving-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=10; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "4",
+        "3",
+        "10",
+        "5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "4",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=10; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "x=10; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "4",
+                    "3",
+                    "10",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "10, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=11; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "x=11; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "3",
+                    "11",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "11, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=11; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "3",
+        "11",
+        "5",
+        "4"
+      ],
+      "correct_index": 3,
+      "correct_answer": "4",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=11; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "x=11; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "3",
+                    "11",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "11, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=12; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "x=12; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "12",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "12, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=12; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "12",
+        "5",
+        "4",
+        "3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=12; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "x=12; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "12",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "12, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=13; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "x=13; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "5",
+                    "4",
+                    "3",
+                    "13"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "13, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=13; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "13"
+      ],
+      "correct_index": 1,
+      "correct_answer": "4",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=13; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "x=13; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "5",
+                    "4",
+                    "3",
+                    "13"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "13, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=14; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "x=14; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "4",
+                    "3",
+                    "14",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "14, 7, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=14; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "4",
+        "3",
+        "14",
+        "5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "4",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=14; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "x=14; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "4",
+                    "3",
+                    "14",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "14, 7, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=15; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "x=15; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "3",
+                    "15",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "15, 7, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=15; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "3",
+        "15",
+        "5",
+        "4"
+      ],
+      "correct_index": 3,
+      "correct_answer": "4",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=15; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "x=15; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "3",
+                    "15",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "15, 7, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=16; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "x=16; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "16",
+                    "6",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "16, 8, 4, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=16; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "16",
+        "6",
+        "5",
+        "4"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=16; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "x=16; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "16",
+                    "6",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "16, 8, 4, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=17; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "x=17; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "17"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "17, 8, 4, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=17; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "17"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=17; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "x=17; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "17"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "17, 8, 4, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=18; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "x=18; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "5",
+                    "4",
+                    "18",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "18, 9, 4, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=18; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "5",
+        "4",
+        "18",
+        "6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=18; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "x=18; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "5",
+                    "4",
+                    "18",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "18, 9, 4, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=19; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "x=19; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "4",
+                    "19",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "19, 9, 4, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=19; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "4",
+        "19",
+        "6",
+        "5"
+      ],
+      "correct_index": 3,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=19; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "x=19; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "4",
+                    "19",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "19, 9, 4, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=20; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "x=20; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "20",
+                    "6",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "20, 10, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=20; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "20",
+        "6",
+        "5",
+        "4"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=20; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "x=20; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "20",
+                    "6",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "20, 10, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=21; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "x=21; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "21"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "21, 10, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=21; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "21"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=21; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "x=21; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "21"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "21, 10, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=22; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "x=22; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "5",
+                    "4",
+                    "22",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "22, 11, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=22; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "5",
+        "4",
+        "22",
+        "6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=22; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "x=22; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "5",
+                    "4",
+                    "22",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "22, 11, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=23; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "x=23; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "4",
+                    "23",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "23, 11, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=23; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "4",
+        "23",
+        "6",
+        "5"
+      ],
+      "correct_index": 3,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=23; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "x=23; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "4",
+                    "23",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "23, 11, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=24; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "x=24; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "24",
+                    "6",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "24, 12, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=24; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "24",
+        "6",
+        "5",
+        "4"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "24"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=24; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "x=24; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "24",
+                    "6",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "24, 12, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=25; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "x=25; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "25"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "25, 12, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=25; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "25"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=25; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "x=25; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "25"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "25, 12, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=26; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "x=26; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "5",
+                    "4",
+                    "26",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "26, 13, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=26; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "5",
+        "4",
+        "26",
+        "6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "26"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=26; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "x=26; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "5",
+                    "4",
+                    "26",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "26, 13, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=27; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "x=27; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "4",
+                    "27",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "27, 13, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=27; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "4",
+        "27",
+        "6",
+        "5"
+      ],
+      "correct_index": 3,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "27"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=27; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "x=27; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "4",
+                    "27",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "27, 13, 6, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=28; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "x=28; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "28",
+                    "6",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "28, 14, 7, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=28; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "28",
+        "6",
+        "5",
+        "4"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "28"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "28"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=28; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "x=28; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "28",
+                    "6",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "28, 14, 7, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=29; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "29"
+                    }
+                  ],
+                  "prompt": "x=29; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "29, 14, 7, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "x=29; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+      "title": "pseudo while halving",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "29"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Each floor division removes one binary digit.",
+      "hints": [
+        "Stop when x becomes zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-while-halving",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "29"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Stop when x becomes zero.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "29"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo while halving",
+          "goal": "Each floor division removes one binary digit.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "x=29; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "29"
+                    }
+                  ],
+                  "prompt": "x=29; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "29, 14, 7, 3, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "x=10; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "x=10; count=0; WHILE x>0: x=floor(x/2); count=count+1. PRINT count.",
+                  "options": [
+                    "4",
+                    "3",
+                    "10",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division removes one binary digit.",
+                  "next_state": [
+                    {
+                      "label": "Visited",
+                      "value": "10, 5, 2, 1"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3788 @@
+{
+  "schema_version": 1,
+  "batch": 216,
+  "family": "parametric:cdn-hit-origin-bytes",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-001",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "easy",
+      "question": "A public CDN asset is 5 KB. There are 100 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "50",
+        "500",
+        "450",
+        "10"
+      ],
+      "correct_index": 0,
+      "correct_answer": "50",
+      "explanation": "Misses = 100×10/100=10. Origin transfer = 10×5=50 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "100"
+            },
+            {
+              "label": "Hit rate",
+              "value": "90%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "100"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 100×10/100=10. Origin transfer = 10×5=50 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 5 KB. There are 100 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "100"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "90%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 5 KB. There are 100 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "50",
+                    "500",
+                    "450",
+                    "10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Misses = 100×10/100=10. Origin transfer = 10×5=50 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "50"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-002",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "easy",
+      "question": "A public CDN asset is 6 KB. There are 120 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "720",
+        "144",
+        "576",
+        "24"
+      ],
+      "correct_index": 1,
+      "correct_answer": "144",
+      "explanation": "Misses = 120×20/100=24. Origin transfer = 24×6=144 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "120"
+            },
+            {
+              "label": "Hit rate",
+              "value": "80%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "120"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 120×20/100=24. Origin transfer = 24×6=144 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 6 KB. There are 120 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "120"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "80%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 6 KB. There are 120 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "720",
+                    "144",
+                    "576",
+                    "24"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Misses = 120×20/100=24. Origin transfer = 24×6=144 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "144"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-003",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "easy",
+      "question": "A public CDN asset is 7 KB. There are 140 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "980",
+        "686",
+        "294",
+        "42"
+      ],
+      "correct_index": 2,
+      "correct_answer": "294",
+      "explanation": "Misses = 140×30/100=42. Origin transfer = 42×7=294 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "140"
+            },
+            {
+              "label": "Hit rate",
+              "value": "70%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "140"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 140×30/100=42. Origin transfer = 42×7=294 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 7 KB. There are 140 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "140"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "70%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 7 KB. There are 140 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "980",
+                    "686",
+                    "294",
+                    "42"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Misses = 140×30/100=42. Origin transfer = 42×7=294 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "42"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "294"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-004",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "easy",
+      "question": "A public CDN asset is 8 KB. There are 160 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "1280",
+        "768",
+        "64",
+        "512"
+      ],
+      "correct_index": 3,
+      "correct_answer": "512",
+      "explanation": "Misses = 160×40/100=64. Origin transfer = 64×8=512 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "160"
+            },
+            {
+              "label": "Hit rate",
+              "value": "60%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "160"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 160×40/100=64. Origin transfer = 64×8=512 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 8 KB. There are 160 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "160"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "60%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 8 KB. There are 160 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "1280",
+                    "768",
+                    "64",
+                    "512"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Misses = 160×40/100=64. Origin transfer = 64×8=512 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "512"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-005",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "easy",
+      "question": "A public CDN asset is 9 KB. There are 180 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "810",
+        "1620",
+        "90",
+        "819"
+      ],
+      "correct_index": 0,
+      "correct_answer": "810",
+      "explanation": "Misses = 180×50/100=90. Origin transfer = 90×9=810 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "180"
+            },
+            {
+              "label": "Hit rate",
+              "value": "50%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "180"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 180×50/100=90. Origin transfer = 90×9=810 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 9 KB. There are 180 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "180"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "50%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 9 KB. There are 180 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "810",
+                    "1620",
+                    "90",
+                    "819"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Misses = 180×50/100=90. Origin transfer = 90×9=810 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "90"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "810"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-006",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "easy",
+      "question": "A public CDN asset is 10 KB. There are 200 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "2000",
+        "200",
+        "1800",
+        "20"
+      ],
+      "correct_index": 1,
+      "correct_answer": "200",
+      "explanation": "Misses = 200×10/100=20. Origin transfer = 20×10=200 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "200"
+            },
+            {
+              "label": "Hit rate",
+              "value": "90%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "200"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 200×10/100=20. Origin transfer = 20×10=200 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 10 KB. There are 200 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "200"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "90%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 10 KB. There are 200 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "2000",
+                    "200",
+                    "1800",
+                    "20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Misses = 200×10/100=20. Origin transfer = 20×10=200 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "200"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-007",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "easy",
+      "question": "A public CDN asset is 11 KB. There are 220 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "2420",
+        "1936",
+        "484",
+        "44"
+      ],
+      "correct_index": 2,
+      "correct_answer": "484",
+      "explanation": "Misses = 220×20/100=44. Origin transfer = 44×11=484 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "220"
+            },
+            {
+              "label": "Hit rate",
+              "value": "80%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "220"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 220×20/100=44. Origin transfer = 44×11=484 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 11 KB. There are 220 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "220"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "80%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 11 KB. There are 220 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "2420",
+                    "1936",
+                    "484",
+                    "44"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Misses = 220×20/100=44. Origin transfer = 44×11=484 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "44"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "484"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-008",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "easy",
+      "question": "A public CDN asset is 5 KB. There are 240 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "1200",
+        "840",
+        "72",
+        "360"
+      ],
+      "correct_index": 3,
+      "correct_answer": "360",
+      "explanation": "Misses = 240×30/100=72. Origin transfer = 72×5=360 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "240"
+            },
+            {
+              "label": "Hit rate",
+              "value": "70%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "240"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 240×30/100=72. Origin transfer = 72×5=360 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 5 KB. There are 240 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "240"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "70%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 5 KB. There are 240 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "1200",
+                    "840",
+                    "72",
+                    "360"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Misses = 240×30/100=72. Origin transfer = 72×5=360 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "360"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-009",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "easy",
+      "question": "A public CDN asset is 6 KB. There are 260 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "624",
+        "1560",
+        "936",
+        "104"
+      ],
+      "correct_index": 0,
+      "correct_answer": "624",
+      "explanation": "Misses = 260×40/100=104. Origin transfer = 104×6=624 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "260"
+            },
+            {
+              "label": "Hit rate",
+              "value": "60%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "260"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 260×40/100=104. Origin transfer = 104×6=624 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 6 KB. There are 260 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "260"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "60%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 6 KB. There are 260 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "624",
+                    "1560",
+                    "936",
+                    "104"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Misses = 260×40/100=104. Origin transfer = 104×6=624 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "104"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "624"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-010",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "easy",
+      "question": "A public CDN asset is 7 KB. There are 280 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "1960",
+        "980",
+        "140",
+        "987"
+      ],
+      "correct_index": 1,
+      "correct_answer": "980",
+      "explanation": "Misses = 280×50/100=140. Origin transfer = 140×7=980 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "280"
+            },
+            {
+              "label": "Hit rate",
+              "value": "50%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "280"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 280×50/100=140. Origin transfer = 140×7=980 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 7 KB. There are 280 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "280"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "50%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 7 KB. There are 280 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "1960",
+                    "980",
+                    "140",
+                    "987"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Misses = 280×50/100=140. Origin transfer = 140×7=980 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "140"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "980"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-011",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 8 KB. There are 300 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "2400",
+        "2160",
+        "240",
+        "30"
+      ],
+      "correct_index": 2,
+      "correct_answer": "240",
+      "explanation": "Misses = 300×10/100=30. Origin transfer = 30×8=240 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "300"
+            },
+            {
+              "label": "Hit rate",
+              "value": "90%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "300"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 300×10/100=30. Origin transfer = 30×8=240 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 8 KB. There are 300 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "300"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "90%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 8 KB. There are 300 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "2400",
+                    "2160",
+                    "240",
+                    "30"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Misses = 300×10/100=30. Origin transfer = 30×8=240 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "240"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-012",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 9 KB. There are 320 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "2880",
+        "2304",
+        "64",
+        "576"
+      ],
+      "correct_index": 3,
+      "correct_answer": "576",
+      "explanation": "Misses = 320×20/100=64. Origin transfer = 64×9=576 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "320"
+            },
+            {
+              "label": "Hit rate",
+              "value": "80%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "320"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 320×20/100=64. Origin transfer = 64×9=576 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 9 KB. There are 320 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "320"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "80%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 9 KB. There are 320 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "2880",
+                    "2304",
+                    "64",
+                    "576"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Misses = 320×20/100=64. Origin transfer = 64×9=576 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "576"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-013",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 10 KB. There are 340 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "1020",
+        "3400",
+        "2380",
+        "102"
+      ],
+      "correct_index": 0,
+      "correct_answer": "1020",
+      "explanation": "Misses = 340×30/100=102. Origin transfer = 102×10=1020 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "340"
+            },
+            {
+              "label": "Hit rate",
+              "value": "70%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "340"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 340×30/100=102. Origin transfer = 102×10=1020 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 10 KB. There are 340 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "340"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "70%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 10 KB. There are 340 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "1020",
+                    "3400",
+                    "2380",
+                    "102"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Misses = 340×30/100=102. Origin transfer = 102×10=1020 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "102"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "1020"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-014",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 11 KB. There are 360 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "3960",
+        "1584",
+        "2376",
+        "144"
+      ],
+      "correct_index": 1,
+      "correct_answer": "1584",
+      "explanation": "Misses = 360×40/100=144. Origin transfer = 144×11=1584 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "360"
+            },
+            {
+              "label": "Hit rate",
+              "value": "60%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "360"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 360×40/100=144. Origin transfer = 144×11=1584 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 11 KB. There are 360 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "360"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "60%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 11 KB. There are 360 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "3960",
+                    "1584",
+                    "2376",
+                    "144"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Misses = 360×40/100=144. Origin transfer = 144×11=1584 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "144"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "1584"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-015",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 5 KB. There are 380 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "1900",
+        "190",
+        "950",
+        "955"
+      ],
+      "correct_index": 2,
+      "correct_answer": "950",
+      "explanation": "Misses = 380×50/100=190. Origin transfer = 190×5=950 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "380"
+            },
+            {
+              "label": "Hit rate",
+              "value": "50%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "380"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 380×50/100=190. Origin transfer = 190×5=950 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 5 KB. There are 380 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "380"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "50%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 5 KB. There are 380 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "1900",
+                    "190",
+                    "950",
+                    "955"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Misses = 380×50/100=190. Origin transfer = 190×5=950 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "190"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "950"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-016",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 6 KB. There are 400 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "2400",
+        "2160",
+        "40",
+        "240"
+      ],
+      "correct_index": 3,
+      "correct_answer": "240",
+      "explanation": "Misses = 400×10/100=40. Origin transfer = 40×6=240 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "400"
+            },
+            {
+              "label": "Hit rate",
+              "value": "90%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "400"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 400×10/100=40. Origin transfer = 40×6=240 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 6 KB. There are 400 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "400"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "90%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 6 KB. There are 400 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "2400",
+                    "2160",
+                    "40",
+                    "240"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Misses = 400×10/100=40. Origin transfer = 40×6=240 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "240"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-017",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 7 KB. There are 420 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "588",
+        "2940",
+        "2352",
+        "84"
+      ],
+      "correct_index": 0,
+      "correct_answer": "588",
+      "explanation": "Misses = 420×20/100=84. Origin transfer = 84×7=588 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "420"
+            },
+            {
+              "label": "Hit rate",
+              "value": "80%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "420"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 420×20/100=84. Origin transfer = 84×7=588 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 7 KB. There are 420 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "420"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "80%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 7 KB. There are 420 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "588",
+                    "2940",
+                    "2352",
+                    "84"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Misses = 420×20/100=84. Origin transfer = 84×7=588 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "84"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "588"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-018",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 8 KB. There are 440 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "3520",
+        "1056",
+        "2464",
+        "132"
+      ],
+      "correct_index": 1,
+      "correct_answer": "1056",
+      "explanation": "Misses = 440×30/100=132. Origin transfer = 132×8=1056 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "440"
+            },
+            {
+              "label": "Hit rate",
+              "value": "70%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "440"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 440×30/100=132. Origin transfer = 132×8=1056 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 8 KB. There are 440 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "440"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "70%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 8 KB. There are 440 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "3520",
+                    "1056",
+                    "2464",
+                    "132"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Misses = 440×30/100=132. Origin transfer = 132×8=1056 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "132"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "1056"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-019",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 9 KB. There are 460 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "4140",
+        "2484",
+        "1656",
+        "184"
+      ],
+      "correct_index": 2,
+      "correct_answer": "1656",
+      "explanation": "Misses = 460×40/100=184. Origin transfer = 184×9=1656 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "460"
+            },
+            {
+              "label": "Hit rate",
+              "value": "60%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "460"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 460×40/100=184. Origin transfer = 184×9=1656 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 9 KB. There are 460 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "460"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "60%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 9 KB. There are 460 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "4140",
+                    "2484",
+                    "1656",
+                    "184"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Misses = 460×40/100=184. Origin transfer = 184×9=1656 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "184"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "1656"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-020",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 10 KB. There are 480 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "4800",
+        "240",
+        "2410",
+        "2400"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2400",
+      "explanation": "Misses = 480×50/100=240. Origin transfer = 240×10=2400 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "480"
+            },
+            {
+              "label": "Hit rate",
+              "value": "50%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "480"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 480×50/100=240. Origin transfer = 240×10=2400 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 10 KB. There are 480 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "480"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "50%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 10 KB. There are 480 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "4800",
+                    "240",
+                    "2410",
+                    "2400"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Misses = 480×50/100=240. Origin transfer = 240×10=2400 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "240"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "2400"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-021",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 11 KB. There are 500 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "550",
+        "5500",
+        "4950",
+        "50"
+      ],
+      "correct_index": 0,
+      "correct_answer": "550",
+      "explanation": "Misses = 500×10/100=50. Origin transfer = 50×11=550 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "500"
+            },
+            {
+              "label": "Hit rate",
+              "value": "90%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "500"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 500×10/100=50. Origin transfer = 50×11=550 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 11 KB. There are 500 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "500"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "90%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 11 KB. There are 500 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "550",
+                    "5500",
+                    "4950",
+                    "50"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Misses = 500×10/100=50. Origin transfer = 50×11=550 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "50"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "550"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-022",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 5 KB. There are 520 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "2600",
+        "520",
+        "2080",
+        "104"
+      ],
+      "correct_index": 1,
+      "correct_answer": "520",
+      "explanation": "Misses = 520×20/100=104. Origin transfer = 104×5=520 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "520"
+            },
+            {
+              "label": "Hit rate",
+              "value": "80%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "520"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 520×20/100=104. Origin transfer = 104×5=520 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 5 KB. There are 520 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "520"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "80%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 5 KB. There are 520 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "2600",
+                    "520",
+                    "2080",
+                    "104"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Misses = 520×20/100=104. Origin transfer = 104×5=520 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "104"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "520"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-023",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 6 KB. There are 540 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "3240",
+        "2268",
+        "972",
+        "162"
+      ],
+      "correct_index": 2,
+      "correct_answer": "972",
+      "explanation": "Misses = 540×30/100=162. Origin transfer = 162×6=972 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "540"
+            },
+            {
+              "label": "Hit rate",
+              "value": "70%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "540"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 540×30/100=162. Origin transfer = 162×6=972 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 6 KB. There are 540 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "540"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "70%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 6 KB. There are 540 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "3240",
+                    "2268",
+                    "972",
+                    "162"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Misses = 540×30/100=162. Origin transfer = 162×6=972 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "162"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "972"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-024",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 7 KB. There are 560 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "3920",
+        "2352",
+        "224",
+        "1568"
+      ],
+      "correct_index": 3,
+      "correct_answer": "1568",
+      "explanation": "Misses = 560×40/100=224. Origin transfer = 224×7=1568 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "560"
+            },
+            {
+              "label": "Hit rate",
+              "value": "60%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "560"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 560×40/100=224. Origin transfer = 224×7=1568 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 7 KB. There are 560 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "560"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "60%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 7 KB. There are 560 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "3920",
+                    "2352",
+                    "224",
+                    "1568"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Misses = 560×40/100=224. Origin transfer = 224×7=1568 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "224"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "1568"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-025",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 8 KB. There are 580 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "2320",
+        "4640",
+        "290",
+        "2328"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2320",
+      "explanation": "Misses = 580×50/100=290. Origin transfer = 290×8=2320 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "580"
+            },
+            {
+              "label": "Hit rate",
+              "value": "50%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "580"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 580×50/100=290. Origin transfer = 290×8=2320 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 8 KB. There are 580 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "580"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "50%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 8 KB. There are 580 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "2320",
+                    "4640",
+                    "290",
+                    "2328"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Misses = 580×50/100=290. Origin transfer = 290×8=2320 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "290"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "2320"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-026",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 9 KB. There are 600 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "5400",
+        "540",
+        "4860",
+        "60"
+      ],
+      "correct_index": 1,
+      "correct_answer": "540",
+      "explanation": "Misses = 600×10/100=60. Origin transfer = 60×9=540 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "600"
+            },
+            {
+              "label": "Hit rate",
+              "value": "90%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "600"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 600×10/100=60. Origin transfer = 60×9=540 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 9 KB. There are 600 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "600"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "90%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 9 KB. There are 600 requests, with 90% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "5400",
+                    "540",
+                    "4860",
+                    "60"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Misses = 600×10/100=60. Origin transfer = 60×9=540 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "60"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "540"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-027",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 10 KB. There are 620 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "6200",
+        "4960",
+        "1240",
+        "124"
+      ],
+      "correct_index": 2,
+      "correct_answer": "1240",
+      "explanation": "Misses = 620×20/100=124. Origin transfer = 124×10=1240 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "620"
+            },
+            {
+              "label": "Hit rate",
+              "value": "80%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "620"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 620×20/100=124. Origin transfer = 124×10=1240 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 10 KB. There are 620 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "620"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "80%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 10 KB. There are 620 requests, with 80% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "6200",
+                    "4960",
+                    "1240",
+                    "124"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Misses = 620×20/100=124. Origin transfer = 124×10=1240 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "124"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "1240"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-028",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 11 KB. There are 640 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "7040",
+        "4928",
+        "192",
+        "2112"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2112",
+      "explanation": "Misses = 640×30/100=192. Origin transfer = 192×11=2112 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "640"
+            },
+            {
+              "label": "Hit rate",
+              "value": "70%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "640"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 640×30/100=192. Origin transfer = 192×11=2112 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 11 KB. There are 640 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "640"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "70%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 11 KB. There are 640 requests, with 70% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "7040",
+                    "4928",
+                    "192",
+                    "2112"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Misses = 640×30/100=192. Origin transfer = 192×11=2112 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "192"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "2112"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-029",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 5 KB. There are 660 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "1320",
+        "3300",
+        "1980",
+        "264"
+      ],
+      "correct_index": 0,
+      "correct_answer": "1320",
+      "explanation": "Misses = 660×40/100=264. Origin transfer = 264×5=1320 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "660"
+            },
+            {
+              "label": "Hit rate",
+              "value": "60%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "660"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 660×40/100=264. Origin transfer = 264×5=1320 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 5 KB. There are 660 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "660"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "60%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 5 KB. There are 660 requests, with 60% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "1320",
+                    "3300",
+                    "1980",
+                    "264"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Misses = 660×40/100=264. Origin transfer = 264×5=1320 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "264"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "1320"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-030",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "cdn",
+      "difficulty": "medium",
+      "question": "A public CDN asset is 6 KB. There are 680 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+      "title": "Calculate CDN origin transfer",
+      "options": [
+        "4080",
+        "2040",
+        "340",
+        "2046"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2040",
+      "explanation": "Misses = 680×50/100=340. Origin transfer = 340×6=2040 KB.",
+      "hints": [
+        "Only misses fetch asset bytes from origin under the stated assumptions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.cdn",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cdn-hit-origin-bytes",
+      "proposed_lesson_id": "networking.cdn.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.cdn",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "680"
+            },
+            {
+              "label": "Hit rate",
+              "value": "50%"
+            },
+            {
+              "label": "Asset KB",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "680"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Calculate CDN origin transfer",
+          "goal": "Misses = 680×50/100=340. Origin transfer = 340×6=2040 KB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A public CDN asset is 6 KB. There are 680 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "680"
+                    },
+                    {
+                      "label": "Hit rate",
+                      "value": "50%"
+                    },
+                    {
+                      "label": "Asset KB",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A public CDN asset is 6 KB. There are 680 requests, with 50% cache hits. Assume each miss fetches the full asset exactly once from origin, no revalidation or compression. How many KB are transferred from origin?",
+                  "options": [
+                    "4080",
+                    "2040",
+                    "340",
+                    "2046"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Misses = 680×50/100=340. Origin transfer = 340×6=2040 KB.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "340"
+                    },
+                    {
+                      "label": "Origin KB",
+                      "value": "2040"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3288 @@
+{
+  "schema_version": 1,
+  "batch": 24,
+  "family": "parametric:java-interface-dispatch",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-java-interface-dispatch-001",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 3 and 8 respectively. Meter m = new A(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "3",
+        "8",
+        "0",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "3"
+            },
+            {
+              "label": "B.read",
+              "value": "8"
+            },
+            {
+              "label": "Object",
+              "value": "A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "3"
+              },
+              {
+                "label": "B.read",
+                "value": "8"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 3 and 8 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 3 and 8 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "3",
+                    "8",
+                    "0",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 4 and 9 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 4 and 9 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "4",
+                    "0",
+                    "10",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-002",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 4 and 9 respectively. Meter m = new B(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "4",
+        "0",
+        "10",
+        "9"
+      ],
+      "correct_index": 3,
+      "correct_answer": "9",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "4"
+            },
+            {
+              "label": "B.read",
+              "value": "9"
+            },
+            {
+              "label": "Object",
+              "value": "B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "4"
+              },
+              {
+                "label": "B.read",
+                "value": "9"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 4 and 9 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 4 and 9 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "4",
+                    "0",
+                    "10",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 5 and 10 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 5 and 10 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "0",
+                    "6",
+                    "5",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-003",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 5 and 10 respectively. Meter m = new A(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "0",
+        "6",
+        "5",
+        "10"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "5"
+            },
+            {
+              "label": "B.read",
+              "value": "10"
+            },
+            {
+              "label": "Object",
+              "value": "A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "5"
+              },
+              {
+                "label": "B.read",
+                "value": "10"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 5 and 10 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 5 and 10 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "0",
+                    "6",
+                    "5",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 6 and 11 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 6 and 11 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "12",
+                    "11",
+                    "6",
+                    "0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-004",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 6 and 11 respectively. Meter m = new B(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "12",
+        "11",
+        "6",
+        "0"
+      ],
+      "correct_index": 1,
+      "correct_answer": "11",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "6"
+            },
+            {
+              "label": "B.read",
+              "value": "11"
+            },
+            {
+              "label": "Object",
+              "value": "B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "6"
+              },
+              {
+                "label": "B.read",
+                "value": "11"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 6 and 11 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 6 and 11 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "12",
+                    "11",
+                    "6",
+                    "0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 7 and 12 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "7"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 7 and 12 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "7",
+                    "12",
+                    "0",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-005",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 7 and 12 respectively. Meter m = new A(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "7",
+        "12",
+        "0",
+        "8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "7"
+            },
+            {
+              "label": "B.read",
+              "value": "12"
+            },
+            {
+              "label": "Object",
+              "value": "A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "7"
+              },
+              {
+                "label": "B.read",
+                "value": "12"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 7 and 12 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "7"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 7 and 12 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "7",
+                    "12",
+                    "0",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 8 and 13 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "8"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 8 and 13 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "8",
+                    "0",
+                    "14",
+                    "13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-006",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 8 and 13 respectively. Meter m = new B(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "8",
+        "0",
+        "14",
+        "13"
+      ],
+      "correct_index": 3,
+      "correct_answer": "13",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "8"
+            },
+            {
+              "label": "B.read",
+              "value": "13"
+            },
+            {
+              "label": "Object",
+              "value": "B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "8"
+              },
+              {
+                "label": "B.read",
+                "value": "13"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 8 and 13 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "8"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 8 and 13 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "8",
+                    "0",
+                    "14",
+                    "13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 9 and 14 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "9"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 9 and 14 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "0",
+                    "10",
+                    "9",
+                    "14"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-007",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 9 and 14 respectively. Meter m = new A(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "0",
+        "10",
+        "9",
+        "14"
+      ],
+      "correct_index": 2,
+      "correct_answer": "9",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "9"
+            },
+            {
+              "label": "B.read",
+              "value": "14"
+            },
+            {
+              "label": "Object",
+              "value": "A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "9"
+              },
+              {
+                "label": "B.read",
+                "value": "14"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 9 and 14 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "9"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 9 and 14 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "0",
+                    "10",
+                    "9",
+                    "14"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 10 and 15 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 10 and 15 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "16",
+                    "15",
+                    "10",
+                    "0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-008",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 10 and 15 respectively. Meter m = new B(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "16",
+        "15",
+        "10",
+        "0"
+      ],
+      "correct_index": 1,
+      "correct_answer": "15",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "10"
+            },
+            {
+              "label": "B.read",
+              "value": "15"
+            },
+            {
+              "label": "Object",
+              "value": "B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "10"
+              },
+              {
+                "label": "B.read",
+                "value": "15"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 10 and 15 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 10 and 15 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "16",
+                    "15",
+                    "10",
+                    "0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 11 and 16 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "11"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 11 and 16 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "11",
+                    "16",
+                    "0",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-009",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 11 and 16 respectively. Meter m = new A(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "11",
+        "16",
+        "0",
+        "12"
+      ],
+      "correct_index": 0,
+      "correct_answer": "11",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "11"
+            },
+            {
+              "label": "B.read",
+              "value": "16"
+            },
+            {
+              "label": "Object",
+              "value": "A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "11"
+              },
+              {
+                "label": "B.read",
+                "value": "16"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 11 and 16 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "11"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 11 and 16 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "11",
+                    "16",
+                    "0",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 12 and 17 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "12"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 12 and 17 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "12",
+                    "0",
+                    "18",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-010",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 12 and 17 respectively. Meter m = new B(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "12",
+        "0",
+        "18",
+        "17"
+      ],
+      "correct_index": 3,
+      "correct_answer": "17",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "12"
+            },
+            {
+              "label": "B.read",
+              "value": "17"
+            },
+            {
+              "label": "Object",
+              "value": "B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "12"
+              },
+              {
+                "label": "B.read",
+                "value": "17"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 12 and 17 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "12"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 12 and 17 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "12",
+                    "0",
+                    "18",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 13 and 18 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "13"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 13 and 18 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "0",
+                    "14",
+                    "13",
+                    "18"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-011",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 13 and 18 respectively. Meter m = new A(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "0",
+        "14",
+        "13",
+        "18"
+      ],
+      "correct_index": 2,
+      "correct_answer": "13",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "13"
+            },
+            {
+              "label": "B.read",
+              "value": "18"
+            },
+            {
+              "label": "Object",
+              "value": "A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "13"
+              },
+              {
+                "label": "B.read",
+                "value": "18"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 13 and 18 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "13"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 13 and 18 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "0",
+                    "14",
+                    "13",
+                    "18"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 14 and 19 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "14"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 14 and 19 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "20",
+                    "19",
+                    "14",
+                    "0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-012",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 14 and 19 respectively. Meter m = new B(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "20",
+        "19",
+        "14",
+        "0"
+      ],
+      "correct_index": 1,
+      "correct_answer": "19",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "14"
+            },
+            {
+              "label": "B.read",
+              "value": "19"
+            },
+            {
+              "label": "Object",
+              "value": "B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "14"
+              },
+              {
+                "label": "B.read",
+                "value": "19"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 14 and 19 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "14"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 14 and 19 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "20",
+                    "19",
+                    "14",
+                    "0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 15 and 20 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "15"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 15 and 20 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "15",
+                    "20",
+                    "0",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-013",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 15 and 20 respectively. Meter m = new A(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "15",
+        "20",
+        "0",
+        "16"
+      ],
+      "correct_index": 0,
+      "correct_answer": "15",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "15"
+            },
+            {
+              "label": "B.read",
+              "value": "20"
+            },
+            {
+              "label": "Object",
+              "value": "A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "15"
+              },
+              {
+                "label": "B.read",
+                "value": "20"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 15 and 20 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "15"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 15 and 20 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "15",
+                    "20",
+                    "0",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 16 and 21 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "16"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 16 and 21 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "16",
+                    "0",
+                    "22",
+                    "21"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-014",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 16 and 21 respectively. Meter m = new B(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "16",
+        "0",
+        "22",
+        "21"
+      ],
+      "correct_index": 3,
+      "correct_answer": "21",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "16"
+            },
+            {
+              "label": "B.read",
+              "value": "21"
+            },
+            {
+              "label": "Object",
+              "value": "B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "16"
+              },
+              {
+                "label": "B.read",
+                "value": "21"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 16 and 21 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "16"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 16 and 21 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "16",
+                    "0",
+                    "22",
+                    "21"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 17 and 22 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "17"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 17 and 22 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "0",
+                    "18",
+                    "17",
+                    "22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-015",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 17 and 22 respectively. Meter m = new A(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "0",
+        "18",
+        "17",
+        "22"
+      ],
+      "correct_index": 2,
+      "correct_answer": "17",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "17"
+            },
+            {
+              "label": "B.read",
+              "value": "22"
+            },
+            {
+              "label": "Object",
+              "value": "A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "17"
+              },
+              {
+                "label": "B.read",
+                "value": "22"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 17 and 22 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "17"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 17 and 22 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "0",
+                    "18",
+                    "17",
+                    "22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 18 and 23 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "18"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 18 and 23 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "24",
+                    "23",
+                    "18",
+                    "0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-016",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 18 and 23 respectively. Meter m = new B(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "24",
+        "23",
+        "18",
+        "0"
+      ],
+      "correct_index": 1,
+      "correct_answer": "23",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "18"
+            },
+            {
+              "label": "B.read",
+              "value": "23"
+            },
+            {
+              "label": "Object",
+              "value": "B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "18"
+              },
+              {
+                "label": "B.read",
+                "value": "23"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 18 and 23 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "18"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 18 and 23 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "24",
+                    "23",
+                    "18",
+                    "0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 19 and 24 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "19"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 19 and 24 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "19",
+                    "24",
+                    "0",
+                    "20"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-017",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 19 and 24 respectively. Meter m = new A(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "19",
+        "24",
+        "0",
+        "20"
+      ],
+      "correct_index": 0,
+      "correct_answer": "19",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "19"
+            },
+            {
+              "label": "B.read",
+              "value": "24"
+            },
+            {
+              "label": "Object",
+              "value": "A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "19"
+              },
+              {
+                "label": "B.read",
+                "value": "24"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 19 and 24 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "19"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 19 and 24 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "19",
+                    "24",
+                    "0",
+                    "20"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 20 and 25 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "20"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 20 and 25 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "20",
+                    "0",
+                    "26",
+                    "25"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-018",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 20 and 25 respectively. Meter m = new B(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "20",
+        "0",
+        "26",
+        "25"
+      ],
+      "correct_index": 3,
+      "correct_answer": "25",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "20"
+            },
+            {
+              "label": "B.read",
+              "value": "25"
+            },
+            {
+              "label": "Object",
+              "value": "B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "20"
+              },
+              {
+                "label": "B.read",
+                "value": "25"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 20 and 25 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "20"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 20 and 25 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "20",
+                    "0",
+                    "26",
+                    "25"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 21 and 26 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "21"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "26"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 21 and 26 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "0",
+                    "22",
+                    "21",
+                    "26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-019",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 21 and 26 respectively. Meter m = new A(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "0",
+        "22",
+        "21",
+        "26"
+      ],
+      "correct_index": 2,
+      "correct_answer": "21",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "21"
+            },
+            {
+              "label": "B.read",
+              "value": "26"
+            },
+            {
+              "label": "Object",
+              "value": "A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "21"
+              },
+              {
+                "label": "B.read",
+                "value": "26"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 21 and 26 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "21"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "26"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 21 and 26 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "0",
+                    "22",
+                    "21",
+                    "26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 22 and 27 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "22"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 22 and 27 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "28",
+                    "27",
+                    "22",
+                    "0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-020",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "interfaces",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java interface Meter has int read(). Classes A and B implement it, returning 22 and 27 respectively. Meter m = new B(); What does m.read() return?",
+      "title": "java interface dispatch",
+      "options": [
+        "28",
+        "27",
+        "22",
+        "0"
+      ],
+      "correct_index": 1,
+      "correct_answer": "27",
+      "explanation": "The call executes the concrete object's implementation.",
+      "hints": [
+        "Find the actual object assigned to m."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:java-interface-dispatch",
+      "proposed_lesson_id": "java.interfaces.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A.read",
+              "value": "22"
+            },
+            {
+              "label": "B.read",
+              "value": "27"
+            },
+            {
+              "label": "Object",
+              "value": "B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Find the actual object assigned to m.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "22"
+              },
+              {
+                "label": "B.read",
+                "value": "27"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore java interface dispatch",
+          "goal": "The call executes the concrete object's implementation.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 22 and 27 respectively. Meter m = new B(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "22"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "B"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 22 and 27 respectively. Meter m = new B(); What does m.read() return?",
+                  "options": [
+                    "28",
+                    "27",
+                    "22",
+                    "0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Java interface Meter has int read(). Classes A and B implement it, returning 3 and 8 respectively. Meter m = new A(); What does m.read() return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.read",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B.read",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Object",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "Java interface Meter has int read(). Classes A and B implement it, returning 3 and 8 respectively. Meter m = new A(); What does m.read() return?",
+                  "options": [
+                    "3",
+                    "8",
+                    "0",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The call executes the concrete object's implementation.",
+                  "next_state": [
+                    {
+                      "label": "Return",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

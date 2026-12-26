@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 153,
+  "family": "parametric:graph-degree-sum",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-graph-degree-sum-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 4 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "8",
+        "4",
+        "3",
+        "9"
+      ],
+      "correct_index": 0,
+      "correct_answer": "8",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "4"
+            },
+            {
+              "label": "Edges",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "4"
+              },
+              {
+                "label": "Edges",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 4 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 4 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "8",
+                    "4",
+                    "3",
+                    "9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 5 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 5 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "5",
+                    "4",
+                    "11",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 5 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "5",
+        "4",
+        "11",
+        "10"
+      ],
+      "correct_index": 3,
+      "correct_answer": "10",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "5"
+            },
+            {
+              "label": "Edges",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "5"
+              },
+              {
+                "label": "Edges",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 5 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 5 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "5",
+                    "4",
+                    "11",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 6 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 6 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "5",
+                    "13",
+                    "12",
+                    "6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 6 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "5",
+        "13",
+        "12",
+        "6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "12",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "6"
+            },
+            {
+              "label": "Edges",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "6"
+              },
+              {
+                "label": "Edges",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 6 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 6 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "5",
+                    "13",
+                    "12",
+                    "6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 7 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 7 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "15",
+                    "14",
+                    "7",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 7 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "15",
+        "14",
+        "7",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "14",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "7"
+            },
+            {
+              "label": "Edges",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "7"
+              },
+              {
+                "label": "Edges",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 7 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 7 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "15",
+                    "14",
+                    "7",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 8 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 8 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "16",
+                    "8",
+                    "7",
+                    "17"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 8 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "16",
+        "8",
+        "7",
+        "17"
+      ],
+      "correct_index": 0,
+      "correct_answer": "16",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "8"
+            },
+            {
+              "label": "Edges",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "8"
+              },
+              {
+                "label": "Edges",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 8 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 8 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "16",
+                    "8",
+                    "7",
+                    "17"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 9 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 9 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "9",
+                    "8",
+                    "19",
+                    "18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 9 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "9",
+        "8",
+        "19",
+        "18"
+      ],
+      "correct_index": 3,
+      "correct_answer": "18",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "9"
+            },
+            {
+              "label": "Edges",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "9"
+              },
+              {
+                "label": "Edges",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 9 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 9 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "9",
+                    "8",
+                    "19",
+                    "18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 10 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 10 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "9",
+                    "21",
+                    "20",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 10 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "9",
+        "21",
+        "20",
+        "10"
+      ],
+      "correct_index": 2,
+      "correct_answer": "20",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "10"
+            },
+            {
+              "label": "Edges",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "10"
+              },
+              {
+                "label": "Edges",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 10 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 10 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "9",
+                    "21",
+                    "20",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 11 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 11 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "23",
+                    "22",
+                    "11",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 11 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "23",
+        "22",
+        "11",
+        "10"
+      ],
+      "correct_index": 1,
+      "correct_answer": "22",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "11"
+            },
+            {
+              "label": "Edges",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "11"
+              },
+              {
+                "label": "Edges",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 11 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 11 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "23",
+                    "22",
+                    "11",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 12 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 12 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "24",
+                    "12",
+                    "11",
+                    "25"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 12 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "24",
+        "12",
+        "11",
+        "25"
+      ],
+      "correct_index": 0,
+      "correct_answer": "24",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "12"
+            },
+            {
+              "label": "Edges",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "12"
+              },
+              {
+                "label": "Edges",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 12 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 12 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "24",
+                    "12",
+                    "11",
+                    "25"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 13 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 13 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "13",
+                    "12",
+                    "27",
+                    "26"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 13 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "13",
+        "12",
+        "27",
+        "26"
+      ],
+      "correct_index": 3,
+      "correct_answer": "26",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "13"
+            },
+            {
+              "label": "Edges",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "13"
+              },
+              {
+                "label": "Edges",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 13 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 13 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "13",
+                    "12",
+                    "27",
+                    "26"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 14 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 14 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "13",
+                    "29",
+                    "28",
+                    "14"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 14 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "13",
+        "29",
+        "28",
+        "14"
+      ],
+      "correct_index": 2,
+      "correct_answer": "28",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "14"
+            },
+            {
+              "label": "Edges",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "14"
+              },
+              {
+                "label": "Edges",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 14 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 14 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "13",
+                    "29",
+                    "28",
+                    "14"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 15 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 15 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "31",
+                    "30",
+                    "15",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 15 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "31",
+        "30",
+        "15",
+        "14"
+      ],
+      "correct_index": 1,
+      "correct_answer": "30",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "15"
+            },
+            {
+              "label": "Edges",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "15"
+              },
+              {
+                "label": "Edges",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 15 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 15 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "31",
+                    "30",
+                    "15",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 16 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 16 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "32",
+                    "16",
+                    "15",
+                    "33"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 16 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "32",
+        "16",
+        "15",
+        "33"
+      ],
+      "correct_index": 0,
+      "correct_answer": "32",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "16"
+            },
+            {
+              "label": "Edges",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "16"
+              },
+              {
+                "label": "Edges",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 16 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 16 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "32",
+                    "16",
+                    "15",
+                    "33"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 17 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 17 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "17",
+                    "16",
+                    "35",
+                    "34"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "34"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 17 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "17",
+        "16",
+        "35",
+        "34"
+      ],
+      "correct_index": 3,
+      "correct_answer": "34",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "17"
+            },
+            {
+              "label": "Edges",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "17"
+              },
+              {
+                "label": "Edges",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 17 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 17 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "17",
+                    "16",
+                    "35",
+                    "34"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "34"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 18 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 18 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "17",
+                    "37",
+                    "36",
+                    "18"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 18 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "17",
+        "37",
+        "36",
+        "18"
+      ],
+      "correct_index": 2,
+      "correct_answer": "36",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "18"
+            },
+            {
+              "label": "Edges",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "18"
+              },
+              {
+                "label": "Edges",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 18 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 18 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "17",
+                    "37",
+                    "36",
+                    "18"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 19 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 19 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "39",
+                    "38",
+                    "19",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 19 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "39",
+        "38",
+        "19",
+        "18"
+      ],
+      "correct_index": 1,
+      "correct_answer": "38",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "19"
+            },
+            {
+              "label": "Edges",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "19"
+              },
+              {
+                "label": "Edges",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 19 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 19 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "39",
+                    "38",
+                    "19",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 20 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 20 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "40",
+                    "20",
+                    "19",
+                    "41"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 20 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "40",
+        "20",
+        "19",
+        "41"
+      ],
+      "correct_index": 0,
+      "correct_answer": "40",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "20"
+            },
+            {
+              "label": "Edges",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "20"
+              },
+              {
+                "label": "Edges",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 20 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 20 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "40",
+                    "20",
+                    "19",
+                    "41"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 21 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 21 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "21",
+                    "20",
+                    "43",
+                    "42"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 21 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "21",
+        "20",
+        "43",
+        "42"
+      ],
+      "correct_index": 3,
+      "correct_answer": "42",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "21"
+            },
+            {
+              "label": "Edges",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "21"
+              },
+              {
+                "label": "Edges",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 21 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 21 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "21",
+                    "20",
+                    "43",
+                    "42"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 22 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 22 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "21",
+                    "45",
+                    "44",
+                    "22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "44"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 22 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "21",
+        "45",
+        "44",
+        "22"
+      ],
+      "correct_index": 2,
+      "correct_answer": "44",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "22"
+            },
+            {
+              "label": "Edges",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "22"
+              },
+              {
+                "label": "Edges",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 22 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 22 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "21",
+                    "45",
+                    "44",
+                    "22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "44"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 23 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 23 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "47",
+                    "46",
+                    "23",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "46"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Undirected simple cycle graph on 23 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+      "title": "graph degree sum",
+      "options": [
+        "47",
+        "46",
+        "23",
+        "22"
+      ],
+      "correct_index": 1,
+      "correct_answer": "46",
+      "explanation": "Each vertex has degree two in this cycle.",
+      "hints": [
+        "Every undirected edge contributes twice."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-degree-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "23"
+            },
+            {
+              "label": "Edges",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every undirected edge contributes twice.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "23"
+              },
+              {
+                "label": "Edges",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph degree sum",
+          "goal": "Each vertex has degree two in this cycle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected simple cycle graph on 23 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 23 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "47",
+                    "46",
+                    "23",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "46"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected simple cycle graph on 4 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Edges",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Undirected simple cycle graph on 4 vertices (one edge between consecutive vertices plus last to first). Sum of all vertex degrees?",
+                  "options": [
+                    "8",
+                    "4",
+                    "3",
+                    "9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each vertex has degree two in this cycle.",
+                  "next_state": [
+                    {
+                      "label": "DegreeSum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

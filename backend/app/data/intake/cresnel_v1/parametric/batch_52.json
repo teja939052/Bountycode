@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 52,
+  "family": "parametric:linear-seat-order",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-linear-seat-order-001",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Asha is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Meera",
+        "Asha",
+        "Neha",
+        "Cannot determine"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Asha, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Asha < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Asha < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Asha, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Asha is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Asha < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Asha is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Meera",
+                    "Asha",
+                    "Neha",
+                    "Cannot determine"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The only order from left to right is Asha, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Asha, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Bina is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Bina < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Bina is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Bina",
+                    "Neha",
+                    "Cannot determine",
+                    "Meera"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The only order from left to right is Bina, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Bina, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-002",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Bina is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Bina",
+        "Neha",
+        "Cannot determine",
+        "Meera"
+      ],
+      "correct_index": 3,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Bina, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Bina < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Bina < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Bina, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Bina is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Bina < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Bina is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Bina",
+                    "Neha",
+                    "Cannot determine",
+                    "Meera"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The only order from left to right is Bina, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Bina, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Chitra is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Chitra < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Chitra is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Neha",
+                    "Cannot determine",
+                    "Meera",
+                    "Chitra"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The only order from left to right is Chitra, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Chitra, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-003",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Chitra is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Neha",
+        "Cannot determine",
+        "Meera",
+        "Chitra"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Chitra, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Chitra < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Chitra < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Chitra, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Chitra is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Chitra < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Chitra is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Neha",
+                    "Cannot determine",
+                    "Meera",
+                    "Chitra"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The only order from left to right is Chitra, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Chitra, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Diya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Diya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Diya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Cannot determine",
+                    "Meera",
+                    "Diya",
+                    "Neha"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The only order from left to right is Diya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Diya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-004",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Diya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Cannot determine",
+        "Meera",
+        "Diya",
+        "Neha"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Diya, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Diya < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Diya < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Diya, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Diya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Diya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Diya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Cannot determine",
+                    "Meera",
+                    "Diya",
+                    "Neha"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The only order from left to right is Diya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Diya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Esha is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Esha < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Esha is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Meera",
+                    "Esha",
+                    "Neha",
+                    "Cannot determine"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The only order from left to right is Esha, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Esha, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-005",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Esha is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Meera",
+        "Esha",
+        "Neha",
+        "Cannot determine"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Esha, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Esha < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Esha < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Esha, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Esha is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Esha < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Esha is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Meera",
+                    "Esha",
+                    "Neha",
+                    "Cannot determine"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The only order from left to right is Esha, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Esha, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Farah is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Farah < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Farah is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Farah",
+                    "Neha",
+                    "Cannot determine",
+                    "Meera"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The only order from left to right is Farah, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Farah, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-006",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Farah is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Farah",
+        "Neha",
+        "Cannot determine",
+        "Meera"
+      ],
+      "correct_index": 3,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Farah, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Farah < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Farah < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Farah, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Farah is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Farah < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Farah is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Farah",
+                    "Neha",
+                    "Cannot determine",
+                    "Meera"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The only order from left to right is Farah, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Farah, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Gita is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Gita < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Gita is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Neha",
+                    "Cannot determine",
+                    "Meera",
+                    "Gita"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The only order from left to right is Gita, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Gita, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-007",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Gita is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Neha",
+        "Cannot determine",
+        "Meera",
+        "Gita"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Gita, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Gita < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Gita < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Gita, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Gita is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Gita < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Gita is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Neha",
+                    "Cannot determine",
+                    "Meera",
+                    "Gita"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The only order from left to right is Gita, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Gita, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Hema is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Hema < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Hema is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Cannot determine",
+                    "Meera",
+                    "Hema",
+                    "Neha"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The only order from left to right is Hema, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Hema, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-008",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Hema is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Cannot determine",
+        "Meera",
+        "Hema",
+        "Neha"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Hema, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Hema < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Hema < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Hema, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Hema is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Hema < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Hema is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Cannot determine",
+                    "Meera",
+                    "Hema",
+                    "Neha"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The only order from left to right is Hema, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Hema, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Ira is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Ira < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Ira is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Meera",
+                    "Ira",
+                    "Neha",
+                    "Cannot determine"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The only order from left to right is Ira, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Ira, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-009",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Ira is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Meera",
+        "Ira",
+        "Neha",
+        "Cannot determine"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Ira, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Ira < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Ira < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Ira, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Ira is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Ira < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Ira is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Meera",
+                    "Ira",
+                    "Neha",
+                    "Cannot determine"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The only order from left to right is Ira, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Ira, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Jaya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Jaya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Jaya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Jaya",
+                    "Neha",
+                    "Cannot determine",
+                    "Meera"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The only order from left to right is Jaya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Jaya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-010",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Jaya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Jaya",
+        "Neha",
+        "Cannot determine",
+        "Meera"
+      ],
+      "correct_index": 3,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Jaya, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Jaya < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Jaya < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Jaya, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Jaya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Jaya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Jaya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Jaya",
+                    "Neha",
+                    "Cannot determine",
+                    "Meera"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The only order from left to right is Jaya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Jaya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Kavya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Kavya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Kavya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Neha",
+                    "Cannot determine",
+                    "Meera",
+                    "Kavya"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The only order from left to right is Kavya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Kavya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-011",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Kavya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Neha",
+        "Cannot determine",
+        "Meera",
+        "Kavya"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Kavya, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Kavya < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Kavya < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Kavya, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Kavya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Kavya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Kavya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Neha",
+                    "Cannot determine",
+                    "Meera",
+                    "Kavya"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The only order from left to right is Kavya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Kavya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Lata is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Lata < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Lata is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Cannot determine",
+                    "Meera",
+                    "Lata",
+                    "Neha"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The only order from left to right is Lata, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Lata, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-012",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Lata is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Cannot determine",
+        "Meera",
+        "Lata",
+        "Neha"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Lata, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Lata < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Lata < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Lata, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Lata is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Lata < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Lata is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Cannot determine",
+                    "Meera",
+                    "Lata",
+                    "Neha"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The only order from left to right is Lata, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Lata, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Maya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Maya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Maya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Meera",
+                    "Maya",
+                    "Neha",
+                    "Cannot determine"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The only order from left to right is Maya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Maya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-013",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Maya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Meera",
+        "Maya",
+        "Neha",
+        "Cannot determine"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Maya, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Maya < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Maya < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Maya, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Maya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Maya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Maya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Meera",
+                    "Maya",
+                    "Neha",
+                    "Cannot determine"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The only order from left to right is Maya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Maya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Nila is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Nila < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Nila is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Nila",
+                    "Neha",
+                    "Cannot determine",
+                    "Meera"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The only order from left to right is Nila, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Nila, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-014",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Nila is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Nila",
+        "Neha",
+        "Cannot determine",
+        "Meera"
+      ],
+      "correct_index": 3,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Nila, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Nila < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Nila < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Nila, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Nila is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Nila < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Nila is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Nila",
+                    "Neha",
+                    "Cannot determine",
+                    "Meera"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The only order from left to right is Nila, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Nila, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Ovi is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Ovi < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Ovi is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Neha",
+                    "Cannot determine",
+                    "Meera",
+                    "Ovi"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The only order from left to right is Ovi, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Ovi, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-015",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Ovi is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Neha",
+        "Cannot determine",
+        "Meera",
+        "Ovi"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Ovi, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Ovi < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Ovi < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Ovi, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Ovi is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Ovi < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Ovi is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Neha",
+                    "Cannot determine",
+                    "Meera",
+                    "Ovi"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The only order from left to right is Ovi, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Ovi, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Priya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Priya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Priya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Cannot determine",
+                    "Meera",
+                    "Priya",
+                    "Neha"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The only order from left to right is Priya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Priya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-016",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Priya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Cannot determine",
+        "Meera",
+        "Priya",
+        "Neha"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Priya, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Priya < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Priya < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Priya, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Priya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Priya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Priya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Cannot determine",
+                    "Meera",
+                    "Priya",
+                    "Neha"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The only order from left to right is Priya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Priya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Riya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Riya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Riya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Meera",
+                    "Riya",
+                    "Neha",
+                    "Cannot determine"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The only order from left to right is Riya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Riya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-017",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Riya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Meera",
+        "Riya",
+        "Neha",
+        "Cannot determine"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Riya, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Riya < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Riya < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Riya, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Riya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Riya < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Riya is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Meera",
+                    "Riya",
+                    "Neha",
+                    "Cannot determine"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The only order from left to right is Riya, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Riya, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Sara is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Sara < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Sara is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Sara",
+                    "Neha",
+                    "Cannot determine",
+                    "Meera"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The only order from left to right is Sara, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Sara, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-018",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Sara is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Sara",
+        "Neha",
+        "Cannot determine",
+        "Meera"
+      ],
+      "correct_index": 3,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Sara, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Sara < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Sara < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Sara, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Sara is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Sara < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Sara is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Sara",
+                    "Neha",
+                    "Cannot determine",
+                    "Meera"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The only order from left to right is Sara, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Sara, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Tara is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Tara < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Tara is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Neha",
+                    "Cannot determine",
+                    "Meera",
+                    "Tara"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The only order from left to right is Tara, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Tara, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-019",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Tara is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Neha",
+        "Cannot determine",
+        "Meera",
+        "Tara"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Tara, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Tara < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Tara < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Tara, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Tara is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Tara < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Tara is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Neha",
+                    "Cannot determine",
+                    "Meera",
+                    "Tara"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The only order from left to right is Tara, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Tara, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Uma is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Uma < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Uma is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Cannot determine",
+                    "Meera",
+                    "Uma",
+                    "Neha"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The only order from left to right is Uma, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Uma, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-seat-order-020",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "Three people sit in a row facing north. Uma is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+      "title": "linear seat order",
+      "options": [
+        "Cannot determine",
+        "Meera",
+        "Uma",
+        "Neha"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Meera",
+      "explanation": "The only order from left to right is Uma, Meera, Neha.",
+      "hints": [
+        "Join the two immediate-neighbor constraints."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:linear-seat-order",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Left relation",
+              "value": "Uma < Meera"
+            },
+            {
+              "label": "Right relation",
+              "value": "Meera < Neha"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Join the two immediate-neighbor constraints.",
+            "cells": [
+              {
+                "label": "Left relation",
+                "value": "Uma < Meera"
+              },
+              {
+                "label": "Right relation",
+                "value": "Meera < Neha"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore linear seat order",
+          "goal": "The only order from left to right is Uma, Meera, Neha.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Three people sit in a row facing north. Uma is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Uma < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Uma is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Cannot determine",
+                    "Meera",
+                    "Uma",
+                    "Neha"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The only order from left to right is Uma, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Uma, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Three people sit in a row facing north. Asha is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Left relation",
+                      "value": "Asha < Meera"
+                    },
+                    {
+                      "label": "Right relation",
+                      "value": "Meera < Neha"
+                    }
+                  ],
+                  "prompt": "Three people sit in a row facing north. Asha is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?",
+                  "options": [
+                    "Meera",
+                    "Asha",
+                    "Neha",
+                    "Cannot determine"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The only order from left to right is Asha, Meera, Neha.",
+                  "next_state": [
+                    {
+                      "label": "Order",
+                      "value": "Asha, Meera, Neha"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

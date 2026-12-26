@@ -1,0 +1,4748 @@
+{
+  "schema_version": 1,
+  "batch": 226,
+  "family": "parametric:dijkstra-three-route-relaxation",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "easy",
+      "question": "Directed graph: S→A=9, S→B=2, B→A=1, A→T=4, B→T=10; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "13",
+        "7",
+        "12",
+        "8"
+      ],
+      "correct_index": 1,
+      "correct_answer": "7",
+      "explanation": "S-A-T costs 13; S-B-T costs 12; S-B-A-T costs 7. Minimum = 7.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "9"
+            },
+            {
+              "label": "S→B",
+              "value": "2"
+            },
+            {
+              "label": "B→A",
+              "value": "1"
+            },
+            {
+              "label": "A→T",
+              "value": "4"
+            },
+            {
+              "label": "B→T",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "9"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 13; S-B-T costs 12; S-B-A-T costs 7. Minimum = 7.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=9, S→B=2, B→A=1, A→T=4, B→T=10; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "9"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "1"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=9, S→B=2, B→A=1, A→T=4, B→T=10; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "13",
+                    "7",
+                    "12",
+                    "8"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "S-A-T costs 13; S-B-T costs 12; S-B-A-T costs 7. Minimum = 7.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "13"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "12"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "easy",
+      "question": "Directed graph: S→A=10, S→B=3, B→A=2, A→T=5, B→T=11; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "15",
+        "14",
+        "10",
+        "11"
+      ],
+      "correct_index": 2,
+      "correct_answer": "10",
+      "explanation": "S-A-T costs 15; S-B-T costs 14; S-B-A-T costs 10. Minimum = 10.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "10"
+            },
+            {
+              "label": "S→B",
+              "value": "3"
+            },
+            {
+              "label": "B→A",
+              "value": "2"
+            },
+            {
+              "label": "A→T",
+              "value": "5"
+            },
+            {
+              "label": "B→T",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "10"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 15; S-B-T costs 14; S-B-A-T costs 10. Minimum = 10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=10, S→B=3, B→A=2, A→T=5, B→T=11; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "10"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "2"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=10, S→B=3, B→A=2, A→T=5, B→T=11; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "15",
+                    "14",
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "S-A-T costs 15; S-B-T costs 14; S-B-A-T costs 10. Minimum = 10.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "15"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "14"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "easy",
+      "question": "Directed graph: S→A=11, S→B=4, B→A=3, A→T=6, B→T=12; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "17",
+        "16",
+        "14",
+        "13"
+      ],
+      "correct_index": 3,
+      "correct_answer": "13",
+      "explanation": "S-A-T costs 17; S-B-T costs 16; S-B-A-T costs 13. Minimum = 13.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "11"
+            },
+            {
+              "label": "S→B",
+              "value": "4"
+            },
+            {
+              "label": "B→A",
+              "value": "3"
+            },
+            {
+              "label": "A→T",
+              "value": "6"
+            },
+            {
+              "label": "B→T",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "11"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 17; S-B-T costs 16; S-B-A-T costs 13. Minimum = 13.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=11, S→B=4, B→A=3, A→T=6, B→T=12; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "11"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "3"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=11, S→B=4, B→A=3, A→T=6, B→T=12; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "17",
+                    "16",
+                    "14",
+                    "13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "S-A-T costs 17; S-B-T costs 16; S-B-A-T costs 13. Minimum = 13.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "17"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "16"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "easy",
+      "question": "Directed graph: S→A=12, S→B=5, B→A=4, A→T=4, B→T=13; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "13",
+        "16",
+        "18",
+        "14"
+      ],
+      "correct_index": 0,
+      "correct_answer": "13",
+      "explanation": "S-A-T costs 16; S-B-T costs 18; S-B-A-T costs 13. Minimum = 13.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "12"
+            },
+            {
+              "label": "S→B",
+              "value": "5"
+            },
+            {
+              "label": "B→A",
+              "value": "4"
+            },
+            {
+              "label": "A→T",
+              "value": "4"
+            },
+            {
+              "label": "B→T",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "12"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 16; S-B-T costs 18; S-B-A-T costs 13. Minimum = 13.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=12, S→B=5, B→A=4, A→T=4, B→T=13; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "12"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "4"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=12, S→B=5, B→A=4, A→T=4, B→T=13; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "13",
+                    "16",
+                    "18",
+                    "14"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "S-A-T costs 16; S-B-T costs 18; S-B-A-T costs 13. Minimum = 13.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "16"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "18"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "easy",
+      "question": "Directed graph: S→A=13, S→B=6, B→A=1, A→T=5, B→T=14; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "18",
+        "12",
+        "20",
+        "13"
+      ],
+      "correct_index": 1,
+      "correct_answer": "12",
+      "explanation": "S-A-T costs 18; S-B-T costs 20; S-B-A-T costs 12. Minimum = 12.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "13"
+            },
+            {
+              "label": "S→B",
+              "value": "6"
+            },
+            {
+              "label": "B→A",
+              "value": "1"
+            },
+            {
+              "label": "A→T",
+              "value": "5"
+            },
+            {
+              "label": "B→T",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "13"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 18; S-B-T costs 20; S-B-A-T costs 12. Minimum = 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=13, S→B=6, B→A=1, A→T=5, B→T=14; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "13"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "1"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=13, S→B=6, B→A=1, A→T=5, B→T=14; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "18",
+                    "12",
+                    "20",
+                    "13"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "S-A-T costs 18; S-B-T costs 20; S-B-A-T costs 12. Minimum = 12.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "18"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "20"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "easy",
+      "question": "Directed graph: S→A=14, S→B=2, B→A=2, A→T=6, B→T=15; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "20",
+        "17",
+        "10",
+        "11"
+      ],
+      "correct_index": 2,
+      "correct_answer": "10",
+      "explanation": "S-A-T costs 20; S-B-T costs 17; S-B-A-T costs 10. Minimum = 10.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "14"
+            },
+            {
+              "label": "S→B",
+              "value": "2"
+            },
+            {
+              "label": "B→A",
+              "value": "2"
+            },
+            {
+              "label": "A→T",
+              "value": "6"
+            },
+            {
+              "label": "B→T",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "14"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 20; S-B-T costs 17; S-B-A-T costs 10. Minimum = 10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=14, S→B=2, B→A=2, A→T=6, B→T=15; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "14"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "2"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=14, S→B=2, B→A=2, A→T=6, B→T=15; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "20",
+                    "17",
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "S-A-T costs 20; S-B-T costs 17; S-B-A-T costs 10. Minimum = 10.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "20"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "17"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "easy",
+      "question": "Directed graph: S→A=15, S→B=3, B→A=3, A→T=4, B→T=16; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "19",
+        "11",
+        "9",
+        "10"
+      ],
+      "correct_index": 3,
+      "correct_answer": "10",
+      "explanation": "S-A-T costs 19; S-B-T costs 19; S-B-A-T costs 10. Minimum = 10.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "15"
+            },
+            {
+              "label": "S→B",
+              "value": "3"
+            },
+            {
+              "label": "B→A",
+              "value": "3"
+            },
+            {
+              "label": "A→T",
+              "value": "4"
+            },
+            {
+              "label": "B→T",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "15"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 19; S-B-T costs 19; S-B-A-T costs 10. Minimum = 10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=15, S→B=3, B→A=3, A→T=4, B→T=16; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "15"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "3"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=15, S→B=3, B→A=3, A→T=4, B→T=16; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "19",
+                    "11",
+                    "9",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "S-A-T costs 19; S-B-T costs 19; S-B-A-T costs 10. Minimum = 10.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "19"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "19"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "easy",
+      "question": "Directed graph: S→A=16, S→B=4, B→A=4, A→T=5, B→T=10; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "13",
+        "21",
+        "14",
+        "12"
+      ],
+      "correct_index": 0,
+      "correct_answer": "13",
+      "explanation": "S-A-T costs 21; S-B-T costs 14; S-B-A-T costs 13. Minimum = 13.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "16"
+            },
+            {
+              "label": "S→B",
+              "value": "4"
+            },
+            {
+              "label": "B→A",
+              "value": "4"
+            },
+            {
+              "label": "A→T",
+              "value": "5"
+            },
+            {
+              "label": "B→T",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "16"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 21; S-B-T costs 14; S-B-A-T costs 13. Minimum = 13.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=16, S→B=4, B→A=4, A→T=5, B→T=10; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "16"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "4"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=16, S→B=4, B→A=4, A→T=5, B→T=10; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "13",
+                    "21",
+                    "14",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "S-A-T costs 21; S-B-T costs 14; S-B-A-T costs 13. Minimum = 13.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "21"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "14"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "easy",
+      "question": "Directed graph: S→A=17, S→B=5, B→A=1, A→T=6, B→T=11; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "23",
+        "12",
+        "16",
+        "13"
+      ],
+      "correct_index": 1,
+      "correct_answer": "12",
+      "explanation": "S-A-T costs 23; S-B-T costs 16; S-B-A-T costs 12. Minimum = 12.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "17"
+            },
+            {
+              "label": "S→B",
+              "value": "5"
+            },
+            {
+              "label": "B→A",
+              "value": "1"
+            },
+            {
+              "label": "A→T",
+              "value": "6"
+            },
+            {
+              "label": "B→T",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "17"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 23; S-B-T costs 16; S-B-A-T costs 12. Minimum = 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=17, S→B=5, B→A=1, A→T=6, B→T=11; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "17"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "1"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=17, S→B=5, B→A=1, A→T=6, B→T=11; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "23",
+                    "12",
+                    "16",
+                    "13"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "S-A-T costs 23; S-B-T costs 16; S-B-A-T costs 12. Minimum = 12.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "23"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "16"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "easy",
+      "question": "Directed graph: S→A=18, S→B=6, B→A=2, A→T=4, B→T=12; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "22",
+        "18",
+        "12",
+        "13"
+      ],
+      "correct_index": 2,
+      "correct_answer": "12",
+      "explanation": "S-A-T costs 22; S-B-T costs 18; S-B-A-T costs 12. Minimum = 12.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "18"
+            },
+            {
+              "label": "S→B",
+              "value": "6"
+            },
+            {
+              "label": "B→A",
+              "value": "2"
+            },
+            {
+              "label": "A→T",
+              "value": "4"
+            },
+            {
+              "label": "B→T",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "18"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 22; S-B-T costs 18; S-B-A-T costs 12. Minimum = 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=18, S→B=6, B→A=2, A→T=4, B→T=12; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "18"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "2"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=18, S→B=6, B→A=2, A→T=4, B→T=12; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "22",
+                    "18",
+                    "12",
+                    "13"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "S-A-T costs 22; S-B-T costs 18; S-B-A-T costs 12. Minimum = 12.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "22"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "18"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=19, S→B=2, B→A=3, A→T=5, B→T=13; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "24",
+        "15",
+        "11",
+        "10"
+      ],
+      "correct_index": 3,
+      "correct_answer": "10",
+      "explanation": "S-A-T costs 24; S-B-T costs 15; S-B-A-T costs 10. Minimum = 10.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "19"
+            },
+            {
+              "label": "S→B",
+              "value": "2"
+            },
+            {
+              "label": "B→A",
+              "value": "3"
+            },
+            {
+              "label": "A→T",
+              "value": "5"
+            },
+            {
+              "label": "B→T",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "19"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 24; S-B-T costs 15; S-B-A-T costs 10. Minimum = 10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=19, S→B=2, B→A=3, A→T=5, B→T=13; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "19"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "3"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=19, S→B=2, B→A=3, A→T=5, B→T=13; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "24",
+                    "15",
+                    "11",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "S-A-T costs 24; S-B-T costs 15; S-B-A-T costs 10. Minimum = 10.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "24"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "15"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=20, S→B=3, B→A=4, A→T=6, B→T=14; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "13",
+        "26",
+        "17",
+        "14"
+      ],
+      "correct_index": 0,
+      "correct_answer": "13",
+      "explanation": "S-A-T costs 26; S-B-T costs 17; S-B-A-T costs 13. Minimum = 13.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "20"
+            },
+            {
+              "label": "S→B",
+              "value": "3"
+            },
+            {
+              "label": "B→A",
+              "value": "4"
+            },
+            {
+              "label": "A→T",
+              "value": "6"
+            },
+            {
+              "label": "B→T",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "20"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 26; S-B-T costs 17; S-B-A-T costs 13. Minimum = 13.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=20, S→B=3, B→A=4, A→T=6, B→T=14; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "20"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "4"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=20, S→B=3, B→A=4, A→T=6, B→T=14; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "13",
+                    "26",
+                    "17",
+                    "14"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "S-A-T costs 26; S-B-T costs 17; S-B-A-T costs 13. Minimum = 13.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "26"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "17"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=21, S→B=4, B→A=1, A→T=4, B→T=15; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "25",
+        "9",
+        "19",
+        "10"
+      ],
+      "correct_index": 1,
+      "correct_answer": "9",
+      "explanation": "S-A-T costs 25; S-B-T costs 19; S-B-A-T costs 9. Minimum = 9.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "21"
+            },
+            {
+              "label": "S→B",
+              "value": "4"
+            },
+            {
+              "label": "B→A",
+              "value": "1"
+            },
+            {
+              "label": "A→T",
+              "value": "4"
+            },
+            {
+              "label": "B→T",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "21"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 25; S-B-T costs 19; S-B-A-T costs 9. Minimum = 9.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=21, S→B=4, B→A=1, A→T=4, B→T=15; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "21"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "1"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=21, S→B=4, B→A=1, A→T=4, B→T=15; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "25",
+                    "9",
+                    "19",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "S-A-T costs 25; S-B-T costs 19; S-B-A-T costs 9. Minimum = 9.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "25"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "19"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=22, S→B=5, B→A=2, A→T=5, B→T=16; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "27",
+        "21",
+        "12",
+        "13"
+      ],
+      "correct_index": 2,
+      "correct_answer": "12",
+      "explanation": "S-A-T costs 27; S-B-T costs 21; S-B-A-T costs 12. Minimum = 12.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "22"
+            },
+            {
+              "label": "S→B",
+              "value": "5"
+            },
+            {
+              "label": "B→A",
+              "value": "2"
+            },
+            {
+              "label": "A→T",
+              "value": "5"
+            },
+            {
+              "label": "B→T",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "22"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 27; S-B-T costs 21; S-B-A-T costs 12. Minimum = 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=22, S→B=5, B→A=2, A→T=5, B→T=16; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "22"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "2"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=22, S→B=5, B→A=2, A→T=5, B→T=16; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "27",
+                    "21",
+                    "12",
+                    "13"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "S-A-T costs 27; S-B-T costs 21; S-B-A-T costs 12. Minimum = 12.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "27"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "21"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=23, S→B=6, B→A=3, A→T=6, B→T=10; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "29",
+        "16",
+        "14",
+        "15"
+      ],
+      "correct_index": 3,
+      "correct_answer": "15",
+      "explanation": "S-A-T costs 29; S-B-T costs 16; S-B-A-T costs 15. Minimum = 15.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "23"
+            },
+            {
+              "label": "S→B",
+              "value": "6"
+            },
+            {
+              "label": "B→A",
+              "value": "3"
+            },
+            {
+              "label": "A→T",
+              "value": "6"
+            },
+            {
+              "label": "B→T",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "23"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 29; S-B-T costs 16; S-B-A-T costs 15. Minimum = 15.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=23, S→B=6, B→A=3, A→T=6, B→T=10; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "23"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "3"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=23, S→B=6, B→A=3, A→T=6, B→T=10; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "29",
+                    "16",
+                    "14",
+                    "15"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "S-A-T costs 29; S-B-T costs 16; S-B-A-T costs 15. Minimum = 15.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "29"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "16"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=24, S→B=2, B→A=4, A→T=4, B→T=11; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "10",
+        "28",
+        "13",
+        "11"
+      ],
+      "correct_index": 0,
+      "correct_answer": "10",
+      "explanation": "S-A-T costs 28; S-B-T costs 13; S-B-A-T costs 10. Minimum = 10.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "24"
+            },
+            {
+              "label": "S→B",
+              "value": "2"
+            },
+            {
+              "label": "B→A",
+              "value": "4"
+            },
+            {
+              "label": "A→T",
+              "value": "4"
+            },
+            {
+              "label": "B→T",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "24"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 28; S-B-T costs 13; S-B-A-T costs 10. Minimum = 10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=24, S→B=2, B→A=4, A→T=4, B→T=11; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "24"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "4"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=24, S→B=2, B→A=4, A→T=4, B→T=11; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "10",
+                    "28",
+                    "13",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "S-A-T costs 28; S-B-T costs 13; S-B-A-T costs 10. Minimum = 10.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "28"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "13"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=25, S→B=3, B→A=1, A→T=5, B→T=12; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "30",
+        "9",
+        "15",
+        "10"
+      ],
+      "correct_index": 1,
+      "correct_answer": "9",
+      "explanation": "S-A-T costs 30; S-B-T costs 15; S-B-A-T costs 9. Minimum = 9.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "25"
+            },
+            {
+              "label": "S→B",
+              "value": "3"
+            },
+            {
+              "label": "B→A",
+              "value": "1"
+            },
+            {
+              "label": "A→T",
+              "value": "5"
+            },
+            {
+              "label": "B→T",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "25"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 30; S-B-T costs 15; S-B-A-T costs 9. Minimum = 9.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=25, S→B=3, B→A=1, A→T=5, B→T=12; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "25"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "1"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=25, S→B=3, B→A=1, A→T=5, B→T=12; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "30",
+                    "9",
+                    "15",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "S-A-T costs 30; S-B-T costs 15; S-B-A-T costs 9. Minimum = 9.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "30"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "15"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=26, S→B=4, B→A=2, A→T=6, B→T=13; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "32",
+        "17",
+        "12",
+        "13"
+      ],
+      "correct_index": 2,
+      "correct_answer": "12",
+      "explanation": "S-A-T costs 32; S-B-T costs 17; S-B-A-T costs 12. Minimum = 12.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "26"
+            },
+            {
+              "label": "S→B",
+              "value": "4"
+            },
+            {
+              "label": "B→A",
+              "value": "2"
+            },
+            {
+              "label": "A→T",
+              "value": "6"
+            },
+            {
+              "label": "B→T",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "26"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 32; S-B-T costs 17; S-B-A-T costs 12. Minimum = 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=26, S→B=4, B→A=2, A→T=6, B→T=13; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "26"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "2"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=26, S→B=4, B→A=2, A→T=6, B→T=13; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "32",
+                    "17",
+                    "12",
+                    "13"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "S-A-T costs 32; S-B-T costs 17; S-B-A-T costs 12. Minimum = 12.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "32"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "17"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=27, S→B=5, B→A=3, A→T=4, B→T=14; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "31",
+        "19",
+        "13",
+        "12"
+      ],
+      "correct_index": 3,
+      "correct_answer": "12",
+      "explanation": "S-A-T costs 31; S-B-T costs 19; S-B-A-T costs 12. Minimum = 12.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "27"
+            },
+            {
+              "label": "S→B",
+              "value": "5"
+            },
+            {
+              "label": "B→A",
+              "value": "3"
+            },
+            {
+              "label": "A→T",
+              "value": "4"
+            },
+            {
+              "label": "B→T",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "27"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 31; S-B-T costs 19; S-B-A-T costs 12. Minimum = 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=27, S→B=5, B→A=3, A→T=4, B→T=14; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "27"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "3"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=27, S→B=5, B→A=3, A→T=4, B→T=14; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "31",
+                    "19",
+                    "13",
+                    "12"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "S-A-T costs 31; S-B-T costs 19; S-B-A-T costs 12. Minimum = 12.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "31"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "19"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=28, S→B=6, B→A=4, A→T=5, B→T=15; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "15",
+        "33",
+        "21",
+        "16"
+      ],
+      "correct_index": 0,
+      "correct_answer": "15",
+      "explanation": "S-A-T costs 33; S-B-T costs 21; S-B-A-T costs 15. Minimum = 15.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "28"
+            },
+            {
+              "label": "S→B",
+              "value": "6"
+            },
+            {
+              "label": "B→A",
+              "value": "4"
+            },
+            {
+              "label": "A→T",
+              "value": "5"
+            },
+            {
+              "label": "B→T",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "28"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 33; S-B-T costs 21; S-B-A-T costs 15. Minimum = 15.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=28, S→B=6, B→A=4, A→T=5, B→T=15; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "28"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "4"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=28, S→B=6, B→A=4, A→T=5, B→T=15; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "15",
+                    "33",
+                    "21",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "S-A-T costs 33; S-B-T costs 21; S-B-A-T costs 15. Minimum = 15.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "33"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "21"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-021",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=29, S→B=2, B→A=1, A→T=6, B→T=16; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "35",
+        "9",
+        "18",
+        "10"
+      ],
+      "correct_index": 1,
+      "correct_answer": "9",
+      "explanation": "S-A-T costs 35; S-B-T costs 18; S-B-A-T costs 9. Minimum = 9.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "29"
+            },
+            {
+              "label": "S→B",
+              "value": "2"
+            },
+            {
+              "label": "B→A",
+              "value": "1"
+            },
+            {
+              "label": "A→T",
+              "value": "6"
+            },
+            {
+              "label": "B→T",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "29"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 35; S-B-T costs 18; S-B-A-T costs 9. Minimum = 9.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=29, S→B=2, B→A=1, A→T=6, B→T=16; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "29"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "1"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=29, S→B=2, B→A=1, A→T=6, B→T=16; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "35",
+                    "9",
+                    "18",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "S-A-T costs 35; S-B-T costs 18; S-B-A-T costs 9. Minimum = 9.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "35"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "18"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-022",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=30, S→B=3, B→A=2, A→T=4, B→T=10; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "34",
+        "13",
+        "9",
+        "10"
+      ],
+      "correct_index": 2,
+      "correct_answer": "9",
+      "explanation": "S-A-T costs 34; S-B-T costs 13; S-B-A-T costs 9. Minimum = 9.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "30"
+            },
+            {
+              "label": "S→B",
+              "value": "3"
+            },
+            {
+              "label": "B→A",
+              "value": "2"
+            },
+            {
+              "label": "A→T",
+              "value": "4"
+            },
+            {
+              "label": "B→T",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "30"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 34; S-B-T costs 13; S-B-A-T costs 9. Minimum = 9.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=30, S→B=3, B→A=2, A→T=4, B→T=10; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "30"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "2"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=30, S→B=3, B→A=2, A→T=4, B→T=10; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "34",
+                    "13",
+                    "9",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "S-A-T costs 34; S-B-T costs 13; S-B-A-T costs 9. Minimum = 9.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "34"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "13"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-023",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=31, S→B=4, B→A=3, A→T=5, B→T=11; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "36",
+        "15",
+        "13",
+        "12"
+      ],
+      "correct_index": 3,
+      "correct_answer": "12",
+      "explanation": "S-A-T costs 36; S-B-T costs 15; S-B-A-T costs 12. Minimum = 12.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "31"
+            },
+            {
+              "label": "S→B",
+              "value": "4"
+            },
+            {
+              "label": "B→A",
+              "value": "3"
+            },
+            {
+              "label": "A→T",
+              "value": "5"
+            },
+            {
+              "label": "B→T",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "31"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 36; S-B-T costs 15; S-B-A-T costs 12. Minimum = 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=31, S→B=4, B→A=3, A→T=5, B→T=11; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "31"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "3"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=31, S→B=4, B→A=3, A→T=5, B→T=11; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "36",
+                    "15",
+                    "13",
+                    "12"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "S-A-T costs 36; S-B-T costs 15; S-B-A-T costs 12. Minimum = 12.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "36"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "15"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-024",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=32, S→B=5, B→A=4, A→T=6, B→T=12; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "15",
+        "38",
+        "17",
+        "16"
+      ],
+      "correct_index": 0,
+      "correct_answer": "15",
+      "explanation": "S-A-T costs 38; S-B-T costs 17; S-B-A-T costs 15. Minimum = 15.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "32"
+            },
+            {
+              "label": "S→B",
+              "value": "5"
+            },
+            {
+              "label": "B→A",
+              "value": "4"
+            },
+            {
+              "label": "A→T",
+              "value": "6"
+            },
+            {
+              "label": "B→T",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "32"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 38; S-B-T costs 17; S-B-A-T costs 15. Minimum = 15.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=32, S→B=5, B→A=4, A→T=6, B→T=12; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "32"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "4"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=32, S→B=5, B→A=4, A→T=6, B→T=12; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "15",
+                    "38",
+                    "17",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "S-A-T costs 38; S-B-T costs 17; S-B-A-T costs 15. Minimum = 15.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "38"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "17"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-025",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=33, S→B=6, B→A=1, A→T=4, B→T=13; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "37",
+        "11",
+        "19",
+        "12"
+      ],
+      "correct_index": 1,
+      "correct_answer": "11",
+      "explanation": "S-A-T costs 37; S-B-T costs 19; S-B-A-T costs 11. Minimum = 11.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "33"
+            },
+            {
+              "label": "S→B",
+              "value": "6"
+            },
+            {
+              "label": "B→A",
+              "value": "1"
+            },
+            {
+              "label": "A→T",
+              "value": "4"
+            },
+            {
+              "label": "B→T",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "33"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 37; S-B-T costs 19; S-B-A-T costs 11. Minimum = 11.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=33, S→B=6, B→A=1, A→T=4, B→T=13; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "33"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "1"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=33, S→B=6, B→A=1, A→T=4, B→T=13; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "37",
+                    "11",
+                    "19",
+                    "12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "S-A-T costs 37; S-B-T costs 19; S-B-A-T costs 11. Minimum = 11.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "37"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "19"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-026",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=34, S→B=2, B→A=2, A→T=5, B→T=14; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "39",
+        "16",
+        "9",
+        "10"
+      ],
+      "correct_index": 2,
+      "correct_answer": "9",
+      "explanation": "S-A-T costs 39; S-B-T costs 16; S-B-A-T costs 9. Minimum = 9.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "34"
+            },
+            {
+              "label": "S→B",
+              "value": "2"
+            },
+            {
+              "label": "B→A",
+              "value": "2"
+            },
+            {
+              "label": "A→T",
+              "value": "5"
+            },
+            {
+              "label": "B→T",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "34"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 39; S-B-T costs 16; S-B-A-T costs 9. Minimum = 9.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=34, S→B=2, B→A=2, A→T=5, B→T=14; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "34"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "2"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=34, S→B=2, B→A=2, A→T=5, B→T=14; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "39",
+                    "16",
+                    "9",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "S-A-T costs 39; S-B-T costs 16; S-B-A-T costs 9. Minimum = 9.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "39"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "16"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-027",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=35, S→B=3, B→A=3, A→T=6, B→T=15; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "41",
+        "18",
+        "13",
+        "12"
+      ],
+      "correct_index": 3,
+      "correct_answer": "12",
+      "explanation": "S-A-T costs 41; S-B-T costs 18; S-B-A-T costs 12. Minimum = 12.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "35"
+            },
+            {
+              "label": "S→B",
+              "value": "3"
+            },
+            {
+              "label": "B→A",
+              "value": "3"
+            },
+            {
+              "label": "A→T",
+              "value": "6"
+            },
+            {
+              "label": "B→T",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "35"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 41; S-B-T costs 18; S-B-A-T costs 12. Minimum = 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=35, S→B=3, B→A=3, A→T=6, B→T=15; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "35"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "3"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=35, S→B=3, B→A=3, A→T=6, B→T=15; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "41",
+                    "18",
+                    "13",
+                    "12"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "S-A-T costs 41; S-B-T costs 18; S-B-A-T costs 12. Minimum = 12.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "41"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "18"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-028",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=36, S→B=4, B→A=4, A→T=4, B→T=16; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "12",
+        "40",
+        "20",
+        "13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "12",
+      "explanation": "S-A-T costs 40; S-B-T costs 20; S-B-A-T costs 12. Minimum = 12.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "36"
+            },
+            {
+              "label": "S→B",
+              "value": "4"
+            },
+            {
+              "label": "B→A",
+              "value": "4"
+            },
+            {
+              "label": "A→T",
+              "value": "4"
+            },
+            {
+              "label": "B→T",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "36"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 40; S-B-T costs 20; S-B-A-T costs 12. Minimum = 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=36, S→B=4, B→A=4, A→T=4, B→T=16; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "36"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "4"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=36, S→B=4, B→A=4, A→T=4, B→T=16; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "12",
+                    "40",
+                    "20",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "S-A-T costs 40; S-B-T costs 20; S-B-A-T costs 12. Minimum = 12.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "40"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "20"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-029",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=37, S→B=5, B→A=1, A→T=5, B→T=10; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "42",
+        "11",
+        "15",
+        "12"
+      ],
+      "correct_index": 1,
+      "correct_answer": "11",
+      "explanation": "S-A-T costs 42; S-B-T costs 15; S-B-A-T costs 11. Minimum = 11.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "37"
+            },
+            {
+              "label": "S→B",
+              "value": "5"
+            },
+            {
+              "label": "B→A",
+              "value": "1"
+            },
+            {
+              "label": "A→T",
+              "value": "5"
+            },
+            {
+              "label": "B→T",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "37"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 42; S-B-T costs 15; S-B-A-T costs 11. Minimum = 11.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=37, S→B=5, B→A=1, A→T=5, B→T=10; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "37"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "1"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=37, S→B=5, B→A=1, A→T=5, B→T=10; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "42",
+                    "11",
+                    "15",
+                    "12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "S-A-T costs 42; S-B-T costs 15; S-B-A-T costs 11. Minimum = 11.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "42"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "15"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-030",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "graph",
+      "difficulty": "medium",
+      "question": "Directed graph: S→A=38, S→B=6, B→A=2, A→T=6, B→T=11; no other edges. What is the shortest distance from S to T?",
+      "title": "Compare nonnegative shortest paths",
+      "options": [
+        "44",
+        "17",
+        "14",
+        "15"
+      ],
+      "correct_index": 2,
+      "correct_answer": "14",
+      "explanation": "S-A-T costs 44; S-B-T costs 17; S-B-A-T costs 14. Minimum = 14.",
+      "hints": [
+        "Compare all three possible paths; a locally short edge may not give the shortest full path."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.graph",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dijkstra-three-route-relaxation",
+      "proposed_lesson_id": "dsa.graph_dijkstra.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.graph",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "S→A",
+              "value": "38"
+            },
+            {
+              "label": "S→B",
+              "value": "6"
+            },
+            {
+              "label": "B→A",
+              "value": "2"
+            },
+            {
+              "label": "A→T",
+              "value": "6"
+            },
+            {
+              "label": "B→T",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "38"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Compare nonnegative shortest paths",
+          "goal": "S-A-T costs 44; S-B-T costs 17; S-B-A-T costs 14. Minimum = 14.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Directed graph: S→A=38, S→B=6, B→A=2, A→T=6, B→T=11; no other edges. What is the shortest distance from S to T?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "S→A",
+                      "value": "38"
+                    },
+                    {
+                      "label": "S→B",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→A",
+                      "value": "2"
+                    },
+                    {
+                      "label": "A→T",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B→T",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Directed graph: S→A=38, S→B=6, B→A=2, A→T=6, B→T=11; no other edges. What is the shortest distance from S to T?",
+                  "options": [
+                    "44",
+                    "17",
+                    "14",
+                    "15"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "S-A-T costs 44; S-B-T costs 17; S-B-A-T costs 14. Minimum = 14.",
+                  "next_state": [
+                    {
+                      "label": "S-A-T",
+                      "value": "44"
+                    },
+                    {
+                      "label": "S-B-T",
+                      "value": "17"
+                    },
+                    {
+                      "label": "S-B-A-T",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Shortest",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2468 @@
+{
+  "schema_version": 1,
+  "batch": 194,
+  "family": "parametric:c-array-write-index",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-c-array-write-index-001",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "C: int a[4] = {2, 4, 8, 11}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "2",
+        "4",
+        "7",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "The old values are 2 and 4. Their sum 6 replaces only a[0].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[2, 4, 8, 11]"
+            },
+            {
+              "label": "Destination",
+              "value": "0"
+            },
+            {
+              "label": "Source",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[2, 4, 8, 11]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 2 and 4. Their sum 6 replaces only a[0].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {2, 4, 8, 11}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[2, 4, 8, 11]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {2, 4, 8, 11}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+                  "options": [
+                    "2",
+                    "4",
+                    "7",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The old values are 2 and 4. Their sum 6 replaces only a[0].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-002",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "C: int a[4] = {3, 5, 9, 12}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "14",
+        "5",
+        "9",
+        "15"
+      ],
+      "correct_index": 0,
+      "correct_answer": "14",
+      "explanation": "The old values are 5 and 9. Their sum 14 replaces only a[1].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[3, 5, 9, 12]"
+            },
+            {
+              "label": "Destination",
+              "value": "1"
+            },
+            {
+              "label": "Source",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[3, 5, 9, 12]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 5 and 9. Their sum 14 replaces only a[1].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {3, 5, 9, 12}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[3, 5, 9, 12]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {3, 5, 9, 12}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+                  "options": [
+                    "14",
+                    "5",
+                    "9",
+                    "15"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The old values are 5 and 9. Their sum 14 replaces only a[1].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-003",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "C: int a[4] = {4, 6, 10, 13}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "10",
+        "23",
+        "13",
+        "24"
+      ],
+      "correct_index": 1,
+      "correct_answer": "23",
+      "explanation": "The old values are 10 and 13. Their sum 23 replaces only a[2].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[4, 6, 10, 13]"
+            },
+            {
+              "label": "Destination",
+              "value": "2"
+            },
+            {
+              "label": "Source",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[4, 6, 10, 13]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 10 and 13. Their sum 23 replaces only a[2].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {4, 6, 10, 13}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[4, 6, 10, 13]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {4, 6, 10, 13}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+                  "options": [
+                    "10",
+                    "23",
+                    "13",
+                    "24"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The old values are 10 and 13. Their sum 23 replaces only a[2].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-004",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "C: int a[4] = {5, 7, 11, 14}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "14",
+        "5",
+        "19",
+        "20"
+      ],
+      "correct_index": 2,
+      "correct_answer": "19",
+      "explanation": "The old values are 14 and 5. Their sum 19 replaces only a[3].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[5, 7, 11, 14]"
+            },
+            {
+              "label": "Destination",
+              "value": "3"
+            },
+            {
+              "label": "Source",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[5, 7, 11, 14]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 14 and 5. Their sum 19 replaces only a[3].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {5, 7, 11, 14}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[5, 7, 11, 14]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {5, 7, 11, 14}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+                  "options": [
+                    "14",
+                    "5",
+                    "19",
+                    "20"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The old values are 14 and 5. Their sum 19 replaces only a[3].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-005",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "C: int a[4] = {6, 8, 12, 15}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "6",
+        "8",
+        "15",
+        "14"
+      ],
+      "correct_index": 3,
+      "correct_answer": "14",
+      "explanation": "The old values are 6 and 8. Their sum 14 replaces only a[0].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[6, 8, 12, 15]"
+            },
+            {
+              "label": "Destination",
+              "value": "0"
+            },
+            {
+              "label": "Source",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[6, 8, 12, 15]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 6 and 8. Their sum 14 replaces only a[0].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {6, 8, 12, 15}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[6, 8, 12, 15]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {6, 8, 12, 15}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+                  "options": [
+                    "6",
+                    "8",
+                    "15",
+                    "14"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The old values are 6 and 8. Their sum 14 replaces only a[0].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-006",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "C: int a[4] = {7, 9, 13, 16}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "22",
+        "9",
+        "13",
+        "23"
+      ],
+      "correct_index": 0,
+      "correct_answer": "22",
+      "explanation": "The old values are 9 and 13. Their sum 22 replaces only a[1].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[7, 9, 13, 16]"
+            },
+            {
+              "label": "Destination",
+              "value": "1"
+            },
+            {
+              "label": "Source",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[7, 9, 13, 16]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 9 and 13. Their sum 22 replaces only a[1].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {7, 9, 13, 16}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[7, 9, 13, 16]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {7, 9, 13, 16}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+                  "options": [
+                    "22",
+                    "9",
+                    "13",
+                    "23"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The old values are 9 and 13. Their sum 22 replaces only a[1].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-007",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "C: int a[4] = {8, 10, 14, 17}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "14",
+        "31",
+        "17",
+        "32"
+      ],
+      "correct_index": 1,
+      "correct_answer": "31",
+      "explanation": "The old values are 14 and 17. Their sum 31 replaces only a[2].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[8, 10, 14, 17]"
+            },
+            {
+              "label": "Destination",
+              "value": "2"
+            },
+            {
+              "label": "Source",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[8, 10, 14, 17]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 14 and 17. Their sum 31 replaces only a[2].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {8, 10, 14, 17}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[8, 10, 14, 17]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {8, 10, 14, 17}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+                  "options": [
+                    "14",
+                    "31",
+                    "17",
+                    "32"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The old values are 14 and 17. Their sum 31 replaces only a[2].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "31"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-008",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {9, 11, 15, 18}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "18",
+        "9",
+        "27",
+        "28"
+      ],
+      "correct_index": 2,
+      "correct_answer": "27",
+      "explanation": "The old values are 18 and 9. Their sum 27 replaces only a[3].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[9, 11, 15, 18]"
+            },
+            {
+              "label": "Destination",
+              "value": "3"
+            },
+            {
+              "label": "Source",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[9, 11, 15, 18]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 18 and 9. Their sum 27 replaces only a[3].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {9, 11, 15, 18}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[9, 11, 15, 18]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {9, 11, 15, 18}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+                  "options": [
+                    "18",
+                    "9",
+                    "27",
+                    "28"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The old values are 18 and 9. Their sum 27 replaces only a[3].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-009",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {10, 12, 16, 19}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "10",
+        "12",
+        "23",
+        "22"
+      ],
+      "correct_index": 3,
+      "correct_answer": "22",
+      "explanation": "The old values are 10 and 12. Their sum 22 replaces only a[0].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[10, 12, 16, 19]"
+            },
+            {
+              "label": "Destination",
+              "value": "0"
+            },
+            {
+              "label": "Source",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[10, 12, 16, 19]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 10 and 12. Their sum 22 replaces only a[0].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {10, 12, 16, 19}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[10, 12, 16, 19]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {10, 12, 16, 19}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+                  "options": [
+                    "10",
+                    "12",
+                    "23",
+                    "22"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The old values are 10 and 12. Their sum 22 replaces only a[0].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-010",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {11, 13, 17, 20}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "30",
+        "13",
+        "17",
+        "31"
+      ],
+      "correct_index": 0,
+      "correct_answer": "30",
+      "explanation": "The old values are 13 and 17. Their sum 30 replaces only a[1].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[11, 13, 17, 20]"
+            },
+            {
+              "label": "Destination",
+              "value": "1"
+            },
+            {
+              "label": "Source",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[11, 13, 17, 20]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 13 and 17. Their sum 30 replaces only a[1].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {11, 13, 17, 20}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[11, 13, 17, 20]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {11, 13, 17, 20}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+                  "options": [
+                    "30",
+                    "13",
+                    "17",
+                    "31"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The old values are 13 and 17. Their sum 30 replaces only a[1].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-011",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {12, 14, 18, 21}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "18",
+        "39",
+        "21",
+        "40"
+      ],
+      "correct_index": 1,
+      "correct_answer": "39",
+      "explanation": "The old values are 18 and 21. Their sum 39 replaces only a[2].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[12, 14, 18, 21]"
+            },
+            {
+              "label": "Destination",
+              "value": "2"
+            },
+            {
+              "label": "Source",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[12, 14, 18, 21]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 18 and 21. Their sum 39 replaces only a[2].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {12, 14, 18, 21}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[12, 14, 18, 21]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {12, 14, 18, 21}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+                  "options": [
+                    "18",
+                    "39",
+                    "21",
+                    "40"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The old values are 18 and 21. Their sum 39 replaces only a[2].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-012",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {13, 15, 19, 22}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "22",
+        "13",
+        "35",
+        "36"
+      ],
+      "correct_index": 2,
+      "correct_answer": "35",
+      "explanation": "The old values are 22 and 13. Their sum 35 replaces only a[3].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[13, 15, 19, 22]"
+            },
+            {
+              "label": "Destination",
+              "value": "3"
+            },
+            {
+              "label": "Source",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[13, 15, 19, 22]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 22 and 13. Their sum 35 replaces only a[3].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {13, 15, 19, 22}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[13, 15, 19, 22]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {13, 15, 19, 22}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+                  "options": [
+                    "22",
+                    "13",
+                    "35",
+                    "36"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The old values are 22 and 13. Their sum 35 replaces only a[3].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "35"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-013",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {14, 16, 20, 23}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "14",
+        "16",
+        "31",
+        "30"
+      ],
+      "correct_index": 3,
+      "correct_answer": "30",
+      "explanation": "The old values are 14 and 16. Their sum 30 replaces only a[0].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[14, 16, 20, 23]"
+            },
+            {
+              "label": "Destination",
+              "value": "0"
+            },
+            {
+              "label": "Source",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[14, 16, 20, 23]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 14 and 16. Their sum 30 replaces only a[0].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {14, 16, 20, 23}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[14, 16, 20, 23]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {14, 16, 20, 23}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+                  "options": [
+                    "14",
+                    "16",
+                    "31",
+                    "30"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The old values are 14 and 16. Their sum 30 replaces only a[0].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-014",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {15, 17, 21, 24}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "38",
+        "17",
+        "21",
+        "39"
+      ],
+      "correct_index": 0,
+      "correct_answer": "38",
+      "explanation": "The old values are 17 and 21. Their sum 38 replaces only a[1].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[15, 17, 21, 24]"
+            },
+            {
+              "label": "Destination",
+              "value": "1"
+            },
+            {
+              "label": "Source",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[15, 17, 21, 24]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 17 and 21. Their sum 38 replaces only a[1].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {15, 17, 21, 24}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[15, 17, 21, 24]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {15, 17, 21, 24}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+                  "options": [
+                    "38",
+                    "17",
+                    "21",
+                    "39"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The old values are 17 and 21. Their sum 38 replaces only a[1].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-015",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {16, 18, 22, 25}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "22",
+        "47",
+        "25",
+        "48"
+      ],
+      "correct_index": 1,
+      "correct_answer": "47",
+      "explanation": "The old values are 22 and 25. Their sum 47 replaces only a[2].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[16, 18, 22, 25]"
+            },
+            {
+              "label": "Destination",
+              "value": "2"
+            },
+            {
+              "label": "Source",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[16, 18, 22, 25]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 22 and 25. Their sum 47 replaces only a[2].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {16, 18, 22, 25}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[16, 18, 22, 25]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {16, 18, 22, 25}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+                  "options": [
+                    "22",
+                    "47",
+                    "25",
+                    "48"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The old values are 22 and 25. Their sum 47 replaces only a[2].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "47"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-016",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {17, 19, 23, 26}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "26",
+        "17",
+        "43",
+        "44"
+      ],
+      "correct_index": 2,
+      "correct_answer": "43",
+      "explanation": "The old values are 26 and 17. Their sum 43 replaces only a[3].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[17, 19, 23, 26]"
+            },
+            {
+              "label": "Destination",
+              "value": "3"
+            },
+            {
+              "label": "Source",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[17, 19, 23, 26]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 26 and 17. Their sum 43 replaces only a[3].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {17, 19, 23, 26}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[17, 19, 23, 26]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {17, 19, 23, 26}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+                  "options": [
+                    "26",
+                    "17",
+                    "43",
+                    "44"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The old values are 26 and 17. Their sum 43 replaces only a[3].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "43"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-017",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {18, 20, 24, 27}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "18",
+        "20",
+        "39",
+        "38"
+      ],
+      "correct_index": 3,
+      "correct_answer": "38",
+      "explanation": "The old values are 18 and 20. Their sum 38 replaces only a[0].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[18, 20, 24, 27]"
+            },
+            {
+              "label": "Destination",
+              "value": "0"
+            },
+            {
+              "label": "Source",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[18, 20, 24, 27]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 18 and 20. Their sum 38 replaces only a[0].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {18, 20, 24, 27}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[18, 20, 24, 27]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {18, 20, 24, 27}; a[0] += a[1]; printf(\"%d\", a[0]); What is printed?",
+                  "options": [
+                    "18",
+                    "20",
+                    "39",
+                    "38"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The old values are 18 and 20. Their sum 38 replaces only a[0].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-018",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {19, 21, 25, 28}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "46",
+        "21",
+        "25",
+        "47"
+      ],
+      "correct_index": 0,
+      "correct_answer": "46",
+      "explanation": "The old values are 21 and 25. Their sum 46 replaces only a[1].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[19, 21, 25, 28]"
+            },
+            {
+              "label": "Destination",
+              "value": "1"
+            },
+            {
+              "label": "Source",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[19, 21, 25, 28]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 21 and 25. Their sum 46 replaces only a[1].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {19, 21, 25, 28}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[19, 21, 25, 28]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {19, 21, 25, 28}; a[1] += a[2]; printf(\"%d\", a[1]); What is printed?",
+                  "options": [
+                    "46",
+                    "21",
+                    "25",
+                    "47"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The old values are 21 and 25. Their sum 46 replaces only a[1].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "46"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-019",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {20, 22, 26, 29}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "26",
+        "55",
+        "29",
+        "56"
+      ],
+      "correct_index": 1,
+      "correct_answer": "55",
+      "explanation": "The old values are 26 and 29. Their sum 55 replaces only a[2].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[20, 22, 26, 29]"
+            },
+            {
+              "label": "Destination",
+              "value": "2"
+            },
+            {
+              "label": "Source",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[20, 22, 26, 29]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 26 and 29. Their sum 55 replaces only a[2].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {20, 22, 26, 29}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[20, 22, 26, 29]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {20, 22, 26, 29}; a[2] += a[3]; printf(\"%d\", a[2]); What is printed?",
+                  "options": [
+                    "26",
+                    "55",
+                    "29",
+                    "56"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The old values are 26 and 29. Their sum 55 replaces only a[2].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "55"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-020",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "arrays_c",
+      "language": "c",
+      "difficulty": "medium",
+      "question": "C: int a[4] = {21, 23, 27, 30}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+      "title": "Trace a bounded C array update",
+      "options": [
+        "30",
+        "21",
+        "51",
+        "52"
+      ],
+      "correct_index": 2,
+      "correct_answer": "51",
+      "explanation": "The old values are 30 and 21. Their sum 51 replaces only a[3].",
+      "hints": [
+        "Read the original two valid array elements before the assignment."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:c-array-write-index",
+      "proposed_lesson_id": "c.arrays.bounds.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[21, 23, 27, 30]"
+            },
+            {
+              "label": "Destination",
+              "value": "3"
+            },
+            {
+              "label": "Source",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[21, 23, 27, 30]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace a bounded C array update",
+          "goal": "The old values are 30 and 21. Their sum 51 replaces only a[3].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C: int a[4] = {21, 23, 27, 30}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[21, 23, 27, 30]"
+                    },
+                    {
+                      "label": "Destination",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Source",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "C: int a[4] = {21, 23, 27, 30}; a[3] += a[0]; printf(\"%d\", a[3]); What is printed?",
+                  "options": [
+                    "30",
+                    "21",
+                    "51",
+                    "52"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The old values are 30 and 21. Their sum 51 replaces only a[3].",
+                  "next_state": [
+                    {
+                      "label": "Updated element",
+                      "value": "51"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

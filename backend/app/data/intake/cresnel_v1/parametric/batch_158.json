@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 158,
+  "family": "parametric:heap-kth-largest-distinct",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [1, 8, 3, 9, 2, 5], what is the 1th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "9",
+        "1",
+        "10",
+        "11"
+      ],
+      "correct_index": 0,
+      "correct_answer": "9",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "1, 8, 3, 9, 2, 5"
+            },
+            {
+              "label": "Rank",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "1, 8, 3, 9, 2, 5"
+              },
+              {
+                "label": "Rank",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [1, 8, 3, 9, 2, 5], what is the 1th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "1, 8, 3, 9, 2, 5"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "For distinct values [1, 8, 3, 9, 2, 5], what is the 1th largest value?",
+                  "options": [
+                    "9",
+                    "1",
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [2, 9, 4, 10, 3, 6], what is the 2th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "2, 9, 4, 10, 3, 6"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "For distinct values [2, 9, 4, 10, 3, 6], what is the 2th largest value?",
+                  "options": [
+                    "10",
+                    "2",
+                    "11",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [2, 9, 4, 10, 3, 6], what is the 2th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "10",
+        "2",
+        "11",
+        "9"
+      ],
+      "correct_index": 3,
+      "correct_answer": "9",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "2, 9, 4, 10, 3, 6"
+            },
+            {
+              "label": "Rank",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "2, 9, 4, 10, 3, 6"
+              },
+              {
+                "label": "Rank",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [2, 9, 4, 10, 3, 6], what is the 2th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "2, 9, 4, 10, 3, 6"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "For distinct values [2, 9, 4, 10, 3, 6], what is the 2th largest value?",
+                  "options": [
+                    "10",
+                    "2",
+                    "11",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [3, 10, 5, 11, 4, 7], what is the 3th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "3, 10, 5, 11, 4, 7"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "For distinct values [3, 10, 5, 11, 4, 7], what is the 3th largest value?",
+                  "options": [
+                    "3",
+                    "8",
+                    "7",
+                    "11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [3, 10, 5, 11, 4, 7], what is the 3th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "3",
+        "8",
+        "7",
+        "11"
+      ],
+      "correct_index": 2,
+      "correct_answer": "7",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "3, 10, 5, 11, 4, 7"
+            },
+            {
+              "label": "Rank",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "3, 10, 5, 11, 4, 7"
+              },
+              {
+                "label": "Rank",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [3, 10, 5, 11, 4, 7], what is the 3th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "3, 10, 5, 11, 4, 7"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "For distinct values [3, 10, 5, 11, 4, 7], what is the 3th largest value?",
+                  "options": [
+                    "3",
+                    "8",
+                    "7",
+                    "11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [4, 11, 6, 12, 5, 8], what is the 4th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "4, 11, 6, 12, 5, 8"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "For distinct values [4, 11, 6, 12, 5, 8], what is the 4th largest value?",
+                  "options": [
+                    "7",
+                    "6",
+                    "12",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [4, 11, 6, 12, 5, 8], what is the 4th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "7",
+        "6",
+        "12",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "6",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "4, 11, 6, 12, 5, 8"
+            },
+            {
+              "label": "Rank",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "4, 11, 6, 12, 5, 8"
+              },
+              {
+                "label": "Rank",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [4, 11, 6, 12, 5, 8], what is the 4th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "4, 11, 6, 12, 5, 8"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "For distinct values [4, 11, 6, 12, 5, 8], what is the 4th largest value?",
+                  "options": [
+                    "7",
+                    "6",
+                    "12",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [5, 12, 7, 13, 6, 9], what is the 1th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "5, 12, 7, 13, 6, 9"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "For distinct values [5, 12, 7, 13, 6, 9], what is the 1th largest value?",
+                  "options": [
+                    "13",
+                    "5",
+                    "14",
+                    "15"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [5, 12, 7, 13, 6, 9], what is the 1th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "13",
+        "5",
+        "14",
+        "15"
+      ],
+      "correct_index": 0,
+      "correct_answer": "13",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "5, 12, 7, 13, 6, 9"
+            },
+            {
+              "label": "Rank",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "5, 12, 7, 13, 6, 9"
+              },
+              {
+                "label": "Rank",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [5, 12, 7, 13, 6, 9], what is the 1th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "5, 12, 7, 13, 6, 9"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "For distinct values [5, 12, 7, 13, 6, 9], what is the 1th largest value?",
+                  "options": [
+                    "13",
+                    "5",
+                    "14",
+                    "15"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [6, 13, 8, 14, 7, 10], what is the 2th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "6, 13, 8, 14, 7, 10"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "For distinct values [6, 13, 8, 14, 7, 10], what is the 2th largest value?",
+                  "options": [
+                    "14",
+                    "6",
+                    "15",
+                    "13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [6, 13, 8, 14, 7, 10], what is the 2th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "14",
+        "6",
+        "15",
+        "13"
+      ],
+      "correct_index": 3,
+      "correct_answer": "13",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "6, 13, 8, 14, 7, 10"
+            },
+            {
+              "label": "Rank",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "6, 13, 8, 14, 7, 10"
+              },
+              {
+                "label": "Rank",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [6, 13, 8, 14, 7, 10], what is the 2th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "6, 13, 8, 14, 7, 10"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "For distinct values [6, 13, 8, 14, 7, 10], what is the 2th largest value?",
+                  "options": [
+                    "14",
+                    "6",
+                    "15",
+                    "13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [7, 14, 9, 15, 8, 11], what is the 3th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "7, 14, 9, 15, 8, 11"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "For distinct values [7, 14, 9, 15, 8, 11], what is the 3th largest value?",
+                  "options": [
+                    "7",
+                    "12",
+                    "11",
+                    "15"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [7, 14, 9, 15, 8, 11], what is the 3th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "7",
+        "12",
+        "11",
+        "15"
+      ],
+      "correct_index": 2,
+      "correct_answer": "11",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "7, 14, 9, 15, 8, 11"
+            },
+            {
+              "label": "Rank",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "7, 14, 9, 15, 8, 11"
+              },
+              {
+                "label": "Rank",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [7, 14, 9, 15, 8, 11], what is the 3th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "7, 14, 9, 15, 8, 11"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "For distinct values [7, 14, 9, 15, 8, 11], what is the 3th largest value?",
+                  "options": [
+                    "7",
+                    "12",
+                    "11",
+                    "15"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [8, 15, 10, 16, 9, 12], what is the 4th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "8, 15, 10, 16, 9, 12"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "For distinct values [8, 15, 10, 16, 9, 12], what is the 4th largest value?",
+                  "options": [
+                    "11",
+                    "10",
+                    "16",
+                    "8"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [8, 15, 10, 16, 9, 12], what is the 4th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "11",
+        "10",
+        "16",
+        "8"
+      ],
+      "correct_index": 1,
+      "correct_answer": "10",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "8, 15, 10, 16, 9, 12"
+            },
+            {
+              "label": "Rank",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "8, 15, 10, 16, 9, 12"
+              },
+              {
+                "label": "Rank",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [8, 15, 10, 16, 9, 12], what is the 4th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "8, 15, 10, 16, 9, 12"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "For distinct values [8, 15, 10, 16, 9, 12], what is the 4th largest value?",
+                  "options": [
+                    "11",
+                    "10",
+                    "16",
+                    "8"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [9, 16, 11, 17, 10, 13], what is the 1th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "9, 16, 11, 17, 10, 13"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "For distinct values [9, 16, 11, 17, 10, 13], what is the 1th largest value?",
+                  "options": [
+                    "17",
+                    "9",
+                    "18",
+                    "19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [9, 16, 11, 17, 10, 13], what is the 1th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "17",
+        "9",
+        "18",
+        "19"
+      ],
+      "correct_index": 0,
+      "correct_answer": "17",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "9, 16, 11, 17, 10, 13"
+            },
+            {
+              "label": "Rank",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "9, 16, 11, 17, 10, 13"
+              },
+              {
+                "label": "Rank",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [9, 16, 11, 17, 10, 13], what is the 1th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "9, 16, 11, 17, 10, 13"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "For distinct values [9, 16, 11, 17, 10, 13], what is the 1th largest value?",
+                  "options": [
+                    "17",
+                    "9",
+                    "18",
+                    "19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [10, 17, 12, 18, 11, 14], what is the 2th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "10, 17, 12, 18, 11, 14"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "For distinct values [10, 17, 12, 18, 11, 14], what is the 2th largest value?",
+                  "options": [
+                    "18",
+                    "10",
+                    "19",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [10, 17, 12, 18, 11, 14], what is the 2th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "18",
+        "10",
+        "19",
+        "17"
+      ],
+      "correct_index": 3,
+      "correct_answer": "17",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "10, 17, 12, 18, 11, 14"
+            },
+            {
+              "label": "Rank",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "10, 17, 12, 18, 11, 14"
+              },
+              {
+                "label": "Rank",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [10, 17, 12, 18, 11, 14], what is the 2th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "10, 17, 12, 18, 11, 14"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "For distinct values [10, 17, 12, 18, 11, 14], what is the 2th largest value?",
+                  "options": [
+                    "18",
+                    "10",
+                    "19",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [11, 18, 13, 19, 12, 15], what is the 3th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "11, 18, 13, 19, 12, 15"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "For distinct values [11, 18, 13, 19, 12, 15], what is the 3th largest value?",
+                  "options": [
+                    "11",
+                    "16",
+                    "15",
+                    "19"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [11, 18, 13, 19, 12, 15], what is the 3th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "11",
+        "16",
+        "15",
+        "19"
+      ],
+      "correct_index": 2,
+      "correct_answer": "15",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "11, 18, 13, 19, 12, 15"
+            },
+            {
+              "label": "Rank",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "11, 18, 13, 19, 12, 15"
+              },
+              {
+                "label": "Rank",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [11, 18, 13, 19, 12, 15], what is the 3th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "11, 18, 13, 19, 12, 15"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "For distinct values [11, 18, 13, 19, 12, 15], what is the 3th largest value?",
+                  "options": [
+                    "11",
+                    "16",
+                    "15",
+                    "19"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [12, 19, 14, 20, 13, 16], what is the 4th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "12, 19, 14, 20, 13, 16"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "For distinct values [12, 19, 14, 20, 13, 16], what is the 4th largest value?",
+                  "options": [
+                    "15",
+                    "14",
+                    "20",
+                    "12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [12, 19, 14, 20, 13, 16], what is the 4th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "15",
+        "14",
+        "20",
+        "12"
+      ],
+      "correct_index": 1,
+      "correct_answer": "14",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "12, 19, 14, 20, 13, 16"
+            },
+            {
+              "label": "Rank",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "12, 19, 14, 20, 13, 16"
+              },
+              {
+                "label": "Rank",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [12, 19, 14, 20, 13, 16], what is the 4th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "12, 19, 14, 20, 13, 16"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "For distinct values [12, 19, 14, 20, 13, 16], what is the 4th largest value?",
+                  "options": [
+                    "15",
+                    "14",
+                    "20",
+                    "12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [13, 20, 15, 21, 14, 17], what is the 1th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "13, 20, 15, 21, 14, 17"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "For distinct values [13, 20, 15, 21, 14, 17], what is the 1th largest value?",
+                  "options": [
+                    "21",
+                    "13",
+                    "22",
+                    "23"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [13, 20, 15, 21, 14, 17], what is the 1th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "21",
+        "13",
+        "22",
+        "23"
+      ],
+      "correct_index": 0,
+      "correct_answer": "21",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "13, 20, 15, 21, 14, 17"
+            },
+            {
+              "label": "Rank",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "13, 20, 15, 21, 14, 17"
+              },
+              {
+                "label": "Rank",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [13, 20, 15, 21, 14, 17], what is the 1th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "13, 20, 15, 21, 14, 17"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "For distinct values [13, 20, 15, 21, 14, 17], what is the 1th largest value?",
+                  "options": [
+                    "21",
+                    "13",
+                    "22",
+                    "23"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [14, 21, 16, 22, 15, 18], what is the 2th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "14, 21, 16, 22, 15, 18"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "For distinct values [14, 21, 16, 22, 15, 18], what is the 2th largest value?",
+                  "options": [
+                    "22",
+                    "14",
+                    "23",
+                    "21"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [14, 21, 16, 22, 15, 18], what is the 2th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "22",
+        "14",
+        "23",
+        "21"
+      ],
+      "correct_index": 3,
+      "correct_answer": "21",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "14, 21, 16, 22, 15, 18"
+            },
+            {
+              "label": "Rank",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "14, 21, 16, 22, 15, 18"
+              },
+              {
+                "label": "Rank",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [14, 21, 16, 22, 15, 18], what is the 2th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "14, 21, 16, 22, 15, 18"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "For distinct values [14, 21, 16, 22, 15, 18], what is the 2th largest value?",
+                  "options": [
+                    "22",
+                    "14",
+                    "23",
+                    "21"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [15, 22, 17, 23, 16, 19], what is the 3th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "15, 22, 17, 23, 16, 19"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "For distinct values [15, 22, 17, 23, 16, 19], what is the 3th largest value?",
+                  "options": [
+                    "15",
+                    "20",
+                    "19",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [15, 22, 17, 23, 16, 19], what is the 3th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "15",
+        "20",
+        "19",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "19",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "15, 22, 17, 23, 16, 19"
+            },
+            {
+              "label": "Rank",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "15, 22, 17, 23, 16, 19"
+              },
+              {
+                "label": "Rank",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [15, 22, 17, 23, 16, 19], what is the 3th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "15, 22, 17, 23, 16, 19"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "For distinct values [15, 22, 17, 23, 16, 19], what is the 3th largest value?",
+                  "options": [
+                    "15",
+                    "20",
+                    "19",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [16, 23, 18, 24, 17, 20], what is the 4th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "16, 23, 18, 24, 17, 20"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "For distinct values [16, 23, 18, 24, 17, 20], what is the 4th largest value?",
+                  "options": [
+                    "19",
+                    "18",
+                    "24",
+                    "16"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [16, 23, 18, 24, 17, 20], what is the 4th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "19",
+        "18",
+        "24",
+        "16"
+      ],
+      "correct_index": 1,
+      "correct_answer": "18",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "16, 23, 18, 24, 17, 20"
+            },
+            {
+              "label": "Rank",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "16, 23, 18, 24, 17, 20"
+              },
+              {
+                "label": "Rank",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [16, 23, 18, 24, 17, 20], what is the 4th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "16, 23, 18, 24, 17, 20"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "For distinct values [16, 23, 18, 24, 17, 20], what is the 4th largest value?",
+                  "options": [
+                    "19",
+                    "18",
+                    "24",
+                    "16"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [17, 24, 19, 25, 18, 21], what is the 1th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "17, 24, 19, 25, 18, 21"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "For distinct values [17, 24, 19, 25, 18, 21], what is the 1th largest value?",
+                  "options": [
+                    "25",
+                    "17",
+                    "26",
+                    "27"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [17, 24, 19, 25, 18, 21], what is the 1th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "25",
+        "17",
+        "26",
+        "27"
+      ],
+      "correct_index": 0,
+      "correct_answer": "25",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "17, 24, 19, 25, 18, 21"
+            },
+            {
+              "label": "Rank",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "17, 24, 19, 25, 18, 21"
+              },
+              {
+                "label": "Rank",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [17, 24, 19, 25, 18, 21], what is the 1th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "17, 24, 19, 25, 18, 21"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "For distinct values [17, 24, 19, 25, 18, 21], what is the 1th largest value?",
+                  "options": [
+                    "25",
+                    "17",
+                    "26",
+                    "27"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [18, 25, 20, 26, 19, 22], what is the 2th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "18, 25, 20, 26, 19, 22"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "For distinct values [18, 25, 20, 26, 19, 22], what is the 2th largest value?",
+                  "options": [
+                    "26",
+                    "18",
+                    "27",
+                    "25"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [18, 25, 20, 26, 19, 22], what is the 2th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "26",
+        "18",
+        "27",
+        "25"
+      ],
+      "correct_index": 3,
+      "correct_answer": "25",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "18, 25, 20, 26, 19, 22"
+            },
+            {
+              "label": "Rank",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "18, 25, 20, 26, 19, 22"
+              },
+              {
+                "label": "Rank",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [18, 25, 20, 26, 19, 22], what is the 2th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "18, 25, 20, 26, 19, 22"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "For distinct values [18, 25, 20, 26, 19, 22], what is the 2th largest value?",
+                  "options": [
+                    "26",
+                    "18",
+                    "27",
+                    "25"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [19, 26, 21, 27, 20, 23], what is the 3th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "19, 26, 21, 27, 20, 23"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "For distinct values [19, 26, 21, 27, 20, 23], what is the 3th largest value?",
+                  "options": [
+                    "19",
+                    "24",
+                    "23",
+                    "27"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [19, 26, 21, 27, 20, 23], what is the 3th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "19",
+        "24",
+        "23",
+        "27"
+      ],
+      "correct_index": 2,
+      "correct_answer": "23",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "19, 26, 21, 27, 20, 23"
+            },
+            {
+              "label": "Rank",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "19, 26, 21, 27, 20, 23"
+              },
+              {
+                "label": "Rank",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [19, 26, 21, 27, 20, 23], what is the 3th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "19, 26, 21, 27, 20, 23"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "For distinct values [19, 26, 21, 27, 20, 23], what is the 3th largest value?",
+                  "options": [
+                    "19",
+                    "24",
+                    "23",
+                    "27"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [20, 27, 22, 28, 21, 24], what is the 4th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "20, 27, 22, 28, 21, 24"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "For distinct values [20, 27, 22, 28, 21, 24], what is the 4th largest value?",
+                  "options": [
+                    "23",
+                    "22",
+                    "28",
+                    "20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "heap",
+      "difficulty": "medium",
+      "question": "For distinct values [20, 27, 22, 28, 21, 24], what is the 4th largest value?",
+      "title": "heap kth largest distinct",
+      "options": [
+        "23",
+        "22",
+        "28",
+        "20"
+      ],
+      "correct_index": 1,
+      "correct_answer": "22",
+      "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+      "hints": [
+        "Keep k largest values or remove maximum k times."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.heap",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:heap-kth-largest-distinct",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.heap",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "20, 27, 22, 28, 21, 24"
+            },
+            {
+              "label": "Rank",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep k largest values or remove maximum k times.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "20, 27, 22, 28, 21, 24"
+              },
+              {
+                "label": "Rank",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore heap kth largest distinct",
+          "goal": "Rank one is the largest, so use index k-1 in descending order.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For distinct values [20, 27, 22, 28, 21, 24], what is the 4th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "20, 27, 22, 28, 21, 24"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "For distinct values [20, 27, 22, 28, 21, 24], what is the 4th largest value?",
+                  "options": [
+                    "23",
+                    "22",
+                    "28",
+                    "20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For distinct values [1, 8, 3, 9, 2, 5], what is the 1th largest value?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "1, 8, 3, 9, 2, 5"
+                    },
+                    {
+                      "label": "Rank",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "For distinct values [1, 8, 3, 9, 2, 5], what is the 1th largest value?",
+                  "options": [
+                    "9",
+                    "1",
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Rank one is the largest, so use index k-1 in descending order.",
+                  "next_state": [
+                    {
+                      "label": "Value",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
