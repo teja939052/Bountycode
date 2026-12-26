@@ -21,6 +21,8 @@ from sqlalchemy import select
 from app.database import get_session_factory
 from app.models.identity import User
 from app.repositories.identity import UserProfileRepository
+from app.repositories.learning import LearningSessionRepository
+from app.services.lesson_runtime import LESSON_RUNTIME
 
 from app.middleware.auth import get_current_user
 from app.services.daily_planner import get_daily_plan, get_weekly_plan
@@ -46,10 +48,29 @@ class ActivityRecord(BaseModel):
     metadata: Dict[str, Any] = {}
 
 
+def _study_session_dto(row) -> dict:
+    return {
+        "session_id": str(row.id),
+        "lesson_id": row.lesson_id,
+        "version": row.content_version,
+        "state": row.state,
+        "current_step_index": row.current_step_index,
+        "completed": row.completed,
+        "created_at": row.created_at.isoformat() if row.created_at else None,
+        "updated_at": row.updated_at.isoformat() if row.updated_at else None,
+    }
+
+
 @router.get("/sessions")
-async def list_study_sessions(user=Depends(get_current_user)):
-    """List user's study sessions."""
-    raise HTTPException(503, "Durable study session listing is not connected")
+async def list_study_sessions(
+    limit: int = Query(50, ge=1, le=100),
+    user=Depends(get_current_user),
+):
+    """List owned durable lesson sessions without exposing grading state."""
+    uid = UUID(str(user["id"]))
+    async with get_session_factory()() as session:
+        rows = await LearningSessionRepository(session).get_by_user(uid, limit=limit)
+        return {"sessions": [_study_session_dto(row) for row in rows], "limit": limit}
 
 
 @router.post("/sessions")
@@ -58,8 +79,30 @@ async def create_study_session(
     duration_minutes: int,
     user=Depends(get_current_user),
 ):
-    """Create a new study session."""
-    raise HTTPException(503, "Durable study session creation is not connected")
+    """Start an owned lesson session through the canonical lesson runtime.
+
+    ``subject`` is retained as the compatibility query name; it must be a
+    released lesson id. Duration is a client planning hint and never controls
+    grading or completion.
+    """
+    if not 1 <= duration_minutes <= 720:
+        raise HTTPException(422, "Duration must be between 1 and 720 minutes")
+    try:
+        session = await LESSON_RUNTIME.start_session(
+            student_id=str(user["id"]),
+            lesson_id=subject,
+        )
+    except ValueError:
+        raise HTTPException(404, "Released lesson not available")
+    return {
+        "session_id": session["session_id"],
+        "lesson_id": session["lesson_id"],
+        "version": session["version"],
+        "state": session["state"],
+        "current_step_index": session["current_step_index"],
+        "completed": session["completed"],
+        "duration_minutes": duration_minutes,
+    }
 
 
 from datetime import date as CalendarDate
