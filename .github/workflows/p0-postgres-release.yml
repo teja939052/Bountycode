@@ -28,7 +28,6 @@ jobs:
       BOUNTYCODE_TEST_DATABASE_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
       SUPABASE_DB_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
       AUTH_PROVIDER: legacy
-      BOUNTYCODE_DEBUG_ERRORS: "1"
     services:
       postgres:
         image: postgres:16

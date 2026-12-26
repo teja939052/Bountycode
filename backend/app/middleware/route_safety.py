@@ -4,7 +4,6 @@ Handles validation errors, database errors, timeout issues, and more.
 """
 
 import logging
-import os
 from typing import Optional, Callable, Any
 from functools import wraps
 import asyncio
@@ -45,8 +44,6 @@ class RouteErrorHandlingMiddleware(BaseHTTPMiddleware):
                 "unhandled_route_error method=%s route=%s kind=%s request_id=%s",
                 request.method, route, type(exc).__name__, request_id,
             )
-            if os.getenv("BOUNTYCODE_DEBUG_ERRORS") == "1":
-                logger.exception("debug_route_error request_id=%s", request_id)
             return JSONResponse(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 content={"success": False, "error": {

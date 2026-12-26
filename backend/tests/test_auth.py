@@ -15,10 +15,16 @@ from app.main import app
 from app.middleware.rate_limiter import clear_login_attempts
 
 
-pytestmark = pytest.mark.skipif(
-    not os.getenv("BOUNTYCODE_TEST_DATABASE_URL"),
-    reason="Canonical auth contracts require disposable PostgreSQL",
-)
+pytestmark = [
+    pytest.mark.skipif(
+        not os.getenv("BOUNTYCODE_TEST_DATABASE_URL"),
+        reason="Canonical auth contracts require disposable PostgreSQL",
+    ),
+    # The application owns one SQLAlchemy async engine. Keep all auth
+    # requests on one event loop so the contract mirrors one running API
+    # process instead of crossing pytest's default function-scoped loops.
+    pytest.mark.asyncio(loop_scope="module"),
+]
 
 
 @pytest.fixture

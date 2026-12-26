@@ -9,7 +9,6 @@ postgresql+asyncpg://user:pass@host:5432/db)
 If using Supabase transaction pooler (port 6543), set statement_cache_size=0.
 """
 
-import asyncio
 import logging
 from typing import AsyncGenerator, Optional
 
@@ -38,25 +37,6 @@ SUPABASE_DB_URL: Optional[str] = getattr(settings, "SUPABASE_DB_URL", None) or N
 
 _engine: Optional[AsyncEngine] = None
 _session_factory: Optional[async_sessionmaker[AsyncSession]] = None
-
-
-async def _finish_session_operation(operation) -> None:
-    """Finish a session operation even if middleware cancels request cleanup.
-
-    Starlette middleware may cancel the request task immediately after the
-    response is sent.  If that cancellation interrupts ``commit`` or
-    ``close``, asyncpg can return the pooled connection while an operation is
-    still in flight; the next request then fails with ``another operation is
-    in progress``.  Run the cleanup in its own task and keep awaiting it after
-    cancellation so pooled connections are never handed back half-finished.
-    """
-    task = asyncio.create_task(operation())
-    while not task.done():
-        try:
-            await asyncio.shield(task)
-        except asyncio.CancelledError:
-            continue
-    await task
 
 
 def _build_database_url() -> str:
@@ -122,12 +102,12 @@ async def get_session() -> AsyncGenerator[AsyncSession, None]:
     async with factory() as session:
         try:
             yield session
-            await _finish_session_operation(session.commit)
-        except BaseException:
-            await _finish_session_operation(session.rollback)
+            await session.commit()
+        except Exception:
+            await session.rollback()
             raise
         finally:
-            await _finish_session_operation(session.close)
+            await session.close()
 
 
 async def get_session_no_commit() -> AsyncGenerator[AsyncSession, None]:
@@ -137,7 +117,7 @@ async def get_session_no_commit() -> AsyncGenerator[AsyncSession, None]:
         try:
             yield session
         finally:
-            await _finish_session_operation(session.close)
+            await session.close()
 
 
 async def ping_db() -> bool:
