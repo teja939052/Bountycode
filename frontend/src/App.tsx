@@ -178,6 +178,7 @@ function AnimatedRoutes() {
 
   // Track page views for analytics (throttled: once per path, StrictMode-safe)
   useEffect(() => {
+    if (window.localStorage.getItem("cookie_consent") !== "accepted") return;
     if (lastTrackedPath.current === location.pathname) return;
     lastTrackedPath.current = location.pathname;
 
@@ -196,7 +197,7 @@ function AnimatedRoutes() {
           "Content-Type": "application/json",
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
-        body: JSON.stringify({ event: "page_view", path: location.pathname }),
+        body: JSON.stringify({ event: "page_view", path: location.pathname, analytics_consent: "granted" }),
       }).catch(() => {});
     };
     const timer=window.setTimeout(()=>{void track()},1500);

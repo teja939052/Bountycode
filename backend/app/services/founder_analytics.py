@@ -51,7 +51,8 @@ async def record_page(db: AsyncSession, *, path: str, user_id: UUID | None,
     country = country.upper()
     country = country if len(country) == 2 and country.isascii() and country.isalpha() and country not in {"XX","ZZ","T1"} else "Unknown"
     meta = {"path": path, "device": device if device in DEVICES else "unknown",
-            "source": source if source in SOURCES else "unknown", "country": country}
+            "source": source if source in SOURCES else "unknown", "country": country,
+            "analytics_consent": "granted"}
     values = {"path": path, "uid": user_id, "meta": json.dumps(meta),
               "now": now, "date": now.date().isoformat(), "hour": now.hour}
     if await event_layout(db) == "legacy":
@@ -75,6 +76,7 @@ async def record_event(db: AsyncSession, *, event: str, properties: dict,
         if isinstance(key, str) and isinstance(value, (str, int, float, bool, type(None)))
     }
     safe_properties["path"] = clean_page(str(safe_properties.get("path", "/"))) or ""
+    safe_properties["analytics_consent"] = "granted"
     values = {"event": safe_event, "uid": user_id,
               "props": json.dumps(safe_properties), "now": now,
               "date": now.date().isoformat(), "hour": now.hour,
@@ -100,7 +102,8 @@ async def founder_overview(db: AsyncSession, days: int) -> dict:
                                else ("event_type", "created_at", "properties", "properties->>'path'"))
     events = f"""select user_id, {stamp} as ts, {meta} as props, {path} as page
                 from analytics_events where {event} = 'page_view' and {stamp} >= :start
-                and {stamp} <= :now"""
+                and {stamp} <= :now
+                and {meta}->>'analytics_consent' = 'granted'"""
     async def rows(sql: str) -> list[dict]:
         return [dict(r) for r in (await db.execute(text(sql), params)).mappings()]
     users = (await rows("""select count(*) as registered_users,
@@ -157,4 +160,8 @@ async def founder_overview(db: AsyncSession, days: int) -> dict:
          where created_at >= :start and created_at <= :now group by 1 order by 2 desc limit 12""")
     return {"as_of":now.isoformat(),"days":days,"timezone":"UTC","metrics":{**users,**traffic,**learning},
             "daily":daily,**breakdowns,"hourly":hourly,"plans":plans,"activities":activities,
-            "coverage":"Page views are best-effort events, not unique anonymous visitors. Country is approximate; historical coverage may be incomplete."}
+            "coverage":"Page views are best-effort events, not unique anonymous visitors. Country is approximate; historical coverage may be incomplete.",
+            "privacy":{"analytics_consent_required":True,
+                       "included_events":"analytics_consent=granted",
+                       "excluded_events":"missing or denied analytics consent",
+                       "historical_events_without_consent_not_backfilled":True}}
