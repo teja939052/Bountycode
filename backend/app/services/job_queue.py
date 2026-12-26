@@ -12,6 +12,7 @@ from aio_pika.abc import AbstractRobustConnection, AbstractChannel, AbstractQueu
 from app.config import get_settings
 from app.services.request_metrics import metrics as request_metrics
 from app.services.structured_logging import get_logger
+from app.services.cache import cache
 
 logger = get_logger(__name__)
 settings = get_settings()
@@ -114,12 +115,40 @@ class JobQueue:
         """Register a handler for a job type."""
         self._handlers[job_type] = handler
 
+    @staticmethod
+    def _status_record(job: Job) -> dict:
+        duration_ms = None
+        if job.started_at and job.completed_at:
+            duration_ms = (job.completed_at - job.started_at).total_seconds() * 1000
+        return {
+            "job_id": job.id,
+            "type": job.type.value,
+            "status": job.status.value,
+            "result": job.result,
+            "error": job.error,
+            "user_id": job.user_id,
+            "created_at": job.created_at.isoformat() if job.created_at else None,
+            "started_at": job.started_at.isoformat() if job.started_at else None,
+            "completed_at": job.completed_at.isoformat() if job.completed_at else None,
+            "duration_ms": duration_ms,
+        }
+
+    async def _persist_status(self, job: Job) -> None:
+        # Redis-backed when configured, process-local otherwise. Payload/code
+        # is intentionally excluded; polling needs status/result only.
+        await cache.set("compiler_jobs", job.id, self._status_record(job), ttl=600)
+
+    async def get_status(self, job_id: str) -> Optional[dict]:
+        value = await cache.get("compiler_jobs", job_id)
+        return value if isinstance(value, dict) else None
+
     async def enqueue(self, job: Job) -> str:
         """Add a job to the queue."""
         await self.connect()
 
         job.status = JobStatus.QUEUED
         job.updated_at = datetime.now(timezone.utc)
+        await self._persist_status(job)
 
         message_body = json.dumps({
             "id": job.id,
@@ -176,6 +205,7 @@ class JobQueue:
             job.status = JobStatus.RUNNING
             job.started_at = datetime.now(timezone.utc)
             job.updated_at = job.started_at
+            await self._persist_status(job)
 
             handler = self._handlers.get(job.type)
             if not handler:
@@ -186,6 +216,8 @@ class JobQueue:
             job.status = JobStatus.COMPLETED
             job.completed_at = datetime.now(timezone.utc)
             job.updated_at = job.completed_at
+
+            await self._persist_status(job)
 
             await self._publish_result(job)
             await request_metrics.record("job_queue", "success", duration_ms=(
@@ -231,6 +263,7 @@ class JobQueue:
                     retry_count=retry_count,
                     completed_at=datetime.now(timezone.utc),
                 )
+                await self._persist_status(job)
                 await self._publish_result(job)
                 await request_metrics.record("job_queue", "failure", error=str(error))
         except Exception as e:

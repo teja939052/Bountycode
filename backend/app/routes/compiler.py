@@ -140,10 +140,16 @@ async def execute_test_cases(req: ExecuteTestCasesRequest, user=Depends(get_curr
 
 @router.get("/job/{job_id}")
 async def get_job_status(job_id: str, user=Depends(get_current_user)):
-    """Poll for job status (fallback for non-WebSocket clients)."""
-    # In a full implementation, this would check Redis or a job status store
-    # For now, return a placeholder
-    return {"job_id": job_id, "status": "unknown", "message": "Use WebSocket for real-time status"}
+    """Poll a queued job when a WebSocket is unavailable."""
+    record = await job_queue.get_status(job_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail="Compiler job not found or expired")
+    if str(record.get("user_id")) != str(user["id"]):
+        raise HTTPException(status_code=404, detail="Compiler job not found or expired")
+    return {
+        key: record.get(key)
+        for key in ("job_id", "type", "status", "result", "error", "created_at", "started_at", "completed_at", "duration_ms")
+    }
 
 
 @router.get("/languages")
