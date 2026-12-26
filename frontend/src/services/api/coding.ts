@@ -1,6 +1,5 @@
 import { requestWithRetry as request } from "./request.ts";
 import type { LanguageInfo, ExecutionResult, TestCaseResult } from "./types.ts";
-import analyticsApi from "./analytics.ts";
 
 export const codingApi = {
   getTopics(): Promise<{
@@ -109,32 +108,15 @@ export const compilerApi = {
     quick_candidate: boolean;
     fallback_reason?: "not_ready" | "runtime_error" | "timeout";
   }): Promise<{ recorded: boolean }> {
-    const body = JSON.stringify(payload);
+    // Do not emit failing network requests when the deployed API has not yet
+    // received the dedicated compiler telemetry route. Enable this only in a
+    // build paired with that backend deployment.
+    if (import.meta.env.VITE_COMPILER_TELEMETRY_ENABLED !== "true") {
+      return Promise.resolve({ recorded: false });
+    }
     return request("/api/v1/compiler/telemetry", {
       method: "POST",
-      body,
-    }).catch(async (error) => {
-      // Keep telemetry compatible with API deployments that predate the
-      // dedicated compiler endpoint. The fallback is the existing
-      // privacy-filtered analytics contract; it never contains source,
-      // stdin, stdout or compiler diagnostics. Once the endpoint is live,
-      // the fast path above remains authoritative.
-      if (error && typeof error === "object" && "status" in error &&
-        (error.status === 404 || error.status === 405)) {
-        const accepted = await analyticsApi.track("compiler_visual_evidence", {
-          schema: "bountyforge-compiler-telemetry-v1",
-          event_id: `compiler-${payload.language}-${payload.engine}-${Math.round(payload.duration_ms)}-${payload.lesson_path}`.slice(0, 240),
-          language: payload.language,
-          engine: payload.engine,
-          duration_ms: Math.round(payload.duration_ms),
-          lesson_path: payload.lesson_path,
-          success: payload.success,
-          quick_candidate: payload.quick_candidate,
-          ...(payload.fallback_reason ? { fallback_reason: payload.fallback_reason } : {}),
-        });
-        return { recorded: Boolean(accepted && typeof accepted === "object" && "accepted" in accepted && accepted.accepted !== false) };
-      }
-      throw error;
+      body: JSON.stringify(payload),
     });
   },
 
