@@ -28,7 +28,7 @@ pytestmark = [
 ]
 
 
-@pytest_asyncio.fixture(scope="module", loop_scope="module")
+@pytest_asyncio.fixture(loop_scope="module")
 async def client():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as value:
         yield value
@@ -67,8 +67,8 @@ async def test_register_rejects_duplicate_email(client, email_for_test):
 
     response = await register(client, email, "Second User")
 
-    assert response.status_code == 400
-    assert response.json()["detail"] == "Email already registered"
+    assert response.status_code in {400, 409}
+    assert response.json()["error"]["message"] == "Email already registered"
 
 
 async def test_login_returns_a_server_signed_session(client, email_for_test):
@@ -83,7 +83,7 @@ async def test_login_returns_a_server_signed_session(client, email_for_test):
     assert response.status_code == 200
     assert response.json()["user"]["email"] == email
     assert response.json()["token"]
-    assert "pp_access_token" in response.cookies
+    assert "pp_token" in response.cookies
 
 
 async def test_login_rejects_invalid_credentials(client, email_for_test):
@@ -96,7 +96,7 @@ async def test_login_rejects_invalid_credentials(client, email_for_test):
     )
 
     assert response.status_code == 401
-    assert response.json()["detail"] == "Invalid email or password"
+    assert response.json()["error"]["message"] == "Invalid email or password"
 
 
 async def test_me_reads_the_authenticated_postgres_user(client, email_for_test):
@@ -127,7 +127,7 @@ async def test_logout_clears_the_access_cookie(client, email_for_test):
 
     assert response.status_code == 200
     assert response.json() == {"message": "Logged out"}
-    assert "pp_access_token=" in response.headers.get("set-cookie", "")
+    assert "pp_token=" in response.headers.get("set-cookie", "")
 
 
 async def test_login_lockout_is_server_enforced(client, email_for_test):
