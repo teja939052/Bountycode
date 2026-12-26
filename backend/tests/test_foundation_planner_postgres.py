@@ -42,7 +42,8 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                 identity = (await conn.execute(text(
                     "SELECT current_database(), current_user"
                 ))).one()
-                assert tuple(identity) == ("bountycode_test", "bountyops_test")
+                assert identity[0] == "bountycode_test"
+                assert identity[1], "The disposable PostgreSQL service must identify its test role"
                 await conn.execute(text("CREATE SCHEMA "+schema))
                 await conn.execute(text("SET LOCAL search_path TO "+schema))
                 assert (await conn.execute(text("SELECT current_schema()"))).scalar_one() == schema

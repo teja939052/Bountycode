@@ -1,0 +1,123 @@
+name: P0 PostgreSQL release gate
+
+on:
+  push:
+    branches:
+      - compiler/runtime-worker-production-readiness
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: p0-postgres-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  postgres-release:
+    name: Migrations and learning cycle
+    runs-on: ubuntu-latest
+    env:
+      # These URLs are intentionally local to the disposable service below.
+      # The tests reject non-local or non-bountycode_test targets.
+      BOUNTYCODE_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bountycode_test
+      BOUNTYCODE_TEST_DATABASE_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
+      SUPABASE_DB_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bountycode_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d bountycode_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Create Supabase-compatible test roles
+        run: |
+          python - <<'PY'
+          import asyncio
+          import asyncpg
+
+          async def main():
+              conn = await asyncpg.connect("postgresql://postgres:postgres@127.0.0.1:5432/bountycode_test")
+              try:
+                  for role in ("anon", "authenticated", "service_role"):
+                      try:
+                          await conn.execute('CREATE ROLE "' + role + '"')
+                      except asyncpg.exceptions.DuplicateObjectError:
+                          pass
+              finally:
+                  await conn.close()
+
+          asyncio.run(main())
+          PY
+
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Apply canonical Supabase migrations
+        run: supabase db push --db-url "$BOUNTYCODE_MIGRATION_DATABASE_URL" --include-all --yes
+
+      - name: Verify migrated schema and residency rules
+        run: python -m pytest tests/test_supabase_migration_compatibility.py -q --tb=short
+
+      - name: Verify persisted learning cycle and retry boundaries
+        run: >
+          python -m pytest
+          tests/test_learning_cycle_postgres.py
+          tests/test_independent_assessment_postgres.py
+          tests/test_srs_postgres_contract.py
+          tests/test_srs_schedule_integrity.py
+          tests/test_repair_route_matching.py
+          -q --tb=short
+
+      - name: Upload P0 PostgreSQL evidence
+        if: always()
+        run: |
+          python -m pytest \
+            tests/test_supabase_migration_compatibility.py \
+            tests/test_learning_cycle_postgres.py \
+            tests/test_independent_assessment_postgres.py \
+            tests/test_srs_postgres_contract.py \
+            tests/test_srs_schedule_integrity.py \
+            tests/test_repair_route_matching.py \
+            -q --tb=short 2>&1 | tee p0-postgres-results.txt
+
+      - name: Retain P0 PostgreSQL evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p0-postgres-evidence
+          path: backend/p0-postgres-results.txt
+          if-no-files-found: warn

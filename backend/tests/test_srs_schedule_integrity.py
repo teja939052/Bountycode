@@ -1,5 +1,7 @@
 """Regression tests for durable spaced-repetition scheduling."""
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
+from uuid import uuid4
 
 import pytest
 
@@ -81,119 +83,89 @@ def test_due_card_selection_does_not_reset_future_dates(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_journey_includes_due_mongo_cards_via_shared_deserializer(monkeypatch):
-    """Journey must accept Mongo metadata and legacy problem-card fields."""
-    from app.services import journey_engine
+async def test_study_engine_projects_due_postgres_cards(monkeypatch):
+    """The study adapter reads due cards from the canonical SQL repository."""
+    from app.services import study_engine
 
     now = datetime(2026, 11, 6, 9, 0, tzinfo=timezone.utc)
-    monkeypatch.setattr(srs, "utcnow", lambda: now)
-
-    documents = [
-        {
-            "_id": "mongo-due",
-            "problem_id": "arrays:two-pointers",
-            "user_id": "user-4",
-            "interval_days": 3,
-            "review_count": 2,
-            "next_review": now - timedelta(minutes=5),
-            "difficulty": "medium",
-        },
-        {
-            "_id": "mongo-future",
-            "problem_id": "quantitative.ratio",
-            "user_id": "user-4",
-            "interval": 4,
-            "repetitions": 2,
-            "next_review": now + timedelta(days=4),
-        },
+    cards = [
+        SimpleNamespace(
+            id=uuid4(),
+            problem_id="arrays:two-pointers",
+            next_review=now - timedelta(minutes=5),
+        )
     ]
 
-    class Cursor:
-        def __init__(self, rows):
-            self.rows = rows
+    class Repo:
+        def __init__(self, _session):
+            pass
 
-        def limit(self, _count):
-            return self
+        async def get_due_cards(self, _user_id, limit=5):
+            assert limit == 10
+            return cards
 
-        def __aiter__(self):
-            async def iterate():
-                for row in self.rows:
-                    yield row
-            return iterate()
+    class SessionContext:
+        async def __aenter__(self):
+            return object()
 
-    class Collection:
-        def find(self, query):
-            assert query == {"user_id": "user-4"}
-            return Cursor(documents)
+        async def __aexit__(self, *_args):
+            return False
 
-    from app import database
-    monkeypatch.setattr(database, "srs_cards_collection", lambda: Collection())
+    monkeypatch.setattr(study_engine, "get_session_factory", lambda: lambda: SessionContext())
+    monkeypatch.setattr(study_engine, "ReviewCardRepository", Repo)
 
-    due = await journey_engine._get_srs_due("user-4")
+    due = await study_engine._get_due_reviews(str(uuid4()), limit=10)
 
-    assert [card.concept_id for card in due] == ["arrays:two-pointers"]
-    assert due[0].user_id == "user-4"
+    assert due == [
+        {
+            "card_id": str(cards[0].id),
+            "problem_id": "arrays:two-pointers",
+            "next_review": (now - timedelta(minutes=5)).isoformat(),
+        }
+    ]
 
 
 @pytest.mark.asyncio
-async def test_study_engine_can_record_mastery_and_srs_without_double_awarding_xp(monkeypatch):
-    from app import database
-    from app.services import skill_assessment, study_engine
+async def test_study_engine_projects_canonical_learning_sessions(monkeypatch):
+    """The compatibility adapter delegates session reads to PostgreSQL."""
+    from app.services import study_engine
 
-    mastery_calls = []
-    srs_writes = []
-    event_writes = []
+    rows = [
+        SimpleNamespace(
+            id=uuid4(),
+            lesson_id="foundation.variables",
+            state="presenting",
+            current_step_index=2,
+            completed=False,
+        )
+    ]
 
-    async def fake_update_skill_score(user_id, category, subskill, score, passed):
-        mastery_calls.append((user_id, category, subskill, score, passed))
+    class Repo:
+        def __init__(self, _session):
+            pass
 
-    async def fake_fetch_skill_score(_user_id, _category):
-        return 42.0
+        async def get_by_user(self, _user_id, limit=100):
+            assert limit == 100
+            return rows
 
-    async def forbidden_reward(*_args, **_kwargs):
-        raise AssertionError("award_reward=False must not call record_practice")
+    class SessionContext:
+        async def __aenter__(self):
+            return object()
 
-    async def no_op_invalidate(_user_id):
-        return None
+        async def __aexit__(self, *_args):
+            return False
 
-    class FakeSrsCollection:
-        async def find_one(self, query):
-            assert query == {"user_id": "user-1", "problem_id": "coding.variables"}
-            return None
+    monkeypatch.setattr(study_engine, "get_session_factory", lambda: lambda: SessionContext())
+    monkeypatch.setattr(study_engine, "LearningSessionRepository", Repo)
 
-        async def update_one(self, query, update, upsert=False):
-            srs_writes.append((query, update, upsert))
+    sessions = await study_engine.get_study_sessions(str(uuid4()))
 
-    class FakeEventsCollection:
-        async def insert_one(self, document):
-            event_writes.append(document)
-
-    monkeypatch.setattr(skill_assessment, "update_skill_score", fake_update_skill_score)
-    monkeypatch.setattr(study_engine, "_fetch_skill_score", fake_fetch_skill_score)
-    monkeypatch.setattr(study_engine, "record_practice", forbidden_reward)
-    monkeypatch.setattr(study_engine, "invalidate_daily_plan", no_op_invalidate)
-    monkeypatch.setattr(database, "srs_cards_collection", lambda: FakeSrsCollection())
-    monkeypatch.setattr(database, "learning_events_collection", lambda: FakeEventsCollection())
-
-    result = await study_engine.record_activity(
-        "user-1",
+    assert sessions == [
         {
-            "type": "learn",
-            "source": "company_lesson_assessment",
-            "skill_id": "coding.variables",
-            "passed": True,
-            "score": 85,
-            "time_spent": 90,
-        },
-        award_reward=False,
-    )
-
-    assert result["recorded"] is True
-    assert result["xp_awarded"] == 0
-    assert result["xp_applied"] is False
-    assert mastery_calls == [("user-1", "coding", "variables", 85.0, True)]
-    assert len(srs_writes) == 1
-    assert srs_writes[0][0] == {"user_id": "user-1", "problem_id": "coding.variables"}
-    assert len(event_writes) == 1
-    assert event_writes[0]["skill_id"] == "coding.variables"
-    assert event_writes[0]["source"] == "company_lesson_assessment"
+            "session_id": str(rows[0].id),
+            "lesson_id": "foundation.variables",
+            "state": "presenting",
+            "current_step_index": 2,
+            "completed": False,
+        }
+    ]

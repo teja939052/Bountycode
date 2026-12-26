@@ -38,8 +38,10 @@ async def test_review_transition_persists_sm2_state():
     card = await srs._apply_review(repo, uuid4(), srs.ReviewRequest(concept_id="arrays", grade=3))
 
     assert card["concept_id"] == "arrays"
-    assert card["repetitions"] == 1
-    assert card["interval"] == 1
+    # A first successful review is the canonical learning step.  It becomes
+    # a counted SM-2 repetition only after the learning steps are completed.
+    assert card["repetitions"] == 0
+    assert card["interval"] == 0
     assert card["next_review"] is not None
     assert len(repo.saved) == 1
 
