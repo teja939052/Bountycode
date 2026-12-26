@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Activity, ArrowUpRight, BookOpen, Eye, RefreshCw, ShieldCheck, Users, UserPlus, Layers, Clock } from "lucide-react";
-import { requestWithRetry } from "../services/api/request";
+import { founderMissionControlApi, type FounderMissionControlSnapshot, type FounderOverview } from "../services/api/founderMissionControl";
 import useAuthStore from "../store/authStore";
 import "./AdminDashboard.css";
 
@@ -15,6 +15,7 @@ type Overview = {
     recent_views:number;anonymous_views:number;learning_attempts:number;active_learners:number;first_view:string|null};
   daily:Day[];pages:Slice[];countries:Slice[];devices:Slice[];sources:Slice[];
   hourly:{hour:number;views:number}[];plans:Count[];activities:Count[];
+  launch_metrics?: FounderOverview["launch_metrics"];
 };
 const nf = new Intl.NumberFormat("en-IN");
 const n = (value:number) => nf.format(value);
@@ -54,7 +55,7 @@ function UserDirectory(){
   useEffect(()=>{
     const controller=new AbortController();
     setData(null);setError("");
-    requestWithRetry<Directory>("/api/v1/analytics/admin/directory?page="+page+"&limit=25",{signal:controller.signal},0)
+    founderMissionControlApi.getDirectory(page, controller.signal)
       .then(d=>{if(!controller.signal.aborted)setData(d);})
       .catch(e=>{if(!controller.signal.aborted)setError(e.message||"Unable to load accounts");});
     return()=>controller.abort();
@@ -67,20 +68,72 @@ function UserDirectory(){
     <div className="fc-toolbar"><span>{data.total} accounts · Page {page} of {Math.max(1,Math.ceil(data.total/data.limit))}</span><div className="fc-segments"><button disabled={page===1} onClick={()=>setPage(p=>p-1)}>Previous</button><button disabled={page*data.limit>=data.total} onClick={()=>setPage(p=>p+1)}>Next</button></div></div></>}
   </section>;
 }
+
+function pct(value:number|undefined|null){return value===undefined||value===null?"Unavailable":`${(value*100).toFixed(1)}%`;}
+function count(value:number|undefined|null){return value===undefined||value===null?"Unavailable":n(value);}
+function MissionMetric({label,value,detail,unavailable=false}:{label:string;value:string;detail:string;unavailable?:boolean}){
+  return <div className={`fc-mission-metric${unavailable?" is-unavailable":""}`}><span>{label}</span><strong>{value}</strong><small>{detail}</small></div>;
+}
+function contentPublishedCount(snapshot:FounderMissionControlSnapshot){
+  const rows=snapshot.overview?.launch_metrics?.content_approval?.by_trust_and_serving_status||[];
+  if(!rows.length)return null;
+  return rows.reduce((total,row)=>total+(String(row.trust_status||"").toUpperCase()==="TRUSTED"&&String(row.serving_status||"").toUpperCase()==="PUBLISHED"?Number(row.count||0):0),0);
+}
+function MissionControl({snapshot}:{snapshot:FounderMissionControlSnapshot}){
+  const overview=snapshot.overview;
+  const launch=overview?.launch_metrics;
+  const health=snapshot.runtime;
+  const runtimeMetrics=health?.metrics;
+  const compiler=health?.circuit_breakers?.compiler;
+  const cache=health?.cache;
+  const revenue=snapshot.revenue?.breakdown;
+  const paidAccounts=revenue?.reduce((total,row)=>total+Number(row.subscriptions||0),0);
+  const published=contentPublishedCount(snapshot);
+  const latency=launch?.latency;
+  const sourceErrors=Object.entries(snapshot.errors);
+  return <section className="fc-mission" aria-labelledby="mission-control-title">
+    <div className="fc-mission-heading"><div><span className="fc-eyebrow">MISSION CONTROL</span><h2 id="mission-control-title">Capability and operations</h2><p className="fc-muted">Only server-recorded owner metrics are shown. Missing telemetry stays explicit.</p></div><span className="fc-source-badge">Snapshot {new Date(snapshot.fetchedAt).toLocaleTimeString("en-IN")}</span></div>
+    <div className="fc-mission-grid">
+      <section className="fc-mission-panel"><h3>Student signal</h3><div className="fc-mission-metrics">
+        <MissionMetric label="Registered" value={count(overview?.metrics?.registered_users)} detail="all accounts" unavailable={!overview}/>
+        <MissionMetric label="Active learners" value={count(overview?.metrics?.active_learners)} detail="server-recorded attempts" unavailable={!overview}/>
+        <MissionMetric label="D7 retention" value={pct(launch?.retention?.d7_rate)} detail={launch?.retention?.definition||"cohort evidence"} unavailable={!launch?.retention}/>
+        <MissionMetric label="Mastery pairs" value={count(launch?.independent_mastery?.mastery_pairs)} detail="independent + server graded" unavailable={!launch?.independent_mastery}/>
+        <MissionMetric label="Repair resolved" value={pct(launch?.repair_effectiveness?.resolved_rate)} detail="resolved retests / retests" unavailable={!launch?.repair_effectiveness}/>
+      </div></section>
+      <section className="fc-mission-panel"><h3>Trust and monetization</h3><div className="fc-mission-metrics">
+        <MissionMetric label="Trusted + published" value={published===null?"Unavailable":n(published)} detail="question metadata state; not quality proof" unavailable={published===null}/>
+        <MissionMetric label="Paid-plan accounts" value={paidAccounts===undefined?"Unavailable":n(paidAccounts)} detail={revenue?"plan counts only; amount not exposed":"billing breakdown unavailable"} unavailable={paidAccounts===undefined}/>
+        <MissionMetric label="Revenue amount" value="Unavailable" detail="no reconciled processor amount in this source" unavailable/>
+        <MissionMetric label="Visual coverage" value="Unavailable" detail="no canonical persisted visual rollup" unavailable/>
+        <MissionMetric label="Offline sync" value="Unavailable" detail="no canonical founder sync rollup" unavailable/>
+      </div></section>
+      <section className="fc-mission-panel"><h3>Runtime evidence</h3><div className="fc-mission-metrics">
+        <MissionMetric label="Compiler circuit" value={compiler?.state||"Unavailable"} detail={compiler?"health state, not execution latency":"runtime health unavailable"} unavailable={!compiler}/>
+        <MissionMetric label="Cache" value={cache?.status||"Unavailable"} detail={cache?.stats?"live process cache stats attached":"cache status unavailable"} unavailable={!cache}/>
+        <MissionMetric label="Request latency" value={latency?.available&&latency.value!==null&&latency.value!==undefined?`${latency.value} ms`:"Unavailable"} detail={latency?.reason||"no persisted latency source"} unavailable={!latency?.available}/>
+        <MissionMetric label="Telemetry scope" value={runtimeMetrics?.scope||"Unavailable"} detail={runtimeMetrics?.persistent===false?"process-local; not a historical series":"persistence not reported"} unavailable={!runtimeMetrics}/>
+        <MissionMetric label="Runtime status" value={health?.status||"Unavailable"} detail={health?.timestamp?`health checked ${new Date(health.timestamp).toLocaleTimeString("en-IN")}`:"health endpoint unavailable"} unavailable={!health}/>
+      </div></section>
+    </div>
+    {sourceErrors.length>0&&<p className="fc-mission-note" role="status">Some sources were unavailable: {sourceErrors.map(([key,message])=>`${key} (${message})`).join(" · ")}</p>}
+  </section>;
+}
 export default function AdminDashboard(){
   const {user,loading}=useAuthStore();
   const allowed=!loading&&user?.is_admin===true&&user?.role==="admin";
   const [days,setDays]=useState(30);
   const [revision,setRevision]=useState(0);
   const [data,setData]=useState<Overview|null>(null);
+  const [mission,setMission]=useState<FounderMissionControlSnapshot|null>(null);
   const [busy,setBusy]=useState(true);
   const [error,setError]=useState("");
   useEffect(()=>{
     if(!allowed){setData(null);return;}
     const controller=new AbortController();
-    setBusy(true);setError("");setData(null);
-    requestWithRetry<Overview>("/api/v1/analytics/admin/overview?days="+days,{signal:controller.signal},0)
-      .then(result=>{if(!controller.signal.aborted)setData(result);})
+    setBusy(true);setError("");setData(null);setMission(null);
+    founderMissionControlApi.getSnapshot(days, controller.signal)
+      .then(result=>{if(!controller.signal.aborted){setMission(result);setData(result.overview as Overview|null);}})
       .catch(e=>{if(!controller.signal.aborted)setError(e?.message||"Analytics unavailable");})
       .finally(()=>{if(!controller.signal.aborted)setBusy(false);});
     return()=>controller.abort();
@@ -105,6 +158,7 @@ export default function AdminDashboard(){
     <div className="fc-grid fc-pair"><Breakdown title="Most visited pages" subtitle="Route and preparation area" items={data.pages}/><Breakdown title="Visitor countries" subtitle="Approximate edge location · unknown if unavailable" items={data.countries} format={countryName}/><Breakdown title="Devices" subtitle="Browser-reported device categories" items={data.devices}/><Breakdown title="Traffic sources" subtitle="Referrer categories, not personal URLs" items={data.sources}/><Breakdown title="Account plans" subtitle="Current account plan, not verified payment revenue" items={data.plans.map(x=>({label:x.label,views:x.count}))}/><Breakdown title="Learning activity" subtitle="Attempt types in the selected period" items={data.activities.map(x=>({label:x.label,views:x.count}))}/></div>
     <section className="fc-panel"><h2>Hourly traffic</h2><p className="fc-muted">Time of day in UTC, summed over selected period</p><div className="fc-hours">{Array.from({length:24},(_,h)=>{const views=data.hourly.find(x=>x.hour===h)?.views||0;const max=Math.max(1,...data.hourly.map(x=>x.views));return <div key={h} title={h+":00 UTC · "+n(views)+" views"}><div className="fc-hour-track"><span style={{height:100*views/max+"%"}}/></div><small>{h%3===0?String(h).padStart(2,"0"):""}</small></div>;})}</div></section>
     <footer className="fc-note"><Clock size={16}/><div>Snapshot: {new Date(data.as_of).toLocaleString("en-IN")} · {data.coverage} Historical activity before tracking was connected may be absent. Revenue is not shown until verified payment records are available.</div></footer></>}
+    {mission&&<MissionControl snapshot={mission}/>}
     {data&&<UserDirectory key={user?.id}/> }
     {busy&&<p role="status" className="fc-empty">Loading real analytics from the database…</p>}
   </main>;

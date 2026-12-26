@@ -56,6 +56,7 @@ import { experienceApi } from "./experience.ts";
 import {academyApi} from "./academy.ts";
 import {tracksApi} from "./tracks.ts";
 import {examMemoriesApi} from "./examMemories.ts";
+import { founderMissionControlApi } from "./founderMissionControl.ts";
 
 const api = {
   auth: authApi,
@@ -144,6 +145,7 @@ const api = {
   academy: academyApi,
   tracks: tracksApi,
   examMemories: examMemoriesApi,
+  founderMissionControl: founderMissionControlApi,
 };
 
 export default api;
@@ -199,4 +201,5 @@ export {
   onboardingApi,
   blogApi,
   lessonRuntimeApi,
+  founderMissionControlApi,
 };
