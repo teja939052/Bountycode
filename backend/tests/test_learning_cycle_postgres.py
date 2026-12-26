@@ -25,6 +25,7 @@ from app.models.learning import (
     RepairMission,
     ReviewCard,
     Skill,
+    LearningEvidence,
 )
 from app.services.postgres_learning import PostgresLearningService
 from tests.pg_release_fixture import release_pg

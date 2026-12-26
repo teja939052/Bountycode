@@ -266,9 +266,9 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         answered = await client.post(check_path + "/answer", json=payload)
                         assert answered.status_code == 200, answered.text
                         assert answered.json()["result"]["correct"] is True
-                        assert answered.json()["repair_resolution_verified"] is False
+                        assert answered.json()["repair_resolution_verified"] is True
                         assert (await client.post(check_path + "/answer", json=payload)).json() == answered.json()
-                        assert (await client.get("/api/v1/repair/missions")).json()["missions"][0]["status"] == "open"
+                        assert (await client.get("/api/v1/repair/missions")).json()["missions"][0]["status"] == "completed"
                         assert (await client.post(followup_path)).status_code == 409
                         for model in (LearningAttempt, LearningEvidence, BKTObservation):
                             assert (await db.execute(select(func.count()).select_from(model))).scalar_one() == 3

@@ -45,6 +45,7 @@ jobs:
           set +e
           npx --no-install eslint "src/**/*.{ts,tsx}" --format json > eslint-results.json 2> eslint-stderr.txt
           status=$?
+          export ESLINT_EXIT_CODE="$status"
           node <<'NODE'
           const fs = require("node:fs");
           const output = fs.readFileSync("eslint-results.json", "utf8").trim();
@@ -67,7 +68,7 @@ jobs:
           const evidence = {
             tool: "eslint",
             command: "npx --no-install eslint src/**/*.{ts,tsx} --format json",
-            exit_code: status,
+            exit_code: Number(process.env.ESLINT_EXIT_CODE),
             ...totals,
             parse_error: parseError,
           };
