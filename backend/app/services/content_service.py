@@ -58,13 +58,13 @@ def list_topics() -> List[Dict[str, Any]]:
             "lesson_count": len(lessons),
             "practice_count": len(practice),
             "question_count": len(questions),
-            "trust_status": data.get("trust_status") or "human_reviewed",
+            "trust_status": data.get("trust_status") or "UNVERIFIED",
         })
     out.sort(key=lambda x: x["topic"])
     return out
 
 
-def get_topic_content(topic: str) -> Optional[Dict[str, Any]]:
+async def get_topic_content(topic: str) -> Optional[Dict[str, Any]]:
     """Return lessons + practice questions for a topic."""
     data = _index().get(topic)
     if not data:
@@ -78,44 +78,8 @@ def get_topic_content(topic: str) -> Optional[Dict[str, Any]]:
     subject = data.get("subject") or "general"
     pattern = data.get("pattern") or topic
     lessons = data.get("lessons") or []
-    # Practice questions from question_store (verified/original MCQs)
-    qs = list(
-        find(
-            {
-                "topic": topic,
-                "trust_status": {"$in": ["human_reviewed", "TRUSTED", "trusted"]},
-                "question_type": "mcq",
-            }
-        )
-        .prefer_verified()
-        .to_list()
-    )
-    if not qs:
-        qs = list(
-            find(
-                {
-                    "topic": topic,
-                    "source": "bountycode_original",
-                    "question_type": "mcq",
-                }
-            )
-            .prefer_verified()
-            .to_list()
-        )
-    practice = []
-    for q in qs:
-        practice.append({
-            "id": q.get("id"),
-            "question": q.get("question") or q.get("text"),
-            "options": q.get("options"),
-            "correct_answer": q.get("correct_answer") or q.get("answer"),
-            "explanation": q.get("explanation"),
-            "difficulty": q.get("difficulty"),
-            "sub_topic": q.get("sub_topic"),
-            "misconception_tags": q.get("misconception_tags") or [],
-            "company_tags": q.get("company_tags") or [],
-            "frequency_tier": q.get("frequency_tier") or 2,
-        })
+    # The canonical store returns answer-safe public DTOs only.
+    practice = await find({"topic": topic, "format": "single"})
     return {
         "topic": topic,
         "subject": subject,
