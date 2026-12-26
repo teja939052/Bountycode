@@ -14,6 +14,20 @@ test("replay removes only events acknowledged by the server",async()=>{
  assert.deepEqual(result,{acknowledged:1,conflicts:0,retried:0,remaining:0});
 });
 
+test("replaying an acknowledged event is idempotent",async()=>{
+ const store=memoryStore(),queue=createOfflineEventQueue({store,makeId:()=>"evt-idempotent"});
+ await queue.enqueue("student-a",{event:"lesson_started",lesson_id:"lesson-1"});
+ let sends=0;
+ const send=async()=>{sends+=1;return {recorded:true};};
+
+ const first=await queue.replay("student-a",send);
+ const second=await queue.replay("student-a",send);
+
+ assert.deepEqual(first,{acknowledged:1,conflicts:0,retried:0,remaining:0});
+ assert.deepEqual(second,{acknowledged:0,conflicts:0,retried:0,remaining:0});
+ assert.equal(sends,1,"an acknowledged offline event must not be transmitted again");
+});
+
 test("conflicts stay queued until explicitly retried or discarded",async()=>{
  const store=memoryStore(),queue=createOfflineEventQueue({store,makeId:()=>"evt-2"});
  await queue.enqueue("student-a",{event:"page_view",path:"/dashboard"});
