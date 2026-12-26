@@ -9,6 +9,8 @@ import Editor from "@monaco-editor/react";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import AlgorithmVisualizer from "../components/AlgorithmVisualizer";
 import CodeTracer from "../components/learning/CodeTracer";
+import EvidenceTraceRenderer from "../components/learning/foundation-labs/EvidenceTraceRenderer";
+import { compilerTraceToEvidenceTrace } from "../components/learning/foundation-labs/compilerTraceEvidence";
 import DiagnosticHints from "../components/learning/DiagnosticHints";
 import {normalizeTrace} from "../utils/tracePresentation.mjs";
 import { playSound } from "../utils/soundEffects";
@@ -228,6 +230,14 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
   const traceIdentity=runIdentity(language,code,stdin);
   const currentTrace=useRef(traceIdentity);
   currentTrace.current=traceIdentity;
+  const normalizedCompilerTrace = useMemo(
+    () => traceData ? normalizeTrace(traceData, code.split("\n").length) : null,
+    [traceData, code],
+  );
+  const evidenceCompilerTrace = useMemo(
+    () => normalizedCompilerTrace ? compilerTraceToEvidenceTrace(normalizedCompilerTrace, language) : null,
+    [normalizedCompilerTrace, language],
+  );
   useEffect(()=>{
     practiceEpoch.current++;
     localRunRef.current?.abort();
@@ -866,7 +876,7 @@ text-brand-dim hover:text-brand-primary" title="Fullscreen">
       {/* Main Content: Resizable split or Visualizer */}
       {viewMode === "visualizer" ? (
            <div className="flex-1 overflow-y-auto p-4 bg-surface-base">
-          {traceLoading?<p role="status">Opening code analysis…</p>:traceData?<><CodeTracer code={code} language={language} stdin={stdin} providedTrace={traceData}/>{normalizeTrace(traceData,code.split("\n").length).kind==="recorded"&&<AlgorithmVisualizer traceData={traceData} code={code} language={language}/>}</>:<p role="status">Request analysis to inspect the current source.</p>}
+          {traceLoading?<p role="status">Opening code analysis…</p>:traceData?evidenceCompilerTrace?<EvidenceTraceRenderer trace={evidenceCompilerTrace}/>:<CodeTracer code={code} language={language} stdin={stdin} providedTrace={traceData}/>:<p role="status">Request analysis to inspect the current source.</p>}
         </div>
       ) : (
         <div ref={splitRef} className="flex-1 flex flex-col md:flex-row overflow-hidden relative">

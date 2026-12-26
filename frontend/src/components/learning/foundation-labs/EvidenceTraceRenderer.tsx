@@ -1,15 +1,16 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+
+import { clampCursor } from "../../../utils/learningTimeline.mjs";
 import ArrayCell from "../../visual-primitives/ArrayCell";
 import VariableBox from "../../visual-primitives/VariableBox";
-import VisualState from "../VisualState";
 import TraceControls from "../TraceControls";
-import { clampCursor } from "../../../utils/learningTimeline.mjs";
+import VisualState from "../VisualState";
 import type { Frame } from "./contracts";
 import "./foundationVisual.css";
 
 export type EvidenceSubject = "array" | "variables" | "control-flow" | "memory" | "timeline";
-export type EvidenceKind = "runtime" | "static" | "reference";
+export type EvidenceKind = "runtime" | "observed" | "static" | "reference";
 
 export type TraceEvidence = {
   kind: EvidenceKind;
@@ -33,12 +34,14 @@ type Props = {
 
 const EVIDENCE_LABEL: Record<EvidenceKind, string> = {
   runtime: "Runtime evidence",
+  observed: "Observed browser evidence",
   static: "Validated static analysis",
   reference: "Reference execution",
 };
 
 const EVIDENCE_STYLE: Record<EvidenceKind, string> = {
   runtime: "border-emerald-300 bg-emerald-50 text-emerald-900",
+  observed: "border-violet-300 bg-violet-50 text-violet-900",
   static: "border-blue-300 bg-blue-50 text-blue-900",
   reference: "border-amber-300 bg-amber-50 text-amber-950",
 };
