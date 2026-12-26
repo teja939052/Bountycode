@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - compiler/runtime-worker-production-readiness
+      - integration/bountycode-p0e
   pull_request:
     branches:
       - main
@@ -102,6 +103,18 @@ jobs:
           tests/test_repair_route_matching.py
           -q --tb=short
 
+      - name: Verify P0-E integration contracts
+        run: >
+          python -m pytest
+          tests/test_lesson_checkpoint.py
+          tests/test_student_state_contract.py
+          tests/test_analytics_event_contract.py
+          tests/test_founder_admin_integration.py
+          tests/test_question_governance_contract.py
+          tests/test_p0d_content_audit.py
+          tests/test_p0d_sample_matrix.py
+          -q --tb=short
+
       - name: Upload P0 PostgreSQL evidence
         if: always()
         run: |
@@ -112,6 +125,13 @@ jobs:
             tests/test_srs_postgres_contract.py \
             tests/test_srs_schedule_integrity.py \
             tests/test_repair_route_matching.py \
+            tests/test_lesson_checkpoint.py \
+            tests/test_student_state_contract.py \
+            tests/test_analytics_event_contract.py \
+            tests/test_founder_admin_integration.py \
+            tests/test_question_governance_contract.py \
+            tests/test_p0d_content_audit.py \
+            tests/test_p0d_sample_matrix.py \
             -q --tb=short 2>&1 | tee p0-postgres-results.txt
 
       - name: Retain P0 PostgreSQL evidence
