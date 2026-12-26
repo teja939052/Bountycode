@@ -409,6 +409,16 @@ class ReviewCardRepository(RepositoryBase):
         )
         return result.scalars().all()
 
+    async def get_all_cards(self, user_id: UUID, limit: int = 500) -> List[ReviewCard]:
+        """Return the user's complete bounded review-card projection."""
+        result = await self.session.execute(
+            select(ReviewCard)
+            .where(ReviewCard.user_id == user_id)
+            .order_by(asc(ReviewCard.next_review), desc(ReviewCard.updated_at))
+            .limit(limit)
+        )
+        return result.scalars().all()
+
     async def create_or_update(
         self,
         user_id: UUID,

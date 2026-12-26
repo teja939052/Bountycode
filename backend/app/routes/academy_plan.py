@@ -342,9 +342,10 @@ async def get_personalized_plan(user=Depends(get_current_user)):
             review_states.append(deserialize_state(card))
         except Exception:
             continue
-    due_cards = get_due_cards(review_states, limit=5)
+    due_cards = await get_due_cards(review_states, limit=5)
+    all_due_cards = await get_due_cards(review_states, limit=500)
     plan["revision"] = {
-        "due_count": len(get_due_cards([], limit=500)),
+        "due_count": len(all_due_cards),
         "sample_problem_ids": [card.concept_id for card in due_cards],
     }
 
