@@ -230,8 +230,8 @@ async def logout(
 
 
 @router.get("/me")
-async def get_me(user=Depends(get_current_user)):
-    user = await check_and_reset_monthly_usage(user)
+async def get_me(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    user = await check_and_reset_monthly_usage(user, session=session)
     if user is None:
         raise HTTPException(status_code=404, detail="User not found")
     usage = {k: v for k, v in user.items() if k == "plan" or k.endswith(("_used", "_limit"))}

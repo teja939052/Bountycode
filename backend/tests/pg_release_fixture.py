@@ -20,6 +20,11 @@ from app.models.identity import User
 @pytest_asyncio.fixture
 async def release_pg():
     url = os.environ.get("BOUNTYCODE_TEST_DATABASE_URL") or os.environ.get("SUPABASE_DB_URL", "")
+    if not url:
+        pytest.skip(
+            "PostgreSQL integration database is not configured; set "
+            "BOUNTYCODE_TEST_DATABASE_URL to an isolated local bountycode_test database"
+        )
     parsed = urlsplit(url)
     if (parsed.scheme != "postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1", "localhost"}
             or parsed.path != "/bountycode_test" or parsed.query or parsed.fragment

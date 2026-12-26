@@ -78,14 +78,29 @@ async def _locked(session, user_id):
         return None
     return (await session.execute(select(User).where(User.id == uid).with_for_update())).scalar_one_or_none()
 
-async def check_and_reset_monthly_usage(user_id):
-    async with get_session_factory()() as session:
+async def check_and_reset_monthly_usage(user_id, session=None):
+    """Refresh usage counters using the caller transaction when available.
+
+    Request handlers already own an authenticated PostgreSQL session. Reusing
+    it keeps the identity read and monthly reset atomic and avoids a second
+    pool connection (which was especially visible in local integration tests).
+    Background callers may omit ``session`` and retain the standalone
+    transaction behavior.
+    """
+    if session is not None:
         user = await _locked(session, user_id)
         if user is None:
             return None
         _reset(user, datetime.now(timezone.utc))
+        return {**(user_id if isinstance(user_id, dict) else {}), "id": str(user.id), **_stats(user)}
+
+    async with get_session_factory()() as owned_session:
+        user = await _locked(owned_session, user_id)
+        if user is None:
+            return None
+        _reset(user, datetime.now(timezone.utc))
         result = {**(user_id if isinstance(user_id, dict) else {}), "id": str(user.id), **_stats(user)}
-        await session.commit()
+        await owned_session.commit()
         return result
 
 async def get_usage_stats(user_id):

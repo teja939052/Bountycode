@@ -99,7 +99,7 @@ async def start_coding_challenge(
     user=Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
-    user = await check_and_reset_monthly_usage(user)
+    user = await check_and_reset_monthly_usage(user, session=session)
 
     assessment_service = PostgresAssessmentService(session)
 
