@@ -1,0 +1,126 @@
+name: Frontend lint baseline
+
+on:
+  push:
+    branches:
+      - integration/bountycode-p0e
+      - codex/release-evidence-p0e
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-lint-baseline-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-baseline:
+    name: Report frontend lint baseline
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run ESLint and retain machine-readable findings
+        shell: bash
+        run: |
+          set +e
+          npx --no-install eslint "src/**/*.{ts,tsx}" --format json > eslint-results.json 2> eslint-stderr.txt
+          status=$?
+          node <<'NODE'
+          const fs = require("node:fs");
+          const output = fs.readFileSync("eslint-results.json", "utf8").trim();
+          let results = [];
+          let parseError = null;
+          try {
+            results = output ? JSON.parse(output) : [];
+          } catch (error) {
+            parseError = error instanceof Error ? error.message : String(error);
+          }
+          const totals = results.reduce(
+            (summary, result) => {
+              summary.files += 1;
+              summary.errors += result.errorCount || 0;
+              summary.warnings += result.warningCount || 0;
+              return summary;
+            },
+            { files: 0, errors: 0, warnings: 0 },
+          );
+          const evidence = {
+            tool: "eslint",
+            command: "npx --no-install eslint src/**/*.{ts,tsx} --format json",
+            exit_code: status,
+            ...totals,
+            parse_error: parseError,
+          };
+          fs.writeFileSync("eslint-summary.json", `${JSON.stringify(evidence, null, 2)}\n`);
+          console.log(JSON.stringify(evidence));
+          NODE
+          exit "$status"
+
+      - name: Run Prettier check
+        shell: bash
+        run: |
+          set +e
+          npx --no-install prettier --check "src/**/*.{ts,tsx}" > prettier-results.txt 2>&1
+          status=$?
+          printf 'prettier_exit_code=%s\n' "$status" > prettier-summary.txt
+          cat prettier-results.txt
+          exit "$status"
+
+      - name: Write lint evidence to job summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Frontend lint baseline"
+            echo
+            if [ -f eslint-summary.json ]; then
+              echo '```json'
+              cat eslint-summary.json
+              echo '```'
+            else
+              echo "ESLint did not produce a summary."
+            fi
+            echo
+            if [ -f prettier-summary.txt ]; then
+              echo '```text'
+              cat prettier-summary.txt
+              echo '```'
+            else
+              echo "Prettier did not produce a summary."
+            fi
+            echo
+            echo "This job intentionally fails when lint or formatting findings exist; findings are evidence, not an approval."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload lint evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-lint-baseline
+          path: |
+            frontend/eslint-results.json
+            frontend/eslint-summary.json
+            frontend/eslint-stderr.txt
+            frontend/prettier-results.txt
+            frontend/prettier-summary.txt
+          if-no-files-found: warn
