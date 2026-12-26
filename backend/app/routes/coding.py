@@ -290,9 +290,6 @@ async def get_hint(
 
     if str(submission.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
-    if req.language != submission.language:
-        raise HTTPException(status_code=409, detail="Challenge language does not match this attempt")
-
     execution_result = submission.execution_result or {}
     challenge_content = execution_result.get("challenge", {})
     problem_desc = f"{challenge_content.get('title', '')}\\n{challenge_content.get('description', '')}"
