@@ -1,7 +1,23 @@
 """Spaced repetition service — PostgreSQL-backed, no MongoDB."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 from uuid import UUID
+
+
+def utcnow() -> datetime:
+    """Return the injectable UTC clock used by the scheduling engine.
+
+    Keeping the clock in this module makes schedule transitions deterministic
+    in tests and prevents naive datetimes from leaking into PostgreSQL.
+    """
+    return datetime.now(timezone.utc)
+
+
+def _aware(value: datetime) -> datetime:
+    """Normalize persisted datetimes to timezone-aware UTC values."""
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
 
 
 class CardState:
@@ -12,7 +28,27 @@ class CardState:
         self.interval = 0
         self.repetitions = 0
         self.ease_factor = 2.5
-        self.next_review = datetime.now(timezone.utc)
+        self.learning_step = 0
+        self.total_reviews = 0
+        self.lapses = 0
+        self.last_reviewed = None
+        self.next_review = utcnow()
+
+
+class DueCardList(list):
+    """List result that remains await-compatible with older callers.
+
+    The due-card projection is local and deterministic once cards are loaded
+    from PostgreSQL. Returning an awaitable list lets synchronous planners and
+    older async adapters share the same canonical selector without duplicating
+    due-date logic.
+    """
+
+    def __await__(self):
+        async def _value():
+            return self
+
+        return _value().__await__()
 
 
 class SpacedRepetitionEngine:
@@ -27,24 +63,36 @@ class SpacedRepetitionEngine:
 
     def review(self, state: CardState, grade: str) -> CardState:
         """Process a review and update card state."""
-        from datetime import timedelta
-
+        now = utcnow()
+        state.total_reviews += 1
+        state.last_reviewed = now
         if grade == "good":
-            state.repetitions += 1
-            if state.repetitions == 1:
-                state.interval = 1
-            elif state.repetitions == 2:
-                state.interval = 6
+            if state.learning_step < 1:
+                state.learning_step = 1
+                state.interval = 0
+                delay = timedelta(minutes=10)
+            elif state.learning_step < 2:
+                state.learning_step = 2
+                state.interval = 0
+                delay = timedelta(days=1)
             else:
-                state.interval = int(state.interval * state.ease_factor)
+                state.learning_step = 3
+                state.repetitions = max(1, state.repetitions + 1)
+                state.interval = 3 if state.repetitions == 1 else max(
+                    1, int(state.interval * state.ease_factor)
+                )
+                delay = timedelta(days=state.interval)
         else:
             state.repetitions = 0
-            state.interval = 1
-        state.next_review = datetime.now(timezone.utc) + timedelta(days=state.interval)
+            state.lapses += 1
+            state.learning_step = 1
+            state.interval = 0
+            delay = timedelta(minutes=10)
+        state.next_review = now + delay
         return state
 
 
-def deserialize_state(card: dict) -> dict:
+def deserialize_state(card: dict) -> CardState:
     """Deserialize a persisted review-card row into the engine state shape."""
     if not card:
         return CardState(concept_id="", user_id="")
@@ -52,16 +100,24 @@ def deserialize_state(card: dict) -> dict:
         concept_id=str(card.get("problem_id") or card.get("concept_id") or ""),
         user_id=str(card.get("user_id") or ""),
     )
-    state.interval = int(card.get("interval", 0) or 0)
-    state.repetitions = int(card.get("repetitions", 0) or 0)
+    state.interval = int(card.get("interval", card.get("interval_days", 0)) or 0)
+    state.repetitions = int(card.get("repetitions", card.get("review_count", 0)) or 0)
     state.ease_factor = float(card.get("ease_factor", 2.5) or 2.5)
     if state.ease_factor > 10:
         state.ease_factor /= 1000.0
+    state.learning_step = int(card.get("learning_step", 0) or 0)
+    state.total_reviews = int(card.get("total_reviews", card.get("review_count", 0)) or 0)
+    state.lapses = int(card.get("lapses", 0) or 0)
+    last_reviewed = card.get("last_reviewed")
+    if isinstance(last_reviewed, str):
+        state.last_reviewed = _aware(datetime.fromisoformat(last_reviewed.replace("Z", "+00:00")))
+    elif isinstance(last_reviewed, datetime):
+        state.last_reviewed = _aware(last_reviewed)
     next_review = card.get("next_review")
     if isinstance(next_review, str):
-        state.next_review = datetime.fromisoformat(next_review.replace("Z", "+00:00"))
+        state.next_review = _aware(datetime.fromisoformat(next_review.replace("Z", "+00:00")))
     elif isinstance(next_review, datetime):
-        state.next_review = next_review
+        state.next_review = _aware(next_review)
     return state
 
 
@@ -115,7 +171,7 @@ async def record_review(
             "interval": existing.interval if existing else 0,
             "repetitions": existing.repetitions if existing else 0,
             "ease_factor": existing.ease_factor if existing else 2500,
-            "next_review": existing.next_review if existing else datetime.now(timezone.utc),
+            "next_review": existing.next_review if existing else utcnow(),
         })
         state = SpacedRepetitionEngine().review(
             state, ReviewGrade.GOOD if float(score) >= 2 else ReviewGrade.AGAIN
@@ -141,16 +197,16 @@ async def record_review(
         }
 
 
-async def get_due_cards(
+def get_due_cards(
     review_states: list = None,
     limit: int = 50,
 ) -> list:
     """Get due engine states from a persisted-card projection."""
-    now = datetime.now(timezone.utc)
-    return [
+    now = utcnow()
+    return DueCardList([
         state for state in (review_states or [])
         if getattr(state, "next_review", now) <= now
-    ][:limit]
+    ][:limit])
 
 
 async def get_all_review_cards(user_id: str) -> dict:

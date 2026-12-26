@@ -7,7 +7,7 @@ from typing import Optional
 import logging
 
 from app.middleware.auth import get_current_user, require_admin
-from app.database import get_session_no_commit
+from app.database import get_db, get_session_no_commit  # get_db retained for legacy test patching
 from app.models.identity import User
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession

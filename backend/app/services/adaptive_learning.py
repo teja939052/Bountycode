@@ -13,6 +13,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 from uuid import UUID
+import math
 
 from fastapi import HTTPException
 
@@ -268,8 +269,26 @@ async def get_open_repairs(user_id: str) -> List[dict]:
         ]
 
 
-def _activity_score_delta(prev: float, curr: float) -> float:
-    return curr - prev
+def _activity_score_delta(activity_type: str, passed: bool, impact: float | None) -> float:
+    """Return the bounded mastery delta for an evidence event.
+
+    Diagnostics measure a learner; they do not change mastery. Only a
+    successful, server-graded practice/challenge event contributes a delta,
+    with challenge evidence carrying its existing higher weight. Invalid or
+    non-finite impact values are quarantined rather than changing state.
+    """
+    if activity_type == "diagnostic" or not passed:
+        return 0
+    if impact is None:
+        return 0
+    try:
+        numeric_impact = float(impact)
+    except (TypeError, ValueError):
+        return 0
+    if not math.isfinite(numeric_impact) or numeric_impact <= 0:
+        return 0
+    base = 8 if activity_type == "challenge" else 5 if activity_type == "practice" else 0
+    return base * numeric_impact
 
 
 def _assessment_summary(scores: list) -> dict:

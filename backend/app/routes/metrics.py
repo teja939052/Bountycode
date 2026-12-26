@@ -1,7 +1,7 @@
 """Metrics routes — PostgreSQL-backed, no MongoDB."""
 from fastapi import APIRouter, Depends, HTTPException
 from app.middleware.auth import get_current_user
-from app.database import get_session
+from app.database import get_db, get_session  # get_db retained for legacy test patching
 
 router = APIRouter(prefix="/api/v1/metrics", tags=["metrics"])
 

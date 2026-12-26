@@ -95,5 +95,28 @@ async def create_repair_mission(
 
 
 def _find_quizzes_for_skills(skills: List[str]) -> List[dict]:
-    """Content lookup is asynchronous and release-gated; callers use the route API."""
-    return []
+    """Return authored repair checks that cover at least one requested skill.
+
+    This is a deterministic lookup over the checked role-content registry. It
+    only returns stable IDs; grading and completion still happen through the
+    canonical learning/repair routes. No learner state or question content is
+    copied into a database.
+    """
+    requested = {str(skill).strip().lower() for skill in (skills or []) if str(skill).strip()}
+    if not requested:
+        return []
+
+    from app.content import role_content
+
+    matches: list[str] = []
+    for quizzes in role_content.ALL_QUIZZES.values():
+        for quiz in quizzes:
+            quiz_skills = {
+                str(skill).strip().lower()
+                for skill in (getattr(quiz, "skills_tested", None) or [])
+            }
+            if requested.intersection(quiz_skills):
+                quiz_id = getattr(quiz, "id", None)
+                if quiz_id and quiz_id not in matches:
+                    matches.append(str(quiz_id))
+    return matches
