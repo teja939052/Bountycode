@@ -178,6 +178,7 @@ function AnimatedRoutes() {
 
   // Track page views for analytics (throttled: once per path, StrictMode-safe)
   useEffect(() => {
+    if (window.localStorage.getItem("cookie_consent") !== "accepted") return;
     if (lastTrackedPath.current === location.pathname) return;
     lastTrackedPath.current = location.pathname;
 

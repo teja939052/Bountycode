@@ -10,7 +10,14 @@ async function clearPending(){
 }
 
 describe("analytics offline acknowledgement",()=>{
- beforeEach(async()=>{requestMock.mockReset();await clearPending();});
+ beforeEach(async()=>{requestMock.mockReset();localStorage.setItem("cookie_consent","accepted");await clearPending();});
+
+ it("does not send or queue events without explicit consent",async()=>{
+  localStorage.removeItem("cookie_consent");
+  await expect(analyticsApi.track("page_view",{path:"/dashboard"})).resolves.toMatchObject({accepted:false,consent_required:true});
+  expect(requestMock).not.toHaveBeenCalled();
+  expect(await analyticsApi.pending("anonymous")).toHaveLength(0);
+ });
 
  it("queues network failures and preserves the payload until acknowledgement",async()=>{
   requestMock.mockRejectedValueOnce(Object.assign(new Error("offline"),{status:0}));

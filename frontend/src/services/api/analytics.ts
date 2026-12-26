@@ -35,7 +35,9 @@ if(typeof window!=="undefined")window.addEventListener("online",()=>{void ownerI
  */
 export const analyticsApi = {
   async track(event: string, properties: Record<string, unknown> = {}) {
-    const payload={ event, properties, timestamp: new Date().toISOString(), ...(event==="page_view"?{path:String(properties.path??"")}: {}) };
+    const consentGranted = typeof window !== "undefined" && window.localStorage.getItem("cookie_consent") === "accepted";
+    if (!consentGranted) return { accepted: false, consent_required: true };
+    const payload={ event, properties, timestamp: new Date().toISOString(), analytics_consent: "granted", ...(event==="page_view"?{path:String(properties.path??"")}: {}) };
     const owner=await ownerId();
     try{
       const result=await request("/api/v1/analytics/track", {
