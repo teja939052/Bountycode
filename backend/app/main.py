@@ -52,6 +52,7 @@ from app.services.indexing_strategy import create_all_indexes
 from app.middleware.rate_limiter import RateLimiterMiddleware
 from app.middleware.duplicate_guard import DuplicateRequestGuard
 from app.middleware.route_safety import RouteErrorHandlingMiddleware
+from app.middleware.security_headers import SecurityHeadersMiddleware
 from app.middleware.auth import get_current_user_ws
 from app.services.audit_log import log_audit
 from app.services.router_registry import (
@@ -410,39 +411,6 @@ class LoggingMiddleware(BaseHTTPMiddleware):
                 (time.time() - started) * 1000,
             )
             raise
-
-
-class SecurityHeadersMiddleware(BaseHTTPMiddleware):
-    """Add security headers to all responses."""
-    
-    async def dispatch(self, request: Request, call_next):
-        response = await call_next(request)
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
-        response.headers["X-XSS-Protection"] = "1; mode=block"
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-        response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; "
-            "script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; "
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-            "font-src 'self' https://fonts.gstatic.com; "
-            "img-src 'self' data: https:; "
-            "connect-src 'self' https://openrouter.ai https://api.openai.com; "
-            "frame-src 'none'; "
-            "object-src 'none'; "
-            "base-uri 'self'; "
-            "form-action 'self';"
-        )
-        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
-        # All study responses are identity-bound, including budgets and evidence.
-        # Public CDN assets are served separately by Pages, never from this route.
-        path = request.url.path
-        if path == "/api/v1/study" or path.startswith("/api/v1/study/"):
-            response.headers["Cache-Control"] = "private, no-store"
-            response.headers["CDN-Cache-Control"] = "no-store"
-            response.headers["Cloudflare-CDN-Cache-Control"] = "no-store"
-        return response
 
 
 class RequestIdMiddleware(BaseHTTPMiddleware):
