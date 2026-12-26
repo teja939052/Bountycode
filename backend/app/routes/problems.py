@@ -7,6 +7,7 @@ from app.models.problem import (
     StudentCodeSubmission, JudgeResult, LockDefinition
 )
 from app.services.lock_engine import LockEngine, UnifiedJudge
+from app.services.code_executor import CodeExecutionEngine
 from app.middleware.auth import get_current_user
 
 router = APIRouter(prefix="/api/v1/problems", tags=["problems"])
@@ -213,25 +214,37 @@ async def run_full_problem(
     submission.problem_id = problem_id
     student_id = user["id"]
     
-    # In production: call local runtime service
-    # For now, return behavioral judgment against all test cases
-    
-    # Get visible + hidden test cases
+    # Get visible + hidden test cases. The response below exposes only the
+    # aggregate, while the executor keeps hidden inputs/expected outputs out of
+    # the student response.
     test_cases = problem.test_cases
     if not test_cases:
         raise HTTPException(status_code=400, detail="No test cases defined for this problem")
-    
-    # This would actually execute code via local runtime
-    # Placeholder for now
+
+    execution = await CodeExecutionEngine(user_id=str(student_id)).execute_against_test_cases(
+        source_code=submission.code,
+        language=submission.language,
+        test_cases=test_cases,
+    )
+    passed = int(execution.get("passed_count", 0) or 0)
+    total = int(execution.get("total_count", len(test_cases)) or len(test_cases))
+    all_passed = bool(execution.get("all_passed"))
+    if not execution.get("success"):
+        return JudgeResult(
+            success=False,
+            mode="runtime",
+            message=str(execution.get("error") or "Code execution failed"),
+            passed_tests=passed,
+            total_tests=total,
+            score=float(execution.get("score", 0) or 0),
+        )
     return JudgeResult(
-        success=True,
+        success=all_passed,
         mode="runtime",
-        message="Code executed successfully (placeholder - local runtime not yet connected)",
-        score=85.0,
-        passed_tests=len([tc for tc in test_cases if not tc.get("is_hidden")]),
-        total_tests=len(test_cases),
-        xp_awarded=problem.estimated_xp,
-        mastery_gain=problem.mastery_impact,
+        message=("All test cases passed" if all_passed else "Some test cases failed"),
+        score=float(execution.get("score", 0) or 0),
+        passed_tests=passed,
+        total_tests=total,
     )
 
 
