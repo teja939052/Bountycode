@@ -1,6 +1,6 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from app.middleware.auth import get_current_user
-from app.services.ai_interview import generate_interview_question, evaluate_answer
+from app.data.behavioral_question_bank import BEHAVIORAL_QUESTIONS
 
 router = APIRouter(prefix="/api/v1/free", tags=["free-practice"])
 
@@ -12,15 +12,19 @@ async def quick_interview(
 ):
     """Free, quick interview practice - no quota consumed. The hook to get users in the door."""
     
-    # Generate 3 quick questions
-    questions = []
-    for i in range(3):
-        q = await generate_interview_question(job_role, [])
-        questions.append({
-            "question": q.get("question", ""),
-            "type": q.get("question_type", "behavioral"),
-            "tips": q.get("tips", ""),
-        })
+    # Use authored prompts; the free path does not need an AI call.
+    if not BEHAVIORAL_QUESTIONS:
+        raise HTTPException(503, "Free practice content is temporarily unavailable")
+    questions = [
+        {
+            "question_id": q.get("id"),
+            "question": q.get("title", ""),
+            "type": "behavioral",
+            "category": q.get("sub_category", q.get("category", "behavioral")),
+            "tips": q.get("tips", []),
+        }
+        for q in BEHAVIORAL_QUESTIONS[:3]
+    ]
     
     return {
         "mode": "quick_practice",
@@ -40,7 +44,24 @@ async def quick_evaluate(
 ):
     """Quick evaluation for free practice - lighter feedback."""
     
-    feedback = await evaluate_answer(question, answer, job_role)
+    text = (answer or "").strip()
+    if not text:
+        raise HTTPException(422, "Answer is required")
+    lowered = text.lower()
+    markers = {
+        "situation": "Describe the context and challenge.",
+        "task": "State your responsibility and goal.",
+        "action": "Explain the steps you personally took.",
+        "result": "Quantify the outcome and what you learned.",
+    }
+    present = [key for key in markers if key in lowered]
+    score = min(10, round((len(present) / len(markers)) * 7 + min(len(text) / 400, 1) * 3, 1))
+    missing = [tip for key, tip in markers.items() if key not in present]
+    feedback = {
+        "score": score,
+        "strengths": ["Your answer includes concrete detail."] if len(text) >= 80 else [],
+        "improvements": missing or ["Add a measurable result and reflection."],
+    }
     
     return {
         "score": feedback.get("score", 5),
