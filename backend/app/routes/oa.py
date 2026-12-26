@@ -1290,13 +1290,37 @@ async def start_oa(
             "submitted_at": None,
             "answers": [],
         })
+    # Build the client-safe payload before persistence.  The database keeps the
+    # authoritative question definitions (including private answer keys); the
+    # response below strips every private field before it reaches the browser.
+    safe_questions = [
+        {key: value for key, value in question.items() if not key.startswith("_")}
+        for question in questions
+    ]
+    runtime = {
+        "track": track_key or None,
+        "engine_version": OA_ENGINE_VERSION,
+        "blueprint_version": f"{company.lower()}:{OA_ENGINE_VERSION}",
+        "duration_minutes": req.duration_minutes,
+        "ends_at": (now + timedelta(minutes=req.duration_minutes)).isoformat(),
+        "answers": {},
+        "integrity_signals": [],
+        "tab_switch_count": 0,
+        "fullscreen_exits": 0,
+        "review_metadata": {},
+    }
+    # `blueprint` is already the public section-weight object.  Keep the
+    # session-only timer and answer state in an internal namespaced member of
+    # the same PostgreSQL JSONB column so no new competing persistence store is
+    # introduced.  Public responses always return the original blueprint.
+    stored_blueprint = {**blueprint, "__runtime": runtime}
     session_doc = {
         "user_id": user["id"],
         "company": company.lower(),
         "track": track_key or None,
         "role": req.role,
         "engine_version": OA_ENGINE_VERSION,
-        "blueprint_version": f"{company.lower()}:{OA_ENGINE_VERSION}",
+        "blueprint_version": runtime["blueprint_version"],
         "blueprint": blueprint,
         "mode": req.mode,
         "integrity_enabled": req.integrity,
@@ -1310,7 +1334,7 @@ async def start_oa(
         "fullscreen_exits": 0,
         "started_at": now,
         "duration_minutes": req.duration_minutes,
-        "ends_at": now + timedelta(minutes=req.duration_minutes),
+        "ends_at": datetime.fromisoformat(runtime["ends_at"]),
         "created_at": now,
         "score_breakdown": {},
         "review_metadata": {},
@@ -1321,11 +1345,13 @@ async def start_oa(
         "user_id": UUID(user["id"]),
         "company": company.lower(),
         "role": req.role,
-        "blueprint": blueprint,
+        "blueprint": stored_blueprint,
         "mode": req.mode,
         "integrity_enabled": req.integrity,
         "status": "in_progress",
-        "questions": safe_questions,
+        # Keep private answer keys on the server.  OASession is never exposed
+        # directly; only `safe_questions` is returned below.
+        "questions": questions,
     })
     session_id = str(oa_session.id)
     rid = request_id_var.get("")
@@ -1339,12 +1365,6 @@ async def start_oa(
             request_id=rid,
         ),
     )
-
-    # Build client-safe payload (no answer keys exposed)
-    safe_questions = []
-    for q in questions:
-        safe = {k: v for k, v in q.items() if not k.startswith("_")}
-        safe_questions.append(safe)
 
     scheme = _marking_for(company)
     struct = _EXAM_STRUCTURE_FOR.get(company.lower())
@@ -1417,7 +1437,7 @@ async def submit_oa_answer(
         raise HTTPException(status_code=400, detail="Invalid session ID")
 
     assessment_service = PostgresAssessmentService(session)
-    attempt = await assessment_service.get_assessment_attempt(attempt_id)
+    attempt = await assessment_service.oa_session_repo.get_by_id(attempt_id)
     if not attempt:
         raise HTTPException(status_code=404, detail="OA session not found")
     if str(attempt.user_id) != user["id"]:
@@ -1425,13 +1445,12 @@ async def submit_oa_answer(
     if attempt.status == "completed":
         raise HTTPException(status_code=400, detail="OA already completed")
 
+    runtime = (attempt.blueprint or {}).get("__runtime") or {}
     # Late-submit guard: past ends_at the window is closed. Mark expired and
     # refuse (410); the client should call complete to score answered items.
-    ends_at = attempt.completed_at  # OASession doesn't have ends_at, use metadata
-    metadata = attempt.attempt_metadata or {}
-    if metadata.get("ends_at"):
+    if runtime.get("ends_at"):
         try:
-            end = datetime.fromisoformat(str(metadata["ends_at"]))
+            end = datetime.fromisoformat(str(runtime["ends_at"]))
             if end.tzinfo is None:
                 end = end.replace(tzinfo=timezone.utc)
             if datetime.now(timezone.utc) > end:
@@ -1447,9 +1466,10 @@ async def submit_oa_answer(
         except Exception:
             pass
 
-    # Index question defs by uid
-    qdefs = {q["question_uid"]: q for q in attempt.attempt_metadata.get("questions", []) if isinstance(q, dict)}
-    stored = dict(attempt.attempt_metadata.get("answers", {}))
+    # Index the private server-side question definitions.  Never trust a
+    # question definition or answer key supplied by the browser.
+    qdefs = {q["question_uid"]: q for q in (attempt.questions or []) if isinstance(q, dict) and q.get("question_uid")}
+    stored = dict(runtime.get("answers") or {})
     for item in req.items:
         qdef = qdefs.get(item.question_uid)
         if not qdef:
@@ -1465,15 +1485,10 @@ async def submit_oa_answer(
             "topic": qdef.get("topic", ""),
         }
 
-    # Update answers in metadata
-    metadata = attempt.attempt_metadata or {}
-    metadata["answers"] = stored
-    metadata["updated_at"] = datetime.now(timezone.utc).isoformat()
-
-    await session.execute(
-        update(attempt.__class__)
-        .where(attempt.__class__.id == attempt.id)
-        .values(attempt_metadata=metadata)
+    runtime["answers"] = stored
+    runtime["updated_at"] = datetime.now(timezone.utc).isoformat()
+    await assessment_service.oa_session_repo.update(
+        attempt.id, {"blueprint": {**(attempt.blueprint or {}), "__runtime": runtime}}
     )
     return {"received": len(req.items), "session_id": req.session_id}
 
@@ -1491,14 +1506,14 @@ async def record_integrity_signal(
         raise HTTPException(status_code=400, detail="Invalid session ID")
 
     assessment_service = PostgresAssessmentService(session)
-    attempt = await assessment_service.get_assessment_attempt(attempt_id)
+    attempt = await assessment_service.oa_session_repo.get_by_id(attempt_id)
     if not attempt:
         raise HTTPException(status_code=404, detail="Session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
 
-    metadata = attempt.attempt_metadata or {}
-    if not metadata.get("integrity_enabled"):
+    runtime = (attempt.blueprint or {}).get("__runtime") or {}
+    if not attempt.integrity_enabled:
         return {"recorded": False, "note": "integrity mode not enabled for this session"}
 
     signal = {
@@ -1510,24 +1525,21 @@ async def record_integrity_signal(
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
 
-    integrity_signals = metadata.get("integrity_signals", [])
+    integrity_signals = runtime.get("integrity_signals", [])
     integrity_signals.append(signal)
-    metadata["integrity_signals"] = integrity_signals
+    runtime["integrity_signals"] = integrity_signals
 
     # Increment counters for tab switches and fullscreen exits
-    tab_switch_count = metadata.get("tab_switch_count", 0)
-    fullscreen_exits = metadata.get("fullscreen_exits", 0)
+    tab_switch_count = runtime.get("tab_switch_count", 0)
+    fullscreen_exits = runtime.get("fullscreen_exits", 0)
     if req.event in ("tab_hidden", "blur"):
         tab_switch_count += 1
     elif req.event in ("fullscreen_exit",):
         fullscreen_exits += 1
-    metadata["tab_switch_count"] = tab_switch_count
-    metadata["fullscreen_exits"] = fullscreen_exits
-
-    await session.execute(
-        update(attempt.__class__)
-        .where(attempt.__class__.id == attempt.id)
-        .values(attempt_metadata=metadata)
+    runtime["tab_switch_count"] = tab_switch_count
+    runtime["fullscreen_exits"] = fullscreen_exits
+    await assessment_service.oa_session_repo.update(
+        attempt.id, {"blueprint": {**(attempt.blueprint or {}), "__runtime": runtime}}
     )
     return {"recorded": True}
 
@@ -1546,14 +1558,31 @@ async def complete_oa(
         raise HTTPException(status_code=400, detail="Invalid session ID")
 
     assessment_service = PostgresAssessmentService(session)
-    attempt = await assessment_service.get_assessment_attempt(attempt_id)
+    attempt = await assessment_service.oa_session_repo.get_by_id(attempt_id)
     if not attempt:
         raise HTTPException(status_code=404, detail="OA session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
 
-    metadata = attempt.attempt_metadata or {}
-    sess = metadata  # Use metadata as the session data store
+    runtime = (attempt.blueprint or {}).get("__runtime") or {}
+    if attempt.status == "completed" and runtime.get("result"):
+        return runtime["result"]
+    sess = {
+        "user_id": str(attempt.user_id),
+        "company": attempt.company,
+        "role": attempt.role,
+        "track": runtime.get("track"),
+        "engine_version": runtime.get("engine_version", OA_ENGINE_VERSION),
+        "blueprint_version": runtime.get("blueprint_version", f"{attempt.company}:{OA_ENGINE_VERSION}"),
+        "mode": attempt.mode,
+        "blueprint": {key: value for key, value in (attempt.blueprint or {}).items() if key != "__runtime"},
+        "duration_minutes": runtime.get("duration_minutes", 90),
+        "questions": attempt.questions or [],
+        "answers": runtime.get("answers") or {},
+        "integrity_signals": runtime.get("integrity_signals") or [],
+        "tab_switch_count": runtime.get("tab_switch_count", 0),
+        "fullscreen_exits": runtime.get("fullscreen_exits", 0),
+    }
     qdefs = {q["question_uid"]: q for q in sess.get("questions", []) if isinstance(q, dict)}
     answers = sess.get("answers", {})
     marking = _marking_for(sess.get("company", ""))
@@ -1702,19 +1731,18 @@ async def complete_oa(
         "review_metadata": review_metadata,
     }
 
-    # Store result in PostgreSQL
-    metadata["status"] = "completed"
-    metadata["result"] = result
-    metadata["review_metadata"] = review_metadata
-    metadata["completed_at"] = datetime.now(timezone.utc).isoformat()
-
-    await assessment_service.attempt_repo.complete(
-        attempt_id, overall, completed_at=datetime.now(timezone.utc)
-    )
-    await session.execute(
-        update(attempt.__class__)
-        .where(attempt.__class__.id == attempt_id)
-        .values(attempt_metadata=metadata)
+    # Store result in the same PostgreSQL OA session that owns the questions.
+    runtime["status"] = "completed"
+    runtime["result"] = result
+    runtime["review_metadata"] = review_metadata
+    runtime["completed_at"] = datetime.now(timezone.utc).isoformat()
+    await assessment_service.oa_session_repo.update(
+        attempt_id,
+        {
+            "status": "completed",
+            "completed_at": datetime.now(timezone.utc),
+            "blueprint": {**(attempt.blueprint or {}), "__runtime": runtime},
+        },
     )
 
     # Feed readiness (best-effort, non-blocking)
@@ -1741,13 +1769,12 @@ async def complete_oa(
             result["diagnosis"] = diagnosis.get("diagnosis", {})
             result["repair_missions"] = diagnosis.get("repair_missions", [])
             # Update PostgreSQL with diagnosis
-            metadata["result"] = result
-            metadata["diagnosis"] = result.get("diagnosis")
-            metadata["repair_missions"] = result.get("repair_missions") or []
-            await session.execute(
-                update(attempt.__class__)
-                .where(attempt.__class__.id == attempt_id)
-                .values(attempt_metadata=metadata)
+            runtime["result"] = result
+            runtime["diagnosis"] = result.get("diagnosis")
+            runtime["repair_missions"] = result.get("repair_missions") or []
+            await assessment_service.oa_session_repo.update(
+                attempt_id,
+                {"blueprint": {**(attempt.blueprint or {}), "__runtime": runtime}},
             )
     except Exception:
         pass
@@ -1855,15 +1882,15 @@ async def get_oa_result(
         raise HTTPException(status_code=400, detail="Invalid session ID")
 
     assessment_service = PostgresAssessmentService(session)
-    attempt = await assessment_service.get_assessment_attempt(attempt_id)
+    attempt = await assessment_service.oa_session_repo.get_by_id(attempt_id)
     if not attempt:
         raise HTTPException(status_code=404, detail="OA session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
-    metadata = attempt.attempt_metadata or {}
-    if metadata.get("status") != "completed":
+    runtime = (attempt.blueprint or {}).get("__runtime") or {}
+    if attempt.status != "completed" or not runtime.get("result"):
         raise HTTPException(status_code=400, detail="OA not completed yet")
-    return metadata.get("result", {})
+    return runtime["result"]
 
 
 @router.get("/{session_id}/readiness-report")
@@ -1878,21 +1905,21 @@ async def download_readiness_report(
         raise HTTPException(status_code=400, detail="Invalid session ID")
 
     assessment_service = PostgresAssessmentService(session)
-    attempt = await assessment_service.get_assessment_attempt(attempt_id)
+    attempt = await assessment_service.oa_session_repo.get_by_id(attempt_id)
     if not attempt:
         raise HTTPException(status_code=404, detail="OA session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
 
-    metadata = attempt.attempt_metadata or {}
-    company = metadata.get("company")
-    if metadata.get("status") != "completed":
+    runtime = (attempt.blueprint or {}).get("__runtime") or {}
+    company = attempt.company
+    if attempt.status != "completed" or not runtime.get("result"):
         raise HTTPException(status_code=400, detail="OA not completed yet")
 
     try:
         readiness = await compute_readiness(user["id"], company=company)
     except Exception:
-        readiness = metadata.get("result") or {}
+        readiness = runtime.get("result") or {}
 
     user_name = user.get("name") or user.get("email") or "Candidate"
     user_email = user.get("email") or ""
@@ -1915,21 +1942,21 @@ async def get_oa_history(
     session: AsyncSession = Depends(get_session),
 ):
     assessment_service = PostgresAssessmentService(session)
-    attempts = await assessment_service.get_user_attempts(
+    attempts = await assessment_service.oa_session_repo.list_by_user(
         UUID(user["id"]), limit=20, offset=0
     )
 
     out = []
     for attempt in attempts:
-        metadata = attempt.attempt_metadata or {}
+        runtime = (attempt.blueprint or {}).get("__runtime") or {}
         out.append({
             "id": str(attempt.id),
-            "company": metadata.get("company"),
-            "status": metadata.get("status"),
-            "started_at": metadata.get("started_at"),
-            "completed_at": metadata.get("completed_at"),
-            "overall_readiness": (metadata.get("result") or {}).get("overall_readiness"),
-            "result": metadata.get("result"),
+            "company": attempt.company,
+            "status": attempt.status,
+            "started_at": attempt.started_at.isoformat() if attempt.started_at else None,
+            "completed_at": attempt.completed_at.isoformat() if attempt.completed_at else runtime.get("completed_at"),
+            "overall_readiness": (runtime.get("result") or {}).get("overall_readiness"),
+            "result": runtime.get("result"),
         })
     return {"sessions": out}
 
