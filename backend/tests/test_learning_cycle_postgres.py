@@ -169,4 +169,3 @@ async def test_failure_retest_mastery_and_revision_are_persisted(release_pg, mon
         ).scalar_one()
         assert card.next_review is not None
         assert card.repetitions >= 0
-
