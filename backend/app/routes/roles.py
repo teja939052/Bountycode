@@ -74,16 +74,12 @@ async def record_activity(
 ):
     """Record a role activity and fan-out to mastery/SRS/Diamonds."""
     from app.services.role_content_service import record_role_activity
-    result = await record_role_activity(
-        user_id=user["id"],
-        role_id=role_id,
-        activity_type=activity.get("type", "exercise"),
-        activity_id=activity.get("activity_id", ""),
-        passed=activity.get("passed", False),
-        score=activity.get("score", 100.0),
-        time_spent=activity.get("time_spent", 0),
-        role=role_id,
-    )
+    try:
+        result = await record_role_activity(user_id=user["id"], role_id=role_id, activity=activity)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     return {"success": True, "data": result}
 
 
@@ -99,7 +95,7 @@ async def get_next_activity(role_id: str, user=Depends(get_current_user)):
 async def get_dashboard(role_id: str, user=Depends(get_current_user)):
     """Get the role dashboard for the Journey page."""
     from app.services.role_content_service import get_role_dashboard
-    dashboard = get_role_dashboard(user["id"], role_id)
+    dashboard = await get_role_dashboard(user["id"], role_id)
     return dashboard
 
 
