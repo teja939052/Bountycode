@@ -16,7 +16,14 @@ import pytest
 
 MIGRATION_DIR = Path(__file__).parents[1] / "supabase" / "migrations"
 EXPECTED_TABLE_COLUMNS = {
-    "users": {"id", "email", "password_hash", "name", "google_id"},
+    "users": {
+        "id",
+        "email",
+        "password_hash",
+        "name",
+        "google_id",
+        "supabase_auth_user_id",
+    },
     "question_metadata": {
         "question_id",
         "trust_status",
