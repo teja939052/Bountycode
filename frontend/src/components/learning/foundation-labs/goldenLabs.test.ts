@@ -9,6 +9,7 @@ describe("Golden 20 visual contracts",()=>{
   expect(Object.keys(goldenBindings)).toHaveLength(20);
   for(const [slug,id] of Object.entries(goldenBindings))expect(demoForLesson(slug)?.id,slug).toBe(id);
   expect(demoForLesson("java-05-loops")?.id).toBe("golden-exclusive-loop");
+   expect(demoForLesson("java-06-arrays")?.id).toBe("arrays");
  });
  it("has deterministic, bounded, nonempty snapshots under default and control boundaries",()=>{
   for(const d of goldenLabs){
