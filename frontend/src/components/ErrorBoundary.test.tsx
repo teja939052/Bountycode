@@ -35,6 +35,7 @@ describe("ErrorBoundary", () => {
     expect(screen.getByText("Something went wrong")).toBeInTheDocument();
     expect(screen.getByText("Refresh Page")).toBeInTheDocument();
     expect(screen.getByText("Copy Error ID")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Take a break with Byte Rescue" })).toHaveAttribute("href", "/crash/");
   });
 
   it("renders custom fallback when provided", () => {

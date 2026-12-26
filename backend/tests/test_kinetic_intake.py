@@ -1,7 +1,7 @@
 """Cross-subject draft curriculum tests: coverage, identity and release boundary."""
 import json
 from collections import Counter
-from app.content.curriculum.kinetic_intake import INTAKE, load_kinetic_intake
+from app.content.curriculum.kinetic_intake import DRAFT_FILES, INTAKE, load_kinetic_intake
 from app.content.lesson_access import lesson_available
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content
@@ -267,6 +267,18 @@ def test_draft_curriculum_identity_and_release_boundary():
             if unit["status"] == "DRAFT_AUTHORED":
                 assert authored[unit["planning_id"]] == unit["draft_lesson_id"]
                 assert unit.get("teaching_mode") == lessons[unit["draft_lesson_id"]]["teaching_mode"]
+    # These source-bound extensions were added after the locked 2,050-unit
+    # plan. Track their identities explicitly without treating them as
+    # approved or as a change to the locked target.
+    extension_planning_ids = set()
+    for source in DRAFT_FILES[-3:]:
+        for row in json.loads(source.read_text(encoding="utf-8")):
+            planning_id = row["planning_id"]
+            assert planning_id not in expected
+            extension_planning_ids.add(planning_id)
+            assert row["trust_status"] == "UNVERIFIED"
+            assert row["publication_status"] == "UNPUBLISHED"
+            expected[planning_id] = {"topic": row["title"], "domain": row["domain"]}
     assert expansion["progress"]["combined_intake_drafts"] == len(lessons)
     assert sum(len(group["units"]) for group in expansion["foundations"]) == expansion["progress"]["expanded_foundation_units_planned"]
     assert all(unit["status"] == "DRAFT_AUTHORED" for group in expansion["foundations"] for unit in group["units"])
@@ -293,10 +305,15 @@ def test_draft_curriculum_identity_and_release_boundary():
             assert "explanation" not in question
             assert "hints" not in question
         for question in row["interactive_practice"] + row["assessment"]:
-            assert len(question["options"]) == len(set(question["options"])) == 4
+            option_count = len(question["options"])
+            if row["planning_id"] in extension_planning_ids:
+                assert option_count >= 2
+            else:
+                assert option_count == 4
+            assert option_count == len(set(question["options"]))
             assert len(question["hints"]) >= 2
             assert all(h.strip() for h in question["hints"])
-            for index in range(4):
+            for index in range(option_count):
                 correct, _ = _grade_step_answer(question, str(index))
                 assert correct is (index == question["correct_index"])
 

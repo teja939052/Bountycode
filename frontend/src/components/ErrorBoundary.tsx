@@ -2,6 +2,7 @@ import { Component, type ReactNode, type ErrorInfo } from "react";
 import { AlertTriangle, RefreshCw, Copy } from "lucide-react";
 import { trackError } from "../services/errorTracker";
 import { captureException } from "../observability/sentry";
+import { rememberCrashRoute } from "../services/crashRecovery";
 
 interface ErrorBoundaryProps {
   children?: ReactNode;
@@ -71,8 +72,8 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
               Something went wrong
             </h2>
             <p className="text-gray-600 mb-4">
-              An unexpected error occurred. Your work has not been lost — please
-              try again or contact support with the error reference below.
+              An unexpected error occurred. Unsaved changes may not have been saved.
+              Try refreshing, or share the error reference with support.
             </p>
             {this.state.errorId && (
               <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-left">
@@ -101,6 +102,9 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
                 <Copy size={16} />
                 Copy Error ID
               </button>
+              <a href="/crash/" onClick={() => rememberCrashRoute(this.state.errorId ?? undefined)} className="inline-flex items-center justify-center rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                Take a break with Byte Rescue
+              </a>
             </div>
             <p className="mt-4 text-sm text-gray-500">
               Internal diagnostics are never shown to students. Use the error
