@@ -142,62 +142,17 @@ class TestDecodeToken:
 
 
 class TestFinalizeUser:
-    """Tests for user payload sanitization and admin role computation."""
+    """A sanitized profile does not independently confer founder access."""
 
-    def test_strips_password_hash(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "test@example.com",
-            "password_hash": "hashed_password",
-        }
+    def test_profile_has_no_admin_privileges_or_password(self):
+        from types import SimpleNamespace
+        from uuid import uuid4
+        user = SimpleNamespace(id=uuid4(), email="owner@example.edu", name="Owner",
+                               plan="pro", uid=None, honor=0, created_at=None)
         result = _finalize_user(user)
-        assert result.get("password_hash") is None
-
-    def test_sets_id_from_object_id(self):
-        from bson import ObjectId
-        user = {
-            "_id": ObjectId("507f1f77bcf86cd799439011"),
-            "email": "test@example.com",
-        }
-        result = _finalize_user(user)
-        assert result["id"] == "507f1f77bcf86cd799439011"
-
-    def test_sets_admin_for_admin_email(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "sridevi72901@gmail.com",
-        }
-        result = _finalize_user(user)
-        assert result["is_admin"] is True
-        assert result["role"] == "admin"
-
-    def test_no_admin_for_non_admin_email(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "regular@example.com",
-        }
-        result = _finalize_user(user)
-        assert result.get("is_admin") is False
-        assert result.get("role") is None
-
-    def test_admin_email_case_insensitive(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "SRIDEVI72901@GMAIL.COM",
-        }
-        result = _finalize_user(user)
-        assert result["is_admin"] is True
-        assert result["role"] == "admin"
-
-    def test_preserves_other_fields(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "test@example.com",
-            "name": "Test User",
-            "plan": "pro",
-            "diamonds": 100,
-        }
-        result = _finalize_user(user)
-        assert result["name"] == "Test User"
+        assert result["id"] == str(user.id)
+        assert result["name"] == "Owner"
         assert result["plan"] == "pro"
-        assert result["diamonds"] == 100
+        assert result["password_hash"] is None
+        assert result["is_admin"] is False
+        assert result["role"] is None
