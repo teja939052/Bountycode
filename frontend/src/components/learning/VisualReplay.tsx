@@ -1,0 +1,93 @@
+import {useEffect, useId, useState} from "react";
+import type {PracticeFrame, VisualGraphic} from "../../services/api/releasedPractice";
+import "./visualReplay.css";
+
+function Graphic({visual}: {visual: VisualGraphic}) {
+  const marker = useId().replace(/:/g, "");
+  if (visual.kind === "indexed_array") return <div className="vr-array" role="group" aria-label={visual.label}>
+    {visual.items.map((v,i)=><div key={i} className="vr-slot" data-changed={visual.changed.includes(i)}>
+      <strong>{v}</strong><span>Index {i}</span>
+    </div>)}
+  </div>;
+  if (visual.kind === "network") {
+    const nodes = new Map(visual.nodes.map(n=>[n.id,n]));
+    return <svg className="vr-svg" viewBox="0 0 360 210" role="img"
+      aria-label={"Connections. "+visual.edges.map(e=>e.from+" to "+e.to).join(", ")}>
+      <defs><marker id={marker} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748b"/></marker></defs>
+      {visual.edges.map((e,i)=>{
+        const a=nodes.get(e.from), b=nodes.get(e.to);
+        if (!a||!b) return null;
+        const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+        const path=d===0 ? `M ${a.x-12} ${a.y-12} C ${a.x-40} ${a.y-36}, ${a.x+40} ${a.y-36}, ${a.x+12} ${a.y-12}`
+          : `M ${a.x+dx/d*18} ${a.y+dy/d*18} L ${b.x-dx/d*21} ${b.y-dy/d*21}`;
+        return <path key={i} d={path} stroke="#64748b" strokeWidth="1.8" fill="none" markerEnd={visual.directed?`url(#${marker})`:undefined}/>;
+      })}
+      {visual.nodes.map(n=><g key={n.id} transform={`translate(${n.x} ${n.y})`} className="vr-node" data-status={n.status??"idle"}>
+        <circle r="17"/><text textAnchor="middle" dominantBaseline="central">{n.label}</text>
+      </g>)}
+    </svg>;
+  }
+  if (visual.kind === "coordinates") return <svg className="vr-svg" viewBox="0 0 360 210" role="img" aria-label={`Point (${visual.x}, ${visual.y})`}>
+    <path d="M20 105 H340 M180 10 V200" stroke="#64748b" strokeWidth="1.5"/>
+    <circle cx={180+visual.x/visual.extent*150} cy={105-visual.y/visual.extent*90} r="7" fill="#0f766e"/>
+    <text x="22" y="20" fill="#334155">Point ({visual.x}, {visual.y})</text>
+  </svg>;
+  return <svg className="vr-svg" viewBox="0 0 220 220" role="img" aria-label={`Clock hands at ${visual.hour} and ${visual.minute} degrees`}>
+    <circle cx="110" cy="110" r="96" fill="#fff" stroke="#64748b" strokeWidth="2"/>
+    {Array.from({length:12},(_,i)=><text key={i} x={110+78*Math.sin(i*Math.PI/6)} y={110-78*Math.cos(i*Math.PI/6)} textAnchor="middle" dominantBaseline="central" fill="#334155">{i||12}</text>)}
+    <path d="M110 110 V58" stroke="#334155" strokeWidth="5" strokeLinecap="round" transform={`rotate(${visual.hour} 110 110)`}/>
+    <path d="M110 110 V35" stroke="#0f766e" strokeWidth="3" strokeLinecap="round" transform={`rotate(${visual.minute} 110 110)`}/>
+    <circle cx="110" cy="110" r="4" fill="#0f766e"/>
+  </svg>;
+}
+
+type Props={frames:PracticeFrame[];title:string;source?:string;extra?:(PracticeFrame[]|null)[]};
+export default function VisualReplay({frames,title,source,extra=[]}:Props) {
+  const [group,setGroup]=useState(0),[step,setStep]=useState(0);
+  const [playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1.5);
+  const groups=[{label:"Problem",frames},...extra.flatMap((f,i)=>f?.length?[{label:"Hint "+(i+1),frames:f}]:[])];
+  const safeGroup=Math.min(group,groups.length-1), active=groups[safeGroup]?.frames??[];
+  const index=Math.min(step,Math.max(0,active.length-1)), frame=active[index], previous=active[index-1];
+  const changed=previous ? frame?.cells.flatMap(cell=>{
+    const before=previous.cells.find(item=>item.label===cell.label);
+    return before && before.value!==cell.value ? [`${cell.label}: ${before.value} → ${cell.value}`] : [];
+  }) ?? [] : [];
+  useEffect(()=>{
+    if (!playing) return;
+    if (index>=active.length-1) {setPlaying(false);return;}
+    const timer=setTimeout(()=>setStep(i=>i+1),1200/speed);
+    return ()=>clearTimeout(timer);
+  },[playing,index,active.length,speed]);
+  if (!frame) return null;
+  function seek(i:number){setPlaying(false);setStep(Math.max(0,Math.min(active.length-1,i)));}
+  return <section className="vr-panel" aria-label={title}>
+    <div className="vr-heading"><h3>{title}</h3><span>Illustration</span></div>
+    {groups.length>1&&<div className="vr-tabs" role="group" aria-label="Illustration selection">
+      {groups.map((g,i)=><button key={g.label} type="button" aria-pressed={i===safeGroup}
+        onClick={()=>{setPlaying(false);setGroup(i);setStep(0);}}>{g.label}</button>)}
+    </div>}
+    <p className="vr-caption" aria-live={playing?"off":"polite"}>{frame.caption}</p>
+    {active.length>1&&<p className="vr-change" aria-live={playing?"off":"polite"}>
+      <strong>Step {index+1} of {active.length}</strong>
+      <span>{changed.length ? `Changed · ${changed.join("; ")}` : index===0 ? "Starting state" : "No value changed in this step"}</span>
+    </p>}
+    {source&&<pre className="vr-source" aria-label="Authored source with current line highlighted"><code>{source.split("\n").map((line,i)=><span key={i} data-active={frame.source_line===i+1}><b>{i+1}</b>{line||" "}</span>)}</code></pre>}
+    <div key={`${safeGroup}:${index}`} className="vr-canvas" data-layout={frame.layout}>
+      {frame.visual&&<Graphic visual={frame.visual}/>}
+      <div className="vr-cells">
+        {frame.cells.map((c,i)=><div key={c.label} className="vr-cell" data-changed={!!previous&&!previous.cells.some(p=>p.label===c.label&&p.value===c.value)}>
+          <span>{c.label}</span><strong>{c.value}</strong>
+          {(frame.layout==="flow"||frame.layout==="timeline")&&i<frame.cells.length-1&&<i className="vr-arrow" aria-hidden="true">→</i>}
+        </div>)}
+      </div>
+    </div>
+    {active.length>1&&<nav className="vr-controls" aria-label="Illustration playback">
+      <button type="button" disabled={index===0} onClick={()=>seek(index-1)}>Previous</button>
+      <button type="button" onClick={()=>{if(playing)setPlaying(false);else {if(index===active.length-1)setStep(0);setPlaying(true);}}}>{playing?"Pause":index===active.length-1?"Replay":"Play"}</button>
+      <button type="button" disabled={index===active.length-1} onClick={()=>seek(index+1)}>Next</button>
+      <label>Speed <select value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[0.5,1,1.5,2].map(n=><option key={n} value={n}>{n}×</option>)}</select></label>
+      <span aria-live={playing?"off":"polite"}>{index+1} / {active.length}</span>
+      <input aria-label="Jump to illustration step" type="range" min={0} max={active.length-1} value={index} onChange={e=>seek(Number(e.target.value))}/>
+    </nav>}
+  </section>;
+}

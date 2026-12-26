@@ -1,0 +1,2578 @@
+{
+  "schema_version": 1,
+  "batch": 59,
+  "family": "parametric:sql-null-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-sql-null-count-001",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 1, NULL, 3, NULL, 9. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "1, NULL, 3, NULL, 9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "1, NULL, 3, NULL, 9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 1, NULL, 3, NULL, 9. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "1, NULL, 3, NULL, 9"
+                    }
+                  ],
+                  "prompt": "Column x contains 1, NULL, 3, NULL, 9. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "5",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 2, NULL, 4, NULL, NULL, 10. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "2, NULL, 4, NULL, NULL, 10"
+                    }
+                  ],
+                  "prompt": "Column x contains 2, NULL, 4, NULL, NULL, 10. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "6",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-002",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 2, NULL, 4, NULL, NULL, 10. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "6",
+        "4",
+        "3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "2, NULL, 4, NULL, NULL, 10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "2, NULL, 4, NULL, NULL, 10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 2, NULL, 4, NULL, NULL, 10. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "2, NULL, 4, NULL, NULL, 10"
+                    }
+                  ],
+                  "prompt": "Column x contains 2, NULL, 4, NULL, NULL, 10. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "6",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 3, NULL, 5, NULL, NULL, NULL, 11. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "3, NULL, 5, NULL, NULL, NULL, 11"
+                    }
+                  ],
+                  "prompt": "Column x contains 3, NULL, 5, NULL, NULL, NULL, 11. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-003",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 3, NULL, 5, NULL, NULL, NULL, 11. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "4",
+        "3",
+        "7"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "3, NULL, 5, NULL, NULL, NULL, 11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "3, NULL, 5, NULL, NULL, NULL, 11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 3, NULL, 5, NULL, NULL, NULL, 11. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "3, NULL, 5, NULL, NULL, NULL, 11"
+                    }
+                  ],
+                  "prompt": "Column x contains 3, NULL, 5, NULL, NULL, NULL, 11. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 4, NULL, 6, NULL, NULL, NULL, NULL, 12. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "4, NULL, 6, NULL, NULL, NULL, NULL, 12"
+                    }
+                  ],
+                  "prompt": "Column x contains 4, NULL, 6, NULL, NULL, NULL, NULL, 12. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "8",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-004",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 4, NULL, 6, NULL, NULL, NULL, NULL, 12. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "4",
+        "3",
+        "8",
+        "5"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "4, NULL, 6, NULL, NULL, NULL, NULL, 12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "4, NULL, 6, NULL, NULL, NULL, NULL, 12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 4, NULL, 6, NULL, NULL, NULL, NULL, 12. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "4, NULL, 6, NULL, NULL, NULL, NULL, 12"
+                    }
+                  ],
+                  "prompt": "Column x contains 4, NULL, 6, NULL, NULL, NULL, NULL, 12. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "8",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 5, NULL, 7, NULL, 13. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "5, NULL, 7, NULL, 13"
+                    }
+                  ],
+                  "prompt": "Column x contains 5, NULL, 7, NULL, 13. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "5",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-005",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 5, NULL, 7, NULL, 13. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "5, NULL, 7, NULL, 13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "5, NULL, 7, NULL, 13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 5, NULL, 7, NULL, 13. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "5, NULL, 7, NULL, 13"
+                    }
+                  ],
+                  "prompt": "Column x contains 5, NULL, 7, NULL, 13. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "5",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 6, NULL, 8, NULL, NULL, 14. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "6, NULL, 8, NULL, NULL, 14"
+                    }
+                  ],
+                  "prompt": "Column x contains 6, NULL, 8, NULL, NULL, 14. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-006",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 6, NULL, 8, NULL, NULL, 14. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "4",
+        "3",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "6, NULL, 8, NULL, NULL, 14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "6, NULL, 8, NULL, NULL, 14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 6, NULL, 8, NULL, NULL, 14. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "6, NULL, 8, NULL, NULL, 14"
+                    }
+                  ],
+                  "prompt": "Column x contains 6, NULL, 8, NULL, NULL, 14. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 7, NULL, 9, NULL, NULL, NULL, 15. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "7, NULL, 9, NULL, NULL, NULL, 15"
+                    }
+                  ],
+                  "prompt": "Column x contains 7, NULL, 9, NULL, NULL, NULL, 15. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-007",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 7, NULL, 9, NULL, NULL, NULL, 15. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "3",
+        "7",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "7, NULL, 9, NULL, NULL, NULL, 15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "7, NULL, 9, NULL, NULL, NULL, 15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 7, NULL, 9, NULL, NULL, NULL, 15. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "7, NULL, 9, NULL, NULL, NULL, 15"
+                    }
+                  ],
+                  "prompt": "Column x contains 7, NULL, 9, NULL, NULL, NULL, 15. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 8, NULL, 10, NULL, NULL, NULL, NULL, 16. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "8, NULL, 10, NULL, NULL, NULL, NULL, 16"
+                    }
+                  ],
+                  "prompt": "Column x contains 8, NULL, 10, NULL, NULL, NULL, NULL, 16. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "8",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-008",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 8, NULL, 10, NULL, NULL, NULL, NULL, 16. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "4",
+        "3",
+        "8",
+        "5"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "8, NULL, 10, NULL, NULL, NULL, NULL, 16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "8, NULL, 10, NULL, NULL, NULL, NULL, 16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 8, NULL, 10, NULL, NULL, NULL, NULL, 16. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "8, NULL, 10, NULL, NULL, NULL, NULL, 16"
+                    }
+                  ],
+                  "prompt": "Column x contains 8, NULL, 10, NULL, NULL, NULL, NULL, 16. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "8",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 9, NULL, 11, NULL, 17. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "9, NULL, 11, NULL, 17"
+                    }
+                  ],
+                  "prompt": "Column x contains 9, NULL, 11, NULL, 17. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "5",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-009",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 9, NULL, 11, NULL, 17. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "9, NULL, 11, NULL, 17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "9, NULL, 11, NULL, 17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 9, NULL, 11, NULL, 17. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "9, NULL, 11, NULL, 17"
+                    }
+                  ],
+                  "prompt": "Column x contains 9, NULL, 11, NULL, 17. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "5",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 10, NULL, 12, NULL, NULL, 18. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "10, NULL, 12, NULL, NULL, 18"
+                    }
+                  ],
+                  "prompt": "Column x contains 10, NULL, 12, NULL, NULL, 18. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "6",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-010",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 10, NULL, 12, NULL, NULL, 18. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "3",
+        "6",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "10, NULL, 12, NULL, NULL, 18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "10, NULL, 12, NULL, NULL, 18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 10, NULL, 12, NULL, NULL, 18. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "10, NULL, 12, NULL, NULL, 18"
+                    }
+                  ],
+                  "prompt": "Column x contains 10, NULL, 12, NULL, NULL, 18. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "6",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 11, NULL, 13, NULL, NULL, NULL, 19. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "11, NULL, 13, NULL, NULL, NULL, 19"
+                    }
+                  ],
+                  "prompt": "Column x contains 11, NULL, 13, NULL, NULL, NULL, 19. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-011",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 11, NULL, 13, NULL, NULL, NULL, 19. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "7",
+        "4",
+        "3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "11, NULL, 13, NULL, NULL, NULL, 19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "11, NULL, 13, NULL, NULL, NULL, 19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 11, NULL, 13, NULL, NULL, NULL, 19. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "11, NULL, 13, NULL, NULL, NULL, 19"
+                    }
+                  ],
+                  "prompt": "Column x contains 11, NULL, 13, NULL, NULL, NULL, 19. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 12, NULL, 14, NULL, NULL, NULL, NULL, 20. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "12, NULL, 14, NULL, NULL, NULL, NULL, 20"
+                    }
+                  ],
+                  "prompt": "Column x contains 12, NULL, 14, NULL, NULL, NULL, NULL, 20. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "8",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-012",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 12, NULL, 14, NULL, NULL, NULL, NULL, 20. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "4",
+        "3",
+        "8",
+        "5"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "12, NULL, 14, NULL, NULL, NULL, NULL, 20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "12, NULL, 14, NULL, NULL, NULL, NULL, 20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 12, NULL, 14, NULL, NULL, NULL, NULL, 20. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "12, NULL, 14, NULL, NULL, NULL, NULL, 20"
+                    }
+                  ],
+                  "prompt": "Column x contains 12, NULL, 14, NULL, NULL, NULL, NULL, 20. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "8",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 13, NULL, 15, NULL, 21. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "13, NULL, 15, NULL, 21"
+                    }
+                  ],
+                  "prompt": "Column x contains 13, NULL, 15, NULL, 21. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "5",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-013",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 13, NULL, 15, NULL, 21. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "13, NULL, 15, NULL, 21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "13, NULL, 15, NULL, 21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 13, NULL, 15, NULL, 21. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "13, NULL, 15, NULL, 21"
+                    }
+                  ],
+                  "prompt": "Column x contains 13, NULL, 15, NULL, 21. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "5",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 14, NULL, 16, NULL, NULL, 22. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "14, NULL, 16, NULL, NULL, 22"
+                    }
+                  ],
+                  "prompt": "Column x contains 14, NULL, 16, NULL, NULL, 22. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "6",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-014",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 14, NULL, 16, NULL, NULL, 22. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "6",
+        "4",
+        "3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "14, NULL, 16, NULL, NULL, 22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "14, NULL, 16, NULL, NULL, 22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 14, NULL, 16, NULL, NULL, 22. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "14, NULL, 16, NULL, NULL, 22"
+                    }
+                  ],
+                  "prompt": "Column x contains 14, NULL, 16, NULL, NULL, 22. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "6",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 15, NULL, 17, NULL, NULL, NULL, 23. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "15, NULL, 17, NULL, NULL, NULL, 23"
+                    }
+                  ],
+                  "prompt": "Column x contains 15, NULL, 17, NULL, NULL, NULL, 23. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-015",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 15, NULL, 17, NULL, NULL, NULL, 23. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "4",
+        "3",
+        "7"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "15, NULL, 17, NULL, NULL, NULL, 23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "15, NULL, 17, NULL, NULL, NULL, 23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 15, NULL, 17, NULL, NULL, NULL, 23. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "15, NULL, 17, NULL, NULL, NULL, 23"
+                    }
+                  ],
+                  "prompt": "Column x contains 15, NULL, 17, NULL, NULL, NULL, 23. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 16, NULL, 18, NULL, NULL, NULL, NULL, 24. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "16, NULL, 18, NULL, NULL, NULL, NULL, 24"
+                    }
+                  ],
+                  "prompt": "Column x contains 16, NULL, 18, NULL, NULL, NULL, NULL, 24. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "8",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-016",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 16, NULL, 18, NULL, NULL, NULL, NULL, 24. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "4",
+        "3",
+        "8",
+        "5"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "16, NULL, 18, NULL, NULL, NULL, NULL, 24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "16, NULL, 18, NULL, NULL, NULL, NULL, 24"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 16, NULL, 18, NULL, NULL, NULL, NULL, 24. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "16, NULL, 18, NULL, NULL, NULL, NULL, 24"
+                    }
+                  ],
+                  "prompt": "Column x contains 16, NULL, 18, NULL, NULL, NULL, NULL, 24. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "8",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 17, NULL, 19, NULL, 25. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "17, NULL, 19, NULL, 25"
+                    }
+                  ],
+                  "prompt": "Column x contains 17, NULL, 19, NULL, 25. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "5",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-017",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 17, NULL, 19, NULL, 25. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "17, NULL, 19, NULL, 25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "17, NULL, 19, NULL, 25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 17, NULL, 19, NULL, 25. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "17, NULL, 19, NULL, 25"
+                    }
+                  ],
+                  "prompt": "Column x contains 17, NULL, 19, NULL, 25. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "5",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 18, NULL, 20, NULL, NULL, 26. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "18, NULL, 20, NULL, NULL, 26"
+                    }
+                  ],
+                  "prompt": "Column x contains 18, NULL, 20, NULL, NULL, 26. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-018",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 18, NULL, 20, NULL, NULL, 26. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "4",
+        "3",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "18, NULL, 20, NULL, NULL, 26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "18, NULL, 20, NULL, NULL, 26"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 18, NULL, 20, NULL, NULL, 26. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "18, NULL, 20, NULL, NULL, 26"
+                    }
+                  ],
+                  "prompt": "Column x contains 18, NULL, 20, NULL, NULL, 26. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 19, NULL, 21, NULL, NULL, NULL, 27. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "19, NULL, 21, NULL, NULL, NULL, 27"
+                    }
+                  ],
+                  "prompt": "Column x contains 19, NULL, 21, NULL, NULL, NULL, 27. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-019",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 19, NULL, 21, NULL, NULL, NULL, 27. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "3",
+        "7",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "19, NULL, 21, NULL, NULL, NULL, 27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "19, NULL, 21, NULL, NULL, NULL, 27"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 19, NULL, 21, NULL, NULL, NULL, 27. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "19, NULL, 21, NULL, NULL, NULL, 27"
+                    }
+                  ],
+                  "prompt": "Column x contains 19, NULL, 21, NULL, NULL, NULL, 27. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 20, NULL, 22, NULL, NULL, NULL, NULL, 28. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "20, NULL, 22, NULL, NULL, NULL, NULL, 28"
+                    }
+                  ],
+                  "prompt": "Column x contains 20, NULL, 22, NULL, NULL, NULL, NULL, 28. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "8",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-020",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "Column x contains 20, NULL, 22, NULL, NULL, NULL, NULL, 28. What does SELECT COUNT(x) FROM T return?",
+      "title": "sql null count",
+      "options": [
+        "4",
+        "3",
+        "8",
+        "5"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+      "hints": [
+        "COUNT(x) skips NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-null-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "20, NULL, 22, NULL, NULL, NULL, NULL, 28"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "COUNT(x) skips NULL.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "20, NULL, 22, NULL, NULL, NULL, NULL, 28"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql null count",
+          "goal": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Column x contains 20, NULL, 22, NULL, NULL, NULL, NULL, 28. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "20, NULL, 22, NULL, NULL, NULL, NULL, 28"
+                    }
+                  ],
+                  "prompt": "Column x contains 20, NULL, 22, NULL, NULL, NULL, NULL, 28. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "4",
+                    "3",
+                    "8",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Column x contains 1, NULL, 3, NULL, 9. What does SELECT COUNT(x) FROM T return?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "1, NULL, 3, NULL, 9"
+                    }
+                  ],
+                  "prompt": "Column x contains 1, NULL, 3, NULL, 9. What does SELECT COUNT(x) FROM T return?",
+                  "options": [
+                    "3",
+                    "5",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",
+                  "next_state": [
+                    {
+                      "label": "COUNT(x)",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

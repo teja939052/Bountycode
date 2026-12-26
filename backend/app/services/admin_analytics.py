@@ -50,6 +50,54 @@ def _days(days: int) -> int:
     return max(1, min(90, days))
 
 
+async def compiler_visual(session: AsyncSession, days: int = 7) -> dict:
+    """Aggregate metrics-only BountyForge evidence from the canonical schema.
+
+    This intentionally fails closed when a deployment still has the retired
+    analytics shape. Returning fabricated zeros would hide a migration problem
+    from operators.
+    """
+    columns_result = await session.execute(text("""
+        SELECT attname FROM pg_attribute
+        WHERE attrelid = to_regclass('public.analytics_events')
+          AND attnum > 0 AND NOT attisdropped
+    """))
+    columns = set(columns_result.scalars())
+    required = {"event_type", "properties", "created_at"}
+    if not required <= columns:
+        raise RuntimeError("Canonical analytics schema is not deployed")
+    rows = await _rows(session, """
+        SELECT
+          coalesce(properties->>'language', 'unknown') AS language,
+          coalesce(properties->>'engine', 'unknown') AS engine,
+          count(*)::int AS runs,
+          count(*) FILTER (WHERE (properties->>'cache_hit') = 'true')::int AS cache_hits,
+          count(*) FILTER (WHERE (properties->>'worker_failure') = 'true')::int AS worker_failures,
+          count(*) FILTER (WHERE (properties->>'unsupported_construct') = 'true')::int AS unsupported_constructs,
+          round(avg(nullif(properties->>'execution_ms', '')::double precision))::int AS avg_execution_ms,
+          round(avg(nullif(properties->>'event_count', '')::double precision))::int AS avg_event_count
+        FROM public.analytics_events
+        WHERE event_type = 'compiler_visual_evidence'
+          AND created_at >= now() - (:days * interval '1 day')
+        GROUP BY 1, 2
+        ORDER BY 1, 2
+    """, days=_days(days))
+    totals = {
+        "runs": sum(int(row.get("runs") or 0) for row in rows),
+        "cache_hits": sum(int(row.get("cache_hits") or 0) for row in rows),
+        "worker_failures": sum(int(row.get("worker_failures") or 0) for row in rows),
+        "unsupported_constructs": sum(int(row.get("unsupported_constructs") or 0) for row in rows),
+    }
+    return {
+        "window_days": _days(days),
+        "totals": totals,
+        "cache_hit_rate": round(100 * totals["cache_hits"] / totals["runs"], 1) if totals["runs"] else 0.0,
+        "worker_failure_rate": round(100 * totals["worker_failures"] / totals["runs"], 1) if totals["runs"] else 0.0,
+        "unsupported_construct_rate": round(100 * totals["unsupported_constructs"] / totals["runs"], 1) if totals["runs"] else 0.0,
+        "by_language_engine": rows,
+    }
+
+
 async def realtime(session: AsyncSession) -> dict:
     counts = await _one(session, """
         select

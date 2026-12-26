@@ -1,0 +1,3788 @@
+{
+  "schema_version": 1,
+  "batch": 204,
+  "family": "parametric:train-platform-length",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-train-platform-length-001",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "easy",
+      "question": "A train moving at 18 km/h completely crosses a 40 m platform in 20 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "100",
+        "40",
+        "65",
+        "60"
+      ],
+      "correct_index": 3,
+      "correct_answer": "60",
+      "explanation": "Speed = 5 m/s. Total distance = 5×20=100 m. Subtract 40 m to get 60 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "18"
+            },
+            {
+              "label": "Platform m",
+              "value": "40"
+            },
+            {
+              "label": "Time s",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "18"
+              },
+              {
+                "label": "Platform m",
+                "value": "40"
+              },
+              {
+                "label": "Time s",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 5 m/s. Total distance = 5×20=100 m. Subtract 40 m to get 60 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 18 km/h completely crosses a 40 m platform in 20 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A train moving at 18 km/h completely crosses a 40 m platform in 20 seconds. What is the train length in metres?",
+                  "options": [
+                    "100",
+                    "40",
+                    "65",
+                    "60"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Speed = 5 m/s. Total distance = 5×20=100 m. Subtract 40 m to get 60 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "100"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-002",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "easy",
+      "question": "A train moving at 21.6 km/h completely crosses a 48 m platform in 21 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "78",
+        "126",
+        "48",
+        "84"
+      ],
+      "correct_index": 0,
+      "correct_answer": "78",
+      "explanation": "Speed = 6 m/s. Total distance = 6×21=126 m. Subtract 48 m to get 78 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "21.6"
+            },
+            {
+              "label": "Platform m",
+              "value": "48"
+            },
+            {
+              "label": "Time s",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "21.6"
+              },
+              {
+                "label": "Platform m",
+                "value": "48"
+              },
+              {
+                "label": "Time s",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 6 m/s. Total distance = 6×21=126 m. Subtract 48 m to get 78 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 21.6 km/h completely crosses a 48 m platform in 21 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "21.6"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "A train moving at 21.6 km/h completely crosses a 48 m platform in 21 seconds. What is the train length in metres?",
+                  "options": [
+                    "78",
+                    "126",
+                    "48",
+                    "84"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Speed = 6 m/s. Total distance = 6×21=126 m. Subtract 48 m to get 78 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "126"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "78"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-003",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "easy",
+      "question": "A train moving at 25.2 km/h completely crosses a 56 m platform in 22 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "154",
+        "98",
+        "56",
+        "105"
+      ],
+      "correct_index": 1,
+      "correct_answer": "98",
+      "explanation": "Speed = 7 m/s. Total distance = 7×22=154 m. Subtract 56 m to get 98 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "25.2"
+            },
+            {
+              "label": "Platform m",
+              "value": "56"
+            },
+            {
+              "label": "Time s",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "25.2"
+              },
+              {
+                "label": "Platform m",
+                "value": "56"
+              },
+              {
+                "label": "Time s",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 7 m/s. Total distance = 7×22=154 m. Subtract 56 m to get 98 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 25.2 km/h completely crosses a 56 m platform in 22 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "25.2"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "56"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "A train moving at 25.2 km/h completely crosses a 56 m platform in 22 seconds. What is the train length in metres?",
+                  "options": [
+                    "154",
+                    "98",
+                    "56",
+                    "105"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Speed = 7 m/s. Total distance = 7×22=154 m. Subtract 56 m to get 98 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "154"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "98"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-004",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "easy",
+      "question": "A train moving at 28.8 km/h completely crosses a 64 m platform in 23 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "184",
+        "64",
+        "120",
+        "128"
+      ],
+      "correct_index": 2,
+      "correct_answer": "120",
+      "explanation": "Speed = 8 m/s. Total distance = 8×23=184 m. Subtract 64 m to get 120 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "28.8"
+            },
+            {
+              "label": "Platform m",
+              "value": "64"
+            },
+            {
+              "label": "Time s",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "28.8"
+              },
+              {
+                "label": "Platform m",
+                "value": "64"
+              },
+              {
+                "label": "Time s",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 8 m/s. Total distance = 8×23=184 m. Subtract 64 m to get 120 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 28.8 km/h completely crosses a 64 m platform in 23 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "28.8"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "A train moving at 28.8 km/h completely crosses a 64 m platform in 23 seconds. What is the train length in metres?",
+                  "options": [
+                    "184",
+                    "64",
+                    "120",
+                    "128"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Speed = 8 m/s. Total distance = 8×23=184 m. Subtract 64 m to get 120 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "184"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "120"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-005",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "easy",
+      "question": "A train moving at 32.4 km/h completely crosses a 72 m platform in 24 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "216",
+        "72",
+        "153",
+        "144"
+      ],
+      "correct_index": 3,
+      "correct_answer": "144",
+      "explanation": "Speed = 9 m/s. Total distance = 9×24=216 m. Subtract 72 m to get 144 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "32.4"
+            },
+            {
+              "label": "Platform m",
+              "value": "72"
+            },
+            {
+              "label": "Time s",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "32.4"
+              },
+              {
+                "label": "Platform m",
+                "value": "72"
+              },
+              {
+                "label": "Time s",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 9 m/s. Total distance = 9×24=216 m. Subtract 72 m to get 144 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 32.4 km/h completely crosses a 72 m platform in 24 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "32.4"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "A train moving at 32.4 km/h completely crosses a 72 m platform in 24 seconds. What is the train length in metres?",
+                  "options": [
+                    "216",
+                    "72",
+                    "153",
+                    "144"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Speed = 9 m/s. Total distance = 9×24=216 m. Subtract 72 m to get 144 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "216"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "144"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-006",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "easy",
+      "question": "A train moving at 36 km/h completely crosses a 80 m platform in 25 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "170",
+        "250",
+        "80",
+        "180"
+      ],
+      "correct_index": 0,
+      "correct_answer": "170",
+      "explanation": "Speed = 10 m/s. Total distance = 10×25=250 m. Subtract 80 m to get 170 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "36"
+            },
+            {
+              "label": "Platform m",
+              "value": "80"
+            },
+            {
+              "label": "Time s",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "36"
+              },
+              {
+                "label": "Platform m",
+                "value": "80"
+              },
+              {
+                "label": "Time s",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 10 m/s. Total distance = 10×25=250 m. Subtract 80 m to get 170 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 36 km/h completely crosses a 80 m platform in 25 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "80"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "A train moving at 36 km/h completely crosses a 80 m platform in 25 seconds. What is the train length in metres?",
+                  "options": [
+                    "170",
+                    "250",
+                    "80",
+                    "180"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Speed = 10 m/s. Total distance = 10×25=250 m. Subtract 80 m to get 170 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "250"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "170"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-007",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "easy",
+      "question": "A train moving at 39.6 km/h completely crosses a 88 m platform in 26 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "286",
+        "198",
+        "88",
+        "209"
+      ],
+      "correct_index": 1,
+      "correct_answer": "198",
+      "explanation": "Speed = 11 m/s. Total distance = 11×26=286 m. Subtract 88 m to get 198 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "39.6"
+            },
+            {
+              "label": "Platform m",
+              "value": "88"
+            },
+            {
+              "label": "Time s",
+              "value": "26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "39.6"
+              },
+              {
+                "label": "Platform m",
+                "value": "88"
+              },
+              {
+                "label": "Time s",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 11 m/s. Total distance = 11×26=286 m. Subtract 88 m to get 198 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 39.6 km/h completely crosses a 88 m platform in 26 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "39.6"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "88"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "A train moving at 39.6 km/h completely crosses a 88 m platform in 26 seconds. What is the train length in metres?",
+                  "options": [
+                    "286",
+                    "198",
+                    "88",
+                    "209"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Speed = 11 m/s. Total distance = 11×26=286 m. Subtract 88 m to get 198 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "286"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "198"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-008",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "easy",
+      "question": "A train moving at 43.2 km/h completely crosses a 96 m platform in 27 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "324",
+        "96",
+        "228",
+        "240"
+      ],
+      "correct_index": 2,
+      "correct_answer": "228",
+      "explanation": "Speed = 12 m/s. Total distance = 12×27=324 m. Subtract 96 m to get 228 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "43.2"
+            },
+            {
+              "label": "Platform m",
+              "value": "96"
+            },
+            {
+              "label": "Time s",
+              "value": "27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "43.2"
+              },
+              {
+                "label": "Platform m",
+                "value": "96"
+              },
+              {
+                "label": "Time s",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 12 m/s. Total distance = 12×27=324 m. Subtract 96 m to get 228 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 43.2 km/h completely crosses a 96 m platform in 27 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "43.2"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "96"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "A train moving at 43.2 km/h completely crosses a 96 m platform in 27 seconds. What is the train length in metres?",
+                  "options": [
+                    "324",
+                    "96",
+                    "228",
+                    "240"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Speed = 12 m/s. Total distance = 12×27=324 m. Subtract 96 m to get 228 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "324"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "228"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-009",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "easy",
+      "question": "A train moving at 46.8 km/h completely crosses a 104 m platform in 28 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "364",
+        "104",
+        "273",
+        "260"
+      ],
+      "correct_index": 3,
+      "correct_answer": "260",
+      "explanation": "Speed = 13 m/s. Total distance = 13×28=364 m. Subtract 104 m to get 260 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "46.8"
+            },
+            {
+              "label": "Platform m",
+              "value": "104"
+            },
+            {
+              "label": "Time s",
+              "value": "28"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "46.8"
+              },
+              {
+                "label": "Platform m",
+                "value": "104"
+              },
+              {
+                "label": "Time s",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 13 m/s. Total distance = 13×28=364 m. Subtract 104 m to get 260 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 46.8 km/h completely crosses a 104 m platform in 28 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "46.8"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "104"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "A train moving at 46.8 km/h completely crosses a 104 m platform in 28 seconds. What is the train length in metres?",
+                  "options": [
+                    "364",
+                    "104",
+                    "273",
+                    "260"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Speed = 13 m/s. Total distance = 13×28=364 m. Subtract 104 m to get 260 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "364"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "260"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-010",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "easy",
+      "question": "A train moving at 50.4 km/h completely crosses a 112 m platform in 29 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "294",
+        "406",
+        "112",
+        "308"
+      ],
+      "correct_index": 0,
+      "correct_answer": "294",
+      "explanation": "Speed = 14 m/s. Total distance = 14×29=406 m. Subtract 112 m to get 294 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "50.4"
+            },
+            {
+              "label": "Platform m",
+              "value": "112"
+            },
+            {
+              "label": "Time s",
+              "value": "29"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "50.4"
+              },
+              {
+                "label": "Platform m",
+                "value": "112"
+              },
+              {
+                "label": "Time s",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 14 m/s. Total distance = 14×29=406 m. Subtract 112 m to get 294 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 50.4 km/h completely crosses a 112 m platform in 29 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "50.4"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "112"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "29"
+                    }
+                  ],
+                  "prompt": "A train moving at 50.4 km/h completely crosses a 112 m platform in 29 seconds. What is the train length in metres?",
+                  "options": [
+                    "294",
+                    "406",
+                    "112",
+                    "308"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Speed = 14 m/s. Total distance = 14×29=406 m. Subtract 112 m to get 294 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "406"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "294"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-011",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 18 km/h completely crosses a 40 m platform in 30 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "150",
+        "110",
+        "40",
+        "115"
+      ],
+      "correct_index": 1,
+      "correct_answer": "110",
+      "explanation": "Speed = 5 m/s. Total distance = 5×30=150 m. Subtract 40 m to get 110 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "18"
+            },
+            {
+              "label": "Platform m",
+              "value": "40"
+            },
+            {
+              "label": "Time s",
+              "value": "30"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "18"
+              },
+              {
+                "label": "Platform m",
+                "value": "40"
+              },
+              {
+                "label": "Time s",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 5 m/s. Total distance = 5×30=150 m. Subtract 40 m to get 110 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 18 km/h completely crosses a 40 m platform in 30 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "A train moving at 18 km/h completely crosses a 40 m platform in 30 seconds. What is the train length in metres?",
+                  "options": [
+                    "150",
+                    "110",
+                    "40",
+                    "115"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Speed = 5 m/s. Total distance = 5×30=150 m. Subtract 40 m to get 110 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "150"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "110"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-012",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 21.6 km/h completely crosses a 48 m platform in 31 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "186",
+        "48",
+        "138",
+        "144"
+      ],
+      "correct_index": 2,
+      "correct_answer": "138",
+      "explanation": "Speed = 6 m/s. Total distance = 6×31=186 m. Subtract 48 m to get 138 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "21.6"
+            },
+            {
+              "label": "Platform m",
+              "value": "48"
+            },
+            {
+              "label": "Time s",
+              "value": "31"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "21.6"
+              },
+              {
+                "label": "Platform m",
+                "value": "48"
+              },
+              {
+                "label": "Time s",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 6 m/s. Total distance = 6×31=186 m. Subtract 48 m to get 138 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 21.6 km/h completely crosses a 48 m platform in 31 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "21.6"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "31"
+                    }
+                  ],
+                  "prompt": "A train moving at 21.6 km/h completely crosses a 48 m platform in 31 seconds. What is the train length in metres?",
+                  "options": [
+                    "186",
+                    "48",
+                    "138",
+                    "144"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Speed = 6 m/s. Total distance = 6×31=186 m. Subtract 48 m to get 138 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "186"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "138"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-013",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 25.2 km/h completely crosses a 56 m platform in 32 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "224",
+        "56",
+        "175",
+        "168"
+      ],
+      "correct_index": 3,
+      "correct_answer": "168",
+      "explanation": "Speed = 7 m/s. Total distance = 7×32=224 m. Subtract 56 m to get 168 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "25.2"
+            },
+            {
+              "label": "Platform m",
+              "value": "56"
+            },
+            {
+              "label": "Time s",
+              "value": "32"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "25.2"
+              },
+              {
+                "label": "Platform m",
+                "value": "56"
+              },
+              {
+                "label": "Time s",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 7 m/s. Total distance = 7×32=224 m. Subtract 56 m to get 168 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 25.2 km/h completely crosses a 56 m platform in 32 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "25.2"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "56"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "32"
+                    }
+                  ],
+                  "prompt": "A train moving at 25.2 km/h completely crosses a 56 m platform in 32 seconds. What is the train length in metres?",
+                  "options": [
+                    "224",
+                    "56",
+                    "175",
+                    "168"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Speed = 7 m/s. Total distance = 7×32=224 m. Subtract 56 m to get 168 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "224"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "168"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-014",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 28.8 km/h completely crosses a 64 m platform in 33 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "200",
+        "264",
+        "64",
+        "208"
+      ],
+      "correct_index": 0,
+      "correct_answer": "200",
+      "explanation": "Speed = 8 m/s. Total distance = 8×33=264 m. Subtract 64 m to get 200 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "28.8"
+            },
+            {
+              "label": "Platform m",
+              "value": "64"
+            },
+            {
+              "label": "Time s",
+              "value": "33"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "28.8"
+              },
+              {
+                "label": "Platform m",
+                "value": "64"
+              },
+              {
+                "label": "Time s",
+                "value": "33"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 8 m/s. Total distance = 8×33=264 m. Subtract 64 m to get 200 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 28.8 km/h completely crosses a 64 m platform in 33 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "28.8"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "33"
+                    }
+                  ],
+                  "prompt": "A train moving at 28.8 km/h completely crosses a 64 m platform in 33 seconds. What is the train length in metres?",
+                  "options": [
+                    "200",
+                    "264",
+                    "64",
+                    "208"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Speed = 8 m/s. Total distance = 8×33=264 m. Subtract 64 m to get 200 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "264"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "200"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-015",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 32.4 km/h completely crosses a 72 m platform in 34 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "306",
+        "234",
+        "72",
+        "243"
+      ],
+      "correct_index": 1,
+      "correct_answer": "234",
+      "explanation": "Speed = 9 m/s. Total distance = 9×34=306 m. Subtract 72 m to get 234 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "32.4"
+            },
+            {
+              "label": "Platform m",
+              "value": "72"
+            },
+            {
+              "label": "Time s",
+              "value": "34"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "32.4"
+              },
+              {
+                "label": "Platform m",
+                "value": "72"
+              },
+              {
+                "label": "Time s",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 9 m/s. Total distance = 9×34=306 m. Subtract 72 m to get 234 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 32.4 km/h completely crosses a 72 m platform in 34 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "32.4"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "34"
+                    }
+                  ],
+                  "prompt": "A train moving at 32.4 km/h completely crosses a 72 m platform in 34 seconds. What is the train length in metres?",
+                  "options": [
+                    "306",
+                    "234",
+                    "72",
+                    "243"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Speed = 9 m/s. Total distance = 9×34=306 m. Subtract 72 m to get 234 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "306"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "234"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-016",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 36 km/h completely crosses a 80 m platform in 35 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "350",
+        "80",
+        "270",
+        "280"
+      ],
+      "correct_index": 2,
+      "correct_answer": "270",
+      "explanation": "Speed = 10 m/s. Total distance = 10×35=350 m. Subtract 80 m to get 270 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "36"
+            },
+            {
+              "label": "Platform m",
+              "value": "80"
+            },
+            {
+              "label": "Time s",
+              "value": "35"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "36"
+              },
+              {
+                "label": "Platform m",
+                "value": "80"
+              },
+              {
+                "label": "Time s",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 10 m/s. Total distance = 10×35=350 m. Subtract 80 m to get 270 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 36 km/h completely crosses a 80 m platform in 35 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "80"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "35"
+                    }
+                  ],
+                  "prompt": "A train moving at 36 km/h completely crosses a 80 m platform in 35 seconds. What is the train length in metres?",
+                  "options": [
+                    "350",
+                    "80",
+                    "270",
+                    "280"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Speed = 10 m/s. Total distance = 10×35=350 m. Subtract 80 m to get 270 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "350"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "270"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-017",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 39.6 km/h completely crosses a 88 m platform in 36 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "396",
+        "88",
+        "319",
+        "308"
+      ],
+      "correct_index": 3,
+      "correct_answer": "308",
+      "explanation": "Speed = 11 m/s. Total distance = 11×36=396 m. Subtract 88 m to get 308 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "39.6"
+            },
+            {
+              "label": "Platform m",
+              "value": "88"
+            },
+            {
+              "label": "Time s",
+              "value": "36"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "39.6"
+              },
+              {
+                "label": "Platform m",
+                "value": "88"
+              },
+              {
+                "label": "Time s",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 11 m/s. Total distance = 11×36=396 m. Subtract 88 m to get 308 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 39.6 km/h completely crosses a 88 m platform in 36 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "39.6"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "88"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "36"
+                    }
+                  ],
+                  "prompt": "A train moving at 39.6 km/h completely crosses a 88 m platform in 36 seconds. What is the train length in metres?",
+                  "options": [
+                    "396",
+                    "88",
+                    "319",
+                    "308"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Speed = 11 m/s. Total distance = 11×36=396 m. Subtract 88 m to get 308 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "396"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "308"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-018",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 43.2 km/h completely crosses a 96 m platform in 37 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "348",
+        "444",
+        "96",
+        "360"
+      ],
+      "correct_index": 0,
+      "correct_answer": "348",
+      "explanation": "Speed = 12 m/s. Total distance = 12×37=444 m. Subtract 96 m to get 348 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "43.2"
+            },
+            {
+              "label": "Platform m",
+              "value": "96"
+            },
+            {
+              "label": "Time s",
+              "value": "37"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "43.2"
+              },
+              {
+                "label": "Platform m",
+                "value": "96"
+              },
+              {
+                "label": "Time s",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 12 m/s. Total distance = 12×37=444 m. Subtract 96 m to get 348 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 43.2 km/h completely crosses a 96 m platform in 37 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "43.2"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "96"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "37"
+                    }
+                  ],
+                  "prompt": "A train moving at 43.2 km/h completely crosses a 96 m platform in 37 seconds. What is the train length in metres?",
+                  "options": [
+                    "348",
+                    "444",
+                    "96",
+                    "360"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Speed = 12 m/s. Total distance = 12×37=444 m. Subtract 96 m to get 348 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "444"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "348"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-019",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 46.8 km/h completely crosses a 104 m platform in 38 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "494",
+        "390",
+        "104",
+        "403"
+      ],
+      "correct_index": 1,
+      "correct_answer": "390",
+      "explanation": "Speed = 13 m/s. Total distance = 13×38=494 m. Subtract 104 m to get 390 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "46.8"
+            },
+            {
+              "label": "Platform m",
+              "value": "104"
+            },
+            {
+              "label": "Time s",
+              "value": "38"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "46.8"
+              },
+              {
+                "label": "Platform m",
+                "value": "104"
+              },
+              {
+                "label": "Time s",
+                "value": "38"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 13 m/s. Total distance = 13×38=494 m. Subtract 104 m to get 390 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 46.8 km/h completely crosses a 104 m platform in 38 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "46.8"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "104"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "38"
+                    }
+                  ],
+                  "prompt": "A train moving at 46.8 km/h completely crosses a 104 m platform in 38 seconds. What is the train length in metres?",
+                  "options": [
+                    "494",
+                    "390",
+                    "104",
+                    "403"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Speed = 13 m/s. Total distance = 13×38=494 m. Subtract 104 m to get 390 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "494"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "390"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-020",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 50.4 km/h completely crosses a 112 m platform in 39 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "546",
+        "112",
+        "434",
+        "448"
+      ],
+      "correct_index": 2,
+      "correct_answer": "434",
+      "explanation": "Speed = 14 m/s. Total distance = 14×39=546 m. Subtract 112 m to get 434 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "50.4"
+            },
+            {
+              "label": "Platform m",
+              "value": "112"
+            },
+            {
+              "label": "Time s",
+              "value": "39"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "50.4"
+              },
+              {
+                "label": "Platform m",
+                "value": "112"
+              },
+              {
+                "label": "Time s",
+                "value": "39"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 14 m/s. Total distance = 14×39=546 m. Subtract 112 m to get 434 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 50.4 km/h completely crosses a 112 m platform in 39 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "50.4"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "112"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "39"
+                    }
+                  ],
+                  "prompt": "A train moving at 50.4 km/h completely crosses a 112 m platform in 39 seconds. What is the train length in metres?",
+                  "options": [
+                    "546",
+                    "112",
+                    "434",
+                    "448"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Speed = 14 m/s. Total distance = 14×39=546 m. Subtract 112 m to get 434 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "546"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "434"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-021",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 18 km/h completely crosses a 40 m platform in 40 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "200",
+        "40",
+        "165",
+        "160"
+      ],
+      "correct_index": 3,
+      "correct_answer": "160",
+      "explanation": "Speed = 5 m/s. Total distance = 5×40=200 m. Subtract 40 m to get 160 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "18"
+            },
+            {
+              "label": "Platform m",
+              "value": "40"
+            },
+            {
+              "label": "Time s",
+              "value": "40"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "18"
+              },
+              {
+                "label": "Platform m",
+                "value": "40"
+              },
+              {
+                "label": "Time s",
+                "value": "40"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 5 m/s. Total distance = 5×40=200 m. Subtract 40 m to get 160 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 18 km/h completely crosses a 40 m platform in 40 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "40"
+                    }
+                  ],
+                  "prompt": "A train moving at 18 km/h completely crosses a 40 m platform in 40 seconds. What is the train length in metres?",
+                  "options": [
+                    "200",
+                    "40",
+                    "165",
+                    "160"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Speed = 5 m/s. Total distance = 5×40=200 m. Subtract 40 m to get 160 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "200"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "160"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-022",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 21.6 km/h completely crosses a 48 m platform in 41 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "198",
+        "246",
+        "48",
+        "204"
+      ],
+      "correct_index": 0,
+      "correct_answer": "198",
+      "explanation": "Speed = 6 m/s. Total distance = 6×41=246 m. Subtract 48 m to get 198 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "21.6"
+            },
+            {
+              "label": "Platform m",
+              "value": "48"
+            },
+            {
+              "label": "Time s",
+              "value": "41"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "21.6"
+              },
+              {
+                "label": "Platform m",
+                "value": "48"
+              },
+              {
+                "label": "Time s",
+                "value": "41"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 6 m/s. Total distance = 6×41=246 m. Subtract 48 m to get 198 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 21.6 km/h completely crosses a 48 m platform in 41 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "21.6"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "41"
+                    }
+                  ],
+                  "prompt": "A train moving at 21.6 km/h completely crosses a 48 m platform in 41 seconds. What is the train length in metres?",
+                  "options": [
+                    "198",
+                    "246",
+                    "48",
+                    "204"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Speed = 6 m/s. Total distance = 6×41=246 m. Subtract 48 m to get 198 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "246"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "198"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-023",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 25.2 km/h completely crosses a 56 m platform in 42 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "294",
+        "238",
+        "56",
+        "245"
+      ],
+      "correct_index": 1,
+      "correct_answer": "238",
+      "explanation": "Speed = 7 m/s. Total distance = 7×42=294 m. Subtract 56 m to get 238 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "25.2"
+            },
+            {
+              "label": "Platform m",
+              "value": "56"
+            },
+            {
+              "label": "Time s",
+              "value": "42"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "25.2"
+              },
+              {
+                "label": "Platform m",
+                "value": "56"
+              },
+              {
+                "label": "Time s",
+                "value": "42"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 7 m/s. Total distance = 7×42=294 m. Subtract 56 m to get 238 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 25.2 km/h completely crosses a 56 m platform in 42 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "25.2"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "56"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "42"
+                    }
+                  ],
+                  "prompt": "A train moving at 25.2 km/h completely crosses a 56 m platform in 42 seconds. What is the train length in metres?",
+                  "options": [
+                    "294",
+                    "238",
+                    "56",
+                    "245"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Speed = 7 m/s. Total distance = 7×42=294 m. Subtract 56 m to get 238 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "294"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "238"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-024",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 28.8 km/h completely crosses a 64 m platform in 43 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "344",
+        "64",
+        "280",
+        "288"
+      ],
+      "correct_index": 2,
+      "correct_answer": "280",
+      "explanation": "Speed = 8 m/s. Total distance = 8×43=344 m. Subtract 64 m to get 280 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "28.8"
+            },
+            {
+              "label": "Platform m",
+              "value": "64"
+            },
+            {
+              "label": "Time s",
+              "value": "43"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "28.8"
+              },
+              {
+                "label": "Platform m",
+                "value": "64"
+              },
+              {
+                "label": "Time s",
+                "value": "43"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 8 m/s. Total distance = 8×43=344 m. Subtract 64 m to get 280 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 28.8 km/h completely crosses a 64 m platform in 43 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "28.8"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "43"
+                    }
+                  ],
+                  "prompt": "A train moving at 28.8 km/h completely crosses a 64 m platform in 43 seconds. What is the train length in metres?",
+                  "options": [
+                    "344",
+                    "64",
+                    "280",
+                    "288"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Speed = 8 m/s. Total distance = 8×43=344 m. Subtract 64 m to get 280 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "344"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "280"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-025",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 32.4 km/h completely crosses a 72 m platform in 44 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "396",
+        "72",
+        "333",
+        "324"
+      ],
+      "correct_index": 3,
+      "correct_answer": "324",
+      "explanation": "Speed = 9 m/s. Total distance = 9×44=396 m. Subtract 72 m to get 324 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "32.4"
+            },
+            {
+              "label": "Platform m",
+              "value": "72"
+            },
+            {
+              "label": "Time s",
+              "value": "44"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "32.4"
+              },
+              {
+                "label": "Platform m",
+                "value": "72"
+              },
+              {
+                "label": "Time s",
+                "value": "44"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 9 m/s. Total distance = 9×44=396 m. Subtract 72 m to get 324 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 32.4 km/h completely crosses a 72 m platform in 44 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "32.4"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "44"
+                    }
+                  ],
+                  "prompt": "A train moving at 32.4 km/h completely crosses a 72 m platform in 44 seconds. What is the train length in metres?",
+                  "options": [
+                    "396",
+                    "72",
+                    "333",
+                    "324"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Speed = 9 m/s. Total distance = 9×44=396 m. Subtract 72 m to get 324 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "396"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "324"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-026",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 36 km/h completely crosses a 80 m platform in 45 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "370",
+        "450",
+        "80",
+        "380"
+      ],
+      "correct_index": 0,
+      "correct_answer": "370",
+      "explanation": "Speed = 10 m/s. Total distance = 10×45=450 m. Subtract 80 m to get 370 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "36"
+            },
+            {
+              "label": "Platform m",
+              "value": "80"
+            },
+            {
+              "label": "Time s",
+              "value": "45"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "36"
+              },
+              {
+                "label": "Platform m",
+                "value": "80"
+              },
+              {
+                "label": "Time s",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 10 m/s. Total distance = 10×45=450 m. Subtract 80 m to get 370 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 36 km/h completely crosses a 80 m platform in 45 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "80"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "45"
+                    }
+                  ],
+                  "prompt": "A train moving at 36 km/h completely crosses a 80 m platform in 45 seconds. What is the train length in metres?",
+                  "options": [
+                    "370",
+                    "450",
+                    "80",
+                    "380"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Speed = 10 m/s. Total distance = 10×45=450 m. Subtract 80 m to get 370 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "450"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "370"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-027",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 39.6 km/h completely crosses a 88 m platform in 46 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "506",
+        "418",
+        "88",
+        "429"
+      ],
+      "correct_index": 1,
+      "correct_answer": "418",
+      "explanation": "Speed = 11 m/s. Total distance = 11×46=506 m. Subtract 88 m to get 418 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "39.6"
+            },
+            {
+              "label": "Platform m",
+              "value": "88"
+            },
+            {
+              "label": "Time s",
+              "value": "46"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "39.6"
+              },
+              {
+                "label": "Platform m",
+                "value": "88"
+              },
+              {
+                "label": "Time s",
+                "value": "46"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 11 m/s. Total distance = 11×46=506 m. Subtract 88 m to get 418 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 39.6 km/h completely crosses a 88 m platform in 46 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "39.6"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "88"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "46"
+                    }
+                  ],
+                  "prompt": "A train moving at 39.6 km/h completely crosses a 88 m platform in 46 seconds. What is the train length in metres?",
+                  "options": [
+                    "506",
+                    "418",
+                    "88",
+                    "429"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Speed = 11 m/s. Total distance = 11×46=506 m. Subtract 88 m to get 418 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "506"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "418"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-028",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 43.2 km/h completely crosses a 96 m platform in 47 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "564",
+        "96",
+        "468",
+        "480"
+      ],
+      "correct_index": 2,
+      "correct_answer": "468",
+      "explanation": "Speed = 12 m/s. Total distance = 12×47=564 m. Subtract 96 m to get 468 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "43.2"
+            },
+            {
+              "label": "Platform m",
+              "value": "96"
+            },
+            {
+              "label": "Time s",
+              "value": "47"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "43.2"
+              },
+              {
+                "label": "Platform m",
+                "value": "96"
+              },
+              {
+                "label": "Time s",
+                "value": "47"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 12 m/s. Total distance = 12×47=564 m. Subtract 96 m to get 468 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 43.2 km/h completely crosses a 96 m platform in 47 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "43.2"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "96"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "47"
+                    }
+                  ],
+                  "prompt": "A train moving at 43.2 km/h completely crosses a 96 m platform in 47 seconds. What is the train length in metres?",
+                  "options": [
+                    "564",
+                    "96",
+                    "468",
+                    "480"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Speed = 12 m/s. Total distance = 12×47=564 m. Subtract 96 m to get 468 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "564"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "468"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-029",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 46.8 km/h completely crosses a 104 m platform in 48 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "624",
+        "104",
+        "533",
+        "520"
+      ],
+      "correct_index": 3,
+      "correct_answer": "520",
+      "explanation": "Speed = 13 m/s. Total distance = 13×48=624 m. Subtract 104 m to get 520 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "46.8"
+            },
+            {
+              "label": "Platform m",
+              "value": "104"
+            },
+            {
+              "label": "Time s",
+              "value": "48"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "46.8"
+              },
+              {
+                "label": "Platform m",
+                "value": "104"
+              },
+              {
+                "label": "Time s",
+                "value": "48"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 13 m/s. Total distance = 13×48=624 m. Subtract 104 m to get 520 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 46.8 km/h completely crosses a 104 m platform in 48 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "46.8"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "104"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "48"
+                    }
+                  ],
+                  "prompt": "A train moving at 46.8 km/h completely crosses a 104 m platform in 48 seconds. What is the train length in metres?",
+                  "options": [
+                    "624",
+                    "104",
+                    "533",
+                    "520"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Speed = 13 m/s. Total distance = 13×48=624 m. Subtract 104 m to get 520 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "624"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "520"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-train-platform-length-030",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "trains_boats_streams",
+      "difficulty": "medium",
+      "question": "A train moving at 50.4 km/h completely crosses a 112 m platform in 49 seconds. What is the train length in metres?",
+      "title": "Train length from crossing time",
+      "options": [
+        "574",
+        "686",
+        "112",
+        "588"
+      ],
+      "correct_index": 0,
+      "correct_answer": "574",
+      "explanation": "Speed = 14 m/s. Total distance = 14×49=686 m. Subtract 112 m to get 574 m.",
+      "hints": [
+        "Total distance is train length plus platform length; convert speed to m/s."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.trains_boats_streams",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:train-platform-length",
+      "proposed_lesson_id": "aptitude.trains_boats.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.trains_boats_streams",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Speed km/h",
+              "value": "50.4"
+            },
+            {
+              "label": "Platform m",
+              "value": "112"
+            },
+            {
+              "label": "Time s",
+              "value": "49"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Total distance is train length plus platform length; convert speed to m/s.",
+            "cells": [
+              {
+                "label": "Speed km/h",
+                "value": "50.4"
+              },
+              {
+                "label": "Platform m",
+                "value": "112"
+              },
+              {
+                "label": "Time s",
+                "value": "49"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Train length from crossing time",
+          "goal": "Speed = 14 m/s. Total distance = 14×49=686 m. Subtract 112 m to get 574 m.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A train moving at 50.4 km/h completely crosses a 112 m platform in 49 seconds. What is the train length in metres?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Speed km/h",
+                      "value": "50.4"
+                    },
+                    {
+                      "label": "Platform m",
+                      "value": "112"
+                    },
+                    {
+                      "label": "Time s",
+                      "value": "49"
+                    }
+                  ],
+                  "prompt": "A train moving at 50.4 km/h completely crosses a 112 m platform in 49 seconds. What is the train length in metres?",
+                  "options": [
+                    "574",
+                    "686",
+                    "112",
+                    "588"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Speed = 14 m/s. Total distance = 14×49=686 m. Subtract 112 m to get 574 m.",
+                  "next_state": [
+                    {
+                      "label": "Total distance m",
+                      "value": "686"
+                    },
+                    {
+                      "label": "Train m",
+                      "value": "574"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

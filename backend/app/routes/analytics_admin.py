@@ -1,5 +1,5 @@
 """Admin analytics API. Every read requires server-side owner authorization."""
-from fastapi import APIRouter, Depends, Response, Query
+from fastapi import APIRouter, Depends, Response, Query, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
 
@@ -80,6 +80,19 @@ async def admin_summary(
     admin=Depends(require_admin), session: AsyncSession = Depends(get_session_no_commit)
 ):
     return await queries.summary(session)
+
+
+@router.get("/compiler-visual")
+async def admin_compiler_visual(
+    days: int = Query(7, ge=1, le=90),
+    admin=Depends(require_admin),
+    session: AsyncSession = Depends(get_session_no_commit),
+):
+    """Show BountyForge cache, worker-failure and unsupported-syntax rates."""
+    try:
+        return await queries.compiler_visual(session, days)
+    except RuntimeError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
 
 @router.get("/overview")
 async def founder_overview_route(

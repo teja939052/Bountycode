@@ -118,6 +118,38 @@ describe("browser compiler trust boundary", () => {
     expect(normalizePracticeResult({...r, exit_code:1}).success).toBe(false);
     expect(() => normalizePracticeResult({success:true})).toThrow();
   });
+  it("accepts only bounded runtime events from the isolated trace channel", () => {
+    const r = normalizePracticeResult({
+      success: true, stdout: "2", stderr: "", exit_code: 0, execution_time: 0.2,
+      trace: {
+        version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: true, truncated: false, executionMs: 2,
+        events: [{id: "line-1", kind: "operation", line: 1, label: "Executed line 1", evidence: "runtime-trace", payload: {phase: "line"}}],
+      },
+    });
+    expect(r.trace?.events).toHaveLength(1);
+    expect(normalizePracticeResult({
+      success: true, stdout: "2", stderr: "", exit_code: 0, execution_time: 0.2,
+      trace: {version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: true, truncated: false, executionMs: 2, events: [{id: "bad", kind: "operation", line: 0, label: "bad", evidence: "runtime-trace"}]},
+    })).not.toHaveProperty("trace");
+    const terminal = normalizePracticeResult({
+      success: true, stdout: "42", stderr: "", exit_code: 0, execution_time: 0.2,
+      trace: {version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: true, truncated: false, executionMs: 2,
+        events: [{id: "output", kind: "output", label: "Program produced stdout", evidence: "runtime-trace", payload: {value: "42"}}, {id: "done", kind: "complete", label: "Execution completed", evidence: "runtime-trace"}]},
+    });
+    expect(terminal.trace?.events).toHaveLength(2);
+    expect(terminal.trace?.events[0]).not.toHaveProperty("line");
+    expect(normalizePracticeResult({
+      success: true, stdout: "42", stderr: "", exit_code: 0, execution_time: 0.2,
+      trace: {version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: true, truncated: false, executionMs: 2,
+        events: [{id: "unsafe", kind: "made-up-event", label: "not accepted", evidence: "runtime-trace"}]},
+    })).not.toHaveProperty("trace");
+    const boundedPayload = normalizePracticeResult({
+      success: true, stdout: "42", stderr: "", exit_code: 0, execution_time: 0.2,
+      trace: {version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: true, truncated: false, executionMs: 2,
+        events: [{id: "safe", kind: "output", label: "safe", evidence: "runtime-trace", payload: {value: "ok", nested: {secret: "drop"}, huge: "x".repeat(241)}}]},
+    });
+    expect(boundedPayload.trace?.events[0].payload).toEqual({value: "ok"});
+  });
   it("rejects hidden cases and excessive workloads", () => {
     expect(() => visiblePracticeCases([{input:"",expected:"",isHidden:true}])).toThrow();
     expect(() => visiblePracticeCases([])).toThrow();

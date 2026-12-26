@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 152,
+  "family": "parametric:bst-search-comparisons",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-bst-search-comparisons-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [4, 2, 6, 1, 3, 5, 7] in order into an initially empty ordinary BST. Search for 4. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correct_index": 0,
+      "correct_answer": "1",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "4, 2, 6, 1, 3, 5, 7"
+            },
+            {
+              "label": "Target",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "4, 2, 6, 1, 3, 5, 7"
+              },
+              {
+                "label": "Target",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [4, 2, 6, 1, 3, 5, 7] in order into an initially empty ordinary BST. Search for 4. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "4, 2, 6, 1, 3, 5, 7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Insert keys [4, 2, 6, 1, 3, 5, 7] in order into an initially empty ordinary BST. Search for 4. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "2",
+                    "3",
+                    "0"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [14, 12, 16, 11, 13, 15, 17] in order into an initially empty ordinary BST. Search for 12. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "14, 12, 16, 11, 13, 15, 17"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Insert keys [14, 12, 16, 11, 13, 15, 17] in order into an initially empty ordinary BST. Search for 12. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "3",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [14, 12, 16, 11, 13, 15, 17] in order into an initially empty ordinary BST. Search for 12. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "14, 12, 16, 11, 13, 15, 17"
+            },
+            {
+              "label": "Target",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "14, 12, 16, 11, 13, 15, 17"
+              },
+              {
+                "label": "Target",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [14, 12, 16, 11, 13, 15, 17] in order into an initially empty ordinary BST. Search for 12. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "14, 12, 16, 11, 13, 15, 17"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Insert keys [14, 12, 16, 11, 13, 15, 17] in order into an initially empty ordinary BST. Search for 12. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "3",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [24, 22, 26, 21, 23, 25, 27] in order into an initially empty ordinary BST. Search for 26. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "24, 22, 26, 21, 23, 25, 27"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "Insert keys [24, 22, 26, 21, 23, 25, 27] in order into an initially empty ordinary BST. Search for 26. How many visited nodes including the match?",
+                  "options": [
+                    "3",
+                    "4",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [24, 22, 26, 21, 23, 25, 27] in order into an initially empty ordinary BST. Search for 26. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "24, 22, 26, 21, 23, 25, 27"
+            },
+            {
+              "label": "Target",
+              "value": "26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "24, 22, 26, 21, 23, 25, 27"
+              },
+              {
+                "label": "Target",
+                "value": "26"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [24, 22, 26, 21, 23, 25, 27] in order into an initially empty ordinary BST. Search for 26. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "24, 22, 26, 21, 23, 25, 27"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "Insert keys [24, 22, 26, 21, 23, 25, 27] in order into an initially empty ordinary BST. Search for 26. How many visited nodes including the match?",
+                  "options": [
+                    "3",
+                    "4",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [34, 32, 36, 31, 33, 35, 37] in order into an initially empty ordinary BST. Search for 31. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "34, 32, 36, 31, 33, 35, 37"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "31"
+                    }
+                  ],
+                  "prompt": "Insert keys [34, 32, 36, 31, 33, 35, 37] in order into an initially empty ordinary BST. Search for 31. How many visited nodes including the match?",
+                  "options": [
+                    "4",
+                    "3",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [34, 32, 36, 31, 33, 35, 37] in order into an initially empty ordinary BST. Search for 31. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "4",
+        "3",
+        "1",
+        "2"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "34, 32, 36, 31, 33, 35, 37"
+            },
+            {
+              "label": "Target",
+              "value": "31"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "34, 32, 36, 31, 33, 35, 37"
+              },
+              {
+                "label": "Target",
+                "value": "31"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [34, 32, 36, 31, 33, 35, 37] in order into an initially empty ordinary BST. Search for 31. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "34, 32, 36, 31, 33, 35, 37"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "31"
+                    }
+                  ],
+                  "prompt": "Insert keys [34, 32, 36, 31, 33, 35, 37] in order into an initially empty ordinary BST. Search for 31. How many visited nodes including the match?",
+                  "options": [
+                    "4",
+                    "3",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [44, 42, 46, 41, 43, 45, 47] in order into an initially empty ordinary BST. Search for 43. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "44, 42, 46, 41, 43, 45, 47"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "43"
+                    }
+                  ],
+                  "prompt": "Insert keys [44, 42, 46, 41, 43, 45, 47] in order into an initially empty ordinary BST. Search for 43. How many visited nodes including the match?",
+                  "options": [
+                    "3",
+                    "1",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [44, 42, 46, 41, 43, 45, 47] in order into an initially empty ordinary BST. Search for 43. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "44, 42, 46, 41, 43, 45, 47"
+            },
+            {
+              "label": "Target",
+              "value": "43"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "44, 42, 46, 41, 43, 45, 47"
+              },
+              {
+                "label": "Target",
+                "value": "43"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [44, 42, 46, 41, 43, 45, 47] in order into an initially empty ordinary BST. Search for 43. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "44, 42, 46, 41, 43, 45, 47"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "43"
+                    }
+                  ],
+                  "prompt": "Insert keys [44, 42, 46, 41, 43, 45, 47] in order into an initially empty ordinary BST. Search for 43. How many visited nodes including the match?",
+                  "options": [
+                    "3",
+                    "1",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [54, 52, 56, 51, 53, 55, 57] in order into an initially empty ordinary BST. Search for 55. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "54, 52, 56, 51, 53, 55, 57"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "55"
+                    }
+                  ],
+                  "prompt": "Insert keys [54, 52, 56, 51, 53, 55, 57] in order into an initially empty ordinary BST. Search for 55. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "2",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [54, 52, 56, 51, 53, 55, 57] in order into an initially empty ordinary BST. Search for 55. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "54, 52, 56, 51, 53, 55, 57"
+            },
+            {
+              "label": "Target",
+              "value": "55"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "54, 52, 56, 51, 53, 55, 57"
+              },
+              {
+                "label": "Target",
+                "value": "55"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [54, 52, 56, 51, 53, 55, 57] in order into an initially empty ordinary BST. Search for 55. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "54, 52, 56, 51, 53, 55, 57"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "55"
+                    }
+                  ],
+                  "prompt": "Insert keys [54, 52, 56, 51, 53, 55, 57] in order into an initially empty ordinary BST. Search for 55. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "2",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [64, 62, 66, 61, 63, 65, 67] in order into an initially empty ordinary BST. Search for 67. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "64, 62, 66, 61, 63, 65, 67"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "67"
+                    }
+                  ],
+                  "prompt": "Insert keys [64, 62, 66, 61, 63, 65, 67] in order into an initially empty ordinary BST. Search for 67. How many visited nodes including the match?",
+                  "options": [
+                    "2",
+                    "4",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [64, 62, 66, 61, 63, 65, 67] in order into an initially empty ordinary BST. Search for 67. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "64, 62, 66, 61, 63, 65, 67"
+            },
+            {
+              "label": "Target",
+              "value": "67"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "64, 62, 66, 61, 63, 65, 67"
+              },
+              {
+                "label": "Target",
+                "value": "67"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [64, 62, 66, 61, 63, 65, 67] in order into an initially empty ordinary BST. Search for 67. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "64, 62, 66, 61, 63, 65, 67"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "67"
+                    }
+                  ],
+                  "prompt": "Insert keys [64, 62, 66, 61, 63, 65, 67] in order into an initially empty ordinary BST. Search for 67. How many visited nodes including the match?",
+                  "options": [
+                    "2",
+                    "4",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [74, 72, 76, 71, 73, 75, 77] in order into an initially empty ordinary BST. Search for 74. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "74, 72, 76, 71, 73, 75, 77"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "74"
+                    }
+                  ],
+                  "prompt": "Insert keys [74, 72, 76, 71, 73, 75, 77] in order into an initially empty ordinary BST. Search for 74. How many visited nodes including the match?",
+                  "options": [
+                    "0",
+                    "1",
+                    "2",
+                    "3"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [74, 72, 76, 71, 73, 75, 77] in order into an initially empty ordinary BST. Search for 74. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_index": 1,
+      "correct_answer": "1",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "74, 72, 76, 71, 73, 75, 77"
+            },
+            {
+              "label": "Target",
+              "value": "74"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "74, 72, 76, 71, 73, 75, 77"
+              },
+              {
+                "label": "Target",
+                "value": "74"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [74, 72, 76, 71, 73, 75, 77] in order into an initially empty ordinary BST. Search for 74. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "74, 72, 76, 71, 73, 75, 77"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "74"
+                    }
+                  ],
+                  "prompt": "Insert keys [74, 72, 76, 71, 73, 75, 77] in order into an initially empty ordinary BST. Search for 74. How many visited nodes including the match?",
+                  "options": [
+                    "0",
+                    "1",
+                    "2",
+                    "3"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [84, 82, 86, 81, 83, 85, 87] in order into an initially empty ordinary BST. Search for 82. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "84, 82, 86, 81, 83, 85, 87"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "82"
+                    }
+                  ],
+                  "prompt": "Insert keys [84, 82, 86, 81, 83, 85, 87] in order into an initially empty ordinary BST. Search for 82. How many visited nodes including the match?",
+                  "options": [
+                    "2",
+                    "1",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [84, 82, 86, 81, 83, 85, 87] in order into an initially empty ordinary BST. Search for 82. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "84, 82, 86, 81, 83, 85, 87"
+            },
+            {
+              "label": "Target",
+              "value": "82"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "84, 82, 86, 81, 83, 85, 87"
+              },
+              {
+                "label": "Target",
+                "value": "82"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [84, 82, 86, 81, 83, 85, 87] in order into an initially empty ordinary BST. Search for 82. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "84, 82, 86, 81, 83, 85, 87"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "82"
+                    }
+                  ],
+                  "prompt": "Insert keys [84, 82, 86, 81, 83, 85, 87] in order into an initially empty ordinary BST. Search for 82. How many visited nodes including the match?",
+                  "options": [
+                    "2",
+                    "1",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [94, 92, 96, 91, 93, 95, 97] in order into an initially empty ordinary BST. Search for 96. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "94, 92, 96, 91, 93, 95, 97"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "96"
+                    }
+                  ],
+                  "prompt": "Insert keys [94, 92, 96, 91, 93, 95, 97] in order into an initially empty ordinary BST. Search for 96. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "3",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [94, 92, 96, 91, 93, 95, 97] in order into an initially empty ordinary BST. Search for 96. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "94, 92, 96, 91, 93, 95, 97"
+            },
+            {
+              "label": "Target",
+              "value": "96"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "94, 92, 96, 91, 93, 95, 97"
+              },
+              {
+                "label": "Target",
+                "value": "96"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [94, 92, 96, 91, 93, 95, 97] in order into an initially empty ordinary BST. Search for 96. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "94, 92, 96, 91, 93, 95, 97"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "96"
+                    }
+                  ],
+                  "prompt": "Insert keys [94, 92, 96, 91, 93, 95, 97] in order into an initially empty ordinary BST. Search for 96. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "3",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [104, 102, 106, 101, 103, 105, 107] in order into an initially empty ordinary BST. Search for 101. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "104, 102, 106, 101, 103, 105, 107"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "101"
+                    }
+                  ],
+                  "prompt": "Insert keys [104, 102, 106, 101, 103, 105, 107] in order into an initially empty ordinary BST. Search for 101. How many visited nodes including the match?",
+                  "options": [
+                    "2",
+                    "4",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [104, 102, 106, 101, 103, 105, 107] in order into an initially empty ordinary BST. Search for 101. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "104, 102, 106, 101, 103, 105, 107"
+            },
+            {
+              "label": "Target",
+              "value": "101"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "104, 102, 106, 101, 103, 105, 107"
+              },
+              {
+                "label": "Target",
+                "value": "101"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [104, 102, 106, 101, 103, 105, 107] in order into an initially empty ordinary BST. Search for 101. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "104, 102, 106, 101, 103, 105, 107"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "101"
+                    }
+                  ],
+                  "prompt": "Insert keys [104, 102, 106, 101, 103, 105, 107] in order into an initially empty ordinary BST. Search for 101. How many visited nodes including the match?",
+                  "options": [
+                    "2",
+                    "4",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [114, 112, 116, 111, 113, 115, 117] in order into an initially empty ordinary BST. Search for 113. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "114, 112, 116, 111, 113, 115, 117"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "113"
+                    }
+                  ],
+                  "prompt": "Insert keys [114, 112, 116, 111, 113, 115, 117] in order into an initially empty ordinary BST. Search for 113. How many visited nodes including the match?",
+                  "options": [
+                    "4",
+                    "3",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [114, 112, 116, 111, 113, 115, 117] in order into an initially empty ordinary BST. Search for 113. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "4",
+        "3",
+        "1",
+        "2"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "114, 112, 116, 111, 113, 115, 117"
+            },
+            {
+              "label": "Target",
+              "value": "113"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "114, 112, 116, 111, 113, 115, 117"
+              },
+              {
+                "label": "Target",
+                "value": "113"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [114, 112, 116, 111, 113, 115, 117] in order into an initially empty ordinary BST. Search for 113. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "114, 112, 116, 111, 113, 115, 117"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "113"
+                    }
+                  ],
+                  "prompt": "Insert keys [114, 112, 116, 111, 113, 115, 117] in order into an initially empty ordinary BST. Search for 113. How many visited nodes including the match?",
+                  "options": [
+                    "4",
+                    "3",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [124, 122, 126, 121, 123, 125, 127] in order into an initially empty ordinary BST. Search for 125. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "124, 122, 126, 121, 123, 125, 127"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "125"
+                    }
+                  ],
+                  "prompt": "Insert keys [124, 122, 126, 121, 123, 125, 127] in order into an initially empty ordinary BST. Search for 125. How many visited nodes including the match?",
+                  "options": [
+                    "3",
+                    "1",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [124, 122, 126, 121, 123, 125, 127] in order into an initially empty ordinary BST. Search for 125. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "124, 122, 126, 121, 123, 125, 127"
+            },
+            {
+              "label": "Target",
+              "value": "125"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "124, 122, 126, 121, 123, 125, 127"
+              },
+              {
+                "label": "Target",
+                "value": "125"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [124, 122, 126, 121, 123, 125, 127] in order into an initially empty ordinary BST. Search for 125. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "124, 122, 126, 121, 123, 125, 127"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "125"
+                    }
+                  ],
+                  "prompt": "Insert keys [124, 122, 126, 121, 123, 125, 127] in order into an initially empty ordinary BST. Search for 125. How many visited nodes including the match?",
+                  "options": [
+                    "3",
+                    "1",
+                    "2",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [134, 132, 136, 131, 133, 135, 137] in order into an initially empty ordinary BST. Search for 137. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "134, 132, 136, 131, 133, 135, 137"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "137"
+                    }
+                  ],
+                  "prompt": "Insert keys [134, 132, 136, 131, 133, 135, 137] in order into an initially empty ordinary BST. Search for 137. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "2",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [134, 132, 136, 131, 133, 135, 137] in order into an initially empty ordinary BST. Search for 137. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "134, 132, 136, 131, 133, 135, 137"
+            },
+            {
+              "label": "Target",
+              "value": "137"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "134, 132, 136, 131, 133, 135, 137"
+              },
+              {
+                "label": "Target",
+                "value": "137"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [134, 132, 136, 131, 133, 135, 137] in order into an initially empty ordinary BST. Search for 137. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "134, 132, 136, 131, 133, 135, 137"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "137"
+                    }
+                  ],
+                  "prompt": "Insert keys [134, 132, 136, 131, 133, 135, 137] in order into an initially empty ordinary BST. Search for 137. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "2",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [144, 142, 146, 141, 143, 145, 147] in order into an initially empty ordinary BST. Search for 144. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "144, 142, 146, 141, 143, 145, 147"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "144"
+                    }
+                  ],
+                  "prompt": "Insert keys [144, 142, 146, 141, 143, 145, 147] in order into an initially empty ordinary BST. Search for 144. How many visited nodes including the match?",
+                  "options": [
+                    "3",
+                    "0",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [144, 142, 146, 141, 143, 145, 147] in order into an initially empty ordinary BST. Search for 144. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "3",
+        "0",
+        "1",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "1",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "144, 142, 146, 141, 143, 145, 147"
+            },
+            {
+              "label": "Target",
+              "value": "144"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "144, 142, 146, 141, 143, 145, 147"
+              },
+              {
+                "label": "Target",
+                "value": "144"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [144, 142, 146, 141, 143, 145, 147] in order into an initially empty ordinary BST. Search for 144. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "144, 142, 146, 141, 143, 145, 147"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "144"
+                    }
+                  ],
+                  "prompt": "Insert keys [144, 142, 146, 141, 143, 145, 147] in order into an initially empty ordinary BST. Search for 144. How many visited nodes including the match?",
+                  "options": [
+                    "3",
+                    "0",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [154, 152, 156, 151, 153, 155, 157] in order into an initially empty ordinary BST. Search for 152. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "154, 152, 156, 151, 153, 155, 157"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "152"
+                    }
+                  ],
+                  "prompt": "Insert keys [154, 152, 156, 151, 153, 155, 157] in order into an initially empty ordinary BST. Search for 152. How many visited nodes including the match?",
+                  "options": [
+                    "4",
+                    "2",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [154, 152, 156, 151, 153, 155, 157] in order into an initially empty ordinary BST. Search for 152. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "154, 152, 156, 151, 153, 155, 157"
+            },
+            {
+              "label": "Target",
+              "value": "152"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "154, 152, 156, 151, 153, 155, 157"
+              },
+              {
+                "label": "Target",
+                "value": "152"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [154, 152, 156, 151, 153, 155, 157] in order into an initially empty ordinary BST. Search for 152. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "154, 152, 156, 151, 153, 155, 157"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "152"
+                    }
+                  ],
+                  "prompt": "Insert keys [154, 152, 156, 151, 153, 155, 157] in order into an initially empty ordinary BST. Search for 152. How many visited nodes including the match?",
+                  "options": [
+                    "4",
+                    "2",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [164, 162, 166, 161, 163, 165, 167] in order into an initially empty ordinary BST. Search for 166. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "164, 162, 166, 161, 163, 165, 167"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "166"
+                    }
+                  ],
+                  "prompt": "Insert keys [164, 162, 166, 161, 163, 165, 167] in order into an initially empty ordinary BST. Search for 166. How many visited nodes including the match?",
+                  "options": [
+                    "2",
+                    "1",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [164, 162, 166, 161, 163, 165, 167] in order into an initially empty ordinary BST. Search for 166. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "164, 162, 166, 161, 163, 165, 167"
+            },
+            {
+              "label": "Target",
+              "value": "166"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "164, 162, 166, 161, 163, 165, 167"
+              },
+              {
+                "label": "Target",
+                "value": "166"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [164, 162, 166, 161, 163, 165, 167] in order into an initially empty ordinary BST. Search for 166. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "164, 162, 166, 161, 163, 165, 167"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "166"
+                    }
+                  ],
+                  "prompt": "Insert keys [164, 162, 166, 161, 163, 165, 167] in order into an initially empty ordinary BST. Search for 166. How many visited nodes including the match?",
+                  "options": [
+                    "2",
+                    "1",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [174, 172, 176, 171, 173, 175, 177] in order into an initially empty ordinary BST. Search for 171. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "174, 172, 176, 171, 173, 175, 177"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "171"
+                    }
+                  ],
+                  "prompt": "Insert keys [174, 172, 176, 171, 173, 175, 177] in order into an initially empty ordinary BST. Search for 171. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "2",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [174, 172, 176, 171, 173, 175, 177] in order into an initially empty ordinary BST. Search for 171. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "174, 172, 176, 171, 173, 175, 177"
+            },
+            {
+              "label": "Target",
+              "value": "171"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "174, 172, 176, 171, 173, 175, 177"
+              },
+              {
+                "label": "Target",
+                "value": "171"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [174, 172, 176, 171, 173, 175, 177] in order into an initially empty ordinary BST. Search for 171. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "174, 172, 176, 171, 173, 175, 177"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "171"
+                    }
+                  ],
+                  "prompt": "Insert keys [174, 172, 176, 171, 173, 175, 177] in order into an initially empty ordinary BST. Search for 171. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "2",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [184, 182, 186, 181, 183, 185, 187] in order into an initially empty ordinary BST. Search for 183. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "184, 182, 186, 181, 183, 185, 187"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "183"
+                    }
+                  ],
+                  "prompt": "Insert keys [184, 182, 186, 181, 183, 185, 187] in order into an initially empty ordinary BST. Search for 183. How many visited nodes including the match?",
+                  "options": [
+                    "2",
+                    "4",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [184, 182, 186, 181, 183, 185, 187] in order into an initially empty ordinary BST. Search for 183. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "184, 182, 186, 181, 183, 185, 187"
+            },
+            {
+              "label": "Target",
+              "value": "183"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "184, 182, 186, 181, 183, 185, 187"
+              },
+              {
+                "label": "Target",
+                "value": "183"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [184, 182, 186, 181, 183, 185, 187] in order into an initially empty ordinary BST. Search for 183. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "184, 182, 186, 181, 183, 185, 187"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "183"
+                    }
+                  ],
+                  "prompt": "Insert keys [184, 182, 186, 181, 183, 185, 187] in order into an initially empty ordinary BST. Search for 183. How many visited nodes including the match?",
+                  "options": [
+                    "2",
+                    "4",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [194, 192, 196, 191, 193, 195, 197] in order into an initially empty ordinary BST. Search for 195. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "194, 192, 196, 191, 193, 195, 197"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "195"
+                    }
+                  ],
+                  "prompt": "Insert keys [194, 192, 196, 191, 193, 195, 197] in order into an initially empty ordinary BST. Search for 195. How many visited nodes including the match?",
+                  "options": [
+                    "4",
+                    "3",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-search-comparisons-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert keys [194, 192, 196, 191, 193, 195, 197] in order into an initially empty ordinary BST. Search for 195. How many visited nodes including the match?",
+      "title": "bst search comparisons",
+      "options": [
+        "4",
+        "3",
+        "1",
+        "2"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+      "hints": [
+        "Compare at each node and choose the appropriate child."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-search-comparisons",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "194, 192, 196, 191, 193, 195, 197"
+            },
+            {
+              "label": "Target",
+              "value": "195"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare at each node and choose the appropriate child.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "194, 192, 196, 191, 193, 195, 197"
+              },
+              {
+                "label": "Target",
+                "value": "195"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst search comparisons",
+          "goal": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert keys [194, 192, 196, 191, 193, 195, 197] in order into an initially empty ordinary BST. Search for 195. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "194, 192, 196, 191, 193, 195, 197"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "195"
+                    }
+                  ],
+                  "prompt": "Insert keys [194, 192, 196, 191, 193, 195, 197] in order into an initially empty ordinary BST. Search for 195. How many visited nodes including the match?",
+                  "options": [
+                    "4",
+                    "3",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert keys [4, 2, 6, 1, 3, 5, 7] in order into an initially empty ordinary BST. Search for 4. How many visited nodes including the match?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "4, 2, 6, 1, 3, 5, 7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Insert keys [4, 2, 6, 1, 3, 5, 7] in order into an initially empty ordinary BST. Search for 4. How many visited nodes including the match?",
+                  "options": [
+                    "1",
+                    "2",
+                    "3",
+                    "0"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The given insertion order creates three levels; follow comparisons until the target is reached.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

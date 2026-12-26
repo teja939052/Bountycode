@@ -99,19 +99,43 @@ export const codingApi = {
 };
 
 export const compilerApi = {
+  recordTelemetry(payload: {
+    language: "c" | "cpp" | "python" | "java";
+    engine: "quick" | "full" | "server";
+    duration_ms: number;
+    lesson_path: string;
+    success: boolean;
+    quick_candidate: boolean;
+    fallback_reason?: "not_ready" | "runtime_error" | "timeout";
+  }): Promise<{ recorded: boolean }> {
+    // Do not emit failing network requests when the deployed API has not yet
+    // received the dedicated compiler telemetry route. Enable this only in a
+    // build paired with that backend deployment.
+    if (import.meta.env.VITE_COMPILER_TELEMETRY_ENABLED !== "true") {
+      return Promise.resolve({ recorded: false });
+    }
+    return request("/api/v1/compiler/telemetry", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
   executeCode({
     code,
     language,
     stdin = "",
     timeout = 5,
+    signal,
   }: {
     code: string;
     language: string;
     stdin?: string;
     timeout?: number;
+    signal?: AbortSignal;
   }): Promise<ExecutionResult> {
     return request("/api/v1/compiler/execute", {
       method: "POST",
+      signal,
       body: JSON.stringify({ code, language, stdin, timeout }),
     });
   },

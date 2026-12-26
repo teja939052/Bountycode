@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 118,
+  "family": "parametric:greedy-min-platforms",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-greedy-min-platforms-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [0, 1, 2, 5], matching departures [1, 2, 4, 8]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "1",
+        "4",
+        "2",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "1",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "0, 1, 2, 5"
+            },
+            {
+              "label": "Departures",
+              "value": "1, 2, 4, 8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "0, 1, 2, 5"
+              },
+              {
+                "label": "Departures",
+                "value": "1, 2, 4, 8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [0, 1, 2, 5], matching departures [1, 2, 4, 8]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "0, 1, 2, 5"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "1, 2, 4, 8"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [0, 1, 2, 5], matching departures [1, 2, 4, 8]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "2",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [1, 2, 3, 6], matching departures [3, 4, 5, 9]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "1, 2, 3, 6"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "3, 4, 5, 9"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [1, 2, 3, 6], matching departures [3, 4, 5, 9]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [1, 2, 3, 6], matching departures [3, 4, 5, 9]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "1, 2, 3, 6"
+            },
+            {
+              "label": "Departures",
+              "value": "3, 4, 5, 9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "1, 2, 3, 6"
+              },
+              {
+                "label": "Departures",
+                "value": "3, 4, 5, 9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [1, 2, 3, 6], matching departures [3, 4, 5, 9]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "1, 2, 3, 6"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "3, 4, 5, 9"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [1, 2, 3, 6], matching departures [3, 4, 5, 9]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [2, 3, 4, 7], matching departures [5, 6, 6, 10]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "2, 3, 4, 7"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "5, 6, 6, 10"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [2, 3, 4, 7], matching departures [5, 6, 6, 10]. Minimum platform count?",
+                  "options": [
+                    "4",
+                    "5",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [2, 3, 4, 7], matching departures [5, 6, 6, 10]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "2, 3, 4, 7"
+            },
+            {
+              "label": "Departures",
+              "value": "5, 6, 6, 10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "2, 3, 4, 7"
+              },
+              {
+                "label": "Departures",
+                "value": "5, 6, 6, 10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [2, 3, 4, 7], matching departures [5, 6, 6, 10]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "2, 3, 4, 7"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "5, 6, 6, 10"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [2, 3, 4, 7], matching departures [5, 6, 6, 10]. Minimum platform count?",
+                  "options": [
+                    "4",
+                    "5",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [3, 4, 5, 8], matching departures [7, 5, 7, 11]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "3, 4, 5, 8"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "7, 5, 7, 11"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [3, 4, 5, 8], matching departures [7, 5, 7, 11]. Minimum platform count?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [3, 4, 5, 8], matching departures [7, 5, 7, 11]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "3, 4, 5, 8"
+            },
+            {
+              "label": "Departures",
+              "value": "7, 5, 7, 11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "3, 4, 5, 8"
+              },
+              {
+                "label": "Departures",
+                "value": "7, 5, 7, 11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [3, 4, 5, 8], matching departures [7, 5, 7, 11]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "3, 4, 5, 8"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "7, 5, 7, 11"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [3, 4, 5, 8], matching departures [7, 5, 7, 11]. Minimum platform count?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [4, 5, 6, 9], matching departures [5, 7, 8, 12]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "4, 5, 6, 9"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "5, 7, 8, 12"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [4, 5, 6, 9], matching departures [5, 7, 8, 12]. Minimum platform count?",
+                  "options": [
+                    "2",
+                    "1",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [4, 5, 6, 9], matching departures [5, 7, 8, 12]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "4, 5, 6, 9"
+            },
+            {
+              "label": "Departures",
+              "value": "5, 7, 8, 12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "4, 5, 6, 9"
+              },
+              {
+                "label": "Departures",
+                "value": "5, 7, 8, 12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [4, 5, 6, 9], matching departures [5, 7, 8, 12]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "4, 5, 6, 9"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "5, 7, 8, 12"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [4, 5, 6, 9], matching departures [5, 7, 8, 12]. Minimum platform count?",
+                  "options": [
+                    "2",
+                    "1",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [5, 6, 7, 10], matching departures [7, 9, 9, 13]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "5, 6, 7, 10"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "7, 9, 9, 13"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [5, 6, 7, 10], matching departures [7, 9, 9, 13]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [5, 6, 7, 10], matching departures [7, 9, 9, 13]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "5, 6, 7, 10"
+            },
+            {
+              "label": "Departures",
+              "value": "7, 9, 9, 13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "5, 6, 7, 10"
+              },
+              {
+                "label": "Departures",
+                "value": "7, 9, 9, 13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [5, 6, 7, 10], matching departures [7, 9, 9, 13]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "5, 6, 7, 10"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "7, 9, 9, 13"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [5, 6, 7, 10], matching departures [7, 9, 9, 13]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [6, 7, 8, 11], matching departures [9, 8, 10, 14]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "6, 7, 8, 11"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "9, 8, 10, 14"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [6, 7, 8, 11], matching departures [9, 8, 10, 14]. Minimum platform count?",
+                  "options": [
+                    "4",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [6, 7, 8, 11], matching departures [9, 8, 10, 14]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "6, 7, 8, 11"
+            },
+            {
+              "label": "Departures",
+              "value": "9, 8, 10, 14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "6, 7, 8, 11"
+              },
+              {
+                "label": "Departures",
+                "value": "9, 8, 10, 14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [6, 7, 8, 11], matching departures [9, 8, 10, 14]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "6, 7, 8, 11"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "9, 8, 10, 14"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [6, 7, 8, 11], matching departures [9, 8, 10, 14]. Minimum platform count?",
+                  "options": [
+                    "4",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [7, 8, 9, 12], matching departures [11, 10, 11, 15]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "7, 8, 9, 12"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "11, 10, 11, 15"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [7, 8, 9, 12], matching departures [11, 10, 11, 15]. Minimum platform count?",
+                  "options": [
+                    "5",
+                    "3",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [7, 8, 9, 12], matching departures [11, 10, 11, 15]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "5",
+        "3",
+        "1",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "7, 8, 9, 12"
+            },
+            {
+              "label": "Departures",
+              "value": "11, 10, 11, 15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "7, 8, 9, 12"
+              },
+              {
+                "label": "Departures",
+                "value": "11, 10, 11, 15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [7, 8, 9, 12], matching departures [11, 10, 11, 15]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "7, 8, 9, 12"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "11, 10, 11, 15"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [7, 8, 9, 12], matching departures [11, 10, 11, 15]. Minimum platform count?",
+                  "options": [
+                    "5",
+                    "3",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [8, 9, 10, 13], matching departures [9, 12, 12, 16]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "8, 9, 10, 13"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "9, 12, 12, 16"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [8, 9, 10, 13], matching departures [9, 12, 12, 16]. Minimum platform count?",
+                  "options": [
+                    "2",
+                    "1",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [8, 9, 10, 13], matching departures [9, 12, 12, 16]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "8, 9, 10, 13"
+            },
+            {
+              "label": "Departures",
+              "value": "9, 12, 12, 16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "8, 9, 10, 13"
+              },
+              {
+                "label": "Departures",
+                "value": "9, 12, 12, 16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [8, 9, 10, 13], matching departures [9, 12, 12, 16]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "8, 9, 10, 13"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "9, 12, 12, 16"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [8, 9, 10, 13], matching departures [9, 12, 12, 16]. Minimum platform count?",
+                  "options": [
+                    "2",
+                    "1",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [9, 10, 11, 14], matching departures [11, 11, 13, 17]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "9, 10, 11, 14"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "11, 11, 13, 17"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [9, 10, 11, 14], matching departures [11, 11, 13, 17]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [9, 10, 11, 14], matching departures [11, 11, 13, 17]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "9, 10, 11, 14"
+            },
+            {
+              "label": "Departures",
+              "value": "11, 11, 13, 17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "9, 10, 11, 14"
+              },
+              {
+                "label": "Departures",
+                "value": "11, 11, 13, 17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [9, 10, 11, 14], matching departures [11, 11, 13, 17]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "9, 10, 11, 14"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "11, 11, 13, 17"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [9, 10, 11, 14], matching departures [11, 11, 13, 17]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [10, 11, 12, 15], matching departures [13, 13, 14, 18]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "10, 11, 12, 15"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "13, 13, 14, 18"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [10, 11, 12, 15], matching departures [13, 13, 14, 18]. Minimum platform count?",
+                  "options": [
+                    "4",
+                    "5",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [10, 11, 12, 15], matching departures [13, 13, 14, 18]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "10, 11, 12, 15"
+            },
+            {
+              "label": "Departures",
+              "value": "13, 13, 14, 18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "10, 11, 12, 15"
+              },
+              {
+                "label": "Departures",
+                "value": "13, 13, 14, 18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [10, 11, 12, 15], matching departures [13, 13, 14, 18]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "10, 11, 12, 15"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "13, 13, 14, 18"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [10, 11, 12, 15], matching departures [13, 13, 14, 18]. Minimum platform count?",
+                  "options": [
+                    "4",
+                    "5",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [11, 12, 13, 16], matching departures [15, 15, 15, 19]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "11, 12, 13, 16"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "15, 15, 15, 19"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [11, 12, 13, 16], matching departures [15, 15, 15, 19]. Minimum platform count?",
+                  "options": [
+                    "5",
+                    "3",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [11, 12, 13, 16], matching departures [15, 15, 15, 19]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "5",
+        "3",
+        "1",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "11, 12, 13, 16"
+            },
+            {
+              "label": "Departures",
+              "value": "15, 15, 15, 19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "11, 12, 13, 16"
+              },
+              {
+                "label": "Departures",
+                "value": "15, 15, 15, 19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [11, 12, 13, 16], matching departures [15, 15, 15, 19]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "11, 12, 13, 16"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "15, 15, 15, 19"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [11, 12, 13, 16], matching departures [15, 15, 15, 19]. Minimum platform count?",
+                  "options": [
+                    "5",
+                    "3",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [12, 13, 14, 17], matching departures [13, 14, 16, 20]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "12, 13, 14, 17"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "13, 14, 16, 20"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [12, 13, 14, 17], matching departures [13, 14, 16, 20]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "2",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [12, 13, 14, 17], matching departures [13, 14, 16, 20]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "1",
+        "4",
+        "2",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "1",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "12, 13, 14, 17"
+            },
+            {
+              "label": "Departures",
+              "value": "13, 14, 16, 20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "12, 13, 14, 17"
+              },
+              {
+                "label": "Departures",
+                "value": "13, 14, 16, 20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [12, 13, 14, 17], matching departures [13, 14, 16, 20]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "12, 13, 14, 17"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "13, 14, 16, 20"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [12, 13, 14, 17], matching departures [13, 14, 16, 20]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "2",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [13, 14, 15, 18], matching departures [15, 16, 17, 21]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "13, 14, 15, 18"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "15, 16, 17, 21"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [13, 14, 15, 18], matching departures [15, 16, 17, 21]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [13, 14, 15, 18], matching departures [15, 16, 17, 21]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "13, 14, 15, 18"
+            },
+            {
+              "label": "Departures",
+              "value": "15, 16, 17, 21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "13, 14, 15, 18"
+              },
+              {
+                "label": "Departures",
+                "value": "15, 16, 17, 21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [13, 14, 15, 18], matching departures [15, 16, 17, 21]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "13, 14, 15, 18"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "15, 16, 17, 21"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [13, 14, 15, 18], matching departures [15, 16, 17, 21]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [14, 15, 16, 19], matching departures [17, 18, 18, 22]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "14, 15, 16, 19"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "17, 18, 18, 22"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [14, 15, 16, 19], matching departures [17, 18, 18, 22]. Minimum platform count?",
+                  "options": [
+                    "4",
+                    "5",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [14, 15, 16, 19], matching departures [17, 18, 18, 22]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "14, 15, 16, 19"
+            },
+            {
+              "label": "Departures",
+              "value": "17, 18, 18, 22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "14, 15, 16, 19"
+              },
+              {
+                "label": "Departures",
+                "value": "17, 18, 18, 22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [14, 15, 16, 19], matching departures [17, 18, 18, 22]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "14, 15, 16, 19"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "17, 18, 18, 22"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [14, 15, 16, 19], matching departures [17, 18, 18, 22]. Minimum platform count?",
+                  "options": [
+                    "4",
+                    "5",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [15, 16, 17, 20], matching departures [19, 17, 19, 23]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "15, 16, 17, 20"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "19, 17, 19, 23"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [15, 16, 17, 20], matching departures [19, 17, 19, 23]. Minimum platform count?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [15, 16, 17, 20], matching departures [19, 17, 19, 23]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "15, 16, 17, 20"
+            },
+            {
+              "label": "Departures",
+              "value": "19, 17, 19, 23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "15, 16, 17, 20"
+              },
+              {
+                "label": "Departures",
+                "value": "19, 17, 19, 23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [15, 16, 17, 20], matching departures [19, 17, 19, 23]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "15, 16, 17, 20"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "19, 17, 19, 23"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [15, 16, 17, 20], matching departures [19, 17, 19, 23]. Minimum platform count?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [16, 17, 18, 21], matching departures [17, 19, 20, 24]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "16, 17, 18, 21"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "17, 19, 20, 24"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [16, 17, 18, 21], matching departures [17, 19, 20, 24]. Minimum platform count?",
+                  "options": [
+                    "2",
+                    "1",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [16, 17, 18, 21], matching departures [17, 19, 20, 24]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "16, 17, 18, 21"
+            },
+            {
+              "label": "Departures",
+              "value": "17, 19, 20, 24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "16, 17, 18, 21"
+              },
+              {
+                "label": "Departures",
+                "value": "17, 19, 20, 24"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [16, 17, 18, 21], matching departures [17, 19, 20, 24]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "16, 17, 18, 21"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "17, 19, 20, 24"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [16, 17, 18, 21], matching departures [17, 19, 20, 24]. Minimum platform count?",
+                  "options": [
+                    "2",
+                    "1",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [17, 18, 19, 22], matching departures [19, 21, 21, 25]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "17, 18, 19, 22"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "19, 21, 21, 25"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [17, 18, 19, 22], matching departures [19, 21, 21, 25]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [17, 18, 19, 22], matching departures [19, 21, 21, 25]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "17, 18, 19, 22"
+            },
+            {
+              "label": "Departures",
+              "value": "19, 21, 21, 25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "17, 18, 19, 22"
+              },
+              {
+                "label": "Departures",
+                "value": "19, 21, 21, 25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [17, 18, 19, 22], matching departures [19, 21, 21, 25]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "17, 18, 19, 22"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "19, 21, 21, 25"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [17, 18, 19, 22], matching departures [19, 21, 21, 25]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [18, 19, 20, 23], matching departures [21, 20, 22, 26]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "18, 19, 20, 23"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "21, 20, 22, 26"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [18, 19, 20, 23], matching departures [21, 20, 22, 26]. Minimum platform count?",
+                  "options": [
+                    "4",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [18, 19, 20, 23], matching departures [21, 20, 22, 26]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "18, 19, 20, 23"
+            },
+            {
+              "label": "Departures",
+              "value": "21, 20, 22, 26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "18, 19, 20, 23"
+              },
+              {
+                "label": "Departures",
+                "value": "21, 20, 22, 26"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [18, 19, 20, 23], matching departures [21, 20, 22, 26]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "18, 19, 20, 23"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "21, 20, 22, 26"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [18, 19, 20, 23], matching departures [21, 20, 22, 26]. Minimum platform count?",
+                  "options": [
+                    "4",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [19, 20, 21, 24], matching departures [23, 22, 23, 27]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "19, 20, 21, 24"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "23, 22, 23, 27"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [19, 20, 21, 24], matching departures [23, 22, 23, 27]. Minimum platform count?",
+                  "options": [
+                    "5",
+                    "3",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "greedy",
+      "difficulty": "medium",
+      "question": "Trains occupy half-open intervals: arrivals [19, 20, 21, 24], matching departures [23, 22, 23, 27]. Minimum platform count?",
+      "title": "greedy min platforms",
+      "options": [
+        "5",
+        "3",
+        "1",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+      "hints": [
+        "At ties, process departures first."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.greedy",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:greedy-min-platforms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.greedy",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Arrivals",
+              "value": "19, 20, 21, 24"
+            },
+            {
+              "label": "Departures",
+              "value": "23, 22, 23, 27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "At ties, process departures first.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "19, 20, 21, 24"
+              },
+              {
+                "label": "Departures",
+                "value": "23, 22, 23, 27"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore greedy min platforms",
+          "goal": "Maximum simultaneous occupancy is the minimum platform count.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Trains occupy half-open intervals: arrivals [19, 20, 21, 24], matching departures [23, 22, 23, 27]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "19, 20, 21, 24"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "23, 22, 23, 27"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [19, 20, 21, 24], matching departures [23, 22, 23, 27]. Minimum platform count?",
+                  "options": [
+                    "5",
+                    "3",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Trains occupy half-open intervals: arrivals [0, 1, 2, 5], matching departures [1, 2, 4, 8]. Minimum platform count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Arrivals",
+                      "value": "0, 1, 2, 5"
+                    },
+                    {
+                      "label": "Departures",
+                      "value": "1, 2, 4, 8"
+                    }
+                  ],
+                  "prompt": "Trains occupy half-open intervals: arrivals [0, 1, 2, 5], matching departures [1, 2, 4, 8]. Minimum platform count?",
+                  "options": [
+                    "1",
+                    "4",
+                    "2",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Maximum simultaneous occupancy is the minimum platform count.",
+                  "next_state": [
+                    {
+                      "label": "Platforms",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

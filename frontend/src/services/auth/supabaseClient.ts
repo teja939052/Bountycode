@@ -23,7 +23,15 @@ export interface SupabaseSession {
 }
 
 let cached: SupabaseSession | null = null;
-let refreshPending: Promise<SupabaseSession | null> | null = null;
+let refreshPending: {epoch:number;promise:Promise<SupabaseSession | null>} | null = null;
+let sessionEpoch=0;
+export function getSupabaseSessionEpoch(){return sessionEpoch;}
+function advanceSession(){sessionEpoch++;refreshPending=null;}
+if(typeof window!=="undefined")window.addEventListener("storage",event=>{
+  if(!isSupabaseGoogle||(event.key!==storageKey&&event.key!==null))return;
+  cached=null;advanceSession();
+  window.dispatchEvent(new CustomEvent("bounty-auth-session",{detail:{identityChanged:true,signedOut:!event.newValue}}));
+});
 
 function assertConfigured() {
   if (!isSupabaseGoogle || !(base.startsWith("https://") || base.startsWith("http://localhost")) || !apiKey) {
@@ -37,25 +45,26 @@ function readSession(): SupabaseSession | null {
     const value = localStorage.getItem(storageKey);
     if (!value) return null;
     const session = JSON.parse(value) as SupabaseSession;
-    if (!session.access_token || !session.refresh_token) return null;
+    if (typeof session.access_token!=="string"||!session.access_token||typeof session.refresh_token!=="string"||!session.refresh_token||!Number.isFinite(session.expires_at)) return null;
     cached = session;
     return session;
   } catch { return null; }
 }
 
-function saveSession(value: Record<string, unknown> | null, notify = true) {
+function saveSession(value: Record<string, unknown> | null, notify = true, rotation = false) {
+  if(!rotation)advanceSession();
   const access_token = typeof value?.access_token === "string" ? value.access_token : "";
   const refresh_token = typeof value?.refresh_token === "string" ? value.refresh_token : "";
   const expires_in = Number(value?.expires_in ?? 3600);
   const expiry = Number(value?.expires_at ?? (Math.floor(Date.now() / 1000) + expires_in));
-  cached = access_token && refresh_token
+  cached = access_token && refresh_token && Number.isFinite(expiry)
     ? { access_token, refresh_token, expires_at: expiry, token_type: "bearer" }
     : null;
   try {
     if (cached) localStorage.setItem(storageKey, JSON.stringify(cached));
     else localStorage.removeItem(storageKey);
   } catch { /* private browsing may disallow persistence */ }
-  if (notify) window.dispatchEvent(new CustomEvent("bounty-auth-session"));
+  if (notify) window.dispatchEvent(new CustomEvent("bounty-auth-session",{detail:{identityChanged:!rotation,signedOut:!cached}}));
 }
 
 export function clearSupabaseSession() { saveSession(null); }
@@ -73,21 +82,25 @@ function headers(accessToken?: string) {
 
 async function authRequest(path: string, init: RequestInit = {}, token?: string) {
   assertConfigured();
-  let response: Response;
-  try {
-    response = await fetch(`${authBase}${path}`, {
-      ...init,
-      headers: { ...headers(token), ...(init.headers as Record<string, string> || {}) },
-      cache: "no-store",
-    });
-  } catch {
-    throw new Error("Authentication service unavailable. Please retry.");
-  }
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(body.msg || body.error_description || body.message || body.error || "Authentication failed");
-  }
-  return body;
+  const controller=new AbortController(),caller=init.signal;
+  const cancel=()=>controller.abort();
+  if(caller?.aborted)cancel();else caller?.addEventListener("abort",cancel,{once:true});
+  const timer=setTimeout(cancel,20000);
+  try{
+    let response:Response;
+    try{
+      response=await fetch(`${authBase}${path}`,{...init,signal:controller.signal,
+        headers:{...headers(token),...(init.headers as Record<string,string>||{})},cache:"no-store"});
+    }catch{
+      throw Error(caller?.aborted?"Authentication was cancelled":"Authentication service unavailable. Please retry.");
+    }
+    const body=await response.json().catch(()=>({}));
+    if(!response.ok){
+      const error=new Error(body.msg||body.error_description||body.message||body.error||"Authentication failed") as Error&{status?:number};
+      error.status=response.status;throw error;
+    }
+    return body;
+  }finally{clearTimeout(timer);caller?.removeEventListener("abort",cancel);}
 }
 
 export async function getSupabaseAccessToken(forceRefresh = false): Promise<string | null> {
@@ -95,29 +108,37 @@ export async function getSupabaseAccessToken(forceRefresh = false): Promise<stri
   const session = readSession();
   if (!session) return null;
   if (!forceRefresh && session.expires_at > Date.now() / 1000 + 60) return session.access_token;
-  if (!refreshPending) {
-    refreshPending = authRequest("/token?grant_type=refresh_token", {
-      method: "POST",
-      body: JSON.stringify({ refresh_token: session.refresh_token }),
-    }).then(data => {
-      saveSession(data);
+  const epoch=sessionEpoch;
+  if (refreshPending?.epoch!==epoch) {
+    const promise=authRequest("/token?grant_type=refresh_token", {
+      method:"POST", body:JSON.stringify({refresh_token:session.refresh_token}),
+    }).then(data=>{
+      if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
+      if(typeof data.access_token!=="string"||!data.access_token||typeof data.refresh_token!=="string"||!data.refresh_token)
+        throw Error("Invalid refreshed session");
+      saveSession(data,true,true);
       return cached;
-    }).catch(error => {
-      // An intermittent outage must not erase a still-valid access token.
-      if (session.expires_at <= Date.now() / 1000) saveSession(null);
+    }).catch(error=>{
+      if(epoch===sessionEpoch&&session.expires_at<=Date.now()/1000&&
+         (error as {status?:number})?.status===400)saveSession(null);
       throw error;
-    }).finally(() => { refreshPending = null; });
+    }).finally(()=>{if(refreshPending?.promise===promise)refreshPending=null;});
+    refreshPending={epoch,promise};
   }
-  return (await refreshPending)?.access_token || null;
+  const result=await refreshPending.promise;
+  if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
+  return result?.access_token||null;
 }
 
 /** GIS returns a Google ID token; GoTrue verifies the signature, audience and nonce. */
 export async function signInWithGoogleIdToken(idToken: string, nonce: string, signal?: AbortSignal): Promise<void> {
   if (!idToken || !nonce) throw new Error("Google sign-in is incomplete");
+  const epoch=sessionEpoch;
   const data = await authRequest("/token?grant_type=id_token", {
     method: "POST", body: JSON.stringify({ provider: "google", id_token: idToken, nonce }), signal,
   });
   if (signal?.aborted) throw new Error("Google sign-in was cancelled");
+  if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
   if (typeof data.access_token !== "string" || !data.access_token ||
       typeof data.refresh_token !== "string" || !data.refresh_token) {
     throw new Error("Google sign-in did not return a session");
@@ -127,19 +148,23 @@ export async function signInWithGoogleIdToken(idToken: string, nonce: string, si
 }
 
 export async function signInWithPassword(email: string, password: string): Promise<string> {
+  const epoch=sessionEpoch;
   const data = await authRequest("/token?grant_type=password", {
     method: "POST", body: JSON.stringify({ email, password }),
   });
+  if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
   saveSession(data);
   return data.access_token;
 }
 
 export async function signUpWithPassword(email: string, password: string, name: string) {
+  const epoch=sessionEpoch;
   const redirectTo = encodeURIComponent(`${window.location.origin}/auth/callback`);
   const data = await authRequest(`/signup?redirect_to=${redirectTo}`, {
     method: "POST",
     body: JSON.stringify({ email, password, data: { full_name: name } }),
   });
+  if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
   // Email confirmation: GoTrue returns a user without a session.
   if (data.access_token && data.refresh_token) {
     saveSession(data);
@@ -158,14 +183,15 @@ function base64Url(bytes: Uint8Array) {
   return btoa(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-let lastWarmAttempt = 0;
+let lastWarmAttempt = -Infinity;
 /** One request on real sign-in intent, never a periodic keepalive. */
 export function prepareAuthBackend() {
   if (Date.now() - lastWarmAttempt < 30000) return;
   lastWarmAttempt = Date.now();
   void fetch(`${import.meta.env.VITE_API_URL || ""}/api/v1/health/live`, {
     headers: { Accept: "application/json" }, cache: "no-store",
-    redirect: "error", credentials: "omit",
+    // Navigation to Google must not cancel the wake-up. Never forward a callback URL.
+    redirect: "error", credentials: "omit", keepalive: true, referrerPolicy: "no-referrer",
   }).then(response => { void response.body?.cancel().catch(() => {}); }).catch(() => {});
 }
 
@@ -201,6 +227,7 @@ export function buildGoogleAuthorizeUrl(challenge: string, origin = window.locat
 }
 
 export async function finishAuthRedirect(search: string, hash: string): Promise<{ recovery: boolean }> {
+  const epoch=sessionEpoch;
   assertConfigured();
   const query = new URLSearchParams(search);
   const fragment = new URLSearchParams(hash.replace(/^#/, ""));
@@ -215,6 +242,7 @@ export async function finishAuthRedirect(search: string, hash: string): Promise<
       method: "POST",
       body: JSON.stringify({ auth_code: code, code_verifier: verifier }),
     });
+    if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
     sessionStorage.removeItem(verifierKey);
     saveSession(data);
     return { recovery: query.get("next") === "reset-password" || query.get("type") === "invite" };
@@ -233,6 +261,7 @@ export async function finishAuthRedirect(search: string, hash: string): Promise<
     const data = await authRequest("/verify", {
       method: "POST", body: JSON.stringify({ token_hash: tokenHash, type }),
     });
+    if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
     saveSession(data);
     return { recovery: type === "recovery" || type === "invite" };
   }
@@ -262,19 +291,16 @@ export async function changeSupabasePassword(newPassword: string) {
 }
 
 export async function signOutSupabase() {
-  const token = await getSupabaseAccessToken().catch(() => null);
-  if (token) {
-    await authRequest("/logout", { method: "POST" }, token).catch(() => {});
-  }
+  const token=readSession()?.access_token;
   saveSession(null);
+  if(token)await authRequest("/logout",{method:"POST"},token).catch(()=>{});
 }
 
 type SyncedProfile = { user: import("../api/types").AuthUser; token: string };
 let profilePending: { token: string; promise: Promise<SyncedProfile> } | undefined;
 const transientProfileStatuses = new Set([408, 425, 502, 503, 504]);
 
-async function requestAppProfile(token: string, restore=false): Promise<SyncedProfile> {
-  const deadline = Date.now() + 75000;
+async function requestAppProfile(token: string, restore=false, deadline=Date.now()+75000): Promise<SyncedProfile> {
   let attempt = 0;
   while (Date.now() < deadline) {
     const controller = new AbortController();
@@ -282,20 +308,20 @@ async function requestAppProfile(token: string, restore=false): Promise<SyncedPr
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL || ""}/api/v1/auth/supabase/session`, {
         method: restore?"GET":"POST", headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
-        cache: "no-store", redirect: "error", signal: controller.signal,
+        cache: "no-store", redirect: "error", referrerPolicy: "no-referrer", signal: controller.signal,
       });
       const contentType = response.headers?.get("content-type") || "";
       if (!transientProfileStatuses.has(response.status) && !/text\/html|application\/xhtml\+xml/i.test(contentType)) {
         const body = await response.json().catch(() => ({}));
         if (!response.ok) {
-          // Older backend or a genuinely unlinked/unconfirmed account requires the existing setup flow.
-          if(restore&&(response.status===404||response.status===405||(response.status===409&&body.detail==="ACCOUNT_SETUP_REQUIRED"))){
-            if(readSession()?.access_token!==token)throw Error("Session changed. Please sign in again.");
-            return requestAppProfile(token,false);
-          }
           const message = typeof body.detail === "string" ? body.detail
             : typeof body.error?.message === "string" ? body.error.message
             : typeof body.message === "string" ? body.message : "Account setup failed";
+          // FastAPI wraps HTTPException.detail in error.message in production.
+          if(restore&&(response.status===404||response.status===405||(response.status===409&&message==="ACCOUNT_SETUP_REQUIRED"))){
+            if(readSession()?.access_token!==token)throw Error("Session changed. Please sign in again.");
+            return requestAppProfile(token,false,deadline);
+          }
           const error = new Error(message) as Error & { status?: number };
           error.status = response.status;
           throw error;
@@ -427,6 +453,7 @@ export async function enrollTotpFactor(): Promise<{ id: string; qrCode: string; 
 }
 
 export async function verifyTotpFactor(factorId: string, code: string): Promise<void> {
+  const epoch=sessionEpoch;
   validateFactorId(factorId);
   if (!/^\d{6}$/.test(code.trim())) throw new Error("Enter the six-digit authenticator code.");
   const token = await mfaToken();
@@ -455,6 +482,7 @@ export async function verifyTotpFactor(factorId: string, code: string): Promise<
   if (typeof verified.access_token !== "string" ||
       typeof verified.refresh_token !== "string")
     throw new Error("MFA succeeded but did not return a complete new session");
+  if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
   saveSession(verified);
 }
 

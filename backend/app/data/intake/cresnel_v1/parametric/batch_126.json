@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 126,
+  "family": "parametric:pseudo-nested-rectangle-skip",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 3 inclusive: FOR y=1 TO 5 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "12",
+        "15",
+        "10",
+        "13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "12",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "3"
+            },
+            {
+              "label": "Inner",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "3"
+              },
+              {
+                "label": "Inner",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 3 inclusive: FOR y=1 TO 5 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 3 inclusive: FOR y=1 TO 5 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "12",
+                    "15",
+                    "10",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 4 inclusive: FOR y=1 TO 6 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 4 inclusive: FOR y=1 TO 6 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "24",
+                    "18",
+                    "21",
+                    "20"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 4 inclusive: FOR y=1 TO 6 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "24",
+        "18",
+        "21",
+        "20"
+      ],
+      "correct_index": 3,
+      "correct_answer": "20",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "4"
+            },
+            {
+              "label": "Inner",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "4"
+              },
+              {
+                "label": "Inner",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 4 inclusive: FOR y=1 TO 6 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 4 inclusive: FOR y=1 TO 6 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "24",
+                    "18",
+                    "21",
+                    "20"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 5 inclusive: FOR y=1 TO 7 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 5 inclusive: FOR y=1 TO 7 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "28",
+                    "31",
+                    "30",
+                    "35"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 5 inclusive: FOR y=1 TO 7 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "28",
+        "31",
+        "30",
+        "35"
+      ],
+      "correct_index": 2,
+      "correct_answer": "30",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "5"
+            },
+            {
+              "label": "Inner",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "5"
+              },
+              {
+                "label": "Inner",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 5 inclusive: FOR y=1 TO 7 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 5 inclusive: FOR y=1 TO 7 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "28",
+                    "31",
+                    "30",
+                    "35"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 6 inclusive: FOR y=1 TO 8 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 6 inclusive: FOR y=1 TO 8 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "43",
+                    "42",
+                    "48",
+                    "40"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 6 inclusive: FOR y=1 TO 8 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "43",
+        "42",
+        "48",
+        "40"
+      ],
+      "correct_index": 1,
+      "correct_answer": "42",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "6"
+            },
+            {
+              "label": "Inner",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "6"
+              },
+              {
+                "label": "Inner",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 6 inclusive: FOR y=1 TO 8 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 6 inclusive: FOR y=1 TO 8 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "43",
+                    "42",
+                    "48",
+                    "40"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 7 inclusive: FOR y=1 TO 9 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 7 inclusive: FOR y=1 TO 9 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "56",
+                    "63",
+                    "54",
+                    "57"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "56"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 7 inclusive: FOR y=1 TO 9 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "56",
+        "63",
+        "54",
+        "57"
+      ],
+      "correct_index": 0,
+      "correct_answer": "56",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "7"
+            },
+            {
+              "label": "Inner",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "7"
+              },
+              {
+                "label": "Inner",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 7 inclusive: FOR y=1 TO 9 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 7 inclusive: FOR y=1 TO 9 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "56",
+                    "63",
+                    "54",
+                    "57"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "56"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 8 inclusive: FOR y=1 TO 10 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 8 inclusive: FOR y=1 TO 10 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "80",
+                    "70",
+                    "73",
+                    "72"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "72"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 8 inclusive: FOR y=1 TO 10 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "80",
+        "70",
+        "73",
+        "72"
+      ],
+      "correct_index": 3,
+      "correct_answer": "72",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "8"
+            },
+            {
+              "label": "Inner",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "8"
+              },
+              {
+                "label": "Inner",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 8 inclusive: FOR y=1 TO 10 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 8 inclusive: FOR y=1 TO 10 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "80",
+                    "70",
+                    "73",
+                    "72"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "72"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 9 inclusive: FOR y=1 TO 11 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 9 inclusive: FOR y=1 TO 11 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "88",
+                    "91",
+                    "90",
+                    "99"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "90"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 9 inclusive: FOR y=1 TO 11 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "88",
+        "91",
+        "90",
+        "99"
+      ],
+      "correct_index": 2,
+      "correct_answer": "90",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "9"
+            },
+            {
+              "label": "Inner",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "9"
+              },
+              {
+                "label": "Inner",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 9 inclusive: FOR y=1 TO 11 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 9 inclusive: FOR y=1 TO 11 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "88",
+                    "91",
+                    "90",
+                    "99"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "90"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 10 inclusive: FOR y=1 TO 12 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 10 inclusive: FOR y=1 TO 12 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "111",
+                    "110",
+                    "120",
+                    "108"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "110"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 10 inclusive: FOR y=1 TO 12 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "111",
+        "110",
+        "120",
+        "108"
+      ],
+      "correct_index": 1,
+      "correct_answer": "110",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "10"
+            },
+            {
+              "label": "Inner",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "10"
+              },
+              {
+                "label": "Inner",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 10 inclusive: FOR y=1 TO 12 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 10 inclusive: FOR y=1 TO 12 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "111",
+                    "110",
+                    "120",
+                    "108"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "110"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 11 inclusive: FOR y=1 TO 13 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 11 inclusive: FOR y=1 TO 13 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "132",
+                    "143",
+                    "130",
+                    "133"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "132"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 11 inclusive: FOR y=1 TO 13 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "132",
+        "143",
+        "130",
+        "133"
+      ],
+      "correct_index": 0,
+      "correct_answer": "132",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "11"
+            },
+            {
+              "label": "Inner",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "11"
+              },
+              {
+                "label": "Inner",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 11 inclusive: FOR y=1 TO 13 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 11 inclusive: FOR y=1 TO 13 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "132",
+                    "143",
+                    "130",
+                    "133"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "132"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 12 inclusive: FOR y=1 TO 14 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 12 inclusive: FOR y=1 TO 14 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "168",
+                    "154",
+                    "157",
+                    "156"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "156"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 12 inclusive: FOR y=1 TO 14 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "168",
+        "154",
+        "157",
+        "156"
+      ],
+      "correct_index": 3,
+      "correct_answer": "156",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "12"
+            },
+            {
+              "label": "Inner",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "12"
+              },
+              {
+                "label": "Inner",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 12 inclusive: FOR y=1 TO 14 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 12 inclusive: FOR y=1 TO 14 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "168",
+                    "154",
+                    "157",
+                    "156"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "156"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 13 inclusive: FOR y=1 TO 15 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 13 inclusive: FOR y=1 TO 15 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "180",
+                    "183",
+                    "182",
+                    "195"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "182"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 13 inclusive: FOR y=1 TO 15 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "180",
+        "183",
+        "182",
+        "195"
+      ],
+      "correct_index": 2,
+      "correct_answer": "182",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "13"
+            },
+            {
+              "label": "Inner",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "13"
+              },
+              {
+                "label": "Inner",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 13 inclusive: FOR y=1 TO 15 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 13 inclusive: FOR y=1 TO 15 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "180",
+                    "183",
+                    "182",
+                    "195"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "182"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 14 inclusive: FOR y=1 TO 16 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 14 inclusive: FOR y=1 TO 16 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "211",
+                    "210",
+                    "224",
+                    "208"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "210"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 14 inclusive: FOR y=1 TO 16 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "211",
+        "210",
+        "224",
+        "208"
+      ],
+      "correct_index": 1,
+      "correct_answer": "210",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "14"
+            },
+            {
+              "label": "Inner",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "14"
+              },
+              {
+                "label": "Inner",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 14 inclusive: FOR y=1 TO 16 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 14 inclusive: FOR y=1 TO 16 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "211",
+                    "210",
+                    "224",
+                    "208"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "210"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 15 inclusive: FOR y=1 TO 17 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 15 inclusive: FOR y=1 TO 17 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "240",
+                    "255",
+                    "238",
+                    "241"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "240"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 15 inclusive: FOR y=1 TO 17 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "240",
+        "255",
+        "238",
+        "241"
+      ],
+      "correct_index": 0,
+      "correct_answer": "240",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "15"
+            },
+            {
+              "label": "Inner",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "15"
+              },
+              {
+                "label": "Inner",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 15 inclusive: FOR y=1 TO 17 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 15 inclusive: FOR y=1 TO 17 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "240",
+                    "255",
+                    "238",
+                    "241"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "240"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 16 inclusive: FOR y=1 TO 18 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 16 inclusive: FOR y=1 TO 18 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "288",
+                    "270",
+                    "273",
+                    "272"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "272"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 16 inclusive: FOR y=1 TO 18 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "288",
+        "270",
+        "273",
+        "272"
+      ],
+      "correct_index": 3,
+      "correct_answer": "272",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "16"
+            },
+            {
+              "label": "Inner",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "16"
+              },
+              {
+                "label": "Inner",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 16 inclusive: FOR y=1 TO 18 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 16 inclusive: FOR y=1 TO 18 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "288",
+                    "270",
+                    "273",
+                    "272"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "272"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 17 inclusive: FOR y=1 TO 19 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 17 inclusive: FOR y=1 TO 19 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "304",
+                    "307",
+                    "306",
+                    "323"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "306"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 17 inclusive: FOR y=1 TO 19 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "304",
+        "307",
+        "306",
+        "323"
+      ],
+      "correct_index": 2,
+      "correct_answer": "306",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "17"
+            },
+            {
+              "label": "Inner",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "17"
+              },
+              {
+                "label": "Inner",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 17 inclusive: FOR y=1 TO 19 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 17 inclusive: FOR y=1 TO 19 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "304",
+                    "307",
+                    "306",
+                    "323"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "306"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 18 inclusive: FOR y=1 TO 20 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 18 inclusive: FOR y=1 TO 20 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "343",
+                    "342",
+                    "360",
+                    "340"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "342"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 18 inclusive: FOR y=1 TO 20 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "343",
+        "342",
+        "360",
+        "340"
+      ],
+      "correct_index": 1,
+      "correct_answer": "342",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "18"
+            },
+            {
+              "label": "Inner",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "18"
+              },
+              {
+                "label": "Inner",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 18 inclusive: FOR y=1 TO 20 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 18 inclusive: FOR y=1 TO 20 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "343",
+                    "342",
+                    "360",
+                    "340"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "342"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 19 inclusive: FOR y=1 TO 21 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 19 inclusive: FOR y=1 TO 21 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "380",
+                    "399",
+                    "378",
+                    "381"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "380"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 19 inclusive: FOR y=1 TO 21 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "380",
+        "399",
+        "378",
+        "381"
+      ],
+      "correct_index": 0,
+      "correct_answer": "380",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "19"
+            },
+            {
+              "label": "Inner",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "19"
+              },
+              {
+                "label": "Inner",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 19 inclusive: FOR y=1 TO 21 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 19 inclusive: FOR y=1 TO 21 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "380",
+                    "399",
+                    "378",
+                    "381"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "380"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 20 inclusive: FOR y=1 TO 22 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 20 inclusive: FOR y=1 TO 22 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "440",
+                    "418",
+                    "421",
+                    "420"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "420"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 20 inclusive: FOR y=1 TO 22 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "440",
+        "418",
+        "421",
+        "420"
+      ],
+      "correct_index": 3,
+      "correct_answer": "420",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "20"
+            },
+            {
+              "label": "Inner",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "20"
+              },
+              {
+                "label": "Inner",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 20 inclusive: FOR y=1 TO 22 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 20 inclusive: FOR y=1 TO 22 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "440",
+                    "418",
+                    "421",
+                    "420"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "420"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 21 inclusive: FOR y=1 TO 23 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 21 inclusive: FOR y=1 TO 23 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "460",
+                    "463",
+                    "462",
+                    "483"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "462"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 21 inclusive: FOR y=1 TO 23 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "460",
+        "463",
+        "462",
+        "483"
+      ],
+      "correct_index": 2,
+      "correct_answer": "462",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "21"
+            },
+            {
+              "label": "Inner",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "21"
+              },
+              {
+                "label": "Inner",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 21 inclusive: FOR y=1 TO 23 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 21 inclusive: FOR y=1 TO 23 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "460",
+                    "463",
+                    "462",
+                    "483"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "462"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 22 inclusive: FOR y=1 TO 24 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 22 inclusive: FOR y=1 TO 24 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "507",
+                    "506",
+                    "528",
+                    "504"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "506"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-rectangle-skip-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "FOR x=1 TO 22 inclusive: FOR y=1 TO 24 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+      "title": "pseudo nested rectangle skip",
+      "options": [
+        "507",
+        "506",
+        "528",
+        "504"
+      ],
+      "correct_index": 1,
+      "correct_answer": "506",
+      "explanation": "Subtract equal-index pairs from the rectangle.",
+      "hints": [
+        "One diagonal entry is excluded per outer value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-rectangle-skip",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer",
+              "value": "22"
+            },
+            {
+              "label": "Inner",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "One diagonal entry is excluded per outer value.",
+            "cells": [
+              {
+                "label": "Outer",
+                "value": "22"
+              },
+              {
+                "label": "Inner",
+                "value": "24"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested rectangle skip",
+          "goal": "Subtract equal-index pairs from the rectangle.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "FOR x=1 TO 22 inclusive: FOR y=1 TO 24 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 22 inclusive: FOR y=1 TO 24 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "507",
+                    "506",
+                    "528",
+                    "504"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "506"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "FOR x=1 TO 3 inclusive: FOR y=1 TO 5 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Inner",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "FOR x=1 TO 3 inclusive: FOR y=1 TO 5 inclusive: IF x≠y THEN count=count+1. count starts at 0. Final count?",
+                  "options": [
+                    "12",
+                    "15",
+                    "10",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract equal-index pairs from the rectangle.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

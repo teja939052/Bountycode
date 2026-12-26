@@ -1,0 +1,2548 @@
+{
+  "schema_version": 1,
+  "batch": 191,
+  "family": "parametric:python-mutable-default-explicit",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-001",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(1)\nf(21, [100])\nprint(f(41))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[1, 41]",
+        "[1, 21, 41]",
+        "[41]",
+        "[100, 21, 41]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[1, 41]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [1, 41].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "1"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[100]"
+            },
+            {
+              "label": "Final append",
+              "value": "41"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "1"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[100]"
+              },
+              {
+                "label": "Final append",
+                "value": "41"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [1, 41].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(1)\nf(21, [100])\nprint(f(41))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[100]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "41"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(1)\nf(21, [100])\nprint(f(41))\nWhat is printed?",
+                  "options": [
+                    "[1, 41]",
+                    "[1, 21, 41]",
+                    "[41]",
+                    "[100, 21, 41]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [1, 41].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[1, 41]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[100, 21]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-002",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(2)\nf(22, [101])\nprint(f(42))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[2, 22, 42]",
+        "[2, 42]",
+        "[42]",
+        "[101, 22, 42]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[2, 42]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [2, 42].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "2"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[101]"
+            },
+            {
+              "label": "Final append",
+              "value": "42"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "2"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[101]"
+              },
+              {
+                "label": "Final append",
+                "value": "42"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [2, 42].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(2)\nf(22, [101])\nprint(f(42))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[101]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "42"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(2)\nf(22, [101])\nprint(f(42))\nWhat is printed?",
+                  "options": [
+                    "[2, 22, 42]",
+                    "[2, 42]",
+                    "[42]",
+                    "[101, 22, 42]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [2, 42].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[2, 42]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[101, 22]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-003",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(3)\nf(23, [102])\nprint(f(43))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[3, 23, 43]",
+        "[43]",
+        "[3, 43]",
+        "[102, 23, 43]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[3, 43]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [3, 43].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "3"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[102]"
+            },
+            {
+              "label": "Final append",
+              "value": "43"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "3"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[102]"
+              },
+              {
+                "label": "Final append",
+                "value": "43"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [3, 43].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(3)\nf(23, [102])\nprint(f(43))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[102]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "43"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(3)\nf(23, [102])\nprint(f(43))\nWhat is printed?",
+                  "options": [
+                    "[3, 23, 43]",
+                    "[43]",
+                    "[3, 43]",
+                    "[102, 23, 43]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [3, 43].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[3, 43]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[102, 23]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-004",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(4)\nf(24, [103])\nprint(f(44))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[4, 24, 44]",
+        "[44]",
+        "[103, 24, 44]",
+        "[4, 44]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[4, 44]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [4, 44].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "4"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[103]"
+            },
+            {
+              "label": "Final append",
+              "value": "44"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "4"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[103]"
+              },
+              {
+                "label": "Final append",
+                "value": "44"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [4, 44].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(4)\nf(24, [103])\nprint(f(44))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[103]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "44"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(4)\nf(24, [103])\nprint(f(44))\nWhat is printed?",
+                  "options": [
+                    "[4, 24, 44]",
+                    "[44]",
+                    "[103, 24, 44]",
+                    "[4, 44]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [4, 44].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[4, 44]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[103, 24]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-005",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(5)\nf(25, [104])\nprint(f(45))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[5, 45]",
+        "[5, 25, 45]",
+        "[45]",
+        "[104, 25, 45]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[5, 45]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [5, 45].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "5"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[104]"
+            },
+            {
+              "label": "Final append",
+              "value": "45"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "5"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[104]"
+              },
+              {
+                "label": "Final append",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [5, 45].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(5)\nf(25, [104])\nprint(f(45))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[104]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "45"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(5)\nf(25, [104])\nprint(f(45))\nWhat is printed?",
+                  "options": [
+                    "[5, 45]",
+                    "[5, 25, 45]",
+                    "[45]",
+                    "[104, 25, 45]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [5, 45].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[5, 45]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[104, 25]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-006",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(6)\nf(26, [105])\nprint(f(46))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[6, 26, 46]",
+        "[6, 46]",
+        "[46]",
+        "[105, 26, 46]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[6, 46]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [6, 46].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "6"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[105]"
+            },
+            {
+              "label": "Final append",
+              "value": "46"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "6"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[105]"
+              },
+              {
+                "label": "Final append",
+                "value": "46"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [6, 46].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(6)\nf(26, [105])\nprint(f(46))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[105]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "46"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(6)\nf(26, [105])\nprint(f(46))\nWhat is printed?",
+                  "options": [
+                    "[6, 26, 46]",
+                    "[6, 46]",
+                    "[46]",
+                    "[105, 26, 46]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [6, 46].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[6, 46]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[105, 26]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-007",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(7)\nf(27, [106])\nprint(f(47))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[7, 27, 47]",
+        "[47]",
+        "[7, 47]",
+        "[106, 27, 47]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[7, 47]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [7, 47].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "7"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[106]"
+            },
+            {
+              "label": "Final append",
+              "value": "47"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "7"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[106]"
+              },
+              {
+                "label": "Final append",
+                "value": "47"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [7, 47].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(7)\nf(27, [106])\nprint(f(47))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[106]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "47"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(7)\nf(27, [106])\nprint(f(47))\nWhat is printed?",
+                  "options": [
+                    "[7, 27, 47]",
+                    "[47]",
+                    "[7, 47]",
+                    "[106, 27, 47]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [7, 47].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[7, 47]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[106, 27]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-008",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(8)\nf(28, [107])\nprint(f(48))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[8, 28, 48]",
+        "[48]",
+        "[107, 28, 48]",
+        "[8, 48]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[8, 48]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [8, 48].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "8"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[107]"
+            },
+            {
+              "label": "Final append",
+              "value": "48"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "8"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[107]"
+              },
+              {
+                "label": "Final append",
+                "value": "48"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [8, 48].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(8)\nf(28, [107])\nprint(f(48))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[107]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "48"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(8)\nf(28, [107])\nprint(f(48))\nWhat is printed?",
+                  "options": [
+                    "[8, 28, 48]",
+                    "[48]",
+                    "[107, 28, 48]",
+                    "[8, 48]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [8, 48].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[8, 48]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[107, 28]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-009",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(9)\nf(29, [108])\nprint(f(49))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[9, 49]",
+        "[9, 29, 49]",
+        "[49]",
+        "[108, 29, 49]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[9, 49]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [9, 49].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "9"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[108]"
+            },
+            {
+              "label": "Final append",
+              "value": "49"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "9"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[108]"
+              },
+              {
+                "label": "Final append",
+                "value": "49"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [9, 49].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(9)\nf(29, [108])\nprint(f(49))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[108]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "49"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(9)\nf(29, [108])\nprint(f(49))\nWhat is printed?",
+                  "options": [
+                    "[9, 49]",
+                    "[9, 29, 49]",
+                    "[49]",
+                    "[108, 29, 49]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [9, 49].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[9, 49]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[108, 29]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-010",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(10)\nf(30, [109])\nprint(f(50))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[10, 30, 50]",
+        "[10, 50]",
+        "[50]",
+        "[109, 30, 50]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[10, 50]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [10, 50].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "10"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[109]"
+            },
+            {
+              "label": "Final append",
+              "value": "50"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "10"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[109]"
+              },
+              {
+                "label": "Final append",
+                "value": "50"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [10, 50].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(10)\nf(30, [109])\nprint(f(50))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[109]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "50"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(10)\nf(30, [109])\nprint(f(50))\nWhat is printed?",
+                  "options": [
+                    "[10, 30, 50]",
+                    "[10, 50]",
+                    "[50]",
+                    "[109, 30, 50]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [10, 50].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[10, 50]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[109, 30]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-011",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(11)\nf(31, [110])\nprint(f(51))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[11, 31, 51]",
+        "[51]",
+        "[11, 51]",
+        "[110, 31, 51]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[11, 51]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [11, 51].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "11"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[110]"
+            },
+            {
+              "label": "Final append",
+              "value": "51"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "11"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[110]"
+              },
+              {
+                "label": "Final append",
+                "value": "51"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [11, 51].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(11)\nf(31, [110])\nprint(f(51))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[110]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "51"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(11)\nf(31, [110])\nprint(f(51))\nWhat is printed?",
+                  "options": [
+                    "[11, 31, 51]",
+                    "[51]",
+                    "[11, 51]",
+                    "[110, 31, 51]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [11, 51].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[11, 51]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[110, 31]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-012",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(12)\nf(32, [111])\nprint(f(52))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[12, 32, 52]",
+        "[52]",
+        "[111, 32, 52]",
+        "[12, 52]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[12, 52]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [12, 52].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "12"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[111]"
+            },
+            {
+              "label": "Final append",
+              "value": "52"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "12"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[111]"
+              },
+              {
+                "label": "Final append",
+                "value": "52"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [12, 52].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(12)\nf(32, [111])\nprint(f(52))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[111]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "52"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(12)\nf(32, [111])\nprint(f(52))\nWhat is printed?",
+                  "options": [
+                    "[12, 32, 52]",
+                    "[52]",
+                    "[111, 32, 52]",
+                    "[12, 52]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [12, 52].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[12, 52]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[111, 32]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-013",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(13)\nf(33, [112])\nprint(f(53))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[13, 53]",
+        "[13, 33, 53]",
+        "[53]",
+        "[112, 33, 53]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[13, 53]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [13, 53].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "13"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[112]"
+            },
+            {
+              "label": "Final append",
+              "value": "53"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "13"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[112]"
+              },
+              {
+                "label": "Final append",
+                "value": "53"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [13, 53].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(13)\nf(33, [112])\nprint(f(53))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[112]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "53"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(13)\nf(33, [112])\nprint(f(53))\nWhat is printed?",
+                  "options": [
+                    "[13, 53]",
+                    "[13, 33, 53]",
+                    "[53]",
+                    "[112, 33, 53]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [13, 53].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[13, 53]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[112, 33]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-014",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(14)\nf(34, [113])\nprint(f(54))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[14, 34, 54]",
+        "[14, 54]",
+        "[54]",
+        "[113, 34, 54]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[14, 54]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [14, 54].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "14"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[113]"
+            },
+            {
+              "label": "Final append",
+              "value": "54"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "14"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[113]"
+              },
+              {
+                "label": "Final append",
+                "value": "54"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [14, 54].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(14)\nf(34, [113])\nprint(f(54))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[113]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "54"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(14)\nf(34, [113])\nprint(f(54))\nWhat is printed?",
+                  "options": [
+                    "[14, 34, 54]",
+                    "[14, 54]",
+                    "[54]",
+                    "[113, 34, 54]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [14, 54].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[14, 54]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[113, 34]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-015",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(15)\nf(35, [114])\nprint(f(55))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[15, 35, 55]",
+        "[55]",
+        "[15, 55]",
+        "[114, 35, 55]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[15, 55]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [15, 55].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "15"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[114]"
+            },
+            {
+              "label": "Final append",
+              "value": "55"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "15"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[114]"
+              },
+              {
+                "label": "Final append",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [15, 55].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(15)\nf(35, [114])\nprint(f(55))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[114]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "55"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(15)\nf(35, [114])\nprint(f(55))\nWhat is printed?",
+                  "options": [
+                    "[15, 35, 55]",
+                    "[55]",
+                    "[15, 55]",
+                    "[114, 35, 55]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [15, 55].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[15, 55]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[114, 35]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-016",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(16)\nf(36, [115])\nprint(f(56))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[16, 36, 56]",
+        "[56]",
+        "[115, 36, 56]",
+        "[16, 56]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[16, 56]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [16, 56].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "16"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[115]"
+            },
+            {
+              "label": "Final append",
+              "value": "56"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "16"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[115]"
+              },
+              {
+                "label": "Final append",
+                "value": "56"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [16, 56].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(16)\nf(36, [115])\nprint(f(56))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[115]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "56"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(16)\nf(36, [115])\nprint(f(56))\nWhat is printed?",
+                  "options": [
+                    "[16, 36, 56]",
+                    "[56]",
+                    "[115, 36, 56]",
+                    "[16, 56]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [16, 56].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[16, 56]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[115, 36]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-017",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(17)\nf(37, [116])\nprint(f(57))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[17, 57]",
+        "[17, 37, 57]",
+        "[57]",
+        "[116, 37, 57]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[17, 57]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [17, 57].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "17"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[116]"
+            },
+            {
+              "label": "Final append",
+              "value": "57"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "17"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[116]"
+              },
+              {
+                "label": "Final append",
+                "value": "57"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [17, 57].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(17)\nf(37, [116])\nprint(f(57))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[116]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "57"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(17)\nf(37, [116])\nprint(f(57))\nWhat is printed?",
+                  "options": [
+                    "[17, 57]",
+                    "[17, 37, 57]",
+                    "[57]",
+                    "[116, 37, 57]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [17, 57].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[17, 57]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[116, 37]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-018",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(18)\nf(38, [117])\nprint(f(58))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[18, 38, 58]",
+        "[18, 58]",
+        "[58]",
+        "[117, 38, 58]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[18, 58]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [18, 58].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "18"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[117]"
+            },
+            {
+              "label": "Final append",
+              "value": "58"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "18"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[117]"
+              },
+              {
+                "label": "Final append",
+                "value": "58"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [18, 58].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(18)\nf(38, [117])\nprint(f(58))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[117]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "58"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(18)\nf(38, [117])\nprint(f(58))\nWhat is printed?",
+                  "options": [
+                    "[18, 38, 58]",
+                    "[18, 58]",
+                    "[58]",
+                    "[117, 38, 58]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [18, 58].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[18, 58]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[117, 38]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-019",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(19)\nf(39, [118])\nprint(f(59))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[19, 39, 59]",
+        "[59]",
+        "[19, 59]",
+        "[118, 39, 59]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[19, 59]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [19, 59].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "19"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[118]"
+            },
+            {
+              "label": "Final append",
+              "value": "59"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "19"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[118]"
+              },
+              {
+                "label": "Final append",
+                "value": "59"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [19, 59].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(19)\nf(39, [118])\nprint(f(59))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[118]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "59"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(19)\nf(39, [118])\nprint(f(59))\nWhat is printed?",
+                  "options": [
+                    "[19, 39, 59]",
+                    "[59]",
+                    "[19, 59]",
+                    "[118, 39, 59]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [19, 59].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[19, 59]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[118, 39]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-020",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "parameters",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(20)\nf(40, [119])\nprint(f(60))\nWhat is printed?",
+      "title": "Default list and explicit argument",
+      "options": [
+        "[20, 40, 60]",
+        "[60]",
+        "[119, 40, 60]",
+        "[20, 60]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[20, 60]",
+      "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [20, 60].",
+      "hints": [
+        "The explicit list is separate from the default list."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-mutable-default-explicit",
+      "proposed_lesson_id": "python.functions.default_args.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Default append",
+              "value": "20"
+            },
+            {
+              "label": "Explicit list",
+              "value": "[119]"
+            },
+            {
+              "label": "Final append",
+              "value": "60"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "20"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[119]"
+              },
+              {
+                "label": "Final append",
+                "value": "60"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Default list and explicit argument",
+          "goal": "The first and third calls use the shared default. The second uses a different list. The default becomes [20, 60].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(20)\nf(40, [119])\nprint(f(60))\nWhat is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Default append",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Explicit list",
+                      "value": "[119]"
+                    },
+                    {
+                      "label": "Final append",
+                      "value": "60"
+                    }
+                  ],
+                  "prompt": "Python:\ndef f(x, a=[]):\n    a.append(x)\n    return a\nf(20)\nf(40, [119])\nprint(f(60))\nWhat is printed?",
+                  "options": [
+                    "[20, 40, 60]",
+                    "[60]",
+                    "[119, 40, 60]",
+                    "[20, 60]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The first and third calls use the shared default. The second uses a different list. The default becomes [20, 60].",
+                  "next_state": [
+                    {
+                      "label": "Default list",
+                      "value": "[20, 60]"
+                    },
+                    {
+                      "label": "Explicit list after call",
+                      "value": "[119, 40]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

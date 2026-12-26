@@ -1,0 +1,3308 @@
+{
+  "schema_version": 1,
+  "batch": 210,
+  "family": "parametric:cyclic-letter-decode",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-001",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "easy",
+      "question": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is YDAC. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "ZEBD",
+        "XCZB",
+        "YDAC",
+        "WBYA"
+      ],
+      "correct_index": 1,
+      "correct_answer": "XCZB",
+      "explanation": "Shift each of YDAC backward by 1: XCZB.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "YDAC"
+            },
+            {
+              "label": "Shift",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "YDAC"
+              },
+              {
+                "label": "Shift",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of YDAC backward by 1: XCZB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is YDAC. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "YDAC"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is YDAC. What was the original four-letter string?",
+                  "options": [
+                    "ZEBD",
+                    "XCZB",
+                    "YDAC",
+                    "WBYA"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Shift each of YDAC backward by 1: XCZB.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "XCZB"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-002",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "easy",
+      "question": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is AHGK. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "CJIM",
+        "ZGFJ",
+        "YFEI",
+        "XEDH"
+      ],
+      "correct_index": 2,
+      "correct_answer": "YFEI",
+      "explanation": "Shift each of AHGK backward by 2: YFEI.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "AHGK"
+            },
+            {
+              "label": "Shift",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "AHGK"
+              },
+              {
+                "label": "Shift",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of AHGK backward by 2: YFEI.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is AHGK. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "AHGK"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is AHGK. What was the original four-letter string?",
+                  "options": [
+                    "CJIM",
+                    "ZGFJ",
+                    "YFEI",
+                    "XEDH"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Shift each of AHGK backward by 2: YFEI.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "YFEI"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-003",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "easy",
+      "question": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is CLMS. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "FOPV",
+        "AJKQ",
+        "YHIO",
+        "ZIJP"
+      ],
+      "correct_index": 3,
+      "correct_answer": "ZIJP",
+      "explanation": "Shift each of CLMS backward by 3: ZIJP.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "CLMS"
+            },
+            {
+              "label": "Shift",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "CLMS"
+              },
+              {
+                "label": "Shift",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of CLMS backward by 3: ZIJP.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is CLMS. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "CLMS"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is CLMS. What was the original four-letter string?",
+                  "options": [
+                    "FOPV",
+                    "AJKQ",
+                    "YHIO",
+                    "ZIJP"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Shift each of CLMS backward by 3: ZIJP.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "ZIJP"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-004",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "easy",
+      "question": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is EPSA. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "ALOW",
+        "ITWE",
+        "BMPX",
+        "ZKNV"
+      ],
+      "correct_index": 0,
+      "correct_answer": "ALOW",
+      "explanation": "Shift each of EPSA backward by 4: ALOW.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "EPSA"
+            },
+            {
+              "label": "Shift",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "EPSA"
+              },
+              {
+                "label": "Shift",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of EPSA backward by 4: ALOW.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is EPSA. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "EPSA"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is EPSA. What was the original four-letter string?",
+                  "options": [
+                    "ALOW",
+                    "ITWE",
+                    "BMPX",
+                    "ZKNV"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Shift each of EPSA backward by 4: ALOW.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "ALOW"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-005",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "easy",
+      "question": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is GTYI. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "LYDN",
+        "BOTD",
+        "CPUE",
+        "ANSC"
+      ],
+      "correct_index": 1,
+      "correct_answer": "BOTD",
+      "explanation": "Shift each of GTYI backward by 5: BOTD.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "GTYI"
+            },
+            {
+              "label": "Shift",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "GTYI"
+              },
+              {
+                "label": "Shift",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of GTYI backward by 5: BOTD.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is GTYI. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "GTYI"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is GTYI. What was the original four-letter string?",
+                  "options": [
+                    "LYDN",
+                    "BOTD",
+                    "CPUE",
+                    "ANSC"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Shift each of GTYI backward by 5: BOTD.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "BOTD"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-006",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "easy",
+      "question": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is IXEQ. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "ODKW",
+        "DSZL",
+        "CRYK",
+        "BQXJ"
+      ],
+      "correct_index": 2,
+      "correct_answer": "CRYK",
+      "explanation": "Shift each of IXEQ backward by 6: CRYK.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "IXEQ"
+            },
+            {
+              "label": "Shift",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "IXEQ"
+              },
+              {
+                "label": "Shift",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of IXEQ backward by 6: CRYK.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is IXEQ. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "IXEQ"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is IXEQ. What was the original four-letter string?",
+                  "options": [
+                    "ODKW",
+                    "DSZL",
+                    "CRYK",
+                    "BQXJ"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Shift each of IXEQ backward by 6: CRYK.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "CRYK"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-007",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "easy",
+      "question": "A code shifts each letter forward 7 alphabet position(s), wrapping Z to A. The encoded word is KBKY. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "RIRF",
+        "EVES",
+        "CTCQ",
+        "DUDR"
+      ],
+      "correct_index": 3,
+      "correct_answer": "DUDR",
+      "explanation": "Shift each of KBKY backward by 7: DUDR.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "KBKY"
+            },
+            {
+              "label": "Shift",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "KBKY"
+              },
+              {
+                "label": "Shift",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of KBKY backward by 7: DUDR.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 7 alphabet position(s), wrapping Z to A. The encoded word is KBKY. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "KBKY"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 7 alphabet position(s), wrapping Z to A. The encoded word is KBKY. What was the original four-letter string?",
+                  "options": [
+                    "RIRF",
+                    "EVES",
+                    "CTCQ",
+                    "DUDR"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Shift each of KBKY backward by 7: DUDR.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "DUDR"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-008",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "easy",
+      "question": "A code shifts each letter forward 8 alphabet position(s), wrapping Z to A. The encoded word is MFQG. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "EXIY",
+        "UNYO",
+        "FYJZ",
+        "DWHX"
+      ],
+      "correct_index": 0,
+      "correct_answer": "EXIY",
+      "explanation": "Shift each of MFQG backward by 8: EXIY.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "MFQG"
+            },
+            {
+              "label": "Shift",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "MFQG"
+              },
+              {
+                "label": "Shift",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of MFQG backward by 8: EXIY.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 8 alphabet position(s), wrapping Z to A. The encoded word is MFQG. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "MFQG"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 8 alphabet position(s), wrapping Z to A. The encoded word is MFQG. What was the original four-letter string?",
+                  "options": [
+                    "EXIY",
+                    "UNYO",
+                    "FYJZ",
+                    "DWHX"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Shift each of MFQG backward by 8: EXIY.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "EXIY"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-009",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "easy",
+      "question": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is GBOG. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "HCPH",
+        "FANF",
+        "GBOG",
+        "EZME"
+      ],
+      "correct_index": 1,
+      "correct_answer": "FANF",
+      "explanation": "Shift each of GBOG backward by 1: FANF.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "GBOG"
+            },
+            {
+              "label": "Shift",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "GBOG"
+              },
+              {
+                "label": "Shift",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of GBOG backward by 1: FANF.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is GBOG. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "GBOG"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is GBOG. What was the original four-letter string?",
+                  "options": [
+                    "HCPH",
+                    "FANF",
+                    "GBOG",
+                    "EZME"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Shift each of GBOG backward by 1: FANF.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "FANF"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-010",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "easy",
+      "question": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is IFUO. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "KHWQ",
+        "HETN",
+        "GDSM",
+        "FCRL"
+      ],
+      "correct_index": 2,
+      "correct_answer": "GDSM",
+      "explanation": "Shift each of IFUO backward by 2: GDSM.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "IFUO"
+            },
+            {
+              "label": "Shift",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "IFUO"
+              },
+              {
+                "label": "Shift",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of IFUO backward by 2: GDSM.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is IFUO. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "IFUO"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is IFUO. What was the original four-letter string?",
+                  "options": [
+                    "KHWQ",
+                    "HETN",
+                    "GDSM",
+                    "FCRL"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Shift each of IFUO backward by 2: GDSM.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "GDSM"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-011",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is KJAW. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "NMDZ",
+        "IHYU",
+        "GFWS",
+        "HGXT"
+      ],
+      "correct_index": 3,
+      "correct_answer": "HGXT",
+      "explanation": "Shift each of KJAW backward by 3: HGXT.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "KJAW"
+            },
+            {
+              "label": "Shift",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "KJAW"
+              },
+              {
+                "label": "Shift",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of KJAW backward by 3: HGXT.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is KJAW. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "KJAW"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is KJAW. What was the original four-letter string?",
+                  "options": [
+                    "NMDZ",
+                    "IHYU",
+                    "GFWS",
+                    "HGXT"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Shift each of KJAW backward by 3: HGXT.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "HGXT"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-012",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is MNGE. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "IJCA",
+        "QRKI",
+        "JKDB",
+        "HIBZ"
+      ],
+      "correct_index": 0,
+      "correct_answer": "IJCA",
+      "explanation": "Shift each of MNGE backward by 4: IJCA.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "MNGE"
+            },
+            {
+              "label": "Shift",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "MNGE"
+              },
+              {
+                "label": "Shift",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of MNGE backward by 4: IJCA.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is MNGE. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "MNGE"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is MNGE. What was the original four-letter string?",
+                  "options": [
+                    "IJCA",
+                    "QRKI",
+                    "JKDB",
+                    "HIBZ"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Shift each of MNGE backward by 4: IJCA.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "IJCA"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-013",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is ORMM. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "TWRR",
+        "JMHH",
+        "KNII",
+        "ILGG"
+      ],
+      "correct_index": 1,
+      "correct_answer": "JMHH",
+      "explanation": "Shift each of ORMM backward by 5: JMHH.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "ORMM"
+            },
+            {
+              "label": "Shift",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "ORMM"
+              },
+              {
+                "label": "Shift",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of ORMM backward by 5: JMHH.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is ORMM. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "ORMM"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is ORMM. What was the original four-letter string?",
+                  "options": [
+                    "TWRR",
+                    "JMHH",
+                    "KNII",
+                    "ILGG"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Shift each of ORMM backward by 5: JMHH.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "JMHH"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-014",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is QVSU. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "WBYA",
+        "LQNP",
+        "KPMO",
+        "JOLN"
+      ],
+      "correct_index": 2,
+      "correct_answer": "KPMO",
+      "explanation": "Shift each of QVSU backward by 6: KPMO.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "QVSU"
+            },
+            {
+              "label": "Shift",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "QVSU"
+              },
+              {
+                "label": "Shift",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of QVSU backward by 6: KPMO.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is QVSU. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "QVSU"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is QVSU. What was the original four-letter string?",
+                  "options": [
+                    "WBYA",
+                    "LQNP",
+                    "KPMO",
+                    "JOLN"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Shift each of QVSU backward by 6: KPMO.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "KPMO"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-015",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 7 alphabet position(s), wrapping Z to A. The encoded word is SZYC. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "ZGFJ",
+        "MTSW",
+        "KRQU",
+        "LSRV"
+      ],
+      "correct_index": 3,
+      "correct_answer": "LSRV",
+      "explanation": "Shift each of SZYC backward by 7: LSRV.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "SZYC"
+            },
+            {
+              "label": "Shift",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "SZYC"
+              },
+              {
+                "label": "Shift",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of SZYC backward by 7: LSRV.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 7 alphabet position(s), wrapping Z to A. The encoded word is SZYC. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "SZYC"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 7 alphabet position(s), wrapping Z to A. The encoded word is SZYC. What was the original four-letter string?",
+                  "options": [
+                    "ZGFJ",
+                    "MTSW",
+                    "KRQU",
+                    "LSRV"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Shift each of SZYC backward by 7: LSRV.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "LSRV"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-016",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 8 alphabet position(s), wrapping Z to A. The encoded word is UDEK. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "MVWC",
+        "CLMS",
+        "NWXD",
+        "LUVB"
+      ],
+      "correct_index": 0,
+      "correct_answer": "MVWC",
+      "explanation": "Shift each of UDEK backward by 8: MVWC.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "UDEK"
+            },
+            {
+              "label": "Shift",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "UDEK"
+              },
+              {
+                "label": "Shift",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of UDEK backward by 8: MVWC.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 8 alphabet position(s), wrapping Z to A. The encoded word is UDEK. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "UDEK"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 8 alphabet position(s), wrapping Z to A. The encoded word is UDEK. What was the original four-letter string?",
+                  "options": [
+                    "MVWC",
+                    "CLMS",
+                    "NWXD",
+                    "LUVB"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Shift each of UDEK backward by 8: MVWC.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "MVWC"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-017",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is OZCK. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "PADL",
+        "NYBJ",
+        "OZCK",
+        "MXAI"
+      ],
+      "correct_index": 1,
+      "correct_answer": "NYBJ",
+      "explanation": "Shift each of OZCK backward by 1: NYBJ.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "OZCK"
+            },
+            {
+              "label": "Shift",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "OZCK"
+              },
+              {
+                "label": "Shift",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of OZCK backward by 1: NYBJ.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is OZCK. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "OZCK"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is OZCK. What was the original four-letter string?",
+                  "options": [
+                    "PADL",
+                    "NYBJ",
+                    "OZCK",
+                    "MXAI"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Shift each of OZCK backward by 1: NYBJ.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "NYBJ"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-018",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is QDIS. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "SFKU",
+        "PCHR",
+        "OBGQ",
+        "NAFP"
+      ],
+      "correct_index": 2,
+      "correct_answer": "OBGQ",
+      "explanation": "Shift each of QDIS backward by 2: OBGQ.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "QDIS"
+            },
+            {
+              "label": "Shift",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "QDIS"
+              },
+              {
+                "label": "Shift",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of QDIS backward by 2: OBGQ.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is QDIS. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "QDIS"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is QDIS. What was the original four-letter string?",
+                  "options": [
+                    "SFKU",
+                    "PCHR",
+                    "OBGQ",
+                    "NAFP"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Shift each of QDIS backward by 2: OBGQ.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "OBGQ"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-019",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is SHOA. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "VKRD",
+        "QFMY",
+        "ODKW",
+        "PELX"
+      ],
+      "correct_index": 3,
+      "correct_answer": "PELX",
+      "explanation": "Shift each of SHOA backward by 3: PELX.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "SHOA"
+            },
+            {
+              "label": "Shift",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "SHOA"
+              },
+              {
+                "label": "Shift",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of SHOA backward by 3: PELX.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is SHOA. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "SHOA"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is SHOA. What was the original four-letter string?",
+                  "options": [
+                    "VKRD",
+                    "QFMY",
+                    "ODKW",
+                    "PELX"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Shift each of SHOA backward by 3: PELX.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "PELX"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-020",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is ULUI. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "QHQE",
+        "YPYM",
+        "RIRF",
+        "PGPD"
+      ],
+      "correct_index": 0,
+      "correct_answer": "QHQE",
+      "explanation": "Shift each of ULUI backward by 4: QHQE.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "ULUI"
+            },
+            {
+              "label": "Shift",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "ULUI"
+              },
+              {
+                "label": "Shift",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of ULUI backward by 4: QHQE.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is ULUI. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "ULUI"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is ULUI. What was the original four-letter string?",
+                  "options": [
+                    "QHQE",
+                    "YPYM",
+                    "RIRF",
+                    "PGPD"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Shift each of ULUI backward by 4: QHQE.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "QHQE"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-021",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is WPAQ. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "BUFV",
+        "RKVL",
+        "SLWM",
+        "QJUK"
+      ],
+      "correct_index": 1,
+      "correct_answer": "RKVL",
+      "explanation": "Shift each of WPAQ backward by 5: RKVL.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "WPAQ"
+            },
+            {
+              "label": "Shift",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "WPAQ"
+              },
+              {
+                "label": "Shift",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of WPAQ backward by 5: RKVL.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is WPAQ. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "WPAQ"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is WPAQ. What was the original four-letter string?",
+                  "options": [
+                    "BUFV",
+                    "RKVL",
+                    "SLWM",
+                    "QJUK"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Shift each of WPAQ backward by 5: RKVL.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "RKVL"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-022",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is YTGY. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "EZME",
+        "TOBT",
+        "SNAS",
+        "RMZR"
+      ],
+      "correct_index": 2,
+      "correct_answer": "SNAS",
+      "explanation": "Shift each of YTGY backward by 6: SNAS.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "YTGY"
+            },
+            {
+              "label": "Shift",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "YTGY"
+              },
+              {
+                "label": "Shift",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of YTGY backward by 6: SNAS.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is YTGY. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "YTGY"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is YTGY. What was the original four-letter string?",
+                  "options": [
+                    "EZME",
+                    "TOBT",
+                    "SNAS",
+                    "RMZR"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Shift each of YTGY backward by 6: SNAS.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "SNAS"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-023",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 7 alphabet position(s), wrapping Z to A. The encoded word is AXMG. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "HETN",
+        "URGA",
+        "SPEY",
+        "TQFZ"
+      ],
+      "correct_index": 3,
+      "correct_answer": "TQFZ",
+      "explanation": "Shift each of AXMG backward by 7: TQFZ.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "AXMG"
+            },
+            {
+              "label": "Shift",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "AXMG"
+              },
+              {
+                "label": "Shift",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of AXMG backward by 7: TQFZ.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 7 alphabet position(s), wrapping Z to A. The encoded word is AXMG. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "AXMG"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 7 alphabet position(s), wrapping Z to A. The encoded word is AXMG. What was the original four-letter string?",
+                  "options": [
+                    "HETN",
+                    "URGA",
+                    "SPEY",
+                    "TQFZ"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Shift each of AXMG backward by 7: TQFZ.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "TQFZ"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-024",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 8 alphabet position(s), wrapping Z to A. The encoded word is CBSO. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "UTKG",
+        "KJAW",
+        "VULH",
+        "TSJF"
+      ],
+      "correct_index": 0,
+      "correct_answer": "UTKG",
+      "explanation": "Shift each of CBSO backward by 8: UTKG.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "CBSO"
+            },
+            {
+              "label": "Shift",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "CBSO"
+              },
+              {
+                "label": "Shift",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of CBSO backward by 8: UTKG.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 8 alphabet position(s), wrapping Z to A. The encoded word is CBSO. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "CBSO"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 8 alphabet position(s), wrapping Z to A. The encoded word is CBSO. What was the original four-letter string?",
+                  "options": [
+                    "UTKG",
+                    "KJAW",
+                    "VULH",
+                    "TSJF"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Shift each of CBSO backward by 8: UTKG.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "UTKG"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-025",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is WXQO. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "XYRP",
+        "VWPN",
+        "WXQO",
+        "UVOM"
+      ],
+      "correct_index": 1,
+      "correct_answer": "VWPN",
+      "explanation": "Shift each of WXQO backward by 1: VWPN.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "WXQO"
+            },
+            {
+              "label": "Shift",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "WXQO"
+              },
+              {
+                "label": "Shift",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of WXQO backward by 1: VWPN.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is WXQO. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "WXQO"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 1 alphabet position(s), wrapping Z to A. The encoded word is WXQO. What was the original four-letter string?",
+                  "options": [
+                    "XYRP",
+                    "VWPN",
+                    "WXQO",
+                    "UVOM"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Shift each of WXQO backward by 1: VWPN.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "VWPN"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-026",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is YBWW. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "ADYY",
+        "XAVV",
+        "WZUU",
+        "VYTT"
+      ],
+      "correct_index": 2,
+      "correct_answer": "WZUU",
+      "explanation": "Shift each of YBWW backward by 2: WZUU.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "YBWW"
+            },
+            {
+              "label": "Shift",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "YBWW"
+              },
+              {
+                "label": "Shift",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of YBWW backward by 2: WZUU.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is YBWW. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "YBWW"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 2 alphabet position(s), wrapping Z to A. The encoded word is YBWW. What was the original four-letter string?",
+                  "options": [
+                    "ADYY",
+                    "XAVV",
+                    "WZUU",
+                    "VYTT"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Shift each of YBWW backward by 2: WZUU.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "WZUU"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-027",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is AFCE. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "DIFH",
+        "YDAC",
+        "WBYA",
+        "XCZB"
+      ],
+      "correct_index": 3,
+      "correct_answer": "XCZB",
+      "explanation": "Shift each of AFCE backward by 3: XCZB.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "AFCE"
+            },
+            {
+              "label": "Shift",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "AFCE"
+              },
+              {
+                "label": "Shift",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of AFCE backward by 3: XCZB.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is AFCE. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "AFCE"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 3 alphabet position(s), wrapping Z to A. The encoded word is AFCE. What was the original four-letter string?",
+                  "options": [
+                    "DIFH",
+                    "YDAC",
+                    "WBYA",
+                    "XCZB"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Shift each of AFCE backward by 3: XCZB.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "XCZB"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-028",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is CJIM. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "YFEI",
+        "GNMQ",
+        "ZGFJ",
+        "XEDH"
+      ],
+      "correct_index": 0,
+      "correct_answer": "YFEI",
+      "explanation": "Shift each of CJIM backward by 4: YFEI.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "CJIM"
+            },
+            {
+              "label": "Shift",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "CJIM"
+              },
+              {
+                "label": "Shift",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of CJIM backward by 4: YFEI.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is CJIM. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "CJIM"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 4 alphabet position(s), wrapping Z to A. The encoded word is CJIM. What was the original four-letter string?",
+                  "options": [
+                    "YFEI",
+                    "GNMQ",
+                    "ZGFJ",
+                    "XEDH"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Shift each of CJIM backward by 4: YFEI.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "YFEI"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-029",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is ENOU. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "JSTZ",
+        "ZIJP",
+        "AJKQ",
+        "YHIO"
+      ],
+      "correct_index": 1,
+      "correct_answer": "ZIJP",
+      "explanation": "Shift each of ENOU backward by 5: ZIJP.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "ENOU"
+            },
+            {
+              "label": "Shift",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "ENOU"
+              },
+              {
+                "label": "Shift",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of ENOU backward by 5: ZIJP.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is ENOU. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "ENOU"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 5 alphabet position(s), wrapping Z to A. The encoded word is ENOU. What was the original four-letter string?",
+                  "options": [
+                    "JSTZ",
+                    "ZIJP",
+                    "AJKQ",
+                    "YHIO"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Shift each of ENOU backward by 5: ZIJP.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "ZIJP"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cyclic-letter-decode-030",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "coding_decoding",
+      "difficulty": "medium",
+      "question": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is GRUC. What was the original four-letter string?",
+      "title": "Decode a cyclic shift",
+      "options": [
+        "MXAI",
+        "BMPX",
+        "ALOW",
+        "ZKNV"
+      ],
+      "correct_index": 2,
+      "correct_answer": "ALOW",
+      "explanation": "Shift each of GRUC backward by 6: ALOW.",
+      "hints": [
+        "Undo the stated forward shift, wrapping backward from A to Z."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.coding_decoding",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cyclic-letter-decode",
+      "proposed_lesson_id": "reasoning.coding_decoding.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.coding_decoding",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Encoded",
+              "value": "GRUC"
+            },
+            {
+              "label": "Shift",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Undo the stated forward shift, wrapping backward from A to Z.",
+            "cells": [
+              {
+                "label": "Encoded",
+                "value": "GRUC"
+              },
+              {
+                "label": "Shift",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Decode a cyclic shift",
+          "goal": "Shift each of GRUC backward by 6: ALOW.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is GRUC. What was the original four-letter string?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Encoded",
+                      "value": "GRUC"
+                    },
+                    {
+                      "label": "Shift",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A code shifts each letter forward 6 alphabet position(s), wrapping Z to A. The encoded word is GRUC. What was the original four-letter string?",
+                  "options": [
+                    "MXAI",
+                    "BMPX",
+                    "ALOW",
+                    "ZKNV"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Shift each of GRUC backward by 6: ALOW.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "ALOW"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

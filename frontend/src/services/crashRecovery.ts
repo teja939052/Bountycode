@@ -1,0 +1,14 @@
+/** Remember the current route only when a student elects to open recovery. */
+export function rememberCrashRoute(errorId?: string): void {
+  if (/^\/crash(?:\/|$|\.html)/.test(window.location.pathname)) return;
+  try {
+    sessionStorage.setItem("bc.crash.return", window.location.pathname + window.location.search + window.location.hash);
+    if (errorId && /^[a-zA-Z0-9-]{1,80}$/.test(errorId)) {
+      sessionStorage.setItem("bc.crash.ref", errorId);
+    } else {
+      sessionStorage.removeItem("bc.crash.ref");
+    }
+  } catch {
+    // Private browsing/storage denial must never prevent recovery.
+  }
+}

@@ -1,0 +1,3728 @@
+{
+  "schema_version": 1,
+  "batch": 176,
+  "family": "parametric:quant-mixture-target-volume",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-001",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 40 litres blended from liquids costing ₹25/L and ₹37/L. The target weighted cost is ₹28/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "10",
+        "30",
+        "20",
+        "12"
+      ],
+      "correct_index": 0,
+      "correct_answer": "10",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "25"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "37"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "28"
+            },
+            {
+              "label": "Total L",
+              "value": "40"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "25"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "37"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "28"
+              },
+              {
+                "label": "Total L",
+                "value": "40"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 40 litres blended from liquids costing ₹25/L and ₹37/L. The target weighted cost is ₹28/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "37"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "40"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 40 litres blended from liquids costing ₹25/L and ₹37/L. The target weighted cost is ₹28/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "10",
+                    "30",
+                    "20",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 44 litres blended from liquids costing ₹28/L and ₹44/L. The target weighted cost is ₹32/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "44"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "32"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "44"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 44 litres blended from liquids costing ₹28/L and ₹44/L. The target weighted cost is ₹32/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "33",
+                    "22",
+                    "13",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "33"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-002",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 44 litres blended from liquids costing ₹28/L and ₹44/L. The target weighted cost is ₹32/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "33",
+        "22",
+        "13",
+        "11"
+      ],
+      "correct_index": 3,
+      "correct_answer": "11",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "28"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "44"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "32"
+            },
+            {
+              "label": "Total L",
+              "value": "44"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "28"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "44"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "32"
+              },
+              {
+                "label": "Total L",
+                "value": "44"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 44 litres blended from liquids costing ₹28/L and ₹44/L. The target weighted cost is ₹32/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "44"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "32"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "44"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 44 litres blended from liquids costing ₹28/L and ₹44/L. The target weighted cost is ₹32/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "33",
+                    "22",
+                    "13",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "33"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 48 litres blended from liquids costing ₹31/L and ₹51/L. The target weighted cost is ₹36/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "51"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "48"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 48 litres blended from liquids costing ₹31/L and ₹51/L. The target weighted cost is ₹36/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "24",
+                    "14",
+                    "12",
+                    "36"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-003",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 48 litres blended from liquids costing ₹31/L and ₹51/L. The target weighted cost is ₹36/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "24",
+        "14",
+        "12",
+        "36"
+      ],
+      "correct_index": 2,
+      "correct_answer": "12",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "31"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "51"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "36"
+            },
+            {
+              "label": "Total L",
+              "value": "48"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "31"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "51"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "36"
+              },
+              {
+                "label": "Total L",
+                "value": "48"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 48 litres blended from liquids costing ₹31/L and ₹51/L. The target weighted cost is ₹36/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "51"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "48"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 48 litres blended from liquids costing ₹31/L and ₹51/L. The target weighted cost is ₹36/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "24",
+                    "14",
+                    "12",
+                    "36"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 52 litres blended from liquids costing ₹34/L and ₹46/L. The target weighted cost is ₹37/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "34"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "37"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "52"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 52 litres blended from liquids costing ₹34/L and ₹46/L. The target weighted cost is ₹37/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "15",
+                    "13",
+                    "39",
+                    "26"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-004",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 52 litres blended from liquids costing ₹34/L and ₹46/L. The target weighted cost is ₹37/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "15",
+        "13",
+        "39",
+        "26"
+      ],
+      "correct_index": 1,
+      "correct_answer": "13",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "34"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "46"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "37"
+            },
+            {
+              "label": "Total L",
+              "value": "52"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "34"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "46"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "37"
+              },
+              {
+                "label": "Total L",
+                "value": "52"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 52 litres blended from liquids costing ₹34/L and ₹46/L. The target weighted cost is ₹37/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "34"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "37"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "52"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 52 litres blended from liquids costing ₹34/L and ₹46/L. The target weighted cost is ₹37/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "15",
+                    "13",
+                    "39",
+                    "26"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 56 litres blended from liquids costing ₹37/L and ₹53/L. The target weighted cost is ₹41/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "37"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "53"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "41"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "56"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 56 litres blended from liquids costing ₹37/L and ₹53/L. The target weighted cost is ₹41/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "14",
+                    "42",
+                    "28",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-005",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 56 litres blended from liquids costing ₹37/L and ₹53/L. The target weighted cost is ₹41/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "14",
+        "42",
+        "28",
+        "16"
+      ],
+      "correct_index": 0,
+      "correct_answer": "14",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "37"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "53"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "41"
+            },
+            {
+              "label": "Total L",
+              "value": "56"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "37"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "53"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "41"
+              },
+              {
+                "label": "Total L",
+                "value": "56"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 56 litres blended from liquids costing ₹37/L and ₹53/L. The target weighted cost is ₹41/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "37"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "53"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "41"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "56"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 56 litres blended from liquids costing ₹37/L and ₹53/L. The target weighted cost is ₹41/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "14",
+                    "42",
+                    "28",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 60 litres blended from liquids costing ₹40/L and ₹60/L. The target weighted cost is ₹45/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "60"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "45"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "60"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 60 litres blended from liquids costing ₹40/L and ₹60/L. The target weighted cost is ₹45/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "45",
+                    "30",
+                    "17",
+                    "15"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-006",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 60 litres blended from liquids costing ₹40/L and ₹60/L. The target weighted cost is ₹45/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "45",
+        "30",
+        "17",
+        "15"
+      ],
+      "correct_index": 3,
+      "correct_answer": "15",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "40"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "60"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "45"
+            },
+            {
+              "label": "Total L",
+              "value": "60"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "40"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "60"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "45"
+              },
+              {
+                "label": "Total L",
+                "value": "60"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 60 litres blended from liquids costing ₹40/L and ₹60/L. The target weighted cost is ₹45/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "60"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "45"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "60"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 60 litres blended from liquids costing ₹40/L and ₹60/L. The target weighted cost is ₹45/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "45",
+                    "30",
+                    "17",
+                    "15"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 64 litres blended from liquids costing ₹43/L and ₹55/L. The target weighted cost is ₹46/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "43"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "55"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "64"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 64 litres blended from liquids costing ₹43/L and ₹55/L. The target weighted cost is ₹46/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "32",
+                    "18",
+                    "16",
+                    "48"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-007",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 64 litres blended from liquids costing ₹43/L and ₹55/L. The target weighted cost is ₹46/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "32",
+        "18",
+        "16",
+        "48"
+      ],
+      "correct_index": 2,
+      "correct_answer": "16",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "43"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "55"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "46"
+            },
+            {
+              "label": "Total L",
+              "value": "64"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "43"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "55"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "46"
+              },
+              {
+                "label": "Total L",
+                "value": "64"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 64 litres blended from liquids costing ₹43/L and ₹55/L. The target weighted cost is ₹46/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "43"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "55"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "64"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 64 litres blended from liquids costing ₹43/L and ₹55/L. The target weighted cost is ₹46/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "32",
+                    "18",
+                    "16",
+                    "48"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 68 litres blended from liquids costing ₹46/L and ₹62/L. The target weighted cost is ₹50/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "62"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "50"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "68"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 68 litres blended from liquids costing ₹46/L and ₹62/L. The target weighted cost is ₹50/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "19",
+                    "17",
+                    "51",
+                    "34"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "51"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-008",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 68 litres blended from liquids costing ₹46/L and ₹62/L. The target weighted cost is ₹50/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "19",
+        "17",
+        "51",
+        "34"
+      ],
+      "correct_index": 1,
+      "correct_answer": "17",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "46"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "62"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "50"
+            },
+            {
+              "label": "Total L",
+              "value": "68"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "46"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "62"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "50"
+              },
+              {
+                "label": "Total L",
+                "value": "68"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 68 litres blended from liquids costing ₹46/L and ₹62/L. The target weighted cost is ₹50/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "62"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "50"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "68"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 68 litres blended from liquids costing ₹46/L and ₹62/L. The target weighted cost is ₹50/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "19",
+                    "17",
+                    "51",
+                    "34"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "51"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 72 litres blended from liquids costing ₹49/L and ₹69/L. The target weighted cost is ₹54/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "49"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "69"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "54"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "72"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 72 litres blended from liquids costing ₹49/L and ₹69/L. The target weighted cost is ₹54/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "18",
+                    "54",
+                    "36",
+                    "20"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "54"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-009",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 72 litres blended from liquids costing ₹49/L and ₹69/L. The target weighted cost is ₹54/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "18",
+        "54",
+        "36",
+        "20"
+      ],
+      "correct_index": 0,
+      "correct_answer": "18",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "49"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "69"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "54"
+            },
+            {
+              "label": "Total L",
+              "value": "72"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "49"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "69"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "54"
+              },
+              {
+                "label": "Total L",
+                "value": "72"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 72 litres blended from liquids costing ₹49/L and ₹69/L. The target weighted cost is ₹54/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "49"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "69"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "54"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "72"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 72 litres blended from liquids costing ₹49/L and ₹69/L. The target weighted cost is ₹54/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "18",
+                    "54",
+                    "36",
+                    "20"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "54"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 76 litres blended from liquids costing ₹52/L and ₹64/L. The target weighted cost is ₹55/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "52"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "55"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "76"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 76 litres blended from liquids costing ₹52/L and ₹64/L. The target weighted cost is ₹55/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "57",
+                    "38",
+                    "21",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "57"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-010",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 76 litres blended from liquids costing ₹52/L and ₹64/L. The target weighted cost is ₹55/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "57",
+        "38",
+        "21",
+        "19"
+      ],
+      "correct_index": 3,
+      "correct_answer": "19",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "52"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "64"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "55"
+            },
+            {
+              "label": "Total L",
+              "value": "76"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "52"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "64"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "55"
+              },
+              {
+                "label": "Total L",
+                "value": "76"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 76 litres blended from liquids costing ₹52/L and ₹64/L. The target weighted cost is ₹55/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "52"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "55"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "76"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 76 litres blended from liquids costing ₹52/L and ₹64/L. The target weighted cost is ₹55/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "57",
+                    "38",
+                    "21",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "57"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 80 litres blended from liquids costing ₹55/L and ₹71/L. The target weighted cost is ₹59/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "55"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "71"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "59"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "80"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 80 litres blended from liquids costing ₹55/L and ₹71/L. The target weighted cost is ₹59/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "40",
+                    "22",
+                    "20",
+                    "60"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-011",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 80 litres blended from liquids costing ₹55/L and ₹71/L. The target weighted cost is ₹59/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "40",
+        "22",
+        "20",
+        "60"
+      ],
+      "correct_index": 2,
+      "correct_answer": "20",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "55"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "71"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "59"
+            },
+            {
+              "label": "Total L",
+              "value": "80"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "55"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "71"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "59"
+              },
+              {
+                "label": "Total L",
+                "value": "80"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 80 litres blended from liquids costing ₹55/L and ₹71/L. The target weighted cost is ₹59/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "55"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "71"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "59"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "80"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 80 litres blended from liquids costing ₹55/L and ₹71/L. The target weighted cost is ₹59/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "40",
+                    "22",
+                    "20",
+                    "60"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 84 litres blended from liquids costing ₹58/L and ₹78/L. The target weighted cost is ₹63/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "58"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "78"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "63"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "84"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 84 litres blended from liquids costing ₹58/L and ₹78/L. The target weighted cost is ₹63/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "23",
+                    "21",
+                    "63",
+                    "42"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "63"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-012",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 84 litres blended from liquids costing ₹58/L and ₹78/L. The target weighted cost is ₹63/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "23",
+        "21",
+        "63",
+        "42"
+      ],
+      "correct_index": 1,
+      "correct_answer": "21",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "58"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "78"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "63"
+            },
+            {
+              "label": "Total L",
+              "value": "84"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "58"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "78"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "63"
+              },
+              {
+                "label": "Total L",
+                "value": "84"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 84 litres blended from liquids costing ₹58/L and ₹78/L. The target weighted cost is ₹63/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "58"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "78"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "63"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "84"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 84 litres blended from liquids costing ₹58/L and ₹78/L. The target weighted cost is ₹63/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "23",
+                    "21",
+                    "63",
+                    "42"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "63"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 88 litres blended from liquids costing ₹61/L and ₹73/L. The target weighted cost is ₹64/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "61"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "73"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "88"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 88 litres blended from liquids costing ₹61/L and ₹73/L. The target weighted cost is ₹64/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "22",
+                    "66",
+                    "44",
+                    "24"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "66"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-013",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 88 litres blended from liquids costing ₹61/L and ₹73/L. The target weighted cost is ₹64/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "22",
+        "66",
+        "44",
+        "24"
+      ],
+      "correct_index": 0,
+      "correct_answer": "22",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "61"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "73"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "64"
+            },
+            {
+              "label": "Total L",
+              "value": "88"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "61"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "73"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "64"
+              },
+              {
+                "label": "Total L",
+                "value": "88"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 88 litres blended from liquids costing ₹61/L and ₹73/L. The target weighted cost is ₹64/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "61"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "73"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "88"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 88 litres blended from liquids costing ₹61/L and ₹73/L. The target weighted cost is ₹64/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "22",
+                    "66",
+                    "44",
+                    "24"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "66"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 92 litres blended from liquids costing ₹64/L and ₹80/L. The target weighted cost is ₹68/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "80"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "68"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "92"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 92 litres blended from liquids costing ₹64/L and ₹80/L. The target weighted cost is ₹68/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "69",
+                    "46",
+                    "25",
+                    "23"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "69"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-014",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 92 litres blended from liquids costing ₹64/L and ₹80/L. The target weighted cost is ₹68/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "69",
+        "46",
+        "25",
+        "23"
+      ],
+      "correct_index": 3,
+      "correct_answer": "23",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "64"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "80"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "68"
+            },
+            {
+              "label": "Total L",
+              "value": "92"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "64"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "80"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "68"
+              },
+              {
+                "label": "Total L",
+                "value": "92"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 92 litres blended from liquids costing ₹64/L and ₹80/L. The target weighted cost is ₹68/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "80"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "68"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "92"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 92 litres blended from liquids costing ₹64/L and ₹80/L. The target weighted cost is ₹68/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "69",
+                    "46",
+                    "25",
+                    "23"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "69"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 96 litres blended from liquids costing ₹67/L and ₹87/L. The target weighted cost is ₹72/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "67"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "87"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "96"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 96 litres blended from liquids costing ₹67/L and ₹87/L. The target weighted cost is ₹72/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "48",
+                    "26",
+                    "24",
+                    "72"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "72"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-015",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 96 litres blended from liquids costing ₹67/L and ₹87/L. The target weighted cost is ₹72/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "48",
+        "26",
+        "24",
+        "72"
+      ],
+      "correct_index": 2,
+      "correct_answer": "24",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "67"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "87"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "72"
+            },
+            {
+              "label": "Total L",
+              "value": "96"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "67"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "87"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "72"
+              },
+              {
+                "label": "Total L",
+                "value": "96"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 96 litres blended from liquids costing ₹67/L and ₹87/L. The target weighted cost is ₹72/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "67"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "87"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "96"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 96 litres blended from liquids costing ₹67/L and ₹87/L. The target weighted cost is ₹72/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "48",
+                    "26",
+                    "24",
+                    "72"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "72"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 100 litres blended from liquids costing ₹70/L and ₹82/L. The target weighted cost is ₹73/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "70"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "82"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "73"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "100"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 100 litres blended from liquids costing ₹70/L and ₹82/L. The target weighted cost is ₹73/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "27",
+                    "25",
+                    "75",
+                    "50"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "75"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-016",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 100 litres blended from liquids costing ₹70/L and ₹82/L. The target weighted cost is ₹73/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "27",
+        "25",
+        "75",
+        "50"
+      ],
+      "correct_index": 1,
+      "correct_answer": "25",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "70"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "82"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "73"
+            },
+            {
+              "label": "Total L",
+              "value": "100"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "70"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "82"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "73"
+              },
+              {
+                "label": "Total L",
+                "value": "100"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 100 litres blended from liquids costing ₹70/L and ₹82/L. The target weighted cost is ₹73/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "70"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "82"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "73"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "100"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 100 litres blended from liquids costing ₹70/L and ₹82/L. The target weighted cost is ₹73/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "27",
+                    "25",
+                    "75",
+                    "50"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "75"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 104 litres blended from liquids costing ₹73/L and ₹89/L. The target weighted cost is ₹77/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "73"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "89"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "77"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "104"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 104 litres blended from liquids costing ₹73/L and ₹89/L. The target weighted cost is ₹77/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "26",
+                    "78",
+                    "52",
+                    "28"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "26"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "78"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-017",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 104 litres blended from liquids costing ₹73/L and ₹89/L. The target weighted cost is ₹77/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "26",
+        "78",
+        "52",
+        "28"
+      ],
+      "correct_index": 0,
+      "correct_answer": "26",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "73"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "89"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "77"
+            },
+            {
+              "label": "Total L",
+              "value": "104"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "73"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "89"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "77"
+              },
+              {
+                "label": "Total L",
+                "value": "104"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 104 litres blended from liquids costing ₹73/L and ₹89/L. The target weighted cost is ₹77/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "73"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "89"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "77"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "104"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 104 litres blended from liquids costing ₹73/L and ₹89/L. The target weighted cost is ₹77/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "26",
+                    "78",
+                    "52",
+                    "28"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "26"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "78"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 108 litres blended from liquids costing ₹76/L and ₹96/L. The target weighted cost is ₹81/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "76"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "96"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "81"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "108"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 108 litres blended from liquids costing ₹76/L and ₹96/L. The target weighted cost is ₹81/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "81",
+                    "54",
+                    "29",
+                    "27"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "81"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-018",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 108 litres blended from liquids costing ₹76/L and ₹96/L. The target weighted cost is ₹81/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "81",
+        "54",
+        "29",
+        "27"
+      ],
+      "correct_index": 3,
+      "correct_answer": "27",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "76"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "96"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "81"
+            },
+            {
+              "label": "Total L",
+              "value": "108"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "76"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "96"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "81"
+              },
+              {
+                "label": "Total L",
+                "value": "108"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 108 litres blended from liquids costing ₹76/L and ₹96/L. The target weighted cost is ₹81/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "76"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "96"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "81"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "108"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 108 litres blended from liquids costing ₹76/L and ₹96/L. The target weighted cost is ₹81/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "81",
+                    "54",
+                    "29",
+                    "27"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "81"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 112 litres blended from liquids costing ₹79/L and ₹91/L. The target weighted cost is ₹82/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "79"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "91"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "82"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "112"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 112 litres blended from liquids costing ₹79/L and ₹91/L. The target weighted cost is ₹82/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "56",
+                    "30",
+                    "28",
+                    "84"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "84"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-019",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 112 litres blended from liquids costing ₹79/L and ₹91/L. The target weighted cost is ₹82/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "56",
+        "30",
+        "28",
+        "84"
+      ],
+      "correct_index": 2,
+      "correct_answer": "28",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "79"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "91"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "82"
+            },
+            {
+              "label": "Total L",
+              "value": "112"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "79"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "91"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "82"
+              },
+              {
+                "label": "Total L",
+                "value": "112"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 112 litres blended from liquids costing ₹79/L and ₹91/L. The target weighted cost is ₹82/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "79"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "91"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "82"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "112"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 112 litres blended from liquids costing ₹79/L and ₹91/L. The target weighted cost is ₹82/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "56",
+                    "30",
+                    "28",
+                    "84"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "84"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 116 litres blended from liquids costing ₹82/L and ₹98/L. The target weighted cost is ₹86/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "82"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "98"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "86"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "116"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 116 litres blended from liquids costing ₹82/L and ₹98/L. The target weighted cost is ₹86/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "31",
+                    "29",
+                    "87",
+                    "58"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "29"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "87"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-mixture-target-volume-020",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "mixtures_alligation",
+      "difficulty": "medium",
+      "question": "A tank contains exactly 116 litres blended from liquids costing ₹82/L and ₹98/L. The target weighted cost is ₹86/L. How many litres must be the higher-cost liquid?",
+      "title": "quant mixture target volume",
+      "options": [
+        "31",
+        "29",
+        "87",
+        "58"
+      ],
+      "correct_index": 1,
+      "correct_answer": "29",
+      "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+      "hints": [
+        "Let h be high-cost litres; the low-cost amount is total minus h."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.mixtures_alligation",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-mixture-target-volume",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.mixtures_alligation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Cheap ₹/L",
+              "value": "82"
+            },
+            {
+              "label": "Expensive ₹/L",
+              "value": "98"
+            },
+            {
+              "label": "Target ₹/L",
+              "value": "86"
+            },
+            {
+              "label": "Total L",
+              "value": "116"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Let h be high-cost litres; the low-cost amount is total minus h.",
+            "cells": [
+              {
+                "label": "Cheap ₹/L",
+                "value": "82"
+              },
+              {
+                "label": "Expensive ₹/L",
+                "value": "98"
+              },
+              {
+                "label": "Target ₹/L",
+                "value": "86"
+              },
+              {
+                "label": "Total L",
+                "value": "116"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant mixture target volume",
+          "goal": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A tank contains exactly 116 litres blended from liquids costing ₹82/L and ₹98/L. The target weighted cost is ₹86/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "82"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "98"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "86"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "116"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 116 litres blended from liquids costing ₹82/L and ₹98/L. The target weighted cost is ₹86/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "31",
+                    "29",
+                    "87",
+                    "58"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "29"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "87"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A tank contains exactly 40 litres blended from liquids costing ₹25/L and ₹37/L. The target weighted cost is ₹28/L. How many litres must be the higher-cost liquid?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Cheap ₹/L",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Expensive ₹/L",
+                      "value": "37"
+                    },
+                    {
+                      "label": "Target ₹/L",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Total L",
+                      "value": "40"
+                    }
+                  ],
+                  "prompt": "A tank contains exactly 40 litres blended from liquids costing ₹25/L and ₹37/L. The target weighted cost is ₹28/L. How many litres must be the higher-cost liquid?",
+                  "options": [
+                    "10",
+                    "30",
+                    "20",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Weighted average = (low-cost price × low litres + high-cost price × high litres)/total litres.",
+                  "next_state": [
+                    {
+                      "label": "High-cost L",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Low-cost L",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

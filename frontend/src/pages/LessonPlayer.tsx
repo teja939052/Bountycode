@@ -39,6 +39,8 @@ import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBui
 
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
+const FiveModuleCheckpoint = lazy(() => import("../components/learning/FiveModuleCheckpoint"));
+const SourceExampleReplay = lazy(() => import("../components/learning/SourceExampleReplay"));
 const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
 
 type Step = {
@@ -52,6 +54,7 @@ type Step = {
   formula?: string;
   tip?: string;
   code?: string;
+  example_visual?: unknown;
   teaching_cases?: TeachingCase[];
   language_lenses?: LanguageLenses;
   language?: string;
@@ -74,7 +77,10 @@ type Step = {
 };
 
 
+export type FiveModuleCheckpointData = {group_id:string;preview_only:boolean;mode:"formative";modules:{lesson_id:string;title:string;questions:{prompt:string;options:string[]}[]}[]};
+
 type LessonContent = {
+  five_module_checkpoint?: FiveModuleCheckpointData;
   language?: string;
   teaching_mode?: "concise_explanation" | "worked_example" | "interactive_lab" | null;
   id: string;
@@ -643,6 +649,7 @@ export default function LessonPlayer() {
         </div>
 
         {assessmentResult?.passed&&assessmentResult.formative_progress_saved===true&&<LessonMilestone title={lesson.title}/>}
+        {assessmentResult?.passed && lesson.five_module_checkpoint && <Suspense fallback={<p role="status">Opening checkpoint…</p>}><FiveModuleCheckpoint key={lesson.five_module_checkpoint.group_id} data={lesson.five_module_checkpoint}/></Suspense>}
         {assessmentResult?.passed && <LessonLearningHandoff key={lessonSlug} lessonSlug={lessonSlug} saved={assessmentResult.formative_progress_saved}/>}
         {assessmentResult && !assessmentResult.passed && (
           <div className="flex flex-col gap-2">
@@ -890,6 +897,7 @@ export default function LessonPlayer() {
             </div>
           )}
 
+          {phase === "learn" && step.step_type === "explain" && step.example_visual != null && <Suspense fallback={<p role="status">Opening visual example…</p>}><SourceExampleReplay key={lessonSlug + ":" + step.step_id} model={step.example_visual}/></Suspense>}
           {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
 
           {step.code && !step.language_lenses && !step.teaching_cases?.length && (

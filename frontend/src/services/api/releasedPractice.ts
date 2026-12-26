@@ -1,6 +1,16 @@
 import {requestWithRetry as request} from "./request";
 import type {QuestionView,Result} from "../../components/learning/QuestionRenderer";
-export type PracticeView={session_id:string;question:QuestionView;hints:string[];hints_remaining:number;result:Result|null;mode:"formative";verified_completion:false};
+export type VisualGraphic =
+ | {kind:"indexed_array";label:string;items:string[];changed:number[]}
+ | {kind:"network";nodes:{id:string;label:string;x:number;y:number;status?:"idle"|"active"|"checked"|"match"}[];edges:{from:string;to:string}[];directed:boolean}
+ | {kind:"coordinates";x:number;y:number;extent:number}
+ | {kind:"clock";hour:number;minute:number};
+export type PracticeFrame={layout:"array"|"flow"|"relation"|"timeline"|"passage";cells:{label:string;value:string}[];caption:string;source_line?:number;visual?:VisualGraphic};
+export type PracticeLab={version:"guided-trace-v1";title:string;goal:string;scenarios:{label:string;setup:string;steps:{state:{label:string;value:string}[];prompt:string;options:string[];correct_index:number;explanation:string;next_state:{label:string;value:string}[]}[]}[]};
+export type PracticeVisuals={neutral:PracticeFrame;hints:(PracticeFrame|null)[];neutral_sequence?:PracticeFrame[];hint_sequences?:(PracticeFrame[]|null)[];solution_sequence?:PracticeFrame[];solution?:PracticeLab};
+export type PracticeWalkthrough={version:"practice-walkthrough-v1";title:string;frames:PracticeFrame[];provenance:"authored_model";execution_verified:false;source?:{language:string;code:string};complexity?:{time:string;space:string;assumptions:string}|null;program?:{language:string;code:string;illustrative_output:string}};
+export type PracticeReview={selected:{id:string;text:string};correct:{id:string;text:string};option_feedback?:string;walkthrough?:PracticeWalkthrough;optimized_walkthrough?:PracticeWalkthrough};
+export type PracticeView={session_id:string;review?:PracticeReview;visuals?:PracticeVisuals;question:QuestionView;hints:string[];hints_remaining:number;result:Result|null;mode:"formative";verified_completion:false};
 export const releasedPracticeApi={
  start:(questionId:string)=>request<PracticeView>("/api/v1/questions/practice/start",{method:"POST",body:JSON.stringify({question_id:questionId})},0),
  view:(sessionId:string)=>request<PracticeView>("/api/v1/questions/practice/"+encodeURIComponent(sessionId),{cache:"no-store"}),

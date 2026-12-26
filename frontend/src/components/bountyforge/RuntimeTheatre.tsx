@@ -1,0 +1,165 @@
+import { useEffect, useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import type { CompilerRuntimeTrace, VisualEvent } from "../../services/compilerVisualization";
+
+type RuntimeTheatreProps = {
+  trace: CompilerRuntimeTrace;
+};
+
+type TheatreScene = {
+  variables: Array<[string, string | number]>;
+  allocations: number[];
+  callStack: string[];
+  reads: number;
+  outputs: string[];
+  operations: number;
+};
+
+function sceneAt(events: VisualEvent[], index: number): TheatreScene {
+  const variables = new Map<string, string | number>();
+  const allocations: number[] = [];
+  const callStack: string[] = [];
+  let reads = 0;
+  let outputs: string[] = [];
+  let operations = 0;
+  events.slice(0, index + 1).forEach((item) => {
+    if (item.kind === "variable-write" && typeof item.payload?.name === "string") {
+      const value = item.payload.value;
+      if (typeof value === "string" || typeof value === "number") variables.set(item.payload.name, value);
+    }
+    if (item.kind === "allocation") {
+      const size = item.payload?.size;
+      if (typeof size === "number") allocations.push(size);
+    }
+    if (item.kind === "call") callStack.push(item.label.replace(/^Observed\s+/i, ""));
+    if (item.kind === "memory-read") reads += 1;
+    if (item.kind === "output" && item.payload?.value !== undefined) outputs = [...outputs, String(item.payload.value)].slice(-8);
+    if (item.kind === "operation") operations += 1;
+  });
+  return { variables: [...variables.entries()], allocations, callStack, reads, outputs, operations };
+}
+
+function kindTone(kind: VisualEvent["kind"]): string {
+  if (kind === "diagnostic") return "border-[#f1d5a4] bg-[#fffaf0] text-[#8a5a22]";
+  if (kind === "output") return "border-[#b9d9c3] bg-[#f4fbf5] text-[#1f7a5c]";
+  if (kind === "memory-read" || kind === "allocation") return "border-[#cbdcf2] bg-[#f5f9ff] text-[#315d8f]";
+  return "border-[#dbe9df] bg-white text-[#526158]";
+}
+
+function EventLens({ event }: { event: VisualEvent }) {
+  const title = event.kind === "variable-write"
+    ? "Variable state changed"
+    : event.kind === "memory-read"
+      ? "Memory was read"
+      : event.kind === "allocation"
+        ? "Memory was allocated"
+        : event.kind === "output"
+          ? "Output was produced"
+          : event.kind === "diagnostic"
+            ? "The lens found a diagnostic"
+            : event.kind === "call"
+              ? "A call frame was entered"
+            : "Execution advanced";
+  return (
+    <div className={`rounded-2xl border p-4 ${kindTone(event.kind)}`} aria-live="polite">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[11px] font-black uppercase tracking-[0.16em]">{title}</p>
+        {event.line && <span className="font-mono text-[10px] opacity-70">line {event.line}</span>}
+      </div>
+      <p className="mt-2 text-sm font-bold">{event.label}</p>
+      {event.payload && <p className="mt-1 break-words font-mono text-xs opacity-80">{Object.entries(event.payload).map(([key, value]) => `${key}=${value}`).join(" · ")}</p>}
+    </div>
+  );
+}
+
+export default function RuntimeTheatre({ trace }: RuntimeTheatreProps) {
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const event = trace.events[index];
+  const scene = useMemo(() => sceneAt(trace.events, index), [trace.events, index]);
+  const diagnostics = useMemo(() => trace.events.filter((item) => item.kind === "diagnostic"), [trace.events]);
+
+  useEffect(() => {
+    setIndex(0);
+    setPlaying(false);
+  }, [trace]);
+
+  useEffect(() => {
+    if (!playing || trace.events.length < 2) return;
+    const timer = window.setInterval(() => {
+      setIndex((current) => {
+        if (current >= trace.events.length - 1) {
+          setPlaying(false);
+          return current;
+        }
+        return current + 1;
+      });
+    }, 667);
+    return () => window.clearInterval(timer);
+  }, [playing, trace.events.length]);
+
+  if (!event) return null;
+  return (
+    <div className="mt-5 border-t border-[#e3ece5] pt-4" role="region" aria-label="BountyForge runtime theatre">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-[#1f7a5c]">Actual runtime evidence · Memory Theatre</p>
+          <p className="mt-1 text-xs text-[#526158]">{trace.events.length} bounded events · {trace.executionMs.toFixed(1)} ms · {trace.complete ? "complete" : "truncated"}</p>
+        </div>
+        <span className="rounded-full border border-[#b9d9c3] bg-[#f4fbf5] px-2.5 py-1 text-[10px] font-black text-[#1f7a5c]">{trace.evidence}</span>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <EventLens event={event} />
+        <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4" aria-label="Runtime scene summary">
+          <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#718077]">Scene state</p>
+          <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+            <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#1f7a5c]">{scene.variables.length}</p><p className="text-[10px] font-bold text-[#718077]">variables</p></div>
+            <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#315d8f]">{scene.reads}</p><p className="text-[10px] font-bold text-[#718077]">memory reads</p></div>
+            <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#8a5a22]">{scene.operations}</p><p className="text-[10px] font-bold text-[#718077]">operations</p></div>
+            <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#6a4c93]">{scene.callStack.length}</p><p className="text-[10px] font-bold text-[#718077]">call frames</p></div>
+          </div>
+        </div>
+      </div>
+      <div className="mt-3 grid gap-3 lg:grid-cols-[1fr_1fr]">
+        <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
+          <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#718077]">Variable theatre</p>
+          {scene.variables.length ? <div className="mt-3 flex flex-wrap gap-2">{scene.variables.map(([name, value]) => <div key={name} className="rounded-xl border border-[#cfe2d4] bg-white px-3 py-2"><span className="font-mono text-xs font-bold text-[#1f7a5c]">{name}</span><span className="ml-2 font-mono text-xs text-[#526158]">{value}</span></div>)}</div> : <p className="mt-3 text-xs text-[#718077]">No variable writes have occurred in this scene.</p>}
+          {scene.allocations.length > 0 && <div className="mt-4"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#718077]">Memory cells</p><div className="mt-2 flex flex-wrap gap-2">{scene.allocations.map((length, cell) => <div key={`${cell}-${length}`} className="rounded-lg border border-[#cbdcf2] bg-[#f5f9ff] px-2.5 py-2 text-center"><span className="block font-mono text-sm font-black text-[#315d8f]">{length}</span><span className="text-[10px] text-[#718077]">cells · block {cell + 1}</span></div>)}</div></div>}
+          {scene.callStack.length > 0 && <div className="mt-4"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#718077]">Observed call stack</p><div className="mt-2 space-y-1">{scene.callStack.slice(-8).map((call, callIndex) => <div key={`${call}-${callIndex}`} className="rounded-lg border border-[#ddcfee] bg-[#fbf7ff] px-2.5 py-2 font-mono text-xs text-[#6a4c93]">{scene.callStack.length - callIndex}. {call}</div>)}</div></div>}
+        </div>
+        <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
+          <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#718077]">Output stream</p>
+          <pre className="mt-3 min-h-16 whitespace-pre-wrap rounded-xl bg-[#17211b] p-3 font-mono text-xs text-[#e7f4ea]">{scene.outputs.join("") || "Waiting for output…"}</pre>
+        </div>
+      </div>
+      {diagnostics.length > 0 && <section className="mt-4 rounded-2xl border border-[#f1d5a4] bg-[#fffaf0] p-4" aria-label="Observed runtime failure chain">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#8a5a22]">Observed runtime failure chain</p>
+            <p className="mt-1 text-xs leading-5 text-[#6f5635]">Ordered only from diagnostic events emitted by this run. No static guess or AI explanation has been added.</p>
+          </div>
+          <span className="rounded-full border border-[#e8c681] px-2 py-1 text-[10px] font-black text-[#8a5a22]">runtime evidence</span>
+        </div>
+        <ol className="mt-3 space-y-2">
+          {diagnostics.map((item, diagnosticIndex) => <li key={item.id}>
+            <button type="button" onClick={() => { setPlaying(false); const target = trace.events.findIndex((candidate) => candidate.id === item.id); if (target >= 0) setIndex(target); }} className="w-full rounded-xl border border-[#f1d5a4] bg-white p-3 text-left hover:border-[#d6a553]">
+              <span className="text-[11px] font-black text-[#8a5a22]">{diagnosticIndex + 1}. Observed diagnostic</span>
+              <span className="mt-1 block text-sm font-bold text-[#17211b]">{item.label}</span>
+              {item.line && <span className="mt-1 block font-mono text-[10px] text-[#718077]">Source line {item.line} · step {trace.events.findIndex((candidate) => candidate.id === item.id) + 1}</span>}
+            </button>
+          </li>)}
+        </ol>
+      </section>}
+      <div className="mt-4" aria-label="Runtime evidence playback controls">
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => { setPlaying(false); setIndex((current) => Math.max(0, current - 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Previous runtime event"><ChevronLeft size={15} /></button>
+          <button type="button" onClick={() => setPlaying((current) => !current)} className="inline-flex items-center gap-2 rounded-lg bg-[#1f7a5c] px-3 py-2 text-xs font-bold text-white hover:bg-[#185d46]" aria-label={playing ? "Pause runtime evidence" : "Play runtime evidence"}>{playing ? <Pause size={14} /> : <Play size={14} />} {playing ? "Pause" : "Play"} · 1.5×</button>
+          <button type="button" onClick={() => { setPlaying(false); setIndex((current) => Math.min(trace.events.length - 1, current + 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Next runtime event"><ChevronRight size={15} /></button>
+          <span className="text-xs text-[#718077]">Step {index + 1} / {trace.events.length}</span>
+        </div>
+        <input type="range" min="0" max={Math.max(0, trace.events.length - 1)} value={index} onChange={(next) => { setPlaying(false); setIndex(Number(next.target.value)); }} className="mt-3 w-full accent-[#1f7a5c]" aria-label="Runtime evidence timeline" />
+        <div className="mt-3 flex max-h-32 flex-wrap gap-2 overflow-y-auto" aria-label="Runtime evidence steps">{trace.events.slice(0, 64).map((item, itemIndex) => <button key={item.id} type="button" onClick={() => { setPlaying(false); setIndex(itemIndex); }} className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${itemIndex === index ? "border-[#1f7a5c] bg-[#1f7a5c] text-white" : "border-[#dbe9df] text-[#526158] hover:border-[#1f7a5c]"}`}>{itemIndex + 1}. {item.kind}</button>)}</div>
+      </div>
+    </div>
+  );
+}

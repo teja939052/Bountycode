@@ -1,0 +1,3248 @@
+{
+  "schema_version": 1,
+  "batch": 111,
+  "family": "parametric:bst-range-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-bst-range-count-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [4, 2, 6, 1, 3, 5, 7] into BST. How many keys in inclusive 2..3?",
+      "title": "bst range count",
+      "options": [
+        "2",
+        "1",
+        "7",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "4, 2, 6, 1, 3, 5, 7"
+            },
+            {
+              "label": "Low",
+              "value": "2"
+            },
+            {
+              "label": "High",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "4, 2, 6, 1, 3, 5, 7"
+              },
+              {
+                "label": "Low",
+                "value": "2"
+              },
+              {
+                "label": "High",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [4, 2, 6, 1, 3, 5, 7] into BST. How many keys in inclusive 2..3?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "4, 2, 6, 1, 3, 5, 7"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "2"
+                    },
+                    {
+                      "label": "High",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Insert [4, 2, 6, 1, 3, 5, 7] into BST. How many keys in inclusive 2..3?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [5, 3, 7, 2, 4, 6, 8] into BST. How many keys in inclusive 3..5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "5, 3, 7, 2, 4, 6, 8"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "3"
+                    },
+                    {
+                      "label": "High",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Insert [5, 3, 7, 2, 4, 6, 8] into BST. How many keys in inclusive 3..5?",
+                  "options": [
+                    "2",
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [5, 3, 7, 2, 4, 6, 8] into BST. How many keys in inclusive 3..5?",
+      "title": "bst range count",
+      "options": [
+        "2",
+        "7",
+        "4",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "5, 3, 7, 2, 4, 6, 8"
+            },
+            {
+              "label": "Low",
+              "value": "3"
+            },
+            {
+              "label": "High",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "5, 3, 7, 2, 4, 6, 8"
+              },
+              {
+                "label": "Low",
+                "value": "3"
+              },
+              {
+                "label": "High",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [5, 3, 7, 2, 4, 6, 8] into BST. How many keys in inclusive 3..5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "5, 3, 7, 2, 4, 6, 8"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "3"
+                    },
+                    {
+                      "label": "High",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Insert [5, 3, 7, 2, 4, 6, 8] into BST. How many keys in inclusive 3..5?",
+                  "options": [
+                    "2",
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [6, 4, 8, 3, 5, 7, 9] into BST. How many keys in inclusive 4..7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "6, 4, 8, 3, 5, 7, 9"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "4"
+                    },
+                    {
+                      "label": "High",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Insert [6, 4, 8, 3, 5, 7, 9] into BST. How many keys in inclusive 4..7?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [6, 4, 8, 3, 5, 7, 9] into BST. How many keys in inclusive 4..7?",
+      "title": "bst range count",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "6, 4, 8, 3, 5, 7, 9"
+            },
+            {
+              "label": "Low",
+              "value": "4"
+            },
+            {
+              "label": "High",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "6, 4, 8, 3, 5, 7, 9"
+              },
+              {
+                "label": "Low",
+                "value": "4"
+              },
+              {
+                "label": "High",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [6, 4, 8, 3, 5, 7, 9] into BST. How many keys in inclusive 4..7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "6, 4, 8, 3, 5, 7, 9"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "4"
+                    },
+                    {
+                      "label": "High",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Insert [6, 4, 8, 3, 5, 7, 9] into BST. How many keys in inclusive 4..7?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [7, 5, 9, 4, 6, 8, 10] into BST. How many keys in inclusive 5..9?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7, 5, 9, 4, 6, 8, 10"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "5"
+                    },
+                    {
+                      "label": "High",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Insert [7, 5, 9, 4, 6, 8, 10] into BST. How many keys in inclusive 5..9?",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [7, 5, 9, 4, 6, 8, 10] into BST. How many keys in inclusive 5..9?",
+      "title": "bst range count",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "7"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "7, 5, 9, 4, 6, 8, 10"
+            },
+            {
+              "label": "Low",
+              "value": "5"
+            },
+            {
+              "label": "High",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7, 5, 9, 4, 6, 8, 10"
+              },
+              {
+                "label": "Low",
+                "value": "5"
+              },
+              {
+                "label": "High",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [7, 5, 9, 4, 6, 8, 10] into BST. How many keys in inclusive 5..9?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7, 5, 9, 4, 6, 8, 10"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "5"
+                    },
+                    {
+                      "label": "High",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Insert [7, 5, 9, 4, 6, 8, 10] into BST. How many keys in inclusive 5..9?",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [8, 6, 10, 5, 7, 9, 11] into BST. How many keys in inclusive 6..7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "8, 6, 10, 5, 7, 9, 11"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "6"
+                    },
+                    {
+                      "label": "High",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Insert [8, 6, 10, 5, 7, 9, 11] into BST. How many keys in inclusive 6..7?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [8, 6, 10, 5, 7, 9, 11] into BST. How many keys in inclusive 6..7?",
+      "title": "bst range count",
+      "options": [
+        "2",
+        "1",
+        "7",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "8, 6, 10, 5, 7, 9, 11"
+            },
+            {
+              "label": "Low",
+              "value": "6"
+            },
+            {
+              "label": "High",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "8, 6, 10, 5, 7, 9, 11"
+              },
+              {
+                "label": "Low",
+                "value": "6"
+              },
+              {
+                "label": "High",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [8, 6, 10, 5, 7, 9, 11] into BST. How many keys in inclusive 6..7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "8, 6, 10, 5, 7, 9, 11"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "6"
+                    },
+                    {
+                      "label": "High",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Insert [8, 6, 10, 5, 7, 9, 11] into BST. How many keys in inclusive 6..7?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [9, 7, 11, 6, 8, 10, 12] into BST. How many keys in inclusive 7..9?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "9, 7, 11, 6, 8, 10, 12"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "7"
+                    },
+                    {
+                      "label": "High",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Insert [9, 7, 11, 6, 8, 10, 12] into BST. How many keys in inclusive 7..9?",
+                  "options": [
+                    "2",
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [9, 7, 11, 6, 8, 10, 12] into BST. How many keys in inclusive 7..9?",
+      "title": "bst range count",
+      "options": [
+        "2",
+        "7",
+        "4",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "9, 7, 11, 6, 8, 10, 12"
+            },
+            {
+              "label": "Low",
+              "value": "7"
+            },
+            {
+              "label": "High",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "9, 7, 11, 6, 8, 10, 12"
+              },
+              {
+                "label": "Low",
+                "value": "7"
+              },
+              {
+                "label": "High",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [9, 7, 11, 6, 8, 10, 12] into BST. How many keys in inclusive 7..9?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "9, 7, 11, 6, 8, 10, 12"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "7"
+                    },
+                    {
+                      "label": "High",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Insert [9, 7, 11, 6, 8, 10, 12] into BST. How many keys in inclusive 7..9?",
+                  "options": [
+                    "2",
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [10, 8, 12, 7, 9, 11, 13] into BST. How many keys in inclusive 8..11?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "10, 8, 12, 7, 9, 11, 13"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "8"
+                    },
+                    {
+                      "label": "High",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Insert [10, 8, 12, 7, 9, 11, 13] into BST. How many keys in inclusive 8..11?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [10, 8, 12, 7, 9, 11, 13] into BST. How many keys in inclusive 8..11?",
+      "title": "bst range count",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "10, 8, 12, 7, 9, 11, 13"
+            },
+            {
+              "label": "Low",
+              "value": "8"
+            },
+            {
+              "label": "High",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "10, 8, 12, 7, 9, 11, 13"
+              },
+              {
+                "label": "Low",
+                "value": "8"
+              },
+              {
+                "label": "High",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [10, 8, 12, 7, 9, 11, 13] into BST. How many keys in inclusive 8..11?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "10, 8, 12, 7, 9, 11, 13"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "8"
+                    },
+                    {
+                      "label": "High",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Insert [10, 8, 12, 7, 9, 11, 13] into BST. How many keys in inclusive 8..11?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [11, 9, 13, 8, 10, 12, 14] into BST. How many keys in inclusive 9..13?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "11, 9, 13, 8, 10, 12, 14"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "9"
+                    },
+                    {
+                      "label": "High",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Insert [11, 9, 13, 8, 10, 12, 14] into BST. How many keys in inclusive 9..13?",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [11, 9, 13, 8, 10, 12, 14] into BST. How many keys in inclusive 9..13?",
+      "title": "bst range count",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "7"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "11, 9, 13, 8, 10, 12, 14"
+            },
+            {
+              "label": "Low",
+              "value": "9"
+            },
+            {
+              "label": "High",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "11, 9, 13, 8, 10, 12, 14"
+              },
+              {
+                "label": "Low",
+                "value": "9"
+              },
+              {
+                "label": "High",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [11, 9, 13, 8, 10, 12, 14] into BST. How many keys in inclusive 9..13?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "11, 9, 13, 8, 10, 12, 14"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "9"
+                    },
+                    {
+                      "label": "High",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Insert [11, 9, 13, 8, 10, 12, 14] into BST. How many keys in inclusive 9..13?",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [12, 10, 14, 9, 11, 13, 15] into BST. How many keys in inclusive 10..11?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "12, 10, 14, 9, 11, 13, 15"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "10"
+                    },
+                    {
+                      "label": "High",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Insert [12, 10, 14, 9, 11, 13, 15] into BST. How many keys in inclusive 10..11?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [12, 10, 14, 9, 11, 13, 15] into BST. How many keys in inclusive 10..11?",
+      "title": "bst range count",
+      "options": [
+        "2",
+        "1",
+        "7",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "12, 10, 14, 9, 11, 13, 15"
+            },
+            {
+              "label": "Low",
+              "value": "10"
+            },
+            {
+              "label": "High",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "12, 10, 14, 9, 11, 13, 15"
+              },
+              {
+                "label": "Low",
+                "value": "10"
+              },
+              {
+                "label": "High",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [12, 10, 14, 9, 11, 13, 15] into BST. How many keys in inclusive 10..11?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "12, 10, 14, 9, 11, 13, 15"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "10"
+                    },
+                    {
+                      "label": "High",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Insert [12, 10, 14, 9, 11, 13, 15] into BST. How many keys in inclusive 10..11?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [13, 11, 15, 10, 12, 14, 16] into BST. How many keys in inclusive 11..13?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "13, 11, 15, 10, 12, 14, 16"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "11"
+                    },
+                    {
+                      "label": "High",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Insert [13, 11, 15, 10, 12, 14, 16] into BST. How many keys in inclusive 11..13?",
+                  "options": [
+                    "2",
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [13, 11, 15, 10, 12, 14, 16] into BST. How many keys in inclusive 11..13?",
+      "title": "bst range count",
+      "options": [
+        "2",
+        "7",
+        "4",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "13, 11, 15, 10, 12, 14, 16"
+            },
+            {
+              "label": "Low",
+              "value": "11"
+            },
+            {
+              "label": "High",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "13, 11, 15, 10, 12, 14, 16"
+              },
+              {
+                "label": "Low",
+                "value": "11"
+              },
+              {
+                "label": "High",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [13, 11, 15, 10, 12, 14, 16] into BST. How many keys in inclusive 11..13?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "13, 11, 15, 10, 12, 14, 16"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "11"
+                    },
+                    {
+                      "label": "High",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Insert [13, 11, 15, 10, 12, 14, 16] into BST. How many keys in inclusive 11..13?",
+                  "options": [
+                    "2",
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [14, 12, 16, 11, 13, 15, 17] into BST. How many keys in inclusive 12..15?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "14, 12, 16, 11, 13, 15, 17"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "12"
+                    },
+                    {
+                      "label": "High",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Insert [14, 12, 16, 11, 13, 15, 17] into BST. How many keys in inclusive 12..15?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [14, 12, 16, 11, 13, 15, 17] into BST. How many keys in inclusive 12..15?",
+      "title": "bst range count",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "14, 12, 16, 11, 13, 15, 17"
+            },
+            {
+              "label": "Low",
+              "value": "12"
+            },
+            {
+              "label": "High",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "14, 12, 16, 11, 13, 15, 17"
+              },
+              {
+                "label": "Low",
+                "value": "12"
+              },
+              {
+                "label": "High",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [14, 12, 16, 11, 13, 15, 17] into BST. How many keys in inclusive 12..15?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "14, 12, 16, 11, 13, 15, 17"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "12"
+                    },
+                    {
+                      "label": "High",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Insert [14, 12, 16, 11, 13, 15, 17] into BST. How many keys in inclusive 12..15?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [15, 13, 17, 12, 14, 16, 18] into BST. How many keys in inclusive 13..17?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15, 13, 17, 12, 14, 16, 18"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "13"
+                    },
+                    {
+                      "label": "High",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Insert [15, 13, 17, 12, 14, 16, 18] into BST. How many keys in inclusive 13..17?",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [15, 13, 17, 12, 14, 16, 18] into BST. How many keys in inclusive 13..17?",
+      "title": "bst range count",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "7"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "15, 13, 17, 12, 14, 16, 18"
+            },
+            {
+              "label": "Low",
+              "value": "13"
+            },
+            {
+              "label": "High",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15, 13, 17, 12, 14, 16, 18"
+              },
+              {
+                "label": "Low",
+                "value": "13"
+              },
+              {
+                "label": "High",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [15, 13, 17, 12, 14, 16, 18] into BST. How many keys in inclusive 13..17?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15, 13, 17, 12, 14, 16, 18"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "13"
+                    },
+                    {
+                      "label": "High",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Insert [15, 13, 17, 12, 14, 16, 18] into BST. How many keys in inclusive 13..17?",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [16, 14, 18, 13, 15, 17, 19] into BST. How many keys in inclusive 14..15?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "16, 14, 18, 13, 15, 17, 19"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "14"
+                    },
+                    {
+                      "label": "High",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Insert [16, 14, 18, 13, 15, 17, 19] into BST. How many keys in inclusive 14..15?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [16, 14, 18, 13, 15, 17, 19] into BST. How many keys in inclusive 14..15?",
+      "title": "bst range count",
+      "options": [
+        "2",
+        "1",
+        "7",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "16, 14, 18, 13, 15, 17, 19"
+            },
+            {
+              "label": "Low",
+              "value": "14"
+            },
+            {
+              "label": "High",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "16, 14, 18, 13, 15, 17, 19"
+              },
+              {
+                "label": "Low",
+                "value": "14"
+              },
+              {
+                "label": "High",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [16, 14, 18, 13, 15, 17, 19] into BST. How many keys in inclusive 14..15?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "16, 14, 18, 13, 15, 17, 19"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "14"
+                    },
+                    {
+                      "label": "High",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Insert [16, 14, 18, 13, 15, 17, 19] into BST. How many keys in inclusive 14..15?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [17, 15, 19, 14, 16, 18, 20] into BST. How many keys in inclusive 15..17?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "17, 15, 19, 14, 16, 18, 20"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "15"
+                    },
+                    {
+                      "label": "High",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Insert [17, 15, 19, 14, 16, 18, 20] into BST. How many keys in inclusive 15..17?",
+                  "options": [
+                    "2",
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [17, 15, 19, 14, 16, 18, 20] into BST. How many keys in inclusive 15..17?",
+      "title": "bst range count",
+      "options": [
+        "2",
+        "7",
+        "4",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "17, 15, 19, 14, 16, 18, 20"
+            },
+            {
+              "label": "Low",
+              "value": "15"
+            },
+            {
+              "label": "High",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "17, 15, 19, 14, 16, 18, 20"
+              },
+              {
+                "label": "Low",
+                "value": "15"
+              },
+              {
+                "label": "High",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [17, 15, 19, 14, 16, 18, 20] into BST. How many keys in inclusive 15..17?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "17, 15, 19, 14, 16, 18, 20"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "15"
+                    },
+                    {
+                      "label": "High",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Insert [17, 15, 19, 14, 16, 18, 20] into BST. How many keys in inclusive 15..17?",
+                  "options": [
+                    "2",
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [18, 16, 20, 15, 17, 19, 21] into BST. How many keys in inclusive 16..19?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "18, 16, 20, 15, 17, 19, 21"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "16"
+                    },
+                    {
+                      "label": "High",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Insert [18, 16, 20, 15, 17, 19, 21] into BST. How many keys in inclusive 16..19?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [18, 16, 20, 15, 17, 19, 21] into BST. How many keys in inclusive 16..19?",
+      "title": "bst range count",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "18, 16, 20, 15, 17, 19, 21"
+            },
+            {
+              "label": "Low",
+              "value": "16"
+            },
+            {
+              "label": "High",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "18, 16, 20, 15, 17, 19, 21"
+              },
+              {
+                "label": "Low",
+                "value": "16"
+              },
+              {
+                "label": "High",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [18, 16, 20, 15, 17, 19, 21] into BST. How many keys in inclusive 16..19?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "18, 16, 20, 15, 17, 19, 21"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "16"
+                    },
+                    {
+                      "label": "High",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Insert [18, 16, 20, 15, 17, 19, 21] into BST. How many keys in inclusive 16..19?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [19, 17, 21, 16, 18, 20, 22] into BST. How many keys in inclusive 17..21?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "19, 17, 21, 16, 18, 20, 22"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "17"
+                    },
+                    {
+                      "label": "High",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Insert [19, 17, 21, 16, 18, 20, 22] into BST. How many keys in inclusive 17..21?",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [19, 17, 21, 16, 18, 20, 22] into BST. How many keys in inclusive 17..21?",
+      "title": "bst range count",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "7"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "19, 17, 21, 16, 18, 20, 22"
+            },
+            {
+              "label": "Low",
+              "value": "17"
+            },
+            {
+              "label": "High",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "19, 17, 21, 16, 18, 20, 22"
+              },
+              {
+                "label": "Low",
+                "value": "17"
+              },
+              {
+                "label": "High",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [19, 17, 21, 16, 18, 20, 22] into BST. How many keys in inclusive 17..21?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "19, 17, 21, 16, 18, 20, 22"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "17"
+                    },
+                    {
+                      "label": "High",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Insert [19, 17, 21, 16, 18, 20, 22] into BST. How many keys in inclusive 17..21?",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [20, 18, 22, 17, 19, 21, 23] into BST. How many keys in inclusive 18..19?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "20, 18, 22, 17, 19, 21, 23"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "18"
+                    },
+                    {
+                      "label": "High",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Insert [20, 18, 22, 17, 19, 21, 23] into BST. How many keys in inclusive 18..19?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [20, 18, 22, 17, 19, 21, 23] into BST. How many keys in inclusive 18..19?",
+      "title": "bst range count",
+      "options": [
+        "2",
+        "1",
+        "7",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "20, 18, 22, 17, 19, 21, 23"
+            },
+            {
+              "label": "Low",
+              "value": "18"
+            },
+            {
+              "label": "High",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "20, 18, 22, 17, 19, 21, 23"
+              },
+              {
+                "label": "Low",
+                "value": "18"
+              },
+              {
+                "label": "High",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [20, 18, 22, 17, 19, 21, 23] into BST. How many keys in inclusive 18..19?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "20, 18, 22, 17, 19, 21, 23"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "18"
+                    },
+                    {
+                      "label": "High",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Insert [20, 18, 22, 17, 19, 21, 23] into BST. How many keys in inclusive 18..19?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [21, 19, 23, 18, 20, 22, 24] into BST. How many keys in inclusive 19..21?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "21, 19, 23, 18, 20, 22, 24"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "19"
+                    },
+                    {
+                      "label": "High",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Insert [21, 19, 23, 18, 20, 22, 24] into BST. How many keys in inclusive 19..21?",
+                  "options": [
+                    "2",
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [21, 19, 23, 18, 20, 22, 24] into BST. How many keys in inclusive 19..21?",
+      "title": "bst range count",
+      "options": [
+        "2",
+        "7",
+        "4",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "21, 19, 23, 18, 20, 22, 24"
+            },
+            {
+              "label": "Low",
+              "value": "19"
+            },
+            {
+              "label": "High",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "21, 19, 23, 18, 20, 22, 24"
+              },
+              {
+                "label": "Low",
+                "value": "19"
+              },
+              {
+                "label": "High",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [21, 19, 23, 18, 20, 22, 24] into BST. How many keys in inclusive 19..21?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "21, 19, 23, 18, 20, 22, 24"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "19"
+                    },
+                    {
+                      "label": "High",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Insert [21, 19, 23, 18, 20, 22, 24] into BST. How many keys in inclusive 19..21?",
+                  "options": [
+                    "2",
+                    "7",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [22, 20, 24, 19, 21, 23, 25] into BST. How many keys in inclusive 20..23?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "22, 20, 24, 19, 21, 23, 25"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "20"
+                    },
+                    {
+                      "label": "High",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Insert [22, 20, 24, 19, 21, 23, 25] into BST. How many keys in inclusive 20..23?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [22, 20, 24, 19, 21, 23, 25] into BST. How many keys in inclusive 20..23?",
+      "title": "bst range count",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "22, 20, 24, 19, 21, 23, 25"
+            },
+            {
+              "label": "Low",
+              "value": "20"
+            },
+            {
+              "label": "High",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "22, 20, 24, 19, 21, 23, 25"
+              },
+              {
+                "label": "Low",
+                "value": "20"
+              },
+              {
+                "label": "High",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [22, 20, 24, 19, 21, 23, 25] into BST. How many keys in inclusive 20..23?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "22, 20, 24, 19, 21, 23, 25"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "20"
+                    },
+                    {
+                      "label": "High",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Insert [22, 20, 24, 19, 21, 23, 25] into BST. How many keys in inclusive 20..23?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [23, 21, 25, 20, 22, 24, 26] into BST. How many keys in inclusive 21..25?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23, 21, 25, 20, 22, 24, 26"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "21"
+                    },
+                    {
+                      "label": "High",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "Insert [23, 21, 25, 20, 22, 24, 26] into BST. How many keys in inclusive 21..25?",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bst",
+      "difficulty": "medium",
+      "question": "Insert [23, 21, 25, 20, 22, 24, 26] into BST. How many keys in inclusive 21..25?",
+      "title": "bst range count",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "7"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "BST ordering allows skipping irrelevant subtrees.",
+      "hints": [
+        "Prune only branches outside the interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bst",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:bst-range-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bst",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "23, 21, 25, 20, 22, 24, 26"
+            },
+            {
+              "label": "Low",
+              "value": "21"
+            },
+            {
+              "label": "High",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Prune only branches outside the interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23, 21, 25, 20, 22, 24, 26"
+              },
+              {
+                "label": "Low",
+                "value": "21"
+              },
+              {
+                "label": "High",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bst range count",
+          "goal": "BST ordering allows skipping irrelevant subtrees.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Insert [23, 21, 25, 20, 22, 24, 26] into BST. How many keys in inclusive 21..25?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23, 21, 25, 20, 22, 24, 26"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "21"
+                    },
+                    {
+                      "label": "High",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "Insert [23, 21, 25, 20, 22, 24, 26] into BST. How many keys in inclusive 21..25?",
+                  "options": [
+                    "6",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Insert [4, 2, 6, 1, 3, 5, 7] into BST. How many keys in inclusive 2..3?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "4, 2, 6, 1, 3, 5, 7"
+                    },
+                    {
+                      "label": "Low",
+                      "value": "2"
+                    },
+                    {
+                      "label": "High",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Insert [4, 2, 6, 1, 3, 5, 7] into BST. How many keys in inclusive 2..3?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "BST ordering allows skipping irrelevant subtrees.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

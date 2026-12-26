@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 154,
+  "family": "parametric:graph-bfs-level-count-star",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 3 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "3"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "3"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 3 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 3 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "2",
+                    "3",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 4 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 4 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "4",
+                    "1",
+                    "5",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 4 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "4",
+        "1",
+        "5",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "4"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "4"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 4 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 4 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "4",
+                    "1",
+                    "5",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 5 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 5 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "1",
+                    "6",
+                    "4",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 5 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "1",
+        "6",
+        "4",
+        "5"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "5"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "5"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 5 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 5 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "1",
+                    "6",
+                    "4",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 6 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 6 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "7",
+                    "5",
+                    "6",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 6 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "6"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "6"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 6 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 6 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "7",
+                    "5",
+                    "6",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 7 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 7 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "6",
+                    "7",
+                    "1",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 7 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "6",
+        "7",
+        "1",
+        "8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "6",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "7"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "7"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 7 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 7 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "6",
+                    "7",
+                    "1",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 8 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 8 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "8",
+                    "1",
+                    "9",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 8 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "8",
+        "1",
+        "9",
+        "7"
+      ],
+      "correct_index": 3,
+      "correct_answer": "7",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "8"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "8"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 8 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 8 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "8",
+                    "1",
+                    "9",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 9 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 9 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "1",
+                    "10",
+                    "8",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 9 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "1",
+        "10",
+        "8",
+        "9"
+      ],
+      "correct_index": 2,
+      "correct_answer": "8",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "9"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "9"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 9 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 9 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "1",
+                    "10",
+                    "8",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 10 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 10 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "11",
+                    "9",
+                    "10",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 10 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "11",
+        "9",
+        "10",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "9",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "10"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "10"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 10 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 10 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "11",
+                    "9",
+                    "10",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 11 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 11 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "10",
+                    "11",
+                    "1",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 11 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "10",
+        "11",
+        "1",
+        "12"
+      ],
+      "correct_index": 0,
+      "correct_answer": "10",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "11"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "11"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 11 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 11 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "10",
+                    "11",
+                    "1",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 12 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 12 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "12",
+                    "1",
+                    "13",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 12 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "12",
+        "1",
+        "13",
+        "11"
+      ],
+      "correct_index": 3,
+      "correct_answer": "11",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "12"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "12"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 12 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 12 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "12",
+                    "1",
+                    "13",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 13 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 13 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "1",
+                    "14",
+                    "12",
+                    "13"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 13 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "1",
+        "14",
+        "12",
+        "13"
+      ],
+      "correct_index": 2,
+      "correct_answer": "12",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "13"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "13"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 13 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 13 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "1",
+                    "14",
+                    "12",
+                    "13"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 14 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 14 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "15",
+                    "13",
+                    "14",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 14 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "15",
+        "13",
+        "14",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "13",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "14"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "14"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 14 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 14 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "15",
+                    "13",
+                    "14",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 15 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 15 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "14",
+                    "15",
+                    "1",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 15 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "14",
+        "15",
+        "1",
+        "16"
+      ],
+      "correct_index": 0,
+      "correct_answer": "14",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "15"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "15"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 15 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 15 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "14",
+                    "15",
+                    "1",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 16 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 16 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "16",
+                    "1",
+                    "17",
+                    "15"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 16 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "16",
+        "1",
+        "17",
+        "15"
+      ],
+      "correct_index": 3,
+      "correct_answer": "15",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "16"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "16"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 16 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 16 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "16",
+                    "1",
+                    "17",
+                    "15"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 17 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 17 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "1",
+                    "18",
+                    "16",
+                    "17"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 17 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "1",
+        "18",
+        "16",
+        "17"
+      ],
+      "correct_index": 2,
+      "correct_answer": "16",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "17"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "17"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 17 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 17 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "1",
+                    "18",
+                    "16",
+                    "17"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 18 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 18 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "19",
+                    "17",
+                    "18",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 18 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "19",
+        "17",
+        "18",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "17",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "18"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "18"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 18 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 18 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "19",
+                    "17",
+                    "18",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 19 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 19 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "18",
+                    "19",
+                    "1",
+                    "20"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 19 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "18",
+        "19",
+        "1",
+        "20"
+      ],
+      "correct_index": 0,
+      "correct_answer": "18",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "19"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "19"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 19 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 19 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "18",
+                    "19",
+                    "1",
+                    "20"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 20 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 20 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "20",
+                    "1",
+                    "21",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 20 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "20",
+        "1",
+        "21",
+        "19"
+      ],
+      "correct_index": 3,
+      "correct_answer": "19",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "20"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "20"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 20 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 20 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "20",
+                    "1",
+                    "21",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 21 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 21 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "1",
+                    "22",
+                    "20",
+                    "21"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 21 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "1",
+        "22",
+        "20",
+        "21"
+      ],
+      "correct_index": 2,
+      "correct_answer": "20",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "21"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "21"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 21 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 21 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "1",
+                    "22",
+                    "20",
+                    "21"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 22 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 22 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "23",
+                    "21",
+                    "22",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "question": "Undirected star graph with 22 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+      "title": "graph bfs level count star",
+      "options": [
+        "23",
+        "21",
+        "22",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "21",
+      "explanation": "Mark the center as distance zero and every leaf as distance one.",
+      "hints": [
+        "The first BFS layer contains the center's neighbors."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:graph-bfs-level-count-star",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Vertices",
+              "value": "22"
+            },
+            {
+              "label": "Center",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The first BFS layer contains the center's neighbors.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "22"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore graph bfs level count star",
+          "goal": "Mark the center as distance zero and every leaf as distance one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Undirected star graph with 22 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 22 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "23",
+                    "21",
+                    "22",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Undirected star graph with 3 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Vertices",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Center",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Undirected star graph with 3 vertices, center 0 connected to all others, no other edges. BFS from 0: how many vertices at distance 1?",
+                  "options": [
+                    "2",
+                    "3",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Mark the center as distance zero and every leaf as distance one.",
+                  "next_state": [
+                    {
+                      "label": "LayerOne",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

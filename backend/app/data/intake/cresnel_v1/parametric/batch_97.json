@@ -1,0 +1,3408 @@
+{
+  "schema_version": 1,
+  "batch": 97,
+  "family": "parametric:array-rotation-index",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-array-rotation-index-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [1, 2, 3, 4, 5, 6, 7] right 1 positions. What value is at zero-based index 0?",
+      "title": "array rotation index",
+      "options": [
+        "7",
+        "1",
+        "2",
+        "8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "1, 2, 3, 4, 5, 6, 7"
+            },
+            {
+              "label": "Rotations",
+              "value": "1"
+            },
+            {
+              "label": "Index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 2, 3, 4, 5, 6, 7"
+              },
+              {
+                "label": "Rotations",
+                "value": "1"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [1, 2, 3, 4, 5, 6, 7] right 1 positions. What value is at zero-based index 0?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "1, 2, 3, 4, 5, 6, 7"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Rotate [1, 2, 3, 4, 5, 6, 7] right 1 positions. What value is at zero-based index 0?",
+                  "options": [
+                    "7",
+                    "1",
+                    "2",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "7, 1, 2, 3, 4, 5, 6"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [11, 12, 13, 14, 15, 16, 17] right 2 positions. What value is at zero-based index 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "11, 12, 13, 14, 15, 16, 17"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Rotate [11, 12, 13, 14, 15, 16, 17] right 2 positions. What value is at zero-based index 1?",
+                  "options": [
+                    "12",
+                    "14",
+                    "18",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "16, 17, 11, 12, 13, 14, 15"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [11, 12, 13, 14, 15, 16, 17] right 2 positions. What value is at zero-based index 1?",
+      "title": "array rotation index",
+      "options": [
+        "12",
+        "14",
+        "18",
+        "17"
+      ],
+      "correct_index": 3,
+      "correct_answer": "17",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "11, 12, 13, 14, 15, 16, 17"
+            },
+            {
+              "label": "Rotations",
+              "value": "2"
+            },
+            {
+              "label": "Index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 12, 13, 14, 15, 16, 17"
+              },
+              {
+                "label": "Rotations",
+                "value": "2"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [11, 12, 13, 14, 15, 16, 17] right 2 positions. What value is at zero-based index 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "11, 12, 13, 14, 15, 16, 17"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Rotate [11, 12, 13, 14, 15, 16, 17] right 2 positions. What value is at zero-based index 1?",
+                  "options": [
+                    "12",
+                    "14",
+                    "18",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "16, 17, 11, 12, 13, 14, 15"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [21, 22, 23, 24, 25, 26, 27] right 3 positions. What value is at zero-based index 2?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "21, 22, 23, 24, 25, 26, 27"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Rotate [21, 22, 23, 24, 25, 26, 27] right 3 positions. What value is at zero-based index 2?",
+                  "options": [
+                    "26",
+                    "28",
+                    "27",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "25, 26, 27, 21, 22, 23, 24"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [21, 22, 23, 24, 25, 26, 27] right 3 positions. What value is at zero-based index 2?",
+      "title": "array rotation index",
+      "options": [
+        "26",
+        "28",
+        "27",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "27",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "21, 22, 23, 24, 25, 26, 27"
+            },
+            {
+              "label": "Rotations",
+              "value": "3"
+            },
+            {
+              "label": "Index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "21, 22, 23, 24, 25, 26, 27"
+              },
+              {
+                "label": "Rotations",
+                "value": "3"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [21, 22, 23, 24, 25, 26, 27] right 3 positions. What value is at zero-based index 2?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "21, 22, 23, 24, 25, 26, 27"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Rotate [21, 22, 23, 24, 25, 26, 27] right 3 positions. What value is at zero-based index 2?",
+                  "options": [
+                    "26",
+                    "28",
+                    "27",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "25, 26, 27, 21, 22, 23, 24"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [31, 32, 33, 34, 35, 36, 37] right 4 positions. What value is at zero-based index 3?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "31, 32, 33, 34, 35, 36, 37"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Rotate [31, 32, 33, 34, 35, 36, 37] right 4 positions. What value is at zero-based index 3?",
+                  "options": [
+                    "38",
+                    "37",
+                    "34",
+                    "31"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "34, 35, 36, 37, 31, 32, 33"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [31, 32, 33, 34, 35, 36, 37] right 4 positions. What value is at zero-based index 3?",
+      "title": "array rotation index",
+      "options": [
+        "38",
+        "37",
+        "34",
+        "31"
+      ],
+      "correct_index": 1,
+      "correct_answer": "37",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "31, 32, 33, 34, 35, 36, 37"
+            },
+            {
+              "label": "Rotations",
+              "value": "4"
+            },
+            {
+              "label": "Index",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "31, 32, 33, 34, 35, 36, 37"
+              },
+              {
+                "label": "Rotations",
+                "value": "4"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [31, 32, 33, 34, 35, 36, 37] right 4 positions. What value is at zero-based index 3?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "31, 32, 33, 34, 35, 36, 37"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Rotate [31, 32, 33, 34, 35, 36, 37] right 4 positions. What value is at zero-based index 3?",
+                  "options": [
+                    "38",
+                    "37",
+                    "34",
+                    "31"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "34, 35, 36, 37, 31, 32, 33"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [41, 42, 43, 44, 45, 46, 47] right 5 positions. What value is at zero-based index 4?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "41, 42, 43, 44, 45, 46, 47"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Rotate [41, 42, 43, 44, 45, 46, 47] right 5 positions. What value is at zero-based index 4?",
+                  "options": [
+                    "47",
+                    "45",
+                    "43",
+                    "48"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "43, 44, 45, 46, 47, 41, 42"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "47"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [41, 42, 43, 44, 45, 46, 47] right 5 positions. What value is at zero-based index 4?",
+      "title": "array rotation index",
+      "options": [
+        "47",
+        "45",
+        "43",
+        "48"
+      ],
+      "correct_index": 0,
+      "correct_answer": "47",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "41, 42, 43, 44, 45, 46, 47"
+            },
+            {
+              "label": "Rotations",
+              "value": "5"
+            },
+            {
+              "label": "Index",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "41, 42, 43, 44, 45, 46, 47"
+              },
+              {
+                "label": "Rotations",
+                "value": "5"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [41, 42, 43, 44, 45, 46, 47] right 5 positions. What value is at zero-based index 4?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "41, 42, 43, 44, 45, 46, 47"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Rotate [41, 42, 43, 44, 45, 46, 47] right 5 positions. What value is at zero-based index 4?",
+                  "options": [
+                    "47",
+                    "45",
+                    "43",
+                    "48"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "43, 44, 45, 46, 47, 41, 42"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "47"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [51, 52, 53, 54, 55, 56, 57] right 6 positions. What value is at zero-based index 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "51, 52, 53, 54, 55, 56, 57"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Rotate [51, 52, 53, 54, 55, 56, 57] right 6 positions. What value is at zero-based index 5?",
+                  "options": [
+                    "56",
+                    "55",
+                    "58",
+                    "57"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "52, 53, 54, 55, 56, 57, 51"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "57"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [51, 52, 53, 54, 55, 56, 57] right 6 positions. What value is at zero-based index 5?",
+      "title": "array rotation index",
+      "options": [
+        "56",
+        "55",
+        "58",
+        "57"
+      ],
+      "correct_index": 3,
+      "correct_answer": "57",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "51, 52, 53, 54, 55, 56, 57"
+            },
+            {
+              "label": "Rotations",
+              "value": "6"
+            },
+            {
+              "label": "Index",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "51, 52, 53, 54, 55, 56, 57"
+              },
+              {
+                "label": "Rotations",
+                "value": "6"
+              },
+              {
+                "label": "Index",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [51, 52, 53, 54, 55, 56, 57] right 6 positions. What value is at zero-based index 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "51, 52, 53, 54, 55, 56, 57"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Rotate [51, 52, 53, 54, 55, 56, 57] right 6 positions. What value is at zero-based index 5?",
+                  "options": [
+                    "56",
+                    "55",
+                    "58",
+                    "57"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "52, 53, 54, 55, 56, 57, 51"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "57"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [61, 62, 63, 64, 65, 66, 67] right 1 positions. What value is at zero-based index 6?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "61, 62, 63, 64, 65, 66, 67"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Rotate [61, 62, 63, 64, 65, 66, 67] right 1 positions. What value is at zero-based index 6?",
+                  "options": [
+                    "61",
+                    "68",
+                    "66",
+                    "67"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "67, 61, 62, 63, 64, 65, 66"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "66"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [61, 62, 63, 64, 65, 66, 67] right 1 positions. What value is at zero-based index 6?",
+      "title": "array rotation index",
+      "options": [
+        "61",
+        "68",
+        "66",
+        "67"
+      ],
+      "correct_index": 2,
+      "correct_answer": "66",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "61, 62, 63, 64, 65, 66, 67"
+            },
+            {
+              "label": "Rotations",
+              "value": "1"
+            },
+            {
+              "label": "Index",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "61, 62, 63, 64, 65, 66, 67"
+              },
+              {
+                "label": "Rotations",
+                "value": "1"
+              },
+              {
+                "label": "Index",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [61, 62, 63, 64, 65, 66, 67] right 1 positions. What value is at zero-based index 6?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "61, 62, 63, 64, 65, 66, 67"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Rotate [61, 62, 63, 64, 65, 66, 67] right 1 positions. What value is at zero-based index 6?",
+                  "options": [
+                    "61",
+                    "68",
+                    "66",
+                    "67"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "67, 61, 62, 63, 64, 65, 66"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "66"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [71, 72, 73, 74, 75, 76, 77] right 2 positions. What value is at zero-based index 0?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "71, 72, 73, 74, 75, 76, 77"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Rotate [71, 72, 73, 74, 75, 76, 77] right 2 positions. What value is at zero-based index 0?",
+                  "options": [
+                    "77",
+                    "76",
+                    "71",
+                    "73"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "76, 77, 71, 72, 73, 74, 75"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "76"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [71, 72, 73, 74, 75, 76, 77] right 2 positions. What value is at zero-based index 0?",
+      "title": "array rotation index",
+      "options": [
+        "77",
+        "76",
+        "71",
+        "73"
+      ],
+      "correct_index": 1,
+      "correct_answer": "76",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "71, 72, 73, 74, 75, 76, 77"
+            },
+            {
+              "label": "Rotations",
+              "value": "2"
+            },
+            {
+              "label": "Index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "71, 72, 73, 74, 75, 76, 77"
+              },
+              {
+                "label": "Rotations",
+                "value": "2"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [71, 72, 73, 74, 75, 76, 77] right 2 positions. What value is at zero-based index 0?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "71, 72, 73, 74, 75, 76, 77"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Rotate [71, 72, 73, 74, 75, 76, 77] right 2 positions. What value is at zero-based index 0?",
+                  "options": [
+                    "77",
+                    "76",
+                    "71",
+                    "73"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "76, 77, 71, 72, 73, 74, 75"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "76"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [81, 82, 83, 84, 85, 86, 87] right 3 positions. What value is at zero-based index 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "81, 82, 83, 84, 85, 86, 87"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Rotate [81, 82, 83, 84, 85, 86, 87] right 3 positions. What value is at zero-based index 1?",
+                  "options": [
+                    "86",
+                    "82",
+                    "85",
+                    "87"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "85, 86, 87, 81, 82, 83, 84"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "86"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [81, 82, 83, 84, 85, 86, 87] right 3 positions. What value is at zero-based index 1?",
+      "title": "array rotation index",
+      "options": [
+        "86",
+        "82",
+        "85",
+        "87"
+      ],
+      "correct_index": 0,
+      "correct_answer": "86",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "81, 82, 83, 84, 85, 86, 87"
+            },
+            {
+              "label": "Rotations",
+              "value": "3"
+            },
+            {
+              "label": "Index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "81, 82, 83, 84, 85, 86, 87"
+              },
+              {
+                "label": "Rotations",
+                "value": "3"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [81, 82, 83, 84, 85, 86, 87] right 3 positions. What value is at zero-based index 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "81, 82, 83, 84, 85, 86, 87"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Rotate [81, 82, 83, 84, 85, 86, 87] right 3 positions. What value is at zero-based index 1?",
+                  "options": [
+                    "86",
+                    "82",
+                    "85",
+                    "87"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "85, 86, 87, 81, 82, 83, 84"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "86"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [91, 92, 93, 94, 95, 96, 97] right 4 positions. What value is at zero-based index 2?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "91, 92, 93, 94, 95, 96, 97"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Rotate [91, 92, 93, 94, 95, 96, 97] right 4 positions. What value is at zero-based index 2?",
+                  "options": [
+                    "93",
+                    "97",
+                    "98",
+                    "96"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "94, 95, 96, 97, 91, 92, 93"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "96"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [91, 92, 93, 94, 95, 96, 97] right 4 positions. What value is at zero-based index 2?",
+      "title": "array rotation index",
+      "options": [
+        "93",
+        "97",
+        "98",
+        "96"
+      ],
+      "correct_index": 3,
+      "correct_answer": "96",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "91, 92, 93, 94, 95, 96, 97"
+            },
+            {
+              "label": "Rotations",
+              "value": "4"
+            },
+            {
+              "label": "Index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "91, 92, 93, 94, 95, 96, 97"
+              },
+              {
+                "label": "Rotations",
+                "value": "4"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [91, 92, 93, 94, 95, 96, 97] right 4 positions. What value is at zero-based index 2?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "91, 92, 93, 94, 95, 96, 97"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Rotate [91, 92, 93, 94, 95, 96, 97] right 4 positions. What value is at zero-based index 2?",
+                  "options": [
+                    "93",
+                    "97",
+                    "98",
+                    "96"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "94, 95, 96, 97, 91, 92, 93"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "96"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [101, 102, 103, 104, 105, 106, 107] right 5 positions. What value is at zero-based index 3?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "101, 102, 103, 104, 105, 106, 107"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Rotate [101, 102, 103, 104, 105, 106, 107] right 5 positions. What value is at zero-based index 3?",
+                  "options": [
+                    "102",
+                    "107",
+                    "106",
+                    "104"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "103, 104, 105, 106, 107, 101, 102"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "106"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [101, 102, 103, 104, 105, 106, 107] right 5 positions. What value is at zero-based index 3?",
+      "title": "array rotation index",
+      "options": [
+        "102",
+        "107",
+        "106",
+        "104"
+      ],
+      "correct_index": 2,
+      "correct_answer": "106",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "101, 102, 103, 104, 105, 106, 107"
+            },
+            {
+              "label": "Rotations",
+              "value": "5"
+            },
+            {
+              "label": "Index",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "101, 102, 103, 104, 105, 106, 107"
+              },
+              {
+                "label": "Rotations",
+                "value": "5"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [101, 102, 103, 104, 105, 106, 107] right 5 positions. What value is at zero-based index 3?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "101, 102, 103, 104, 105, 106, 107"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Rotate [101, 102, 103, 104, 105, 106, 107] right 5 positions. What value is at zero-based index 3?",
+                  "options": [
+                    "102",
+                    "107",
+                    "106",
+                    "104"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "103, 104, 105, 106, 107, 101, 102"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "106"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [111, 112, 113, 114, 115, 116, 117] right 6 positions. What value is at zero-based index 4?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "111, 112, 113, 114, 115, 116, 117"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Rotate [111, 112, 113, 114, 115, 116, 117] right 6 positions. What value is at zero-based index 4?",
+                  "options": [
+                    "117",
+                    "116",
+                    "115",
+                    "114"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "112, 113, 114, 115, 116, 117, 111"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "116"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [111, 112, 113, 114, 115, 116, 117] right 6 positions. What value is at zero-based index 4?",
+      "title": "array rotation index",
+      "options": [
+        "117",
+        "116",
+        "115",
+        "114"
+      ],
+      "correct_index": 1,
+      "correct_answer": "116",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "111, 112, 113, 114, 115, 116, 117"
+            },
+            {
+              "label": "Rotations",
+              "value": "6"
+            },
+            {
+              "label": "Index",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "111, 112, 113, 114, 115, 116, 117"
+              },
+              {
+                "label": "Rotations",
+                "value": "6"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [111, 112, 113, 114, 115, 116, 117] right 6 positions. What value is at zero-based index 4?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "111, 112, 113, 114, 115, 116, 117"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Rotate [111, 112, 113, 114, 115, 116, 117] right 6 positions. What value is at zero-based index 4?",
+                  "options": [
+                    "117",
+                    "116",
+                    "115",
+                    "114"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "112, 113, 114, 115, 116, 117, 111"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "116"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [121, 122, 123, 124, 125, 126, 127] right 1 positions. What value is at zero-based index 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "121, 122, 123, 124, 125, 126, 127"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Rotate [121, 122, 123, 124, 125, 126, 127] right 1 positions. What value is at zero-based index 5?",
+                  "options": [
+                    "125",
+                    "126",
+                    "127",
+                    "124"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "127, 121, 122, 123, 124, 125, 126"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "125"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [121, 122, 123, 124, 125, 126, 127] right 1 positions. What value is at zero-based index 5?",
+      "title": "array rotation index",
+      "options": [
+        "125",
+        "126",
+        "127",
+        "124"
+      ],
+      "correct_index": 0,
+      "correct_answer": "125",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "121, 122, 123, 124, 125, 126, 127"
+            },
+            {
+              "label": "Rotations",
+              "value": "1"
+            },
+            {
+              "label": "Index",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "121, 122, 123, 124, 125, 126, 127"
+              },
+              {
+                "label": "Rotations",
+                "value": "1"
+              },
+              {
+                "label": "Index",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [121, 122, 123, 124, 125, 126, 127] right 1 positions. What value is at zero-based index 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "121, 122, 123, 124, 125, 126, 127"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Rotate [121, 122, 123, 124, 125, 126, 127] right 1 positions. What value is at zero-based index 5?",
+                  "options": [
+                    "125",
+                    "126",
+                    "127",
+                    "124"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "127, 121, 122, 123, 124, 125, 126"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "125"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [131, 132, 133, 134, 135, 136, 137] right 2 positions. What value is at zero-based index 6?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "131, 132, 133, 134, 135, 136, 137"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Rotate [131, 132, 133, 134, 135, 136, 137] right 2 positions. What value is at zero-based index 6?",
+                  "options": [
+                    "137",
+                    "132",
+                    "136",
+                    "135"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "136, 137, 131, 132, 133, 134, 135"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "135"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [131, 132, 133, 134, 135, 136, 137] right 2 positions. What value is at zero-based index 6?",
+      "title": "array rotation index",
+      "options": [
+        "137",
+        "132",
+        "136",
+        "135"
+      ],
+      "correct_index": 3,
+      "correct_answer": "135",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "131, 132, 133, 134, 135, 136, 137"
+            },
+            {
+              "label": "Rotations",
+              "value": "2"
+            },
+            {
+              "label": "Index",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "131, 132, 133, 134, 135, 136, 137"
+              },
+              {
+                "label": "Rotations",
+                "value": "2"
+              },
+              {
+                "label": "Index",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [131, 132, 133, 134, 135, 136, 137] right 2 positions. What value is at zero-based index 6?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "131, 132, 133, 134, 135, 136, 137"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Rotate [131, 132, 133, 134, 135, 136, 137] right 2 positions. What value is at zero-based index 6?",
+                  "options": [
+                    "137",
+                    "132",
+                    "136",
+                    "135"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "136, 137, 131, 132, 133, 134, 135"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "135"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [141, 142, 143, 144, 145, 146, 147] right 3 positions. What value is at zero-based index 0?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "141, 142, 143, 144, 145, 146, 147"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Rotate [141, 142, 143, 144, 145, 146, 147] right 3 positions. What value is at zero-based index 0?",
+                  "options": [
+                    "144",
+                    "146",
+                    "145",
+                    "141"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "145, 146, 147, 141, 142, 143, 144"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "145"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [141, 142, 143, 144, 145, 146, 147] right 3 positions. What value is at zero-based index 0?",
+      "title": "array rotation index",
+      "options": [
+        "144",
+        "146",
+        "145",
+        "141"
+      ],
+      "correct_index": 2,
+      "correct_answer": "145",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "141, 142, 143, 144, 145, 146, 147"
+            },
+            {
+              "label": "Rotations",
+              "value": "3"
+            },
+            {
+              "label": "Index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "141, 142, 143, 144, 145, 146, 147"
+              },
+              {
+                "label": "Rotations",
+                "value": "3"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [141, 142, 143, 144, 145, 146, 147] right 3 positions. What value is at zero-based index 0?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "141, 142, 143, 144, 145, 146, 147"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Rotate [141, 142, 143, 144, 145, 146, 147] right 3 positions. What value is at zero-based index 0?",
+                  "options": [
+                    "144",
+                    "146",
+                    "145",
+                    "141"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "145, 146, 147, 141, 142, 143, 144"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "145"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [151, 152, 153, 154, 155, 156, 157] right 4 positions. What value is at zero-based index 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "151, 152, 153, 154, 155, 156, 157"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Rotate [151, 152, 153, 154, 155, 156, 157] right 4 positions. What value is at zero-based index 1?",
+                  "options": [
+                    "157",
+                    "155",
+                    "152",
+                    "156"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "154, 155, 156, 157, 151, 152, 153"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "155"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [151, 152, 153, 154, 155, 156, 157] right 4 positions. What value is at zero-based index 1?",
+      "title": "array rotation index",
+      "options": [
+        "157",
+        "155",
+        "152",
+        "156"
+      ],
+      "correct_index": 1,
+      "correct_answer": "155",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "151, 152, 153, 154, 155, 156, 157"
+            },
+            {
+              "label": "Rotations",
+              "value": "4"
+            },
+            {
+              "label": "Index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "151, 152, 153, 154, 155, 156, 157"
+              },
+              {
+                "label": "Rotations",
+                "value": "4"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [151, 152, 153, 154, 155, 156, 157] right 4 positions. What value is at zero-based index 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "151, 152, 153, 154, 155, 156, 157"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Rotate [151, 152, 153, 154, 155, 156, 157] right 4 positions. What value is at zero-based index 1?",
+                  "options": [
+                    "157",
+                    "155",
+                    "152",
+                    "156"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "154, 155, 156, 157, 151, 152, 153"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "155"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [161, 162, 163, 164, 165, 166, 167] right 5 positions. What value is at zero-based index 2?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "161, 162, 163, 164, 165, 166, 167"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Rotate [161, 162, 163, 164, 165, 166, 167] right 5 positions. What value is at zero-based index 2?",
+                  "options": [
+                    "165",
+                    "163",
+                    "161",
+                    "166"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "163, 164, 165, 166, 167, 161, 162"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "165"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [161, 162, 163, 164, 165, 166, 167] right 5 positions. What value is at zero-based index 2?",
+      "title": "array rotation index",
+      "options": [
+        "165",
+        "163",
+        "161",
+        "166"
+      ],
+      "correct_index": 0,
+      "correct_answer": "165",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "161, 162, 163, 164, 165, 166, 167"
+            },
+            {
+              "label": "Rotations",
+              "value": "5"
+            },
+            {
+              "label": "Index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "161, 162, 163, 164, 165, 166, 167"
+              },
+              {
+                "label": "Rotations",
+                "value": "5"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [161, 162, 163, 164, 165, 166, 167] right 5 positions. What value is at zero-based index 2?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "161, 162, 163, 164, 165, 166, 167"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Rotate [161, 162, 163, 164, 165, 166, 167] right 5 positions. What value is at zero-based index 2?",
+                  "options": [
+                    "165",
+                    "163",
+                    "161",
+                    "166"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "163, 164, 165, 166, 167, 161, 162"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "165"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [171, 172, 173, 174, 175, 176, 177] right 6 positions. What value is at zero-based index 3?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "171, 172, 173, 174, 175, 176, 177"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Rotate [171, 172, 173, 174, 175, 176, 177] right 6 positions. What value is at zero-based index 3?",
+                  "options": [
+                    "174",
+                    "173",
+                    "176",
+                    "175"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "172, 173, 174, 175, 176, 177, 171"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "175"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [171, 172, 173, 174, 175, 176, 177] right 6 positions. What value is at zero-based index 3?",
+      "title": "array rotation index",
+      "options": [
+        "174",
+        "173",
+        "176",
+        "175"
+      ],
+      "correct_index": 3,
+      "correct_answer": "175",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "171, 172, 173, 174, 175, 176, 177"
+            },
+            {
+              "label": "Rotations",
+              "value": "6"
+            },
+            {
+              "label": "Index",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "171, 172, 173, 174, 175, 176, 177"
+              },
+              {
+                "label": "Rotations",
+                "value": "6"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [171, 172, 173, 174, 175, 176, 177] right 6 positions. What value is at zero-based index 3?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "171, 172, 173, 174, 175, 176, 177"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Rotate [171, 172, 173, 174, 175, 176, 177] right 6 positions. What value is at zero-based index 3?",
+                  "options": [
+                    "174",
+                    "173",
+                    "176",
+                    "175"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "172, 173, 174, 175, 176, 177, 171"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "175"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [181, 182, 183, 184, 185, 186, 187] right 1 positions. What value is at zero-based index 4?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "181, 182, 183, 184, 185, 186, 187"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Rotate [181, 182, 183, 184, 185, 186, 187] right 1 positions. What value is at zero-based index 4?",
+                  "options": [
+                    "186",
+                    "183",
+                    "184",
+                    "185"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "187, 181, 182, 183, 184, 185, 186"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "184"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [181, 182, 183, 184, 185, 186, 187] right 1 positions. What value is at zero-based index 4?",
+      "title": "array rotation index",
+      "options": [
+        "186",
+        "183",
+        "184",
+        "185"
+      ],
+      "correct_index": 2,
+      "correct_answer": "184",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "181, 182, 183, 184, 185, 186, 187"
+            },
+            {
+              "label": "Rotations",
+              "value": "1"
+            },
+            {
+              "label": "Index",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "181, 182, 183, 184, 185, 186, 187"
+              },
+              {
+                "label": "Rotations",
+                "value": "1"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [181, 182, 183, 184, 185, 186, 187] right 1 positions. What value is at zero-based index 4?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "181, 182, 183, 184, 185, 186, 187"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Rotate [181, 182, 183, 184, 185, 186, 187] right 1 positions. What value is at zero-based index 4?",
+                  "options": [
+                    "186",
+                    "183",
+                    "184",
+                    "185"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "187, 181, 182, 183, 184, 185, 186"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "184"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [191, 192, 193, 194, 195, 196, 197] right 2 positions. What value is at zero-based index 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "191, 192, 193, 194, 195, 196, 197"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Rotate [191, 192, 193, 194, 195, 196, 197] right 2 positions. What value is at zero-based index 5?",
+                  "options": [
+                    "195",
+                    "194",
+                    "196",
+                    "191"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "196, 197, 191, 192, 193, 194, 195"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "194"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Rotate [191, 192, 193, 194, 195, 196, 197] right 2 positions. What value is at zero-based index 5?",
+      "title": "array rotation index",
+      "options": [
+        "195",
+        "194",
+        "196",
+        "191"
+      ],
+      "correct_index": 1,
+      "correct_answer": "194",
+      "explanation": "Each value moves k positions forward.",
+      "hints": [
+        "Map the index back by k modulo length."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-rotation-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "191, 192, 193, 194, 195, 196, 197"
+            },
+            {
+              "label": "Rotations",
+              "value": "2"
+            },
+            {
+              "label": "Index",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Map the index back by k modulo length.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "191, 192, 193, 194, 195, 196, 197"
+              },
+              {
+                "label": "Rotations",
+                "value": "2"
+              },
+              {
+                "label": "Index",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array rotation index",
+          "goal": "Each value moves k positions forward.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rotate [191, 192, 193, 194, 195, 196, 197] right 2 positions. What value is at zero-based index 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "191, 192, 193, 194, 195, 196, 197"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Rotate [191, 192, 193, 194, 195, 196, 197] right 2 positions. What value is at zero-based index 5?",
+                  "options": [
+                    "195",
+                    "194",
+                    "196",
+                    "191"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "196, 197, 191, 192, 193, 194, 195"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "194"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rotate [1, 2, 3, 4, 5, 6, 7] right 1 positions. What value is at zero-based index 0?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "1, 2, 3, 4, 5, 6, 7"
+                    },
+                    {
+                      "label": "Rotations",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Rotate [1, 2, 3, 4, 5, 6, 7] right 1 positions. What value is at zero-based index 0?",
+                  "options": [
+                    "7",
+                    "1",
+                    "2",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each value moves k positions forward.",
+                  "next_state": [
+                    {
+                      "label": "Rotated",
+                      "value": "7, 1, 2, 3, 4, 5, 6"
+                    },
+                    {
+                      "label": "Value",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -60,11 +60,20 @@ def public_lesson_content(lesson: dict[str, Any]) -> dict[str, Any]:
         ):
             step.pop("explanation", None)
             step.pop("repair_steps", None)
+            step.pop("example_visual", None)
+        if "example_visual" in step:
+            from app.content.lesson_example_visual import valid_example_visual
+            slug = lesson.get("slug")
+            if (not isinstance(slug, str) or not slug.startswith("kinetic.")
+                    or original.get("step_id") != slug + ":example"
+                    or original.get("step_type") != "explain"
+                    or not valid_example_visual(original.get("example_visual"))):
+                step.pop("example_visual", None)
     assessment = public.get("assessment")
     questions = assessment.get("questions", []) if isinstance(assessment, dict) else assessment
     if isinstance(questions, list):
         for question in questions:
             if isinstance(question, dict):
-                for key in ("explanation", "hints", "hint", "repair_steps", "feedback", "code", "example", "content", "tip", "formula", "expected_output"):
+                for key in ("explanation", "hints", "hint", "repair_steps", "feedback", "code", "example", "content", "tip", "formula", "expected_output", "example_visual"):
                     question.pop(key, None)
     return public

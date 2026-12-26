@@ -317,6 +317,8 @@ try {
       "        emit(&json!({\"id\": id, \"type\": \"done\", \"exitCode\": 0}))?;",
       "        emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"execution-complete\"}))?;\n        emit(&json!({\"id\": id, \"type\": \"done\", \"exitCode\": 0}))?;");
     const entry=join(web,"bountyforge");mkdirSync(entry);
+    cpSync(join(root,"host/bountyforge/runtime-trace.mjs"),join(entry,"runtime-trace.mjs"));
+    cpSync(join(root,"java/runtime-trace.d.mts"),join(entry,"runtime-trace.d.mts"));
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
       writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_PERSISTENT_ASSETS__",JSON.stringify(persistentJavaAssets)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)).replace("__BOUNTYFORGE_STATIC_COMPILER__",JSON.stringify(staticCompilerPath)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
@@ -424,6 +426,13 @@ try {
       writeFileSync(languagesPath,fullLanguages);
     }
     cpSync(join(web,"dist"),join(out,"ristretto"),{recursive:true});
+    const javaEntry = join(out,"ristretto/bountyforge/index.html");
+    if (existsSync(javaEntry)) {
+      const html = readFileSync(javaEntry,"utf8");
+      if (!html.includes("/runtime-register.mjs")) {
+        writeFileSync(javaEntry, html.replace("<meta charset=", '<script type="module" src="/runtime-register.mjs"></script>\n<meta charset='));
+      }
+    }
     if(staticCandidate)installCertifiedCompiler(staticCandidate,join(out,"ristretto/bountyforge"),join(root,"alternatives/teavm-compile-worker.mjs"));
     cpSync(rust,join(out,"ristretto","BOUNTYFORGE-modified-runner.rs"));
     required.push("ristretto/bountyforge/index.html");

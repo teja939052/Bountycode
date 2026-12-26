@@ -1,0 +1,3772 @@
+{
+  "schema_version": 1,
+  "batch": 215,
+  "family": "parametric:round-robin-request-index",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-round-robin-request-index-001",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "easy",
+      "question": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 13?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "Index = (0+13−1) mod 3 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C"
+            },
+            {
+              "label": "First",
+              "value": "A"
+            },
+            {
+              "label": "Request",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (0+13−1) mod 3 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 13?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C"
+                    },
+                    {
+                      "label": "First",
+                      "value": "A"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 13?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Index = (0+13−1) mod 3 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-002",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "easy",
+      "question": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 16?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "Index = (1+16−1) mod 4 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+16−1) mod 4 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 16?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 16?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Index = (1+16−1) mod 4 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-003",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "easy",
+      "question": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 19?",
+      "title": "Round-robin request routing",
+      "options": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "correct_index": 1,
+      "correct_answer": "A",
+      "explanation": "Index = (2+19−1) mod 5 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E"
+            },
+            {
+              "label": "First",
+              "value": "C"
+            },
+            {
+              "label": "Request",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (2+19−1) mod 5 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 19?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E"
+                    },
+                    {
+                      "label": "First",
+                      "value": "C"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 19?",
+                  "options": [
+                    "B",
+                    "A",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Index = (2+19−1) mod 5 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-004",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "easy",
+      "question": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 22?",
+      "title": "Round-robin request routing",
+      "options": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "correct_index": 2,
+      "correct_answer": "A",
+      "explanation": "Index = (3+22−1) mod 6 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E, F"
+            },
+            {
+              "label": "First",
+              "value": "D"
+            },
+            {
+              "label": "Request",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (3+22−1) mod 6 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 22?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E, F"
+                    },
+                    {
+                      "label": "First",
+                      "value": "D"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 22?",
+                  "options": [
+                    "B",
+                    "C",
+                    "A",
+                    "D"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Index = (3+22−1) mod 6 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-005",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "easy",
+      "question": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 25?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct_index": 1,
+      "correct_answer": "B",
+      "explanation": "Index = (1+25−1) mod 3 = 1; server B.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+25−1) mod 3 = 1; server B.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 25?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 25?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Index = (1+25−1) mod 3 = 1; server B.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-006",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "easy",
+      "question": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 28?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "Index = (1+28−1) mod 4 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "28"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+28−1) mod 4 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 28?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 28?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Index = (1+28−1) mod 4 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-007",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "easy",
+      "question": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 31?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 1,
+      "correct_answer": "B",
+      "explanation": "Index = (1+31−1) mod 5 = 1; server B.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "31"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+31−1) mod 5 = 1; server B.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 31?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "31"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 31?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Index = (1+31−1) mod 5 = 1; server B.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-008",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "easy",
+      "question": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 34?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "E",
+        "C"
+      ],
+      "correct_index": 2,
+      "correct_answer": "E",
+      "explanation": "Index = (1+34−1) mod 6 = 4; server E.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E, F"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "34"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+34−1) mod 6 = 4; server E.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 34?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E, F"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "34"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 34?",
+                  "options": [
+                    "A",
+                    "B",
+                    "E",
+                    "C"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Index = (1+34−1) mod 6 = 4; server E.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "E"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-009",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "easy",
+      "question": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 37?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct_index": 2,
+      "correct_answer": "C",
+      "explanation": "Index = (2+37−1) mod 3 = 2; server C.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C"
+            },
+            {
+              "label": "First",
+              "value": "C"
+            },
+            {
+              "label": "Request",
+              "value": "37"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (2+37−1) mod 3 = 2; server C.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 37?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C"
+                    },
+                    {
+                      "label": "First",
+                      "value": "C"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "37"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 37?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Index = (2+37−1) mod 3 = 2; server C.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-010",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "easy",
+      "question": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 40?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "Index = (1+40−1) mod 4 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "40"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "40"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+40−1) mod 4 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 40?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "40"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 40?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Index = (1+40−1) mod 4 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-011",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 43?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "C",
+        "B",
+        "D"
+      ],
+      "correct_index": 1,
+      "correct_answer": "C",
+      "explanation": "Index = (0+43−1) mod 5 = 2; server C.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E"
+            },
+            {
+              "label": "First",
+              "value": "A"
+            },
+            {
+              "label": "Request",
+              "value": "43"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "43"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (0+43−1) mod 5 = 2; server C.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 43?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E"
+                    },
+                    {
+                      "label": "First",
+                      "value": "A"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "43"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 43?",
+                  "options": [
+                    "A",
+                    "C",
+                    "B",
+                    "D"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Index = (0+43−1) mod 5 = 2; server C.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-012",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with F for request 1. No failures or weights. Which server receives request 46?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 2,
+      "correct_answer": "C",
+      "explanation": "Index = (5+46−1) mod 6 = 2; server C.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E, F"
+            },
+            {
+              "label": "First",
+              "value": "F"
+            },
+            {
+              "label": "Request",
+              "value": "46"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "F"
+              },
+              {
+                "label": "Request",
+                "value": "46"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (5+46−1) mod 6 = 2; server C.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with F for request 1. No failures or weights. Which server receives request 46?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E, F"
+                    },
+                    {
+                      "label": "First",
+                      "value": "F"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "46"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with F for request 1. No failures or weights. Which server receives request 46?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Index = (5+46−1) mod 6 = 2; server C.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-013",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 49?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "Index = (0+49−1) mod 3 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C"
+            },
+            {
+              "label": "First",
+              "value": "A"
+            },
+            {
+              "label": "Request",
+              "value": "49"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "49"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (0+49−1) mod 3 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 49?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C"
+                    },
+                    {
+                      "label": "First",
+                      "value": "A"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "49"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 49?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Index = (0+49−1) mod 3 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-014",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 52?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "Index = (1+52−1) mod 4 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "52"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "52"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+52−1) mod 4 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 52?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "52"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 52?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Index = (1+52−1) mod 4 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-015",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with E for request 1. No failures or weights. Which server receives request 55?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "D",
+        "B",
+        "C"
+      ],
+      "correct_index": 1,
+      "correct_answer": "D",
+      "explanation": "Index = (4+55−1) mod 5 = 3; server D.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E"
+            },
+            {
+              "label": "First",
+              "value": "E"
+            },
+            {
+              "label": "Request",
+              "value": "55"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "E"
+              },
+              {
+                "label": "Request",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (4+55−1) mod 5 = 3; server D.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with E for request 1. No failures or weights. Which server receives request 55?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E"
+                    },
+                    {
+                      "label": "First",
+                      "value": "E"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "55"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with E for request 1. No failures or weights. Which server receives request 55?",
+                  "options": [
+                    "A",
+                    "D",
+                    "B",
+                    "C"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Index = (4+55−1) mod 5 = 3; server D.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "D"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-016",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 58?",
+      "title": "Round-robin request routing",
+      "options": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "correct_index": 2,
+      "correct_answer": "A",
+      "explanation": "Index = (3+58−1) mod 6 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E, F"
+            },
+            {
+              "label": "First",
+              "value": "D"
+            },
+            {
+              "label": "Request",
+              "value": "58"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "58"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (3+58−1) mod 6 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 58?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E, F"
+                    },
+                    {
+                      "label": "First",
+                      "value": "D"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "58"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 58?",
+                  "options": [
+                    "B",
+                    "C",
+                    "A",
+                    "D"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Index = (3+58−1) mod 6 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-017",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 61?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct_index": 1,
+      "correct_answer": "B",
+      "explanation": "Index = (1+61−1) mod 3 = 1; server B.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "61"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "61"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+61−1) mod 3 = 1; server B.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 61?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "61"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 61?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Index = (1+61−1) mod 3 = 1; server B.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-018",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 64?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "Index = (1+64−1) mod 4 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "64"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "64"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+64−1) mod 4 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 64?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "64"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 64?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Index = (1+64−1) mod 4 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-019",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 67?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "E",
+        "B",
+        "C"
+      ],
+      "correct_index": 1,
+      "correct_answer": "E",
+      "explanation": "Index = (3+67−1) mod 5 = 4; server E.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E"
+            },
+            {
+              "label": "First",
+              "value": "D"
+            },
+            {
+              "label": "Request",
+              "value": "67"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "67"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (3+67−1) mod 5 = 4; server E.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 67?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E"
+                    },
+                    {
+                      "label": "First",
+                      "value": "D"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "67"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 67?",
+                  "options": [
+                    "A",
+                    "E",
+                    "B",
+                    "C"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Index = (3+67−1) mod 5 = 4; server E.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "E"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-020",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 70?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "E",
+        "C"
+      ],
+      "correct_index": 2,
+      "correct_answer": "E",
+      "explanation": "Index = (1+70−1) mod 6 = 4; server E.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E, F"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "70"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "70"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+70−1) mod 6 = 4; server E.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 70?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E, F"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "70"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 70?",
+                  "options": [
+                    "A",
+                    "B",
+                    "E",
+                    "C"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Index = (1+70−1) mod 6 = 4; server E.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "E"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-021",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 73?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct_index": 2,
+      "correct_answer": "C",
+      "explanation": "Index = (2+73−1) mod 3 = 2; server C.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C"
+            },
+            {
+              "label": "First",
+              "value": "C"
+            },
+            {
+              "label": "Request",
+              "value": "73"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "73"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (2+73−1) mod 3 = 2; server C.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 73?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C"
+                    },
+                    {
+                      "label": "First",
+                      "value": "C"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "73"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 73?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Index = (2+73−1) mod 3 = 2; server C.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-022",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 76?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "Index = (1+76−1) mod 4 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "76"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "76"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+76−1) mod 4 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 76?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "76"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 76?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Index = (1+76−1) mod 4 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-023",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 79?",
+      "title": "Round-robin request routing",
+      "options": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "correct_index": 1,
+      "correct_answer": "A",
+      "explanation": "Index = (2+79−1) mod 5 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E"
+            },
+            {
+              "label": "First",
+              "value": "C"
+            },
+            {
+              "label": "Request",
+              "value": "79"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "79"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (2+79−1) mod 5 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 79?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E"
+                    },
+                    {
+                      "label": "First",
+                      "value": "C"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "79"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with C for request 1. No failures or weights. Which server receives request 79?",
+                  "options": [
+                    "B",
+                    "A",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Index = (2+79−1) mod 5 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-024",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with F for request 1. No failures or weights. Which server receives request 82?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 2,
+      "correct_answer": "C",
+      "explanation": "Index = (5+82−1) mod 6 = 2; server C.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E, F"
+            },
+            {
+              "label": "First",
+              "value": "F"
+            },
+            {
+              "label": "Request",
+              "value": "82"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "F"
+              },
+              {
+                "label": "Request",
+                "value": "82"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (5+82−1) mod 6 = 2; server C.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with F for request 1. No failures or weights. Which server receives request 82?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E, F"
+                    },
+                    {
+                      "label": "First",
+                      "value": "F"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "82"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with F for request 1. No failures or weights. Which server receives request 82?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Index = (5+82−1) mod 6 = 2; server C.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-025",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 85?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "Index = (0+85−1) mod 3 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C"
+            },
+            {
+              "label": "First",
+              "value": "A"
+            },
+            {
+              "label": "Request",
+              "value": "85"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "85"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (0+85−1) mod 3 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 85?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C"
+                    },
+                    {
+                      "label": "First",
+                      "value": "A"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "85"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with A for request 1. No failures or weights. Which server receives request 85?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Index = (0+85−1) mod 3 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-026",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 88?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "Index = (1+88−1) mod 4 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "88"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "88"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+88−1) mod 4 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 88?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "88"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 88?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Index = (1+88−1) mod 4 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-027",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 91?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 1,
+      "correct_answer": "B",
+      "explanation": "Index = (1+91−1) mod 5 = 1; server B.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "91"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "91"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+91−1) mod 5 = 1; server B.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 91?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "91"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 91?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Index = (1+91−1) mod 5 = 1; server B.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-028",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 94?",
+      "title": "Round-robin request routing",
+      "options": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "correct_index": 2,
+      "correct_answer": "A",
+      "explanation": "Index = (3+94−1) mod 6 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D, E, F"
+            },
+            {
+              "label": "First",
+              "value": "D"
+            },
+            {
+              "label": "Request",
+              "value": "94"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "94"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (3+94−1) mod 6 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 94?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D, E, F"
+                    },
+                    {
+                      "label": "First",
+                      "value": "D"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "94"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D, E, F receive requests in cyclic round-robin order, starting with D for request 1. No failures or weights. Which server receives request 94?",
+                  "options": [
+                    "B",
+                    "C",
+                    "A",
+                    "D"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Index = (3+94−1) mod 6 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-029",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 97?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct_index": 1,
+      "correct_answer": "B",
+      "explanation": "Index = (1+97−1) mod 3 = 1; server B.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "97"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "97"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+97−1) mod 3 = 1; server B.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 97?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "97"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 97?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Index = (1+97−1) mod 3 = 1; server B.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-030",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "load_balancing",
+      "difficulty": "medium",
+      "question": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 100?",
+      "title": "Round-robin request routing",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "Index = (1+100−1) mod 4 = 0; server A.",
+      "hints": [
+        "Use zero-based request offset and wrap around the server count."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "networking.load_balancing",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:round-robin-request-index",
+      "proposed_lesson_id": "networking.load_balancing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "networking.load_balancing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Servers",
+              "value": "A, B, C, D"
+            },
+            {
+              "label": "First",
+              "value": "B"
+            },
+            {
+              "label": "Request",
+              "value": "100"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "100"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Round-robin request routing",
+          "goal": "Index = (1+100−1) mod 4 = 0; server A.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 100?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Servers",
+                      "value": "A, B, C, D"
+                    },
+                    {
+                      "label": "First",
+                      "value": "B"
+                    },
+                    {
+                      "label": "Request",
+                      "value": "100"
+                    }
+                  ],
+                  "prompt": "Healthy servers A, B, C, D receive requests in cyclic round-robin order, starting with B for request 1. No failures or weights. Which server receives request 100?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Index = (1+100−1) mod 4 = 0; server A.",
+                  "next_state": [
+                    {
+                      "label": "Zero-based index",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Server",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

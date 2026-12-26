@@ -5,15 +5,15 @@ export function validProgram(bytes) {
 export function createProgramCache(maxEntries=4,maxBytes=8*1024*1024) {
  const entries=new Map();let size=0;
  return {
-  get(language,source) {
-   const key=JSON.stringify([language,source]),entry=entries.get(key);
+  get(language,source,mode="normal") {
+   const key=JSON.stringify([language,mode,source]),entry=entries.get(key);
    if(!entry)return null;
    entries.delete(key);entries.set(key,entry);
    return entry.slice();
   },
-  put(language,source,bytes) {
+  put(language,source,bytes,mode="normal") {
    if(!validProgram(bytes)||bytes.length>maxBytes)return false;
-   const key=JSON.stringify([language,source]),old=entries.get(key);
+   const key=JSON.stringify([language,mode,source]),old=entries.get(key);
    if(old){size-=old.length;entries.delete(key);}
    const copy=bytes.slice();entries.set(key,copy);size+=copy.length;
    while(entries.size>maxEntries||size>maxBytes){const first=entries.keys().next().value;size-=entries.get(first).length;entries.delete(first);}

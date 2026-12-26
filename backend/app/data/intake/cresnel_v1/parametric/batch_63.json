@@ -1,0 +1,2888 @@
+{
+  "schema_version": 1,
+  "batch": 63,
+  "family": "parametric:dbms-foreign-reference",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-001",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 20, 21. A child references parent ID 20 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Allowed",
+        "Rejected",
+        "Always creates a parent automatically"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "20, 21"
+            },
+            {
+              "label": "Child reference",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "20, 21"
+              },
+              {
+                "label": "Child reference",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 20, 21. A child references parent ID 20 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "20, 21"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 20, 21. A child references parent ID 20 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 24, 25. A child references parent ID 25 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "24, 25"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 24, 25. A child references parent ID 25 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-002",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 24, 25. A child references parent ID 25 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Rejected",
+        "Always creates a parent automatically",
+        "Allowed"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "24, 25"
+            },
+            {
+              "label": "Child reference",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "24, 25"
+              },
+              {
+                "label": "Child reference",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 24, 25. A child references parent ID 25 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "24, 25"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 24, 25. A child references parent ID 25 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 28, 29. A child references parent ID 30 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "28, 29"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 28, 29. A child references parent ID 30 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-003",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 28, 29. A child references parent ID 30 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Always creates a parent automatically",
+        "Rejected",
+        "Allowed"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Rejected",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "28, 29"
+            },
+            {
+              "label": "Child reference",
+              "value": "30"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "28, 29"
+              },
+              {
+                "label": "Child reference",
+                "value": "30"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 28, 29. A child references parent ID 30 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "28, 29"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 28, 29. A child references parent ID 30 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 32, 33. A child references parent ID 32 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "32, 33"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "32"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 32, 33. A child references parent ID 32 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-004",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 32, 33. A child references parent ID 32 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Allowed",
+        "Rejected",
+        "Always creates a parent automatically"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "32, 33"
+            },
+            {
+              "label": "Child reference",
+              "value": "32"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "32, 33"
+              },
+              {
+                "label": "Child reference",
+                "value": "32"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 32, 33. A child references parent ID 32 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "32, 33"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "32"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 32, 33. A child references parent ID 32 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 36, 37. A child references parent ID 37 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "36, 37"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "37"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 36, 37. A child references parent ID 37 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-005",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 36, 37. A child references parent ID 37 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Rejected",
+        "Always creates a parent automatically",
+        "Allowed"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "36, 37"
+            },
+            {
+              "label": "Child reference",
+              "value": "37"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "36, 37"
+              },
+              {
+                "label": "Child reference",
+                "value": "37"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 36, 37. A child references parent ID 37 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "36, 37"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "37"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 36, 37. A child references parent ID 37 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 40, 41. A child references parent ID 42 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "40, 41"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "42"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 40, 41. A child references parent ID 42 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-006",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 40, 41. A child references parent ID 42 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Always creates a parent automatically",
+        "Rejected",
+        "Allowed"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Rejected",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "40, 41"
+            },
+            {
+              "label": "Child reference",
+              "value": "42"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "40, 41"
+              },
+              {
+                "label": "Child reference",
+                "value": "42"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 40, 41. A child references parent ID 42 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "40, 41"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "42"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 40, 41. A child references parent ID 42 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 44, 45. A child references parent ID 44 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "44, 45"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "44"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 44, 45. A child references parent ID 44 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-007",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 44, 45. A child references parent ID 44 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Allowed",
+        "Rejected",
+        "Always creates a parent automatically"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "44, 45"
+            },
+            {
+              "label": "Child reference",
+              "value": "44"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "44, 45"
+              },
+              {
+                "label": "Child reference",
+                "value": "44"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 44, 45. A child references parent ID 44 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "44, 45"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "44"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 44, 45. A child references parent ID 44 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 48, 49. A child references parent ID 49 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "48, 49"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "49"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 48, 49. A child references parent ID 49 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-008",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 48, 49. A child references parent ID 49 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Rejected",
+        "Always creates a parent automatically",
+        "Allowed"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "48, 49"
+            },
+            {
+              "label": "Child reference",
+              "value": "49"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "48, 49"
+              },
+              {
+                "label": "Child reference",
+                "value": "49"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 48, 49. A child references parent ID 49 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "48, 49"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "49"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 48, 49. A child references parent ID 49 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 52, 53. A child references parent ID 54 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "52, 53"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "54"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 52, 53. A child references parent ID 54 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-009",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 52, 53. A child references parent ID 54 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Always creates a parent automatically",
+        "Rejected",
+        "Allowed"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Rejected",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "52, 53"
+            },
+            {
+              "label": "Child reference",
+              "value": "54"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "52, 53"
+              },
+              {
+                "label": "Child reference",
+                "value": "54"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 52, 53. A child references parent ID 54 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "52, 53"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "54"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 52, 53. A child references parent ID 54 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 56, 57. A child references parent ID 56 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "56, 57"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "56"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 56, 57. A child references parent ID 56 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-010",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 56, 57. A child references parent ID 56 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Allowed",
+        "Rejected",
+        "Always creates a parent automatically"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "56, 57"
+            },
+            {
+              "label": "Child reference",
+              "value": "56"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "56, 57"
+              },
+              {
+                "label": "Child reference",
+                "value": "56"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 56, 57. A child references parent ID 56 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "56, 57"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "56"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 56, 57. A child references parent ID 56 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 60, 61. A child references parent ID 61 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "60, 61"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "61"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 60, 61. A child references parent ID 61 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-011",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 60, 61. A child references parent ID 61 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Rejected",
+        "Always creates a parent automatically",
+        "Allowed"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "60, 61"
+            },
+            {
+              "label": "Child reference",
+              "value": "61"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "60, 61"
+              },
+              {
+                "label": "Child reference",
+                "value": "61"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 60, 61. A child references parent ID 61 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "60, 61"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "61"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 60, 61. A child references parent ID 61 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 64, 65. A child references parent ID 66 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "64, 65"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "66"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 64, 65. A child references parent ID 66 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-012",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 64, 65. A child references parent ID 66 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Always creates a parent automatically",
+        "Rejected",
+        "Allowed"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Rejected",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "64, 65"
+            },
+            {
+              "label": "Child reference",
+              "value": "66"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "64, 65"
+              },
+              {
+                "label": "Child reference",
+                "value": "66"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 64, 65. A child references parent ID 66 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "64, 65"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "66"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 64, 65. A child references parent ID 66 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 68, 69. A child references parent ID 68 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "68, 69"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "68"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 68, 69. A child references parent ID 68 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-013",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 68, 69. A child references parent ID 68 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Allowed",
+        "Rejected",
+        "Always creates a parent automatically"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "68, 69"
+            },
+            {
+              "label": "Child reference",
+              "value": "68"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "68, 69"
+              },
+              {
+                "label": "Child reference",
+                "value": "68"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 68, 69. A child references parent ID 68 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "68, 69"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "68"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 68, 69. A child references parent ID 68 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 72, 73. A child references parent ID 73 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "72, 73"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "73"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 72, 73. A child references parent ID 73 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-014",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 72, 73. A child references parent ID 73 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Rejected",
+        "Always creates a parent automatically",
+        "Allowed"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "72, 73"
+            },
+            {
+              "label": "Child reference",
+              "value": "73"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "72, 73"
+              },
+              {
+                "label": "Child reference",
+                "value": "73"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 72, 73. A child references parent ID 73 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "72, 73"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "73"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 72, 73. A child references parent ID 73 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 76, 77. A child references parent ID 78 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "76, 77"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "78"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 76, 77. A child references parent ID 78 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-015",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 76, 77. A child references parent ID 78 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Always creates a parent automatically",
+        "Rejected",
+        "Allowed"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Rejected",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "76, 77"
+            },
+            {
+              "label": "Child reference",
+              "value": "78"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "76, 77"
+              },
+              {
+                "label": "Child reference",
+                "value": "78"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 76, 77. A child references parent ID 78 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "76, 77"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "78"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 76, 77. A child references parent ID 78 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 80, 81. A child references parent ID 80 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "80, 81"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "80"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 80, 81. A child references parent ID 80 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-016",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 80, 81. A child references parent ID 80 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Allowed",
+        "Rejected",
+        "Always creates a parent automatically"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "80, 81"
+            },
+            {
+              "label": "Child reference",
+              "value": "80"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "80, 81"
+              },
+              {
+                "label": "Child reference",
+                "value": "80"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 80, 81. A child references parent ID 80 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "80, 81"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "80"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 80, 81. A child references parent ID 80 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 84, 85. A child references parent ID 85 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "84, 85"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "85"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 84, 85. A child references parent ID 85 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-017",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 84, 85. A child references parent ID 85 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Rejected",
+        "Always creates a parent automatically",
+        "Allowed"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "84, 85"
+            },
+            {
+              "label": "Child reference",
+              "value": "85"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "84, 85"
+              },
+              {
+                "label": "Child reference",
+                "value": "85"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 84, 85. A child references parent ID 85 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "84, 85"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "85"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 84, 85. A child references parent ID 85 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 88, 89. A child references parent ID 90 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "88, 89"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "90"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 88, 89. A child references parent ID 90 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-018",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 88, 89. A child references parent ID 90 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Always creates a parent automatically",
+        "Rejected",
+        "Allowed"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Rejected",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "88, 89"
+            },
+            {
+              "label": "Child reference",
+              "value": "90"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "88, 89"
+              },
+              {
+                "label": "Child reference",
+                "value": "90"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 88, 89. A child references parent ID 90 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "88, 89"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "90"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 88, 89. A child references parent ID 90 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Rejected",
+                    "Allowed"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 92, 93. A child references parent ID 92 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "92, 93"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "92"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 92, 93. A child references parent ID 92 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-019",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 92, 93. A child references parent ID 92 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Allowed",
+        "Rejected",
+        "Always creates a parent automatically"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "92, 93"
+            },
+            {
+              "label": "Child reference",
+              "value": "92"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "92, 93"
+              },
+              {
+                "label": "Child reference",
+                "value": "92"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 92, 93. A child references parent ID 92 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "92, 93"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "92"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 92, 93. A child references parent ID 92 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Allowed",
+                    "Rejected",
+                    "Always creates a parent automatically"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 96, 97. A child references parent ID 97 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "96, 97"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "97"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 96, 97. A child references parent ID 97 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-020",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "Parent IDs are 96, 97. A child references parent ID 97 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+      "title": "dbms foreign reference",
+      "options": [
+        "Rejected",
+        "Always creates a parent automatically",
+        "Allowed"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Allowed",
+      "explanation": "A non-null foreign key must reference an existing valid key.",
+      "hints": [
+        "Check whether the parent exists."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:dbms-foreign-reference",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Parent keys",
+              "value": "96, 97"
+            },
+            {
+              "label": "Child reference",
+              "value": "97"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Check whether the parent exists.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "96, 97"
+              },
+              {
+                "label": "Child reference",
+                "value": "97"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dbms foreign reference",
+          "goal": "A non-null foreign key must reference an existing valid key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Parent IDs are 96, 97. A child references parent ID 97 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "96, 97"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "97"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 96, 97. A child references parent ID 97 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Rejected",
+                    "Always creates a parent automatically",
+                    "Allowed"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Parent IDs are 20, 21. A child references parent ID 20 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Parent keys",
+                      "value": "20, 21"
+                    },
+                    {
+                      "label": "Child reference",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Parent IDs are 20, 21. A child references parent ID 20 through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",
+                  "options": [
+                    "Always creates a parent automatically",
+                    "Allowed",
+                    "Rejected"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A non-null foreign key must reference an existing valid key.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Allowed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

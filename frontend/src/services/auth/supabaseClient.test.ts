@@ -147,6 +147,38 @@ describe("Supabase Auth REST client", () => {
     } finally { vi.useRealTimers(); }
   });
 
+  it("keeps a single anonymous wake-up alive through the Google redirect", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("{}"));
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    client.prepareAuthBackend();
+    client.prepareAuthBackend();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringMatching(/\/api\/v1\/health\/live$/),
+      expect.objectContaining({keepalive:true, credentials:"omit", referrerPolicy:"no-referrer", redirect:"error"}));
+  });
+
+  it("handles the production FastAPI error envelope for new users", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({ok:true,json:async()=>session()})
+      .mockResolvedValueOnce(Response.json({success:false,error:{message:"ACCOUNT_SETUP_REQUIRED"}},{status:409}))
+      .mockResolvedValueOnce(Response.json({user:{id:"new-user"}}));
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.signInWithGoogleIdToken("credential", "nonce");
+    expect((await client.syncAppProfile(true)).user.id).toBe("new-user");
+    expect(fetchMock.mock.calls.map(([,init])=>init.method)).toEqual(["POST","GET","POST"]);
+  });
+
+  it("never attempts account creation on an identity mismatch", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({ok:true,json:async()=>session()})
+      .mockResolvedValueOnce(Response.json({error:{message:"ACCOUNT_EMAIL_SYNC_REQUIRED"}},{status:409}));
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.signInWithGoogleIdToken("credential","nonce");
+    await expect(client.syncAppProfile(true)).rejects.toThrow("ACCOUNT_EMAIL_SYNC_REQUIRED");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it("requests a real recovery email through GoTrue", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true, json: async () => ({}),
@@ -326,5 +358,36 @@ describe("fast verified profile restoration",()=>{
   const f=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>session()}).mockResolvedValueOnce({ok:false,status:409,json:async()=>({detail:"ACCOUNT_SETUP_REQUIRED"})}).mockResolvedValueOnce({ok:true,status:200,json:async()=>({user:{id:"existing"}})});
   vi.stubGlobal("fetch",f);
   try{const c=await import("./supabaseClient");await c.signInWithPassword("test@example.com","pass");expect((await c.syncAppProfile(true)).user.id).toBe("existing");expect(f.mock.calls[1][1].method).toBe("GET");expect(f.mock.calls[2][1].method).toBe("POST");}finally{vi.unstubAllGlobals();vi.unstubAllEnvs();localStorage.clear();}
+ });
+});
+
+describe("Supabase late refresh isolation",()=>{
+ beforeEach(()=>{vi.stubEnv("VITE_AUTH_PROVIDER","supabase");vi.stubEnv("VITE_SUPABASE_URL","https://test.supabase.co");vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY","sb_publishable_test_only");vi.resetModules();localStorage.clear()});
+ afterEach(()=>{vi.unstubAllGlobals();vi.unstubAllEnvs();vi.restoreAllMocks()});
+ it("cannot resurrect a cleared session",async()=>{
+  let finish!:(v:unknown)=>void;
+  const fetchMock=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>session()}).mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve}));
+  vi.stubGlobal("fetch",fetchMock);
+  const c=await import("./supabaseClient");
+  await c.signInWithPassword("student@example.edu","password");
+  const pending=c.getSupabaseAccessToken(true);
+  const checked=expect(pending).rejects.toThrow("Session changed");
+  c.clearSupabaseSession();
+  finish({ok:true,json:async()=>session()});
+  await checked;
+  expect(c.hasSupabaseSession()).toBe(false);
+ });
+ it("cannot replace a newer signed-in account",async()=>{
+  let finish!:(v:unknown)=>void;
+  const fetchMock=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>session()}).mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve})).mockResolvedValueOnce({ok:true,json:async()=>({...session(),access_token:"new-account"})});
+  vi.stubGlobal("fetch",fetchMock);
+  const c=await import("./supabaseClient");
+  await c.signInWithPassword("first@example.edu","password");
+  const pending=c.getSupabaseAccessToken(true);
+  const checked=expect(pending).rejects.toThrow("Session changed");
+  await c.signInWithPassword("second@example.edu","password");
+  finish({ok:true,json:async()=>session()});
+  await checked;
+  expect(await c.getSupabaseAccessToken()).toBe("new-account");
  });
 });

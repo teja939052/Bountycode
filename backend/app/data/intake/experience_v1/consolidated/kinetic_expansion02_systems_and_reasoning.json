@@ -1,0 +1,1522 @@
+[
+  {
+    "slug": "kinetic.expansion02.shared_programming.001.v1",
+    "lesson_id": "kinetic.expansion02.shared_programming.001.v1",
+    "planning_id": "extension02.shared_programming.001",
+    "version": "1.0.0",
+    "skill_id": "architecture.instruction_cycle",
+    "srs_concept_tag": "architecture.instruction_cycle",
+    "title": "Fetch decode execute and program counter",
+    "domain": "shared_programming",
+    "description": "A CPU conceptually fetches an instruction using the program counter, decodes its operation, executes it and determines the next instruction address. Real processors may overlap these phases.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain fetch decode execute and program counter using the stated example.",
+      "Trace a toy five-instruction program containing a conditional branch for both true and false inputs."
+    ],
+    "concept_explanation": {
+      "title": "Fetch decode execute and program counter",
+      "text": "A CPU conceptually fetches an instruction using the program counter, decodes its operation, executes it and determines the next instruction address. Real processors may overlap these phases."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "In a toy machine, instructions are 4 bytes; PC=100 and the current instruction is an ordinary ADD with no branch.",
+      "explanation": "The sequential next address is 104. A taken branch may instead set the next PC to its target."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.shared_programming.001.v1.practice",
+        "question": "Toy machine PC=200, instruction width 4, sequential instruction. Next PC?",
+        "options": [
+          "204",
+          "200",
+          "201",
+          "196"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Use the stated instruction width.",
+          "A CPU conceptually fetches an instruction using the program counter, decodes its operation, executes it and determines the next instruction address. Real processors may overlap these phases."
+        ],
+        "explanation": "The next sequential address is 200+4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.shared_programming.001.v1.check",
+        "question": "The instruction at address 40 takes a branch to 120. What next address is selected?",
+        "options": [
+          "44",
+          "120",
+          "40",
+          "124"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify control flow rather than arithmetic.",
+          "A CPU conceptually fetches an instruction using the program counter, decodes its operation, executes it and determines the next instruction address. Real processors may overlap these phases."
+        ],
+        "explanation": "A taken branch replaces the sequential next address."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Trace a toy five-instruction program containing a conditional branch for both true and false inputs."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.shared_programming.002.v1",
+    "lesson_id": "kinetic.expansion02.shared_programming.002.v1",
+    "planning_id": "extension02.shared_programming.002",
+    "version": "1.0.0",
+    "skill_id": "architecture.alu_control_unit",
+    "srs_concept_tag": "architecture.alu_control_unit",
+    "title": "ALU flags and conditional control",
+    "domain": "shared_programming",
+    "description": "An arithmetic logic unit computes arithmetic or logical results; control logic can use status flags to choose subsequent actions. Flag semantics depend on the instruction set.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain alu flags and conditional control using the stated example.",
+      "Draw the ALU result and control decisions for a comparison between two values, first equal then unequal."
+    ],
+    "concept_explanation": {
+      "title": "ALU flags and conditional control",
+      "text": "An arithmetic logic unit computes arithmetic or logical results; control logic can use status flags to choose subsequent actions. Flag semantics depend on the instruction set."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Toy 8-bit unsigned ALU: subtract 7 from 7. Zero flag is set when the result is zero.",
+      "explanation": "Result is 0; a branch-if-zero can select a different instruction. Not every architecture exposes the same flags."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.shared_programming.002.v1.practice",
+        "question": "What is the zero flag after 3−3 in the stated toy ALU?",
+        "options": [
+          "Cleared",
+          "Set",
+          "Always unknown",
+          "Equal to 3"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Evaluate the operation.",
+          "An arithmetic logic unit computes arithmetic or logical results; control logic can use status flags to choose subsequent actions. Flag semantics depend on the instruction set."
+        ],
+        "explanation": "The result is zero."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.shared_programming.002.v1.check",
+        "question": "A toy branch-if-zero sees a nonzero subtraction result. Is the branch taken?",
+        "options": [
+          "Only when result is negative",
+          "Yes",
+          "No",
+          "Every branch is taken"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Evaluate the branch predicate.",
+          "An arithmetic logic unit computes arithmetic or logical results; control logic can use status flags to choose subsequent actions. Flag semantics depend on the instruction set."
+        ],
+        "explanation": "The specified condition requires zero."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Draw the ALU result and control decisions for a comparison between two values, first equal then unequal."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.shared_programming.003.v1",
+    "lesson_id": "kinetic.expansion02.shared_programming.003.v1",
+    "planning_id": "extension02.shared_programming.003",
+    "version": "1.0.0",
+    "skill_id": "architecture.cache_memory",
+    "srs_concept_tag": "architecture.cache_memory",
+    "title": "Spatial locality and cache-line reuse",
+    "domain": "shared_programming",
+    "description": "Caches typically move blocks of adjacent bytes. Accesses near a recently fetched address may reuse the same line, subject to capacity, mapping and replacement.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain spatial locality and cache-line reuse using the stated example.",
+      "Compare sequential and stride-4 access in a 16-element array; count cold misses under a stated no-eviction model."
+    ],
+    "concept_explanation": {
+      "title": "Spatial locality and cache-line reuse",
+      "text": "Caches typically move blocks of adjacent bytes. Accesses near a recently fetched address may reuse the same line, subject to capacity, mapping and replacement."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Toy cache lines of 16 bytes; an aligned integer array has 4-byte elements. Elements 0–3 occupy the first line.",
+      "explanation": "A sequential traversal accesses four elements in that line before reaching the next. With a cold cache and no eviction, only the first access misses."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.shared_programming.003.v1.practice",
+        "question": "Aligned 4-byte array elements and 16-byte lines. How many elements fit in one line?",
+        "options": [
+          "2",
+          "16",
+          "4",
+          "64"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Divide line size by element size.",
+          "Caches typically move blocks of adjacent bytes. Accesses near a recently fetched address may reuse the same line, subject to capacity, mapping and replacement."
+        ],
+        "explanation": "16/4=4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.shared_programming.003.v1.check",
+        "question": "In the same model, element 4 follows a read of element 0; only the first line is cached. Hit or miss?",
+        "options": [
+          "No memory access",
+          "Hit",
+          "Always a write",
+          "Miss"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compute byte offset 4×4.",
+          "Caches typically move blocks of adjacent bytes. Accesses near a recently fetched address may reuse the same line, subject to capacity, mapping and replacement."
+        ],
+        "explanation": "Element 4 starts a new line."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Compare sequential and stride-4 access in a 16-element array; count cold misses under a stated no-eviction model."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.shared_programming.004.v1",
+    "lesson_id": "kinetic.expansion02.shared_programming.004.v1",
+    "planning_id": "extension02.shared_programming.004",
+    "version": "1.0.0",
+    "skill_id": "architecture.pipelining",
+    "srs_concept_tag": "architecture.pipelining",
+    "title": "Pipeline latency versus throughput",
+    "domain": "shared_programming",
+    "description": "An ideal pipeline overlaps stages of different instructions. A k-stage pipeline completing one stage per cycle needs k+n−1 cycles for n independent instructions without stalls.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain pipeline latency versus throughput using the stated example.",
+      "Draw a cycle-by-cycle pipeline chart for three instructions with a one-cycle stall and recalculate total cycles."
+    ],
+    "concept_explanation": {
+      "title": "Pipeline latency versus throughput",
+      "text": "An ideal pipeline overlaps stages of different instructions. A k-stage pipeline completing one stage per cycle needs k+n−1 cycles for n independent instructions without stalls."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Five stages and four independent instructions need 5+4−1=8 cycles rather than 20 sequential stage-cycles.",
+      "explanation": "The first instruction still requires five cycles; once filled, one instruction can finish each cycle."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.shared_programming.004.v1.practice",
+        "question": "Four stages, six independent instructions, no stalls. Cycles?",
+        "options": [
+          "4",
+          "24",
+          "6",
+          "9"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Include pipeline fill time.",
+          "An ideal pipeline overlaps stages of different instructions. A k-stage pipeline completing one stage per cycle needs k+n−1 cycles for n independent instructions without stalls."
+        ],
+        "explanation": "4+6−1=9."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.shared_programming.004.v1.check",
+        "question": "What is the latency of the first instruction in a five-stage pipeline with one cycle per stage and no stalls?",
+        "options": [
+          "5 cycles",
+          "1 cycle",
+          "0 cycles",
+          "25 cycles"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Separate first completion from steady-state throughput.",
+          "An ideal pipeline overlaps stages of different instructions. A k-stage pipeline completing one stage per cycle needs k+n−1 cycles for n independent instructions without stalls."
+        ],
+        "explanation": "Throughput does not reduce the first instruction's stage count."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Draw a cycle-by-cycle pipeline chart for three instructions with a one-cycle stall and recalculate total cycles."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.shared_programming.005.v1",
+    "lesson_id": "kinetic.expansion02.shared_programming.005.v1",
+    "planning_id": "extension02.shared_programming.005",
+    "version": "1.0.0",
+    "skill_id": "architecture.interrupts",
+    "srs_concept_tag": "architecture.interrupts",
+    "title": "Polling versus interrupt-driven I/O",
+    "domain": "shared_programming",
+    "description": "Polling repeatedly checks a device's state; interrupt-driven I/O lets the device signal an event so the processor can perform other work. Interrupt handling also has overhead.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain polling versus interrupt-driven i/o using the stated example.",
+      "Trace a device receiving three events at irregular times under polling and interrupt policies; compare checks and detection delay."
+    ],
+    "concept_explanation": {
+      "title": "Polling versus interrupt-driven I/O",
+      "text": "Polling repeatedly checks a device's state; interrupt-driven I/O lets the device signal an event so the processor can perform other work. Interrupt handling also has overhead."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A keyboard event occurs rarely. A loop checks it 1000 times/s, while an interrupt-based design handles events when notified.",
+      "explanation": "The latter can avoid repeated checks, but high event rates may favor batching or polling."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.shared_programming.005.v1.practice",
+        "question": "A device has no event for one second and is polled 100 times/s. How many checks occur?",
+        "options": [
+          "100",
+          "0",
+          "1",
+          "1000"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Multiply frequency by time.",
+          "Polling repeatedly checks a device's state; interrupt-driven I/O lets the device signal an event so the processor can perform other work. Interrupt handling also has overhead."
+        ],
+        "explanation": "The polling schedule runs even without events."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.shared_programming.005.v1.check",
+        "question": "What is a reasonable reason for interrupt coalescing under heavy network traffic?",
+        "options": [
+          "Make every packet disappear",
+          "Reduce per-event handling overhead",
+          "Eliminate all memory access",
+          "Guarantee no latency increase"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Compare event rate and handling cost.",
+          "Polling repeatedly checks a device's state; interrupt-driven I/O lets the device signal an event so the processor can perform other work. Interrupt handling also has overhead."
+        ],
+        "explanation": "Batching can reduce interrupts at the cost of some delay."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Trace a device receiving three events at irregular times under polling and interrupt policies; compare checks and detection delay."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.shared_programming.006.v1",
+    "lesson_id": "kinetic.expansion02.shared_programming.006.v1",
+    "planning_id": "extension02.shared_programming.006",
+    "version": "1.0.0",
+    "skill_id": "architecture.storage_devices",
+    "srs_concept_tag": "architecture.storage_devices",
+    "title": "Block storage versus RAM persistence",
+    "domain": "shared_programming",
+    "description": "Ordinary volatile RAM loses its contents when power is removed; durable storage can preserve written data subject to flush, device and filesystem guarantees.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain block storage versus ram persistence using the stated example.",
+      "Explain the path from a text edit to persistent storage and identify where a crash could lose the latest change."
+    ],
+    "concept_explanation": {
+      "title": "Block storage versus RAM persistence",
+      "text": "Ordinary volatile RAM loses its contents when power is removed; durable storage can preserve written data subject to flush, device and filesystem guarantees."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "An editor holds unsaved text in RAM and has an earlier file on persistent storage. Power fails before saving.",
+      "explanation": "The earlier saved version may survive; the unsaved changes are not guaranteed to survive. A write return is not always a durability guarantee."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.shared_programming.006.v1.practice",
+        "question": "Which data is most at risk after loss of power?",
+        "options": [
+          "A previously persisted file on working storage",
+          "Unsaved changes held only in volatile RAM",
+          "A printed paper copy",
+          "An offline backup"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify where the latest changes reside.",
+          "Ordinary volatile RAM loses its contents when power is removed; durable storage can preserve written data subject to flush, device and filesystem guarantees."
+        ],
+        "explanation": "Volatile memory needs power."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.shared_programming.006.v1.check",
+        "question": "Why might a database request a storage flush before acknowledging a durable commit?",
+        "options": [
+          "To delete all old records",
+          "To increase monitor brightness",
+          "To meet its persistence guarantee",
+          "To avoid using a filesystem ever"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish accepted write from durable write.",
+          "Ordinary volatile RAM loses its contents when power is removed; durable storage can preserve written data subject to flush, device and filesystem guarantees."
+        ],
+        "explanation": "Buffered writes may not yet be durable."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Explain the path from a text edit to persistent storage and identify where a crash could lose the latest change."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.os.007.v1",
+    "lesson_id": "kinetic.expansion02.os.007.v1",
+    "planning_id": "extension02.os.007",
+    "version": "1.0.0",
+    "skill_id": "os.concurrency_synchronization",
+    "srs_concept_tag": "os.concurrency_synchronization",
+    "title": "Producer consumer bounded-buffer invariants",
+    "domain": "os",
+    "description": "A bounded buffer holds between zero and capacity items. Producers wait when full and consumers wait when empty; synchronization must preserve count and order.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain producer consumer bounded-buffer invariants using the stated example.",
+      "Trace interleavings of two producers and a consumer; record count after every operation and identify when each must wait."
+    ],
+    "concept_explanation": {
+      "title": "Producer consumer bounded-buffer invariants",
+      "text": "A bounded buffer holds between zero and capacity items. Producers wait when full and consumers wait when empty; synchronization must preserve count and order."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Capacity 3, initially [A,B]. Producer enqueues C; another producer must wait until a consumer removes an item.",
+      "explanation": "After dequeue A the queue [B,C] has one free slot. A condition wait should recheck its predicate after waking."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.os.007.v1.practice",
+        "question": "Capacity 4, count 4. Can a new producer enqueue immediately under the bounded policy?",
+        "options": [
+          "Only if count becomes 5",
+          "Yes",
+          "No",
+          "Only if it removes the oldest silently"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare count to capacity.",
+          "A bounded buffer holds between zero and capacity items. Producers wait when full and consumers wait when empty; synchronization must preserve count and order."
+        ],
+        "explanation": "The buffer is full."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.os.007.v1.check",
+        "question": "Why recheck buffer-not-empty after a condition wakeup?",
+        "options": [
+          "The queue capacity automatically doubles",
+          "Wakeups always prove an item exists",
+          "The lock permanently prevents all other consumers",
+          "Another consumer may have removed the item"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Consider other consumers before lock reacquisition.",
+          "A bounded buffer holds between zero and capacity items. Producers wait when full and consumers wait when empty; synchronization must preserve count and order."
+        ],
+        "explanation": "Waking does not guarantee the predicate still holds."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Trace interleavings of two producers and a consumer; record count after every operation and identify when each must wait."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.os.008.v1",
+    "lesson_id": "kinetic.expansion02.os.008.v1",
+    "planning_id": "extension02.os.008",
+    "version": "1.0.0",
+    "skill_id": "os.memory_management",
+    "srs_concept_tag": "os.memory_management",
+    "title": "Copy-on-write after process creation",
+    "domain": "os",
+    "description": "Copy-on-write lets processes initially share physical pages and creates a private copy when a process writes a shared page, subject to OS implementation.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain copy-on-write after process creation using the stated example.",
+      "Draw page mappings before fork, after fork, and after one child write; distinguish physical pages from virtual addresses."
+    ],
+    "concept_explanation": {
+      "title": "Copy-on-write after process creation",
+      "text": "Copy-on-write lets processes initially share physical pages and creates a private copy when a process writes a shared page, subject to OS implementation."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Parent and child initially share an ordinary private page after fork. Child writes value 8 where parent reads 5.",
+      "explanation": "The child's page becomes private as needed; the parent's value remains 5. Explicit shared mappings differ."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.os.008.v1.practice",
+        "question": "With private copy-on-write mappings, child writes 12 to a formerly shared page. What does the parent see if its original value was 4?",
+        "options": [
+          "An automatic segmentation fault",
+          "12",
+          "Always zero",
+          "4"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify private versus shared mapping.",
+          "Copy-on-write lets processes initially share physical pages and creates a private copy when a process writes a shared page, subject to OS implementation."
+        ],
+        "explanation": "Private changes do not propagate to the other process."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.os.008.v1.check",
+        "question": "What event triggers copying in the simplified COW model?",
+        "options": [
+          "A write to a protected shared private page",
+          "Every read",
+          "Every CPU instruction",
+          "Closing an unrelated file"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify which access changes content.",
+          "Copy-on-write lets processes initially share physical pages and creates a private copy when a process writes a shared page, subject to OS implementation."
+        ],
+        "explanation": "Reads can reuse the original page; a write needs isolation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Draw page mappings before fork, after fork, and after one child write; distinguish physical pages from virtual addresses."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.os.009.v1",
+    "lesson_id": "kinetic.expansion02.os.009.v1",
+    "planning_id": "extension02.os.009",
+    "version": "1.0.0",
+    "skill_id": "os.file_systems",
+    "srs_concept_tag": "os.file_systems",
+    "title": "Permission bits and least privilege",
+    "domain": "os",
+    "description": "POSIX mode bits specify read, write and execute permissions for owner, group and others. Directory permission meanings differ from regular files, and ACLs can add constraints.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain permission bits and least privilege using the stated example.",
+      "Translate modes 0644, 0750 and 0600 into owner/group/other capabilities and explain how directory traversal differs."
+    ],
+    "concept_explanation": {
+      "title": "Permission bits and least privilege",
+      "text": "POSIX mode bits specify read, write and execute permissions for owner, group and others. Directory permission meanings differ from regular files, and ACLs can add constraints."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Regular file mode 0640: owner read/write, group read, others none.",
+      "explanation": "A group member without other privileges can read but not write or execute."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.os.009.v1.practice",
+        "question": "For a regular file with mode 0600, what do ordinary non-owner users get from these mode bits?",
+        "options": [
+          "No permissions",
+          "Read only",
+          "Write only",
+          "Execute only"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the last two octal digits.",
+          "POSIX mode bits specify read, write and execute permissions for owner, group and others. Directory permission meanings differ from regular files, and ACLs can add constraints."
+        ],
+        "explanation": "Group and other digits are zero."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.os.009.v1.check",
+        "question": "A private credential file needs only owner read/write. Which mode best reflects that?",
+        "options": [
+          "0777",
+          "0600",
+          "0666",
+          "0755"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Select the smallest necessary permissions.",
+          "POSIX mode bits specify read, write and execute permissions for owner, group and others. Directory permission meanings differ from regular files, and ACLs can add constraints."
+        ],
+        "explanation": "0600 grants only owner read/write in the basic model."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Translate modes 0644, 0750 and 0600 into owner/group/other capabilities and explain how directory traversal differs."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.dbms.010.v1",
+    "lesson_id": "kinetic.expansion02.dbms.010.v1",
+    "planning_id": "extension02.dbms.010",
+    "version": "1.0.0",
+    "skill_id": "sql.acid_transactions",
+    "srs_concept_tag": "sql.acid_transactions",
+    "title": "Deadlock retry at the transaction boundary",
+    "domain": "dbms",
+    "description": "A database can abort a deadlocked transaction to break a cycle. Retry must restart the complete transaction using fresh state, with bounded retry policy and safe external effects.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain deadlock retry at the transaction boundary using the stated example.",
+      "Trace two row-update transactions in opposite and consistent order; describe bounded retries and rollback behavior."
+    ],
+    "concept_explanation": {
+      "title": "Deadlock retry at the transaction boundary",
+      "text": "A database can abort a deadlocked transaction to break a cycle. Retry must restart the complete transaction using fresh state, with bounded retry policy and safe external effects."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "T1 locks row A then requests B; T2 locks B then requests A. The database aborts T2.",
+      "explanation": "T2's transaction changes roll back. Retrying just its last statement is not sufficient; start a new transaction."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.dbms.010.v1.practice",
+        "question": "A transaction is aborted by deadlock detection. What is generally required before retrying its business operation?",
+        "options": [
+          "Assume earlier statements committed",
+          "Restart the whole transaction",
+          "Ignore the error and declare success",
+          "Repeat a nontransactional external payment blindly"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the atomic unit.",
+          "A database can abort a deadlocked transaction to break a cycle. Retry must restart the complete transaction using fresh state, with bounded retry policy and safe external effects."
+        ],
+        "explanation": "The transaction was aborted, so prior changes cannot be assumed committed."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.dbms.010.v1.check",
+        "question": "How can two transactions reduce deadlock risk when touching the same two rows?",
+        "options": [
+          "Disable transaction rollback",
+          "Always lock in opposite orders",
+          "Acquire row locks in the same consistent order",
+          "Remove all constraints"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare lock acquisition order.",
+          "A database can abort a deadlocked transaction to break a cycle. Retry must restart the complete transaction using fresh state, with bounded retry policy and safe external effects."
+        ],
+        "explanation": "Consistent ordering prevents this particular lock cycle."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Trace two row-update transactions in opposite and consistent order; describe bounded retries and rollback behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.dbms.011.v1",
+    "lesson_id": "kinetic.expansion02.dbms.011.v1",
+    "planning_id": "extension02.dbms.011",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.databases",
+    "srs_concept_tag": "cs_fundamentals.databases",
+    "title": "Multi-version snapshots and long transactions",
+    "domain": "dbms",
+    "description": "MVCC retains versions needed by active snapshots. A long transaction may keep old row versions from being reclaimed, depending on database and isolation behavior.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain multi-version snapshots and long transactions using the stated example.",
+      "Draw two transaction timelines with an update and an old snapshot; explain when old versions may become reclaimable."
+    ],
+    "concept_explanation": {
+      "title": "Multi-version snapshots and long transactions",
+      "text": "MVCC retains versions needed by active snapshots. A long transaction may keep old row versions from being reclaimed, depending on database and isolation behavior."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A PostgreSQL repeatable-read transaction reads a row, then another transaction updates it and commits.",
+      "explanation": "The first transaction can still see its earlier snapshot. Cleanup must respect active snapshots."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.dbms.011.v1.practice",
+        "question": "A repeatable-read transaction started before another transaction committed a change. Can its established snapshot still see the old value?",
+        "options": [
+          "Only when the row is deleted",
+          "No, every read must see latest",
+          "Yes",
+          "Only in a nontransactional database"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish snapshot visibility from current committed data.",
+          "MVCC retains versions needed by active snapshots. A long transaction may keep old row versions from being reclaimed, depending on database and isolation behavior."
+        ],
+        "explanation": "Repeatable read preserves the transaction's snapshot in PostgreSQL."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.dbms.011.v1.check",
+        "question": "Why can an unnecessarily long snapshot hinder old-version cleanup?",
+        "options": [
+          "It automatically deletes newer rows",
+          "It changes every primary key",
+          "It turns all indexes into hash indexes",
+          "Older versions may remain visible to that snapshot"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Consider which version the reader may need.",
+          "MVCC retains versions needed by active snapshots. A long transaction may keep old row versions from being reclaimed, depending on database and isolation behavior."
+        ],
+        "explanation": "The database must preserve visibility for active readers."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Draw two transaction timelines with an update and an old snapshot; explain when old versions may become reclaimable."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.sql.012.v1",
+    "lesson_id": "kinetic.expansion02.sql.012.v1",
+    "planning_id": "extension02.sql.012",
+    "version": "1.0.0",
+    "skill_id": "sql.queries",
+    "srs_concept_tag": "sql.queries",
+    "title": "Anti-membership with nullable subquery values",
+    "domain": "sql",
+    "description": "NOT IN can evaluate to UNKNOWN when its subquery includes NULL and there is no matching value. NOT EXISTS expresses absence of a matching row directly.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain anti-membership with nullable subquery values using the stated example.",
+      "Construct customers and orders containing a NULL customer_id; compare the outputs of NOT IN and NOT EXISTS."
+    ],
+    "concept_explanation": {
+      "title": "Anti-membership with nullable subquery values",
+      "text": "NOT IN can evaluate to UNKNOWN when its subquery includes NULL and there is no matching value. NOT EXISTS expresses absence of a matching row directly."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "x=7 and subquery yields 3,NULL. Predicate x NOT IN (3,NULL) is UNKNOWN, so WHERE discards the row.",
+      "explanation": "NOT EXISTS with a correlated equality would be true because no matching 7 exists."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.sql.012.v1.practice",
+        "question": "What does 5 NOT IN (2,NULL) evaluate to under SQL three-valued logic?",
+        "options": [
+          "5",
+          "TRUE",
+          "FALSE",
+          "UNKNOWN"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Expand into comparisons and combine.",
+          "NOT IN can evaluate to UNKNOWN when its subquery includes NULL and there is no matching value. NOT EXISTS expresses absence of a matching row directly."
+        ],
+        "explanation": "The comparison to NULL is unknown and no known equality resolves it."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.sql.012.v1.check",
+        "question": "Which predicate best expresses no matching order for a customer when nullable foreign keys may exist?",
+        "options": [
+          "NOT EXISTS with a correlated customer-id equality",
+          "NOT IN without considering NULL",
+          "COUNT(*) = NULL",
+          "WHERE id = NULL"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Focus on the absence of a matching row.",
+          "NOT IN can evaluate to UNKNOWN when its subquery includes NULL and there is no matching value. NOT EXISTS expresses absence of a matching row directly."
+        ],
+        "explanation": "NOT EXISTS depends on existence of matching rows, not an unknown comparison list."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Construct customers and orders containing a NULL customer_id; compare the outputs of NOT IN and NOT EXISTS."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.cn.013.v1",
+    "lesson_id": "kinetic.expansion02.cn.013.v1",
+    "planning_id": "extension02.cn.013",
+    "version": "1.0.0",
+    "skill_id": "networking.web_sockets",
+    "srs_concept_tag": "networking.web_sockets",
+    "title": "WebSocket disconnect and reconnection state",
+    "domain": "cn",
+    "description": "A WebSocket is a bidirectional connection, not a guarantee that every message arrives across disconnects. Application-level sequence numbers and resume policies can restore continuity.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain websocket disconnect and reconnection state using the stated example.",
+      "Simulate a reconnect after three missed progress events and decide when to replay versus reload a snapshot."
+    ],
+    "concept_explanation": {
+      "title": "WebSocket disconnect and reconnection state",
+      "text": "A WebSocket is a bidirectional connection, not a guarantee that every message arrives across disconnects. Application-level sequence numbers and resume policies can restore continuity."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Client last processed sequence 12; server sends 13 and 14 while the client disconnects.",
+      "explanation": "After reconnect the client reports its last processed sequence; the server may replay retained events or require a fresh snapshot."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.cn.013.v1.practice",
+        "question": "What should a client retain to request replay of missing ordered events?",
+        "options": [
+          "Last successfully processed sequence number",
+          "Only its screen width",
+          "The server's password",
+          "An arbitrary new sequence on each event"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the last acknowledged application event.",
+          "A WebSocket is a bidirectional connection, not a guarantee that every message arrives across disconnects. Application-level sequence numbers and resume policies can restore continuity."
+        ],
+        "explanation": "A sequence cursor identifies the boundary."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.cn.013.v1.check",
+        "question": "If replay history no longer includes the missing sequence, what is a safe recovery?",
+        "options": [
+          "Pretend missing events arrived",
+          "Fetch a fresh authoritative snapshot",
+          "Apply random events",
+          "Declare mastery from connection success"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Consider loss of history.",
+          "A WebSocket is a bidirectional connection, not a guarantee that every message arrives across disconnects. Application-level sequence numbers and resume policies can restore continuity."
+        ],
+        "explanation": "A snapshot can rebuild state when incremental history is unavailable."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Simulate a reconnect after three missed progress events and decide when to replay versus reload a snapshot."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.git_se.014.v1",
+    "lesson_id": "kinetic.expansion02.git_se.014.v1",
+    "planning_id": "extension02.git_se.014",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.api_design",
+    "srs_concept_tag": "software_engineering.api_design",
+    "title": "Authentication versus object-level authorization",
+    "domain": "git_se",
+    "description": "Authentication establishes caller identity. Authorization decides whether that caller may perform the action on the specified resource; the server must check both.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain authentication versus object-level authorization using the stated example.",
+      "Design a two-user access test for learning progress, including read, update and guessed resource IDs."
+    ],
+    "concept_explanation": {
+      "title": "Authentication versus object-level authorization",
+      "text": "Authentication establishes caller identity. Authorization decides whether that caller may perform the action on the specified resource; the server must check both."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "User A is logged in and requests /orders/B-order. B owns the order.",
+      "explanation": "A valid session does not grant access to B's order; server authorization must deny it under the ownership policy."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.git_se.014.v1.practice",
+        "question": "A valid token identifies user A. Does that alone permit access to user B's private record?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if A sends JSON",
+          "Only if A uses a desktop browser"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the resource owner.",
+          "Authentication establishes caller identity. Authorization decides whether that caller may perform the action on the specified resource; the server must check both."
+        ],
+        "explanation": "Identity is not permission."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.git_se.014.v1.check",
+        "question": "What test checks ownership enforcement?",
+        "options": [
+          "Check a public logo",
+          "Only test A retrieving A's record",
+          "Authenticate as A and request B's private record",
+          "Check the token string length"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Use two isolated fixture users.",
+          "Authentication establishes caller identity. Authorization decides whether that caller may perform the action on the specified resource; the server must check both."
+        ],
+        "explanation": "A cross-user request exercises the authorization boundary."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Design a two-user access test for learning progress, including read, update and guessed resource IDs."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.git_se.015.v1",
+    "lesson_id": "kinetic.expansion02.git_se.015.v1",
+    "planning_id": "extension02.git_se.015",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.cloud_fundamentals",
+    "srs_concept_tag": "software_engineering.cloud_fundamentals",
+    "title": "Backpressure with bounded queues",
+    "domain": "git_se",
+    "description": "Backpressure limits admission or slows producers when consumers cannot keep up. An unbounded queue can hide overload while memory and latency grow.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain backpressure with bounded queues using the stated example.",
+      "Trace a burst into a queue of capacity 10, mark accepted/rejected jobs, and propose a recovery policy."
+    ],
+    "concept_explanation": {
+      "title": "Backpressure with bounded queues",
+      "text": "Backpressure limits admission or slows producers when consumers cannot keep up. An unbounded queue can hide overload while memory and latency grow."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Worker processes 10 jobs/s, producer submits 15/s for 20 seconds with no rejection. Backlog grows by 100 jobs.",
+      "explanation": "A bounded queue and explicit rejection or throttling protect resources, but callers must handle retry safely."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.git_se.015.v1.practice",
+        "question": "Producer 30/s, consumer 20/s for 5 s, initially empty. Backlog if unbounded?",
+        "options": [
+          "100",
+          "10",
+          "50",
+          "150"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compute net arrivals per second.",
+          "Backpressure limits admission or slows producers when consumers cannot keep up. An unbounded queue can hide overload while memory and latency grow."
+        ],
+        "explanation": "(30−20)×5=50."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.git_se.015.v1.check",
+        "question": "Queue is full under a bounded admission policy. What should happen?",
+        "options": [
+          "Disable monitoring",
+          "Allocate unlimited memory",
+          "Silently claim work completed",
+          "Wait or reject according to policy"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify what must not grow without bound.",
+          "Backpressure limits admission or slows producers when consumers cannot keep up. An unbounded queue can hide overload while memory and latency grow."
+        ],
+        "explanation": "The cap requires an explicit overload response."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Trace a burst into a queue of capacity 10, mark accepted/rejected jobs, and propose a recovery policy."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.git_se.016.v1",
+    "lesson_id": "kinetic.expansion02.git_se.016.v1",
+    "planning_id": "extension02.git_se.016",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.deployment_strategies",
+    "srs_concept_tag": "software_engineering.deployment_strategies",
+    "title": "Expand contract schema migration",
+    "domain": "git_se",
+    "description": "A backward-compatible schema migration can expand the schema first, migrate readers/writers and backfill, then remove old fields only after incompatible code is gone.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain expand contract schema migration using the stated example.",
+      "Design a migration timeline for splitting a name field, including compatibility, backfill verification and rollback."
+    ],
+    "concept_explanation": {
+      "title": "Expand contract schema migration",
+      "text": "A backward-compatible schema migration can expand the schema first, migrate readers/writers and backfill, then remove old fields only after incompatible code is gone."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Rename column old_name to new_name while old and new application versions coexist.",
+      "explanation": "Add the new column, support the transition, backfill and verify, switch reads, and only then remove the old column after rollback constraints are resolved."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.git_se.016.v1.practice",
+        "question": "Why not immediately drop old_name during a rolling deploy?",
+        "options": [
+          "New code cannot use any columns",
+          "Column names cannot ever change",
+          "All backups disappear automatically",
+          "Old instances may still read it"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Consider concurrent application versions.",
+          "A backward-compatible schema migration can expand the schema first, migrate readers/writers and backfill, then remove old fields only after incompatible code is gone."
+        ],
+        "explanation": "Old and new versions coexist during rollout."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.git_se.016.v1.check",
+        "question": "When is removing the old column safest?",
+        "options": [
+          "After old readers/writers are retired and rollback compatibility is addressed",
+          "Before adding the new column",
+          "Immediately after one test passes",
+          "While backfill is incomplete"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify prerequisites for contraction.",
+          "A backward-compatible schema migration can expand the schema first, migrate readers/writers and backfill, then remove old fields only after incompatible code is gone."
+        ],
+        "explanation": "Removal should follow verified migration and compatibility."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Design a migration timeline for splitting a name field, including compatibility, backfill verification and rollback."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.quant.017.v1",
+    "lesson_id": "kinetic.expansion02.quant.017.v1",
+    "planning_id": "extension02.quant.017",
+    "version": "1.0.0",
+    "skill_id": "aptitude.quantitative",
+    "srs_concept_tag": "aptitude.quantitative",
+    "title": "Sensitivity of unit cost to utilization",
+    "domain": "quant",
+    "description": "Average cost per unit equals fixed cost divided by output plus variable cost per unit, under a constant cost model. Increasing volume reduces the fixed-cost share.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain sensitivity of unit cost to utilization using the stated example.",
+      "Compare costs at three production volumes and identify why extrapolation can fail if variable cost changes."
+    ],
+    "concept_explanation": {
+      "title": "Sensitivity of unit cost to utilization",
+      "text": "Average cost per unit equals fixed cost divided by output plus variable cost per unit, under a constant cost model. Increasing volume reduces the fixed-cost share."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Fixed cost ₹1200, variable ₹10 per item. At 100 items average cost is ₹22; at 200 it is ₹16.",
+      "explanation": "The variable component stays ₹10; the fixed contribution falls from ₹12 to ₹6."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.quant.017.v1.practice",
+        "question": "Fixed ₹600, variable ₹5, output 100. Average cost per unit?",
+        "options": [
+          "₹11",
+          "₹5",
+          "₹6",
+          "₹605"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Divide fixed cost by actual output.",
+          "Average cost per unit equals fixed cost divided by output plus variable cost per unit, under a constant cost model. Increasing volume reduces the fixed-cost share."
+        ],
+        "explanation": "600/100+5=11."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.quant.017.v1.check",
+        "question": "Same costs, output doubles from 100 to 200. New average cost?",
+        "options": [
+          "₹11",
+          "₹8",
+          "₹5",
+          "₹16"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Recompute fixed contribution.",
+          "Average cost per unit equals fixed cost divided by output plus variable cost per unit, under a constant cost model. Increasing volume reduces the fixed-cost share."
+        ],
+        "explanation": "600/200+5=8."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Compare costs at three production volumes and identify why extrapolation can fail if variable cost changes."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.reasoning.018.v1",
+    "lesson_id": "kinetic.expansion02.reasoning.018.v1",
+    "planning_id": "extension02.reasoning.018",
+    "version": "1.0.0",
+    "skill_id": "reasoning.data_sufficiency",
+    "srs_concept_tag": "reasoning.data_sufficiency",
+    "title": "Sufficiency under explicit integer domains",
+    "domain": "reasoning",
+    "description": "Whether a constraint determines an answer depends on the permitted domain. A quadratic equation may have multiple real roots but a unique positive root.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain sufficiency under explicit integer domains using the stated example.",
+      "Build a data-sufficiency problem where a positivity restriction changes ambiguity into a unique answer."
+    ],
+    "concept_explanation": {
+      "title": "Sufficiency under explicit integer domains",
+      "text": "Whether a constraint determines an answer depends on the permitted domain. A quadratic equation may have multiple real roots but a unique positive root."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Find x given x²=9 and x is a positive integer. The unique result is 3.",
+      "explanation": "Without positivity, both −3 and 3 are valid; domain information is part of the reasoning."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.reasoning.018.v1.practice",
+        "question": "x²=16 with x an integer. Is x uniquely determined?",
+        "options": [
+          "Yes, x=4",
+          "No, x can be ±4",
+          "Yes, x=−4",
+          "No integer solution"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Enumerate valid roots.",
+          "Whether a constraint determines an answer depends on the permitted domain. A quadratic equation may have multiple real roots but a unique positive root."
+        ],
+        "explanation": "Two values satisfy the stated condition."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.reasoning.018.v1.check",
+        "question": "x²=25 and x<0. Unique value?",
+        "options": [
+          "25",
+          "5",
+          "−5",
+          "−25"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Apply the domain constraint.",
+          "Whether a constraint determines an answer depends on the permitted domain. A quadratic equation may have multiple real roots but a unique positive root."
+        ],
+        "explanation": "Negativity selects the negative square root."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Build a data-sufficiency problem where a positivity restriction changes ambiguity into a unique answer."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.verbal.019.v1",
+    "lesson_id": "kinetic.expansion02.verbal.019.v1",
+    "planning_id": "extension02.verbal.019",
+    "version": "1.0.0",
+    "skill_id": "verbal.business_communication",
+    "srs_concept_tag": "verbal.business_communication",
+    "title": "Communicate uncertainty with an actionable next step",
+    "domain": "verbal",
+    "description": "Professional updates should separate confirmed facts, unknowns, impact and next action. Avoid certainty when evidence is incomplete.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain communicate uncertainty with an actionable next step using the stated example.",
+      "Write a four-sentence incident update separating observation, impact, uncertainty and next action."
+    ],
+    "concept_explanation": {
+      "title": "Communicate uncertainty with an actionable next step",
+      "text": "Professional updates should separate confirmed facts, unknowns, impact and next action. Avoid certainty when evidence is incomplete."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A release test fails only in staging; root cause not yet known. Say: staging checkout is failing; investigation is ongoing; next update at 4 PM.",
+      "explanation": "The message tells the reader what is known and what comes next without inventing a cause."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.verbal.019.v1.practice",
+        "question": "Which update is best when the cause is unknown?",
+        "options": [
+          "Everything is fixed.",
+          "The database is definitely broken.",
+          "Checkout fails in staging; we are investigating and will update at 4 PM.",
+          "Something happened somewhere."
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Separate observation from diagnosis.",
+          "Professional updates should separate confirmed facts, unknowns, impact and next action. Avoid certainty when evidence is incomplete."
+        ],
+        "explanation": "The first states observation and next update without speculation."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.verbal.019.v1.check",
+        "question": "A mitigation reduces errors but the root cause is still unknown. Which phrasing is accurate?",
+        "options": [
+          "All users are guaranteed unaffected.",
+          "Root cause is proved and eliminated.",
+          "There never was an error.",
+          "Errors decreased after mitigation; root-cause analysis continues."
+        ],
+        "correct_index": 3,
+        "hints": [
+          "State what measurement supports.",
+          "Professional updates should separate confirmed facts, unknowns, impact and next action. Avoid certainty when evidence is incomplete."
+        ],
+        "explanation": "Improvement after mitigation is not proof of causation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Write a four-sentence incident update separating observation, impact, uncertainty and next action."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.expansion02.interview.020.v1",
+    "lesson_id": "kinetic.expansion02.interview.020.v1",
+    "planning_id": "extension02.interview.020",
+    "version": "1.0.0",
+    "skill_id": "interview.tradeoff_reasoning",
+    "srs_concept_tag": "interview.tradeoff_reasoning",
+    "title": "Explain a design trade-off with an explicit workload",
+    "domain": "interview",
+    "description": "A design choice is defensible when linked to requirements, constraints and evidence. The best design changes when the workload changes.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain explain a design trade-off with an explicit workload using the stated example.",
+      "Rehearse explaining a design choice for a read-heavy service, then revise the decision for a consistency-critical workload."
+    ],
+    "concept_explanation": {
+      "title": "Explain a design trade-off with an explicit workload",
+      "text": "A design choice is defensible when linked to requirements, constraints and evidence. The best design changes when the workload changes."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A read-heavy catalog with tolerable staleness may benefit from caching; an account balance requiring current data may need stricter consistency.",
+      "explanation": "Compare latency, freshness, failure behavior and invalidation rather than declaring caching universally good."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.expansion02.interview.020.v1.practice",
+        "question": "Which explanation is strongest?",
+        "options": [
+          "Caching guarantees no bugs.",
+          "Always cache everything.",
+          "Never use caches.",
+          "Cache catalog reads because they are frequent and bounded staleness is acceptable; invalidate after changes."
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Look for a requirement and a trade-off.",
+          "A design choice is defensible when linked to requirements, constraints and evidence. The best design changes when the workload changes."
+        ],
+        "explanation": "The first ties a decision to workload and constraints."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.expansion02.interview.020.v1.check",
+        "question": "A balance screen must never show a stale committed value under its stated contract. What concern changes the design?",
+        "options": [
+          "Consistency requirements",
+          "Button color",
+          "Number of code comments alone",
+          "The font family"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the changed requirement.",
+          "A design choice is defensible when linked to requirements, constraints and evidence. The best design changes when the workload changes."
+        ],
+        "explanation": "Freshness requirement may rule out an ordinary stale cache."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the concept independently",
+      "problem": "Rehearse explaining a design choice for a read-heavy service, then revise the decision for a consistency-critical workload."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instructional draft",
+      "note": "No employer attribution; technical and human review pending."
+    },
+    "review_state": "unverified"
+  }
+]

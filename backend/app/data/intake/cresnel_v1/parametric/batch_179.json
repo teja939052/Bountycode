@@ -1,0 +1,3408 @@
+{
+  "schema_version": 1,
+  "batch": 179,
+  "family": "parametric:quant-two-red-without-replacement",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-001",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 4 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "2/7",
+        "4/7",
+        "16/49",
+        "1/5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2/7",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "4"
+            },
+            {
+              "label": "Blue",
+              "value": "3"
+            },
+            {
+              "label": "Total balls",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "4"
+              },
+              {
+                "label": "Blue",
+                "value": "3"
+              },
+              {
+                "label": "Total balls",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 4 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "A bag has 4 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "2/7",
+                    "4/7",
+                    "16/49",
+                    "1/5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "4/7 × 3/6"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "2/7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 5 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "A bag has 5 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "5/9",
+                    "25/81",
+                    "3/14",
+                    "5/18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "5/9 × 4/8"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "5/18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-002",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 5 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "5/9",
+        "25/81",
+        "3/14",
+        "5/18"
+      ],
+      "correct_index": 3,
+      "correct_answer": "5/18",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "5"
+            },
+            {
+              "label": "Blue",
+              "value": "4"
+            },
+            {
+              "label": "Total balls",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "5"
+              },
+              {
+                "label": "Blue",
+                "value": "4"
+              },
+              {
+                "label": "Total balls",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 5 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "A bag has 5 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "5/9",
+                    "25/81",
+                    "3/14",
+                    "5/18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "5/9 × 4/8"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "5/18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 6 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "A bag has 6 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "36/121",
+                    "2/9",
+                    "3/11",
+                    "6/11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "6/11 × 5/10"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "3/11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-003",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 6 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "36/121",
+        "2/9",
+        "3/11",
+        "6/11"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3/11",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "6"
+            },
+            {
+              "label": "Blue",
+              "value": "5"
+            },
+            {
+              "label": "Total balls",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "6"
+              },
+              {
+                "label": "Blue",
+                "value": "5"
+              },
+              {
+                "label": "Total balls",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 6 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "A bag has 6 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "36/121",
+                    "2/9",
+                    "3/11",
+                    "6/11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "6/11 × 5/10"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "3/11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 7 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "A bag has 7 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "5/22",
+                    "7/26",
+                    "7/13",
+                    "49/169"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "7/13 × 6/12"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "7/26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-004",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 7 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "5/22",
+        "7/26",
+        "7/13",
+        "49/169"
+      ],
+      "correct_index": 1,
+      "correct_answer": "7/26",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "7"
+            },
+            {
+              "label": "Blue",
+              "value": "6"
+            },
+            {
+              "label": "Total balls",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "7"
+              },
+              {
+                "label": "Blue",
+                "value": "6"
+              },
+              {
+                "label": "Total balls",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 7 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "A bag has 7 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "5/22",
+                    "7/26",
+                    "7/13",
+                    "49/169"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "7/13 × 6/12"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "7/26"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 8 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A bag has 8 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "4/15",
+                    "8/15",
+                    "64/225",
+                    "3/13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "8/15 × 7/14"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "4/15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-005",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 8 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "4/15",
+        "8/15",
+        "64/225",
+        "3/13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "4/15",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "8"
+            },
+            {
+              "label": "Blue",
+              "value": "7"
+            },
+            {
+              "label": "Total balls",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "8"
+              },
+              {
+                "label": "Blue",
+                "value": "7"
+              },
+              {
+                "label": "Total balls",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 8 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A bag has 8 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "4/15",
+                    "8/15",
+                    "64/225",
+                    "3/13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "8/15 × 7/14"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "4/15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 9 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "A bag has 9 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "9/17",
+                    "81/289",
+                    "7/30",
+                    "9/34"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "9/17 × 8/16"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "9/34"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-006",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 9 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "9/17",
+        "81/289",
+        "7/30",
+        "9/34"
+      ],
+      "correct_index": 3,
+      "correct_answer": "9/34",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "9"
+            },
+            {
+              "label": "Blue",
+              "value": "8"
+            },
+            {
+              "label": "Total balls",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "9"
+              },
+              {
+                "label": "Blue",
+                "value": "8"
+              },
+              {
+                "label": "Total balls",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 9 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "A bag has 9 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "9/17",
+                    "81/289",
+                    "7/30",
+                    "9/34"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "9/17 × 8/16"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "9/34"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 10 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "A bag has 10 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "100/169",
+                    "6/11",
+                    "15/26",
+                    "10/13"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "10/13 × 9/12"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "15/26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-007",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 10 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "100/169",
+        "6/11",
+        "15/26",
+        "10/13"
+      ],
+      "correct_index": 2,
+      "correct_answer": "15/26",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "10"
+            },
+            {
+              "label": "Blue",
+              "value": "3"
+            },
+            {
+              "label": "Total balls",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "10"
+              },
+              {
+                "label": "Blue",
+                "value": "3"
+              },
+              {
+                "label": "Total balls",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 10 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "A bag has 10 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "100/169",
+                    "6/11",
+                    "15/26",
+                    "10/13"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "10/13 × 9/12"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "15/26"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 11 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A bag has 11 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "45/91",
+                    "11/21",
+                    "11/15",
+                    "121/225"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "11/15 × 10/14"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "11/21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-008",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 11 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "45/91",
+        "11/21",
+        "11/15",
+        "121/225"
+      ],
+      "correct_index": 1,
+      "correct_answer": "11/21",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "11"
+            },
+            {
+              "label": "Blue",
+              "value": "4"
+            },
+            {
+              "label": "Total balls",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "11"
+              },
+              {
+                "label": "Blue",
+                "value": "4"
+              },
+              {
+                "label": "Total balls",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 11 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A bag has 11 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "45/91",
+                    "11/21",
+                    "11/15",
+                    "121/225"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "11/15 × 10/14"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "11/21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 12 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "A bag has 12 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "33/68",
+                    "12/17",
+                    "144/289",
+                    "11/24"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "12/17 × 11/16"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "33/68"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-009",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 12 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "33/68",
+        "12/17",
+        "144/289",
+        "11/24"
+      ],
+      "correct_index": 0,
+      "correct_answer": "33/68",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "12"
+            },
+            {
+              "label": "Blue",
+              "value": "5"
+            },
+            {
+              "label": "Total balls",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "12"
+              },
+              {
+                "label": "Blue",
+                "value": "5"
+              },
+              {
+                "label": "Total balls",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 12 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "A bag has 12 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "33/68",
+                    "12/17",
+                    "144/289",
+                    "11/24"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "12/17 × 11/16"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "33/68"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 13 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "A bag has 13 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "13/19",
+                    "169/361",
+                    "22/51",
+                    "26/57"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "13/19 × 12/18"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "26/57"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-010",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 13 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "13/19",
+        "169/361",
+        "22/51",
+        "26/57"
+      ],
+      "correct_index": 3,
+      "correct_answer": "26/57",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "13"
+            },
+            {
+              "label": "Blue",
+              "value": "6"
+            },
+            {
+              "label": "Total balls",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "13"
+              },
+              {
+                "label": "Blue",
+                "value": "6"
+              },
+              {
+                "label": "Total balls",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 13 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "A bag has 13 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "13/19",
+                    "169/361",
+                    "22/51",
+                    "26/57"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "13/19 × 12/18"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "26/57"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 14 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "A bag has 14 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "4/9",
+                    "39/95",
+                    "13/30",
+                    "2/3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "14/21 × 13/20"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "13/30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-011",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 14 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "4/9",
+        "39/95",
+        "13/30",
+        "2/3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "13/30",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "14"
+            },
+            {
+              "label": "Blue",
+              "value": "7"
+            },
+            {
+              "label": "Total balls",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "14"
+              },
+              {
+                "label": "Blue",
+                "value": "7"
+              },
+              {
+                "label": "Total balls",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 14 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "A bag has 14 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "4/9",
+                    "39/95",
+                    "13/30",
+                    "2/3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "14/21 × 13/20"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "13/30"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 15 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "A bag has 15 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "13/33",
+                    "105/253",
+                    "15/23",
+                    "225/529"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "15/23 × 14/22"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "105/253"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-012",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 15 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "13/33",
+        "105/253",
+        "15/23",
+        "225/529"
+      ],
+      "correct_index": 1,
+      "correct_answer": "105/253",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "15"
+            },
+            {
+              "label": "Blue",
+              "value": "8"
+            },
+            {
+              "label": "Total balls",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "15"
+              },
+              {
+                "label": "Blue",
+                "value": "8"
+              },
+              {
+                "label": "Total balls",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 15 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "A bag has 15 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "13/33",
+                    "105/253",
+                    "15/23",
+                    "225/529"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "15/23 × 14/22"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "105/253"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 16 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "A bag has 16 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "40/57",
+                    "16/19",
+                    "256/361",
+                    "35/51"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "16/19 × 15/18"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "40/57"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-013",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 16 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "40/57",
+        "16/19",
+        "256/361",
+        "35/51"
+      ],
+      "correct_index": 0,
+      "correct_answer": "40/57",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "16"
+            },
+            {
+              "label": "Blue",
+              "value": "3"
+            },
+            {
+              "label": "Total balls",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "16"
+              },
+              {
+                "label": "Blue",
+                "value": "3"
+              },
+              {
+                "label": "Total balls",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 16 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "A bag has 16 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "40/57",
+                    "16/19",
+                    "256/361",
+                    "35/51"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "16/19 × 15/18"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "40/57"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 17 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "A bag has 17 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "17/21",
+                    "289/441",
+                    "12/19",
+                    "68/105"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "17/21 × 16/20"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "68/105"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-014",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 17 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "17/21",
+        "289/441",
+        "12/19",
+        "68/105"
+      ],
+      "correct_index": 3,
+      "correct_answer": "68/105",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "17"
+            },
+            {
+              "label": "Blue",
+              "value": "4"
+            },
+            {
+              "label": "Total balls",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "17"
+              },
+              {
+                "label": "Blue",
+                "value": "4"
+              },
+              {
+                "label": "Total balls",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 17 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "A bag has 17 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "17/21",
+                    "289/441",
+                    "12/19",
+                    "68/105"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "17/21 × 16/20"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "68/105"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 18 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "A bag has 18 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "324/529",
+                    "136/231",
+                    "153/253",
+                    "18/23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "18/23 × 17/22"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "153/253"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-015",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 18 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "324/529",
+        "136/231",
+        "153/253",
+        "18/23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "153/253",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "18"
+            },
+            {
+              "label": "Blue",
+              "value": "5"
+            },
+            {
+              "label": "Total balls",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "18"
+              },
+              {
+                "label": "Blue",
+                "value": "5"
+              },
+              {
+                "label": "Total balls",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 18 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "A bag has 18 red and 5 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "324/529",
+                    "136/231",
+                    "153/253",
+                    "18/23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "18/23 × 17/22"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "153/253"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 19 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "A bag has 19 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "51/92",
+                    "57/100",
+                    "19/25",
+                    "361/625"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "19/25 × 18/24"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "57/100"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-016",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 19 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "51/92",
+        "57/100",
+        "19/25",
+        "361/625"
+      ],
+      "correct_index": 1,
+      "correct_answer": "57/100",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "19"
+            },
+            {
+              "label": "Blue",
+              "value": "6"
+            },
+            {
+              "label": "Total balls",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "19"
+              },
+              {
+                "label": "Blue",
+                "value": "6"
+              },
+              {
+                "label": "Total balls",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 19 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "A bag has 19 red and 6 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "51/92",
+                    "57/100",
+                    "19/25",
+                    "361/625"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "19/25 × 18/24"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "57/100"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 20 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "A bag has 20 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "190/351",
+                    "20/27",
+                    "400/729",
+                    "171/325"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "20/27 × 19/26"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "190/351"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-017",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 20 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "190/351",
+        "20/27",
+        "400/729",
+        "171/325"
+      ],
+      "correct_index": 0,
+      "correct_answer": "190/351",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "20"
+            },
+            {
+              "label": "Blue",
+              "value": "7"
+            },
+            {
+              "label": "Total balls",
+              "value": "27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "20"
+              },
+              {
+                "label": "Blue",
+                "value": "7"
+              },
+              {
+                "label": "Total balls",
+                "value": "27"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 20 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "A bag has 20 red and 7 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "190/351",
+                    "20/27",
+                    "400/729",
+                    "171/325"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "20/27 × 19/26"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "190/351"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 21 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "29"
+                    }
+                  ],
+                  "prompt": "A bag has 21 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "21/29",
+                    "441/841",
+                    "95/189",
+                    "15/29"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "21/29 × 20/28"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "15/29"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-018",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 21 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "21/29",
+        "441/841",
+        "95/189",
+        "15/29"
+      ],
+      "correct_index": 3,
+      "correct_answer": "15/29",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "21"
+            },
+            {
+              "label": "Blue",
+              "value": "8"
+            },
+            {
+              "label": "Total balls",
+              "value": "29"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "21"
+              },
+              {
+                "label": "Blue",
+                "value": "8"
+              },
+              {
+                "label": "Total balls",
+                "value": "29"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 21 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "29"
+                    }
+                  ],
+                  "prompt": "A bag has 21 red and 8 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "21/29",
+                    "441/841",
+                    "95/189",
+                    "15/29"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "21/29 × 20/28"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "15/29"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 22 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "A bag has 22 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "484/625",
+                    "35/46",
+                    "77/100",
+                    "22/25"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "22/25 × 21/24"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "77/100"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-019",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 22 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "484/625",
+        "35/46",
+        "77/100",
+        "22/25"
+      ],
+      "correct_index": 2,
+      "correct_answer": "77/100",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "22"
+            },
+            {
+              "label": "Blue",
+              "value": "3"
+            },
+            {
+              "label": "Total balls",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "22"
+              },
+              {
+                "label": "Blue",
+                "value": "3"
+              },
+              {
+                "label": "Total balls",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 22 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "A bag has 22 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "484/625",
+                    "35/46",
+                    "77/100",
+                    "22/25"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "22/25 × 21/24"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "77/100"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 23 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "A bag has 23 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "231/325",
+                    "253/351",
+                    "23/27",
+                    "529/729"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "23/27 × 22/26"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "253/351"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-020",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "probability",
+      "difficulty": "medium",
+      "question": "A bag has 23 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+      "title": "quant two red without replacement",
+      "options": [
+        "231/325",
+        "253/351",
+        "23/27",
+        "529/729"
+      ],
+      "correct_index": 1,
+      "correct_answer": "253/351",
+      "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+      "hints": [
+        "The second draw has one fewer red ball and one fewer total ball after the first red draw."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.probability",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-two-red-without-replacement",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.probability",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Red",
+              "value": "23"
+            },
+            {
+              "label": "Blue",
+              "value": "4"
+            },
+            {
+              "label": "Total balls",
+              "value": "27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "The second draw has one fewer red ball and one fewer total ball after the first red draw.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "23"
+              },
+              {
+                "label": "Blue",
+                "value": "4"
+              },
+              {
+                "label": "Total balls",
+                "value": "27"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant two red without replacement",
+          "goal": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A bag has 23 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "A bag has 23 red and 4 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "231/325",
+                    "253/351",
+                    "23/27",
+                    "529/729"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "23/27 × 22/26"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "253/351"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A bag has 4 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Red",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Total balls",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "A bag has 4 red and 3 blue balls. Two different balls are drawn uniformly without replacement. What is the probability that both are red? Give the simplified fraction.",
+                  "options": [
+                    "2/7",
+                    "4/7",
+                    "16/49",
+                    "1/5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply red/total by (red−1)/(total−1), then reduce the fraction.",
+                  "next_state": [
+                    {
+                      "label": "Red then red",
+                      "value": "4/7 × 3/6"
+                    },
+                    {
+                      "label": "Probability",
+                      "value": "2/7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

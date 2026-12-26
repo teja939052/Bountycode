@@ -1,0 +1,3085 @@
+{
+  "schema_version": 1,
+  "batch": 14,
+  "family": "parametric:sql-group-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-sql-group-count-001",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 2 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "2",
+        "3",
+        "1"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "2"
+            },
+            {
+              "label": "B rows",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "2"
+              },
+              {
+                "label": "B rows",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 2 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "2"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A table has 2 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "2",
+                    "3",
+                    "1"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "2"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 3 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A table has 3 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "5",
+                    "2",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-002",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 3 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "5",
+        "2",
+        "4",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "3"
+            },
+            {
+              "label": "B rows",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "3"
+              },
+              {
+                "label": "B rows",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 3 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A table has 3 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "5",
+                    "2",
+                    "4",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "3"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 4 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A table has 4 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "3",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-003",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 4 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "3",
+        "5",
+        "4",
+        "7"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "4"
+            },
+            {
+              "label": "B rows",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "4"
+              },
+              {
+                "label": "B rows",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 4 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A table has 4 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "3",
+                    "5",
+                    "4",
+                    "7"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 5 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A table has 5 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "6",
+                    "5",
+                    "9",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-004",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 5 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "6",
+        "5",
+        "9",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "5"
+            },
+            {
+              "label": "B rows",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "5"
+              },
+              {
+                "label": "B rows",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 5 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A table has 5 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "6",
+                    "5",
+                    "9",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 6 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A table has 6 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "6",
+                    "7",
+                    "1",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-005",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 6 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "6",
+        "7",
+        "1",
+        "5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "6",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "6"
+            },
+            {
+              "label": "B rows",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "6"
+              },
+              {
+                "label": "B rows",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 6 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A table has 6 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "6",
+                    "7",
+                    "1",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 7 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "7"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A table has 7 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "9",
+                    "2",
+                    "8",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "7"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-006",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 7 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "9",
+        "2",
+        "8",
+        "7"
+      ],
+      "correct_index": 3,
+      "correct_answer": "7",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "7"
+            },
+            {
+              "label": "B rows",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "7"
+              },
+              {
+                "label": "B rows",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 7 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "7"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A table has 7 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "9",
+                    "2",
+                    "8",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "7"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 8 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "8"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A table has 8 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "3",
+                    "9",
+                    "8",
+                    "11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "8"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-007",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 8 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "3",
+        "9",
+        "8",
+        "11"
+      ],
+      "correct_index": 2,
+      "correct_answer": "8",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "8"
+            },
+            {
+              "label": "B rows",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "8"
+              },
+              {
+                "label": "B rows",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 8 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "8"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A table has 8 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "3",
+                    "9",
+                    "8",
+                    "11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "8"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 9 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "9"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A table has 9 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "10",
+                    "9",
+                    "13",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "9"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-008",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 9 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "10",
+        "9",
+        "13",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "9",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "9"
+            },
+            {
+              "label": "B rows",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "9"
+              },
+              {
+                "label": "B rows",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 9 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "9"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A table has 9 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "10",
+                    "9",
+                    "13",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "9"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 10 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A table has 10 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "10",
+                    "11",
+                    "1",
+                    "9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-009",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 10 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "10",
+        "11",
+        "1",
+        "9"
+      ],
+      "correct_index": 0,
+      "correct_answer": "10",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "10"
+            },
+            {
+              "label": "B rows",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "10"
+              },
+              {
+                "label": "B rows",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 10 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A table has 10 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "10",
+                    "11",
+                    "1",
+                    "9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 11 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "11"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A table has 11 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "13",
+                    "2",
+                    "12",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "11"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-010",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 11 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "13",
+        "2",
+        "12",
+        "11"
+      ],
+      "correct_index": 3,
+      "correct_answer": "11",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "11"
+            },
+            {
+              "label": "B rows",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "11"
+              },
+              {
+                "label": "B rows",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 11 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "11"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A table has 11 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "13",
+                    "2",
+                    "12",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "11"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 12 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "12"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A table has 12 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "3",
+                    "13",
+                    "12",
+                    "15"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "12"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-011",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 12 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "3",
+        "13",
+        "12",
+        "15"
+      ],
+      "correct_index": 2,
+      "correct_answer": "12",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "12"
+            },
+            {
+              "label": "B rows",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "12"
+              },
+              {
+                "label": "B rows",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 12 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "12"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A table has 12 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "3",
+                    "13",
+                    "12",
+                    "15"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "12"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 13 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "13"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A table has 13 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "14",
+                    "13",
+                    "17",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "13"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-012",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 13 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "14",
+        "13",
+        "17",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "13",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "13"
+            },
+            {
+              "label": "B rows",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "13"
+              },
+              {
+                "label": "B rows",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 13 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "13"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A table has 13 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "14",
+                    "13",
+                    "17",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "13"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 14 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "14"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A table has 14 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "14",
+                    "15",
+                    "1",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "14"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-013",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 14 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "14",
+        "15",
+        "1",
+        "13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "14",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "14"
+            },
+            {
+              "label": "B rows",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "14"
+              },
+              {
+                "label": "B rows",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 14 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "14"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A table has 14 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "14",
+                    "15",
+                    "1",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "14"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 15 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "15"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A table has 15 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "17",
+                    "2",
+                    "16",
+                    "15"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "15"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-014",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 15 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "17",
+        "2",
+        "16",
+        "15"
+      ],
+      "correct_index": 3,
+      "correct_answer": "15",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "15"
+            },
+            {
+              "label": "B rows",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "15"
+              },
+              {
+                "label": "B rows",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 15 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "15"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A table has 15 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "17",
+                    "2",
+                    "16",
+                    "15"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "15"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 16 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "16"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A table has 16 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "3",
+                    "17",
+                    "16",
+                    "19"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "16"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-015",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 16 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "3",
+        "17",
+        "16",
+        "19"
+      ],
+      "correct_index": 2,
+      "correct_answer": "16",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "16"
+            },
+            {
+              "label": "B rows",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "16"
+              },
+              {
+                "label": "B rows",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 16 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "16"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A table has 16 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "3",
+                    "17",
+                    "16",
+                    "19"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "16"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 17 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "17"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A table has 17 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "18",
+                    "17",
+                    "21",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "17"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-016",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 17 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "18",
+        "17",
+        "21",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "17",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "17"
+            },
+            {
+              "label": "B rows",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "17"
+              },
+              {
+                "label": "B rows",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 17 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "17"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A table has 17 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "18",
+                    "17",
+                    "21",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "17"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 18 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "18"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A table has 18 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "18",
+                    "19",
+                    "1",
+                    "17"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "18"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-017",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 18 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "18",
+        "19",
+        "1",
+        "17"
+      ],
+      "correct_index": 0,
+      "correct_answer": "18",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "18"
+            },
+            {
+              "label": "B rows",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "18"
+              },
+              {
+                "label": "B rows",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 18 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "18"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A table has 18 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "18",
+                    "19",
+                    "1",
+                    "17"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "18"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 19 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "19"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A table has 19 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "21",
+                    "2",
+                    "20",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "19"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-018",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 19 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "21",
+        "2",
+        "20",
+        "19"
+      ],
+      "correct_index": 3,
+      "correct_answer": "19",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "19"
+            },
+            {
+              "label": "B rows",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "19"
+              },
+              {
+                "label": "B rows",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 19 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "19"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A table has 19 rows with team='A' and 2 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "21",
+                    "2",
+                    "20",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "19"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 20 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "20"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A table has 20 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "3",
+                    "21",
+                    "20",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "20"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-019",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 20 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "3",
+        "21",
+        "20",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "20",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "20"
+            },
+            {
+              "label": "B rows",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "20"
+              },
+              {
+                "label": "B rows",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 20 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "20"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A table has 20 rows with team='A' and 3 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "3",
+                    "21",
+                    "20",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "20"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 21 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "21"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A table has 21 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "22",
+                    "21",
+                    "25",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "21"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-group-count-020",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "group_by_aggregation",
+      "difficulty": "easy",
+      "question": "A table has 21 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+      "title": "sql group count",
+      "options": [
+        "22",
+        "21",
+        "25",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "21",
+      "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+      "hints": [
+        "GROUP BY separates rows by their team value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-group-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A rows",
+              "value": "21"
+            },
+            {
+              "label": "B rows",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "GROUP BY separates rows by their team value.",
+            "cells": [
+              {
+                "label": "A rows",
+                "value": "21"
+              },
+              {
+                "label": "B rows",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql group count",
+          "goal": "COUNT(*) counts the rows in the A group, not both groups.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table has 21 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "21"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A table has 21 rows with team='A' and 4 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "22",
+                    "21",
+                    "25",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "21"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table has 2 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A rows",
+                      "value": "2"
+                    },
+                    {
+                      "label": "B rows",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A table has 2 rows with team='A' and 1 rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",
+                  "options": [
+                    "1",
+                    "2",
+                    "3"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "COUNT(*) counts the rows in the A group, not both groups.",
+                  "next_state": [
+                    {
+                      "label": "A count",
+                      "value": "2"
+                    },
+                    {
+                      "label": "B count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

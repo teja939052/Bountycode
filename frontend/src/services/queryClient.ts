@@ -10,7 +10,7 @@ export const queryClient = new QueryClient({
         if (status >= 400 && status < 500 && status !== 429 && status !== 408) {
           return false;
         }
-        return failureCount < 3;
+        return false; // request client already owns bounded retries
       },
       retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
       refetchOnWindowFocus: false,
@@ -18,7 +18,7 @@ export const queryClient = new QueryClient({
       throwOnError: false,
     },
     mutations: {
-      retry: 1,
+      retry: false,
       retryDelay: 1000,
     },
   },

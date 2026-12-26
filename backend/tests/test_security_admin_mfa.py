@@ -43,9 +43,14 @@ async def test_owner_mfa_gate_allows_verified_aal2(monkeypatch):
         authorization, "_verified_admin_session_is_live", AsyncMock(return_value=True)
     )
     owner = {"role": "admin", "is_admin": True}
+    request = authenticated_request()
+    request.scope["headers"].append(
+        (b"cookie", f"{authorization.COOKIE_NAME}=older-cookie".encode())
+    )
     assert await authorization.require_admin(
-        user=owner, request=authenticated_request()
+        user=owner, request=request
     ) is owner
+    verifier.assert_awaited_once_with("example-verified-token")
 
 
 @pytest.mark.asyncio

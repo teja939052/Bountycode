@@ -1,6 +1,7 @@
 import { Component, type ReactNode, type ErrorInfo } from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, RefreshCw, ChevronDown, ChevronUp } from "lucide-react";
+import { AlertTriangle, RefreshCw } from "lucide-react";
+import { rememberCrashRoute } from "../services/crashRecovery";
 
 interface FeatureErrorBoundaryProps {
   children?: ReactNode;
@@ -12,7 +13,6 @@ interface FeatureErrorBoundaryState {
   hasError: boolean;
   error: Error | null;
   errorInfo: ErrorInfo | null;
-  detailsOpen: boolean;
 }
 
 export default class FeatureErrorBoundary extends Component<
@@ -23,7 +23,6 @@ export default class FeatureErrorBoundary extends Component<
     hasError: false,
     error: null,
     errorInfo: null,
-    detailsOpen: false,
   };
 
   static getDerivedStateFromError(error: Error) {
@@ -31,7 +30,7 @@ export default class FeatureErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error(`[${this.props.featureName}] ErrorBoundary caught:`, error, errorInfo);
+    if (import.meta.env.DEV) console.error(`[${this.props.featureName}] ErrorBoundary caught:`, error, errorInfo);
     this.setState({ errorInfo });
     if (typeof this.props.onError === "function") {
       try {
@@ -41,11 +40,7 @@ export default class FeatureErrorBoundary extends Component<
   }
 
   handleReset = () => {
-    this.setState({ hasError: false, error: null, errorInfo: null, detailsOpen: false });
-  };
-
-  toggleDetails = () => {
-    this.setState((prev) => ({ detailsOpen: !prev.detailsOpen }));
+    this.setState({ hasError: false, error: null, errorInfo: null });
   };
 
   render() {
@@ -77,36 +72,10 @@ export default class FeatureErrorBoundary extends Component<
               >
                 Go to dashboard
               </Link>
+              <a href="/crash/" onClick={() => rememberCrashRoute()} className="inline-flex items-center justify-center rounded-xl border border-brand-primary/20 bg-white px-5 py-2.5 text-sm font-bold text-brand-primary hover:bg-brand-primary/10">
+                Take a break with Byte Rescue
+              </a>
             </div>
-
-            {this.state.error && (
-              <div className="mt-5 text-left">
-                <button
-                  onClick={this.toggleDetails}
-                  className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-brand-dim hover:text-brand-secondary transition-colors"
-                >
-                  {this.state.detailsOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-                  Error details
-                </button>
-                {this.state.detailsOpen && (
-                  <div className="mt-2 rounded-xl border border-red-500/10 bg-red-500/5 p-3 overflow-x-auto">
-                    <p className="break-words font-mono text-xs text-red-600 mb-2">
-                      {this.state.error.message}
-                    </p>
-                    {this.state.error.stack && (
-                      <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-tight text-red-600">
-                        {this.state.error.stack}
-                      </pre>
-                    )}
-                    {this.state.errorInfo?.componentStack && (
-                      <pre className="mt-2 max-h-32 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-tight text-red-600">
-                        {this.state.errorInfo.componentStack}
-                      </pre>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
           </div>
         </div>
       );

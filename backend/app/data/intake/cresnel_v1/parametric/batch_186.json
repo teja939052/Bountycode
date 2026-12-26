@@ -1,0 +1,3408 @@
+{
+  "schema_version": 1,
+  "batch": 186,
+  "family": "parametric:pseudo-grid-alternating-cells",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 2 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "3",
+        "6",
+        "4",
+        "5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "2"
+            },
+            {
+              "label": "Columns",
+              "value": "3"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "2"
+              },
+              {
+                "label": "Columns",
+                "value": "3"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 2 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 2 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "3",
+                    "6",
+                    "4",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 3 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 3 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "12",
+                    "7",
+                    "8",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 3 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "12",
+        "7",
+        "8",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "3"
+            },
+            {
+              "label": "Columns",
+              "value": "4"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "3"
+              },
+              {
+                "label": "Columns",
+                "value": "4"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 3 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 3 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "12",
+                    "7",
+                    "8",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 4 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 4 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "11",
+                    "12",
+                    "10",
+                    "20"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 4 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "11",
+        "12",
+        "10",
+        "20"
+      ],
+      "correct_index": 2,
+      "correct_answer": "10",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "4"
+            },
+            {
+              "label": "Columns",
+              "value": "5"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "4"
+              },
+              {
+                "label": "Columns",
+                "value": "5"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 4 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 4 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "11",
+                    "12",
+                    "10",
+                    "20"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 5 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 5 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "17",
+                    "15",
+                    "30",
+                    "16"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 5 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "17",
+        "15",
+        "30",
+        "16"
+      ],
+      "correct_index": 1,
+      "correct_answer": "15",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "5"
+            },
+            {
+              "label": "Columns",
+              "value": "6"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "5"
+              },
+              {
+                "label": "Columns",
+                "value": "6"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 5 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 5 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "17",
+                    "15",
+                    "30",
+                    "16"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 6 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 6 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "21",
+                    "42",
+                    "22",
+                    "23"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 6 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "21",
+        "42",
+        "22",
+        "23"
+      ],
+      "correct_index": 0,
+      "correct_answer": "21",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "6"
+            },
+            {
+              "label": "Columns",
+              "value": "7"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "6"
+              },
+              {
+                "label": "Columns",
+                "value": "7"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 6 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 6 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "21",
+                    "42",
+                    "22",
+                    "23"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 7 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 7 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "16",
+                    "9",
+                    "10",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 7 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "16",
+        "9",
+        "10",
+        "8"
+      ],
+      "correct_index": 3,
+      "correct_answer": "8",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "2"
+            },
+            {
+              "label": "Columns",
+              "value": "8"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "2"
+              },
+              {
+                "label": "Columns",
+                "value": "8"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 7 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 7 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "16",
+                    "9",
+                    "10",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 8 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 8 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "15",
+                    "16",
+                    "14",
+                    "27"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 8 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "15",
+        "16",
+        "14",
+        "27"
+      ],
+      "correct_index": 2,
+      "correct_answer": "14",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "3"
+            },
+            {
+              "label": "Columns",
+              "value": "9"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "3"
+              },
+              {
+                "label": "Columns",
+                "value": "9"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 8 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 8 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "15",
+                    "16",
+                    "14",
+                    "27"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 9 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 9 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "22",
+                    "20",
+                    "40",
+                    "21"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 9 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "22",
+        "20",
+        "40",
+        "21"
+      ],
+      "correct_index": 1,
+      "correct_answer": "20",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "4"
+            },
+            {
+              "label": "Columns",
+              "value": "10"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "4"
+              },
+              {
+                "label": "Columns",
+                "value": "10"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 9 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 9 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "22",
+                    "20",
+                    "40",
+                    "21"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 10 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 10 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "28",
+                    "55",
+                    "29",
+                    "30"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "55"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 10 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "28",
+        "55",
+        "29",
+        "30"
+      ],
+      "correct_index": 0,
+      "correct_answer": "28",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "5"
+            },
+            {
+              "label": "Columns",
+              "value": "11"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "5"
+              },
+              {
+                "label": "Columns",
+                "value": "11"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 10 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 10 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "28",
+                    "55",
+                    "29",
+                    "30"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "55"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 11 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 11 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "72",
+                    "37",
+                    "38",
+                    "36"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "72"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 11 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "72",
+        "37",
+        "38",
+        "36"
+      ],
+      "correct_index": 3,
+      "correct_answer": "36",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "6"
+            },
+            {
+              "label": "Columns",
+              "value": "12"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "6"
+              },
+              {
+                "label": "Columns",
+                "value": "12"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 11 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 11 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "72",
+                    "37",
+                    "38",
+                    "36"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "72"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 12 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 12 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "14",
+                    "15",
+                    "13",
+                    "26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 12 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "14",
+        "15",
+        "13",
+        "26"
+      ],
+      "correct_index": 2,
+      "correct_answer": "13",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "2"
+            },
+            {
+              "label": "Columns",
+              "value": "13"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "2"
+              },
+              {
+                "label": "Columns",
+                "value": "13"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 12 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 12 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "14",
+                    "15",
+                    "13",
+                    "26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 13 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 13 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "23",
+                    "21",
+                    "42",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 13 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "23",
+        "21",
+        "42",
+        "22"
+      ],
+      "correct_index": 1,
+      "correct_answer": "21",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "3"
+            },
+            {
+              "label": "Columns",
+              "value": "14"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "3"
+              },
+              {
+                "label": "Columns",
+                "value": "14"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 13 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 13 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "23",
+                    "21",
+                    "42",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 14 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 14 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "30",
+                    "60",
+                    "31",
+                    "32"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 14 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "30",
+        "60",
+        "31",
+        "32"
+      ],
+      "correct_index": 0,
+      "correct_answer": "30",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "4"
+            },
+            {
+              "label": "Columns",
+              "value": "15"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "4"
+              },
+              {
+                "label": "Columns",
+                "value": "15"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 14 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 14 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "30",
+                    "60",
+                    "31",
+                    "32"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 15 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 15 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "80",
+                    "41",
+                    "42",
+                    "40"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "80"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 15 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "80",
+        "41",
+        "42",
+        "40"
+      ],
+      "correct_index": 3,
+      "correct_answer": "40",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "5"
+            },
+            {
+              "label": "Columns",
+              "value": "16"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "5"
+              },
+              {
+                "label": "Columns",
+                "value": "16"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 15 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 15 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "80",
+                    "41",
+                    "42",
+                    "40"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "80"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 16 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 16 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "52",
+                    "53",
+                    "51",
+                    "102"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "51"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "102"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 16 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "52",
+        "53",
+        "51",
+        "102"
+      ],
+      "correct_index": 2,
+      "correct_answer": "51",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "6"
+            },
+            {
+              "label": "Columns",
+              "value": "17"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "6"
+              },
+              {
+                "label": "Columns",
+                "value": "17"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 16 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 16 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "52",
+                    "53",
+                    "51",
+                    "102"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "51"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "102"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 17 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 17 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "20",
+                    "18",
+                    "36",
+                    "19"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 17 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "20",
+        "18",
+        "36",
+        "19"
+      ],
+      "correct_index": 1,
+      "correct_answer": "18",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "2"
+            },
+            {
+              "label": "Columns",
+              "value": "18"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "2"
+              },
+              {
+                "label": "Columns",
+                "value": "18"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 17 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 17 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "20",
+                    "18",
+                    "36",
+                    "19"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 18 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 18 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "29",
+                    "57",
+                    "30",
+                    "31"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "29"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "57"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 18 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "29",
+        "57",
+        "30",
+        "31"
+      ],
+      "correct_index": 0,
+      "correct_answer": "29",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "3"
+            },
+            {
+              "label": "Columns",
+              "value": "19"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "3"
+              },
+              {
+                "label": "Columns",
+                "value": "19"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 18 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 2 inclusive: FOR c from 0 to 18 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "29",
+                    "57",
+                    "30",
+                    "31"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "29"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "57"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 19 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 19 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "80",
+                    "41",
+                    "42",
+                    "40"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "80"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 19 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "80",
+        "41",
+        "42",
+        "40"
+      ],
+      "correct_index": 3,
+      "correct_answer": "40",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "4"
+            },
+            {
+              "label": "Columns",
+              "value": "20"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "4"
+              },
+              {
+                "label": "Columns",
+                "value": "20"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 19 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 3 inclusive: FOR c from 0 to 19 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "80",
+                    "41",
+                    "42",
+                    "40"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "80"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 20 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 20 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "54",
+                    "55",
+                    "53",
+                    "105"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "53"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "105"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 20 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "54",
+        "55",
+        "53",
+        "105"
+      ],
+      "correct_index": 2,
+      "correct_answer": "53",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "5"
+            },
+            {
+              "label": "Columns",
+              "value": "21"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "5"
+              },
+              {
+                "label": "Columns",
+                "value": "21"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 20 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 4 inclusive: FOR c from 0 to 20 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "54",
+                    "55",
+                    "53",
+                    "105"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "53"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "105"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 21 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 21 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "68",
+                    "66",
+                    "132",
+                    "67"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "66"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "132"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-grid-alternating-cells-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 21 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+      "title": "pseudo grid alternating cells",
+      "options": [
+        "68",
+        "66",
+        "132",
+        "67"
+      ],
+      "correct_index": 1,
+      "correct_answer": "66",
+      "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+      "hints": [
+        "Every other grid square qualifies, starting at (0,0)."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-grid-alternating-cells",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "6"
+            },
+            {
+              "label": "Columns",
+              "value": "22"
+            },
+            {
+              "label": "Rule",
+              "value": "(r+c)%2==0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Every other grid square qualifies, starting at (0,0).",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "6"
+              },
+              {
+                "label": "Columns",
+                "value": "22"
+              },
+              {
+                "label": "Rule",
+                "value": "(r+c)%2==0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo grid alternating cells",
+          "goal": "Even row+column positions form one color of a checkerboard; count that color.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 21 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 5 inclusive: FOR c from 0 to 21 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "68",
+                    "66",
+                    "132",
+                    "67"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "66"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "132"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 2 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Columns",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Rule",
+                      "value": "(r+c)%2==0"
+                    }
+                  ],
+                  "prompt": "Pseudocode: count←0. FOR r from 0 to 1 inclusive: FOR c from 0 to 2 inclusive: IF (r+c) MOD 2 = 0 THEN count++. PRINT count. Output?",
+                  "options": [
+                    "3",
+                    "6",
+                    "4",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Even row+column positions form one color of a checkerboard; count that color.",
+                  "next_state": [
+                    {
+                      "label": "Qualifying",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Cells",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

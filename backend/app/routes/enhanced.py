@@ -7,7 +7,7 @@ from app.services.resume_engine import ResumeEngine
 from app.services.coding_engine import CodingEngine
 from app.services.behavioral_engine import BehavioralEngine
 from app.services.free_ats_tool import FreeATSTool
-from app.services.ats_semantic import semantic_score
+from starlette.concurrency import run_in_threadpool
 from app.services.monetization import check_feature_access, record_feature_usage
 from app.services.ai_core import chat_completion, parse_json
 
@@ -310,5 +310,10 @@ async def semantic_ats(req: SemanticATSRequest, user=Depends(get_current_user)):
     Hybrid ATS score: semantic similarity + keyword/formatting checks.
     Pro-only deeper analysis; free gets overall score.
     """
-    result = semantic_score(req.resume_text, req.job_description or None)
-    return result
+    # Model import can take seconds. Keep both initialization and inference
+    # off the event loop so sign-in stays responsive during the first score.
+    def score():
+        from app.services.ats_semantic import semantic_score
+        return semantic_score(req.resume_text, req.job_description or None)
+
+    return await run_in_threadpool(score)

@@ -5,6 +5,7 @@ import "./styles/candy.css";
 import { registerServiceWorker } from "./pwa";
 import { installGlobalErrorTracker } from "./services/errorTracker";
 import { initSentry } from "./observability/sentry";
+import { scheduleCompilerBackgroundWarmup } from "./services/compilerBackgroundWarmup";
 import App, { preloadInitialRoute } from "./App";
 import { QueryProvider } from "./providers/QueryProvider";
 const PwaInstallPrompt=React.lazy(()=>import("./components/PwaInstallPrompt"));
@@ -22,14 +23,14 @@ function renderBootShell(rootEl: HTMLElement) {
   `;
 }
 
-function renderFatalBootError(rootEl: HTMLElement, error: unknown) {
-  const message = error instanceof Error ? error.message : String(error);
+function renderFatalBootError(rootEl: HTMLElement) {
   rootEl.innerHTML = `
     <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F7FAF7;color:#17211B;font-family:system-ui,sans-serif;padding:24px;">
       <div style="max-width:36rem;border:1px solid rgba(239,68,68,0.25);background:#FFFFFF;padding:24px;border-radius:20px;box-shadow:0 20px 50px rgba(17,33,27,0.12);">
         <h1 style="margin:0 0 8px;font-size:1.5rem;line-height:2rem;color:#B91C1C;">The app could not start</h1>
-        <p style="margin:0 0 16px;color:#4B5563;">A boot-time error happened before React finished loading. The app is still alive, but this screen needs attention.</p>
-        <pre style="margin:0;white-space:pre-wrap;word-break:break-word;padding:16px;border-radius:12px;background:#FEF2F2;color:#B91C1C;font-size:12px;line-height:1.5;">${message}</pre>
+        <p style="margin:0 0 16px;color:#4B5563;">The page could not finish loading. Unsaved changes may not have been saved.</p>
+        <a href="/" style="display:inline-block;margin-right:12px;padding:10px 14px;border-radius:10px;background:#17392e;color:white;text-decoration:none;">Try again</a>
+        <a href="/crash/" style="display:inline-block;padding:10px 14px;color:#17392e;">Take a break with Byte Rescue</a>
       </div>
     </div>
   `;
@@ -68,6 +69,17 @@ async function bootstrap() {
 
   try {
     registerServiceWorker();
+    const scheduleWarmup = () => {
+      // This is deliberately fire-and-forget: first paint and route rendering
+      // must never wait for compiler downloads or WASM initialization.
+      scheduleCompilerBackgroundWarmup();
+    };
+    const afterFirstPaint = () => window.setTimeout(scheduleWarmup, 0);
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", afterFirstPaint, {once: true, passive: true});
+    } else {
+      afterFirstPaint();
+    }
   } catch (error) {
     console.error("Service worker registration failed:", error);
   }
@@ -83,7 +95,7 @@ async function bootstrap() {
     );
   } catch (error) {
     console.error("Frontend bootstrap failed:", error);
-    renderFatalBootError(rootEl, error);
+    renderFatalBootError(rootEl);
   }
 }
 

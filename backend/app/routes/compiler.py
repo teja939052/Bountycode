@@ -60,7 +60,11 @@ class JobStatusResponse(BaseModel):
 
 
 class CompilerTelemetryRequest(BaseModel):
-    """Code-free Quick/Full practice telemetry."""
+    """Small, code-free practice telemetry record.
+
+    This records only the route/language/path and timing. Source, stdin and
+    compiler output never enter analytics storage.
+    """
 
     language: Literal["c", "cpp", "python", "java"]
     engine: Literal["quick", "full", "server"]

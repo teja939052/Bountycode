@@ -1,0 +1,2608 @@
+{
+  "schema_version": 1,
+  "batch": 170,
+  "family": "parametric:pseudo-nested-dependent-start",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 3: FOR y=x TO 3: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "6",
+        "9",
+        "3",
+        "7"
+      ],
+      "correct_index": 0,
+      "correct_answer": "6",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 3: FOR y=x TO 3: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 3: FOR y=x TO 3: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "6",
+                    "9",
+                    "3",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 4: FOR y=x TO 4: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 4: FOR y=x TO 4: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "16",
+                    "4",
+                    "11",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 4: FOR y=x TO 4: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "16",
+        "4",
+        "11",
+        "10"
+      ],
+      "correct_index": 3,
+      "correct_answer": "10",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 4: FOR y=x TO 4: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 4: FOR y=x TO 4: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "16",
+                    "4",
+                    "11",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 5: FOR y=x TO 5: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 5: FOR y=x TO 5: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "5",
+                    "16",
+                    "15",
+                    "25"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 5: FOR y=x TO 5: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "5",
+        "16",
+        "15",
+        "25"
+      ],
+      "correct_index": 2,
+      "correct_answer": "15",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 5: FOR y=x TO 5: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 5: FOR y=x TO 5: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "5",
+                    "16",
+                    "15",
+                    "25"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 6: FOR y=x TO 6: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 6: FOR y=x TO 6: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "22",
+                    "21",
+                    "36",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 6: FOR y=x TO 6: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "22",
+        "21",
+        "36",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "21",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 6: FOR y=x TO 6: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 6: FOR y=x TO 6: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "22",
+                    "21",
+                    "36",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 7: FOR y=x TO 7: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 7: FOR y=x TO 7: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "28",
+                    "49",
+                    "7",
+                    "29"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 7: FOR y=x TO 7: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "28",
+        "49",
+        "7",
+        "29"
+      ],
+      "correct_index": 0,
+      "correct_answer": "28",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 7: FOR y=x TO 7: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 7: FOR y=x TO 7: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "28",
+                    "49",
+                    "7",
+                    "29"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 8: FOR y=x TO 8: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 8: FOR y=x TO 8: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "64",
+                    "8",
+                    "37",
+                    "36"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 8: FOR y=x TO 8: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "64",
+        "8",
+        "37",
+        "36"
+      ],
+      "correct_index": 3,
+      "correct_answer": "36",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 8: FOR y=x TO 8: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 8: FOR y=x TO 8: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "64",
+                    "8",
+                    "37",
+                    "36"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 9: FOR y=x TO 9: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 9: FOR y=x TO 9: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "9",
+                    "46",
+                    "45",
+                    "81"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 9: FOR y=x TO 9: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "9",
+        "46",
+        "45",
+        "81"
+      ],
+      "correct_index": 2,
+      "correct_answer": "45",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 9: FOR y=x TO 9: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 9: FOR y=x TO 9: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "9",
+                    "46",
+                    "45",
+                    "81"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 10: FOR y=x TO 10: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 10: FOR y=x TO 10: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "56",
+                    "55",
+                    "100",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "55"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 10: FOR y=x TO 10: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "56",
+        "55",
+        "100",
+        "10"
+      ],
+      "correct_index": 1,
+      "correct_answer": "55",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 10: FOR y=x TO 10: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 10: FOR y=x TO 10: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "56",
+                    "55",
+                    "100",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "55"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 11: FOR y=x TO 11: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 11: FOR y=x TO 11: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "66",
+                    "121",
+                    "11",
+                    "67"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "66"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 11: FOR y=x TO 11: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "66",
+        "121",
+        "11",
+        "67"
+      ],
+      "correct_index": 0,
+      "correct_answer": "66",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 11: FOR y=x TO 11: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 11: FOR y=x TO 11: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "66",
+                    "121",
+                    "11",
+                    "67"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "66"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 12: FOR y=x TO 12: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 12: FOR y=x TO 12: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "144",
+                    "12",
+                    "79",
+                    "78"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "78"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 12: FOR y=x TO 12: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "144",
+        "12",
+        "79",
+        "78"
+      ],
+      "correct_index": 3,
+      "correct_answer": "78",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 12: FOR y=x TO 12: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 12: FOR y=x TO 12: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "144",
+                    "12",
+                    "79",
+                    "78"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "78"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 13: FOR y=x TO 13: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 13: FOR y=x TO 13: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "13",
+                    "92",
+                    "91",
+                    "169"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "91"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 13: FOR y=x TO 13: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "13",
+        "92",
+        "91",
+        "169"
+      ],
+      "correct_index": 2,
+      "correct_answer": "91",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 13: FOR y=x TO 13: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 13: FOR y=x TO 13: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "13",
+                    "92",
+                    "91",
+                    "169"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "91"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 14: FOR y=x TO 14: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 14: FOR y=x TO 14: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "106",
+                    "105",
+                    "196",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "105"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 14: FOR y=x TO 14: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "106",
+        "105",
+        "196",
+        "14"
+      ],
+      "correct_index": 1,
+      "correct_answer": "105",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 14: FOR y=x TO 14: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 14: FOR y=x TO 14: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "106",
+                    "105",
+                    "196",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "105"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 15: FOR y=x TO 15: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 15: FOR y=x TO 15: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "120",
+                    "225",
+                    "15",
+                    "121"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "120"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 15: FOR y=x TO 15: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "120",
+        "225",
+        "15",
+        "121"
+      ],
+      "correct_index": 0,
+      "correct_answer": "120",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 15: FOR y=x TO 15: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 15: FOR y=x TO 15: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "120",
+                    "225",
+                    "15",
+                    "121"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "120"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 16: FOR y=x TO 16: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 16: FOR y=x TO 16: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "256",
+                    "16",
+                    "137",
+                    "136"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "136"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 16: FOR y=x TO 16: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "256",
+        "16",
+        "137",
+        "136"
+      ],
+      "correct_index": 3,
+      "correct_answer": "136",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 16: FOR y=x TO 16: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 16: FOR y=x TO 16: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "256",
+                    "16",
+                    "137",
+                    "136"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "136"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 17: FOR y=x TO 17: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 17: FOR y=x TO 17: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "17",
+                    "154",
+                    "153",
+                    "289"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "153"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 17: FOR y=x TO 17: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "17",
+        "154",
+        "153",
+        "289"
+      ],
+      "correct_index": 2,
+      "correct_answer": "153",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 17: FOR y=x TO 17: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 17: FOR y=x TO 17: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "17",
+                    "154",
+                    "153",
+                    "289"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "153"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 18: FOR y=x TO 18: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 18: FOR y=x TO 18: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "172",
+                    "171",
+                    "324",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "171"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 18: FOR y=x TO 18: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "172",
+        "171",
+        "324",
+        "18"
+      ],
+      "correct_index": 1,
+      "correct_answer": "171",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 18: FOR y=x TO 18: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 18: FOR y=x TO 18: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "172",
+                    "171",
+                    "324",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "171"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 19: FOR y=x TO 19: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 19: FOR y=x TO 19: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "190",
+                    "361",
+                    "19",
+                    "191"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "190"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 19: FOR y=x TO 19: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "190",
+        "361",
+        "19",
+        "191"
+      ],
+      "correct_index": 0,
+      "correct_answer": "190",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 19: FOR y=x TO 19: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 19: FOR y=x TO 19: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "190",
+                    "361",
+                    "19",
+                    "191"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "190"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 20: FOR y=x TO 20: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 20: FOR y=x TO 20: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "400",
+                    "20",
+                    "211",
+                    "210"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "210"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 20: FOR y=x TO 20: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "400",
+        "20",
+        "211",
+        "210"
+      ],
+      "correct_index": 3,
+      "correct_answer": "210",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 20: FOR y=x TO 20: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 20: FOR y=x TO 20: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "400",
+                    "20",
+                    "211",
+                    "210"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "210"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 21: FOR y=x TO 21: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 21: FOR y=x TO 21: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "21",
+                    "232",
+                    "231",
+                    "441"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "231"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 21: FOR y=x TO 21: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "21",
+        "232",
+        "231",
+        "441"
+      ],
+      "correct_index": 2,
+      "correct_answer": "231",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 21: FOR y=x TO 21: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 21: FOR y=x TO 21: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "21",
+                    "232",
+                    "231",
+                    "441"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "231"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 22: FOR y=x TO 22: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 22: FOR y=x TO 22: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "254",
+                    "253",
+                    "484",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "253"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-nested-dependent-start-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "count=0; FOR x=1 TO 22: FOR y=x TO 22: count=count+1. Both bounds inclusive. PRINT count.",
+      "title": "pseudo nested dependent start",
+      "options": [
+        "254",
+        "253",
+        "484",
+        "22"
+      ],
+      "correct_index": 1,
+      "correct_answer": "253",
+      "explanation": "For row x, count n-x+1 iterations.",
+      "hints": [
+        "Inner length decreases as x increases."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-nested-dependent-start",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Inner length decreases as x increases.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo nested dependent start",
+          "goal": "For row x, count n-x+1 iterations.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "count=0; FOR x=1 TO 22: FOR y=x TO 22: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 22: FOR y=x TO 22: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "254",
+                    "253",
+                    "484",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "253"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "count=0; FOR x=1 TO 3: FOR y=x TO 3: count=count+1. Both bounds inclusive. PRINT count.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "count=0; FOR x=1 TO 3: FOR y=x TO 3: count=count+1. Both bounds inclusive. PRINT count.",
+                  "options": [
+                    "6",
+                    "9",
+                    "3",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "For row x, count n-x+1 iterations.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

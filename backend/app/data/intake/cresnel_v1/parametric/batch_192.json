@@ -1,0 +1,2468 @@
+{
+  "schema_version": 1,
+  "batch": 192,
+  "family": "parametric:python-set-difference-symmetric",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-001",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = {1, 2, 3}; b = {2, 3, 5}. What is sorted(a - b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[1, 2, 3, 5]",
+        "[1]",
+        "[2, 3]",
+        "[5]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[1]",
+      "explanation": "The operator - means left-only; the selected elements are [1].",
+      "hints": [
+        "Apply - to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[1, 2, 3]"
+            },
+            {
+              "label": "b",
+              "value": "[2, 3, 5]"
+            },
+            {
+              "label": "Operator",
+              "value": "-"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply - to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[1, 2, 3]"
+              },
+              {
+                "label": "b",
+                "value": "[2, 3, 5]"
+              },
+              {
+                "label": "Operator",
+                "value": "-"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator - means left-only; the selected elements are [1].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {1, 2, 3}; b = {2, 3, 5}. What is sorted(a - b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[1, 2, 3]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[2, 3, 5]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "-"
+                    }
+                  ],
+                  "prompt": "Python: a = {1, 2, 3}; b = {2, 3, 5}. What is sorted(a - b)?",
+                  "options": [
+                    "[1, 2, 3, 5]",
+                    "[1]",
+                    "[2, 3]",
+                    "[5]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The operator - means left-only; the selected elements are [1].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[1]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-002",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = {2, 3, 4}; b = {3, 4, 6}. What is sorted(a ^ b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[2]",
+        "[2, 3, 4, 6]",
+        "[2, 6]",
+        "[3, 4]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[2, 6]",
+      "explanation": "The operator ^ means exactly one set; the selected elements are [2, 6].",
+      "hints": [
+        "Apply ^ to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[2, 3, 4]"
+            },
+            {
+              "label": "b",
+              "value": "[3, 4, 6]"
+            },
+            {
+              "label": "Operator",
+              "value": "^"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply ^ to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[2, 3, 4]"
+              },
+              {
+                "label": "b",
+                "value": "[3, 4, 6]"
+              },
+              {
+                "label": "Operator",
+                "value": "^"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator ^ means exactly one set; the selected elements are [2, 6].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {2, 3, 4}; b = {3, 4, 6}. What is sorted(a ^ b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[2, 3, 4]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[3, 4, 6]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "^"
+                    }
+                  ],
+                  "prompt": "Python: a = {2, 3, 4}; b = {3, 4, 6}. What is sorted(a ^ b)?",
+                  "options": [
+                    "[2]",
+                    "[2, 3, 4, 6]",
+                    "[2, 6]",
+                    "[3, 4]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The operator ^ means exactly one set; the selected elements are [2, 6].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[2, 6]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-003",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = {3, 4, 5}; b = {4, 5, 7}. What is sorted(a & b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[3]",
+        "[3, 4, 5, 7]",
+        "[7]",
+        "[4, 5]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[4, 5]",
+      "explanation": "The operator & means both sets; the selected elements are [4, 5].",
+      "hints": [
+        "Apply & to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[3, 4, 5]"
+            },
+            {
+              "label": "b",
+              "value": "[4, 5, 7]"
+            },
+            {
+              "label": "Operator",
+              "value": "&"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply & to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[3, 4, 5]"
+              },
+              {
+                "label": "b",
+                "value": "[4, 5, 7]"
+              },
+              {
+                "label": "Operator",
+                "value": "&"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator & means both sets; the selected elements are [4, 5].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {3, 4, 5}; b = {4, 5, 7}. What is sorted(a & b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[3, 4, 5]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[4, 5, 7]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "&"
+                    }
+                  ],
+                  "prompt": "Python: a = {3, 4, 5}; b = {4, 5, 7}. What is sorted(a & b)?",
+                  "options": [
+                    "[3]",
+                    "[3, 4, 5, 7]",
+                    "[7]",
+                    "[4, 5]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The operator & means both sets; the selected elements are [4, 5].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[4, 5]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-004",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = {4, 5, 6}; b = {5, 6, 8}. What is sorted(a | b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[4, 5, 6, 8]",
+        "[4]",
+        "[5, 6]",
+        "[8]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[4, 5, 6, 8]",
+      "explanation": "The operator | means either set; the selected elements are [4, 5, 6, 8].",
+      "hints": [
+        "Apply | to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[4, 5, 6]"
+            },
+            {
+              "label": "b",
+              "value": "[5, 6, 8]"
+            },
+            {
+              "label": "Operator",
+              "value": "|"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply | to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[4, 5, 6]"
+              },
+              {
+                "label": "b",
+                "value": "[5, 6, 8]"
+              },
+              {
+                "label": "Operator",
+                "value": "|"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator | means either set; the selected elements are [4, 5, 6, 8].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {4, 5, 6}; b = {5, 6, 8}. What is sorted(a | b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[4, 5, 6]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[5, 6, 8]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "|"
+                    }
+                  ],
+                  "prompt": "Python: a = {4, 5, 6}; b = {5, 6, 8}. What is sorted(a | b)?",
+                  "options": [
+                    "[4, 5, 6, 8]",
+                    "[4]",
+                    "[5, 6]",
+                    "[8]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The operator | means either set; the selected elements are [4, 5, 6, 8].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[4, 5, 6, 8]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-005",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = {5, 6, 7}; b = {6, 7, 9}. What is sorted(a - b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[5, 6, 7, 9]",
+        "[5]",
+        "[6, 7]",
+        "[9]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[5]",
+      "explanation": "The operator - means left-only; the selected elements are [5].",
+      "hints": [
+        "Apply - to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[5, 6, 7]"
+            },
+            {
+              "label": "b",
+              "value": "[6, 7, 9]"
+            },
+            {
+              "label": "Operator",
+              "value": "-"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply - to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[5, 6, 7]"
+              },
+              {
+                "label": "b",
+                "value": "[6, 7, 9]"
+              },
+              {
+                "label": "Operator",
+                "value": "-"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator - means left-only; the selected elements are [5].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {5, 6, 7}; b = {6, 7, 9}. What is sorted(a - b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[5, 6, 7]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[6, 7, 9]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "-"
+                    }
+                  ],
+                  "prompt": "Python: a = {5, 6, 7}; b = {6, 7, 9}. What is sorted(a - b)?",
+                  "options": [
+                    "[5, 6, 7, 9]",
+                    "[5]",
+                    "[6, 7]",
+                    "[9]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The operator - means left-only; the selected elements are [5].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[5]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-006",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = {6, 7, 8}; b = {7, 8, 10}. What is sorted(a ^ b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[6]",
+        "[6, 7, 8, 10]",
+        "[6, 10]",
+        "[7, 8]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[6, 10]",
+      "explanation": "The operator ^ means exactly one set; the selected elements are [6, 10].",
+      "hints": [
+        "Apply ^ to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[6, 7, 8]"
+            },
+            {
+              "label": "b",
+              "value": "[7, 8, 10]"
+            },
+            {
+              "label": "Operator",
+              "value": "^"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply ^ to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[6, 7, 8]"
+              },
+              {
+                "label": "b",
+                "value": "[7, 8, 10]"
+              },
+              {
+                "label": "Operator",
+                "value": "^"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator ^ means exactly one set; the selected elements are [6, 10].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {6, 7, 8}; b = {7, 8, 10}. What is sorted(a ^ b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[6, 7, 8]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[7, 8, 10]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "^"
+                    }
+                  ],
+                  "prompt": "Python: a = {6, 7, 8}; b = {7, 8, 10}. What is sorted(a ^ b)?",
+                  "options": [
+                    "[6]",
+                    "[6, 7, 8, 10]",
+                    "[6, 10]",
+                    "[7, 8]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The operator ^ means exactly one set; the selected elements are [6, 10].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[6, 10]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-007",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = {7, 8, 9}; b = {8, 9, 11}. What is sorted(a & b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[7]",
+        "[7, 8, 9, 11]",
+        "[11]",
+        "[8, 9]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[8, 9]",
+      "explanation": "The operator & means both sets; the selected elements are [8, 9].",
+      "hints": [
+        "Apply & to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[7, 8, 9]"
+            },
+            {
+              "label": "b",
+              "value": "[8, 9, 11]"
+            },
+            {
+              "label": "Operator",
+              "value": "&"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply & to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[7, 8, 9]"
+              },
+              {
+                "label": "b",
+                "value": "[8, 9, 11]"
+              },
+              {
+                "label": "Operator",
+                "value": "&"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator & means both sets; the selected elements are [8, 9].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {7, 8, 9}; b = {8, 9, 11}. What is sorted(a & b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[7, 8, 9]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[8, 9, 11]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "&"
+                    }
+                  ],
+                  "prompt": "Python: a = {7, 8, 9}; b = {8, 9, 11}. What is sorted(a & b)?",
+                  "options": [
+                    "[7]",
+                    "[7, 8, 9, 11]",
+                    "[11]",
+                    "[8, 9]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The operator & means both sets; the selected elements are [8, 9].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[8, 9]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-008",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {8, 9, 10}; b = {9, 10, 12}. What is sorted(a | b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[8, 9, 10, 12]",
+        "[8]",
+        "[9, 10]",
+        "[12]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[8, 9, 10, 12]",
+      "explanation": "The operator | means either set; the selected elements are [8, 9, 10, 12].",
+      "hints": [
+        "Apply | to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[8, 9, 10]"
+            },
+            {
+              "label": "b",
+              "value": "[9, 10, 12]"
+            },
+            {
+              "label": "Operator",
+              "value": "|"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply | to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[8, 9, 10]"
+              },
+              {
+                "label": "b",
+                "value": "[9, 10, 12]"
+              },
+              {
+                "label": "Operator",
+                "value": "|"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator | means either set; the selected elements are [8, 9, 10, 12].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {8, 9, 10}; b = {9, 10, 12}. What is sorted(a | b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[8, 9, 10]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[9, 10, 12]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "|"
+                    }
+                  ],
+                  "prompt": "Python: a = {8, 9, 10}; b = {9, 10, 12}. What is sorted(a | b)?",
+                  "options": [
+                    "[8, 9, 10, 12]",
+                    "[8]",
+                    "[9, 10]",
+                    "[12]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The operator | means either set; the selected elements are [8, 9, 10, 12].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[8, 9, 10, 12]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-009",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {9, 10, 11}; b = {10, 11, 13}. What is sorted(a - b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[9, 10, 11, 13]",
+        "[9]",
+        "[10, 11]",
+        "[13]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[9]",
+      "explanation": "The operator - means left-only; the selected elements are [9].",
+      "hints": [
+        "Apply - to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[9, 10, 11]"
+            },
+            {
+              "label": "b",
+              "value": "[10, 11, 13]"
+            },
+            {
+              "label": "Operator",
+              "value": "-"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply - to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[9, 10, 11]"
+              },
+              {
+                "label": "b",
+                "value": "[10, 11, 13]"
+              },
+              {
+                "label": "Operator",
+                "value": "-"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator - means left-only; the selected elements are [9].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {9, 10, 11}; b = {10, 11, 13}. What is sorted(a - b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[9, 10, 11]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[10, 11, 13]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "-"
+                    }
+                  ],
+                  "prompt": "Python: a = {9, 10, 11}; b = {10, 11, 13}. What is sorted(a - b)?",
+                  "options": [
+                    "[9, 10, 11, 13]",
+                    "[9]",
+                    "[10, 11]",
+                    "[13]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The operator - means left-only; the selected elements are [9].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[9]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-010",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {10, 11, 12}; b = {11, 12, 14}. What is sorted(a ^ b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[10]",
+        "[10, 11, 12, 14]",
+        "[10, 14]",
+        "[11, 12]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[10, 14]",
+      "explanation": "The operator ^ means exactly one set; the selected elements are [10, 14].",
+      "hints": [
+        "Apply ^ to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[10, 11, 12]"
+            },
+            {
+              "label": "b",
+              "value": "[11, 12, 14]"
+            },
+            {
+              "label": "Operator",
+              "value": "^"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply ^ to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[10, 11, 12]"
+              },
+              {
+                "label": "b",
+                "value": "[11, 12, 14]"
+              },
+              {
+                "label": "Operator",
+                "value": "^"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator ^ means exactly one set; the selected elements are [10, 14].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {10, 11, 12}; b = {11, 12, 14}. What is sorted(a ^ b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[10, 11, 12]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[11, 12, 14]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "^"
+                    }
+                  ],
+                  "prompt": "Python: a = {10, 11, 12}; b = {11, 12, 14}. What is sorted(a ^ b)?",
+                  "options": [
+                    "[10]",
+                    "[10, 11, 12, 14]",
+                    "[10, 14]",
+                    "[11, 12]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The operator ^ means exactly one set; the selected elements are [10, 14].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[10, 14]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-011",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {11, 12, 13}; b = {12, 13, 15}. What is sorted(a & b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[11]",
+        "[11, 12, 13, 15]",
+        "[15]",
+        "[12, 13]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[12, 13]",
+      "explanation": "The operator & means both sets; the selected elements are [12, 13].",
+      "hints": [
+        "Apply & to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[11, 12, 13]"
+            },
+            {
+              "label": "b",
+              "value": "[12, 13, 15]"
+            },
+            {
+              "label": "Operator",
+              "value": "&"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply & to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[11, 12, 13]"
+              },
+              {
+                "label": "b",
+                "value": "[12, 13, 15]"
+              },
+              {
+                "label": "Operator",
+                "value": "&"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator & means both sets; the selected elements are [12, 13].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {11, 12, 13}; b = {12, 13, 15}. What is sorted(a & b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[11, 12, 13]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[12, 13, 15]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "&"
+                    }
+                  ],
+                  "prompt": "Python: a = {11, 12, 13}; b = {12, 13, 15}. What is sorted(a & b)?",
+                  "options": [
+                    "[11]",
+                    "[11, 12, 13, 15]",
+                    "[15]",
+                    "[12, 13]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The operator & means both sets; the selected elements are [12, 13].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[12, 13]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-012",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {12, 13, 14}; b = {13, 14, 16}. What is sorted(a | b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[12, 13, 14, 16]",
+        "[12]",
+        "[13, 14]",
+        "[16]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[12, 13, 14, 16]",
+      "explanation": "The operator | means either set; the selected elements are [12, 13, 14, 16].",
+      "hints": [
+        "Apply | to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[12, 13, 14]"
+            },
+            {
+              "label": "b",
+              "value": "[13, 14, 16]"
+            },
+            {
+              "label": "Operator",
+              "value": "|"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply | to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[12, 13, 14]"
+              },
+              {
+                "label": "b",
+                "value": "[13, 14, 16]"
+              },
+              {
+                "label": "Operator",
+                "value": "|"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator | means either set; the selected elements are [12, 13, 14, 16].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {12, 13, 14}; b = {13, 14, 16}. What is sorted(a | b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[12, 13, 14]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[13, 14, 16]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "|"
+                    }
+                  ],
+                  "prompt": "Python: a = {12, 13, 14}; b = {13, 14, 16}. What is sorted(a | b)?",
+                  "options": [
+                    "[12, 13, 14, 16]",
+                    "[12]",
+                    "[13, 14]",
+                    "[16]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The operator | means either set; the selected elements are [12, 13, 14, 16].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[12, 13, 14, 16]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-013",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {13, 14, 15}; b = {14, 15, 17}. What is sorted(a - b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[13, 14, 15, 17]",
+        "[13]",
+        "[14, 15]",
+        "[17]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[13]",
+      "explanation": "The operator - means left-only; the selected elements are [13].",
+      "hints": [
+        "Apply - to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[13, 14, 15]"
+            },
+            {
+              "label": "b",
+              "value": "[14, 15, 17]"
+            },
+            {
+              "label": "Operator",
+              "value": "-"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply - to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[13, 14, 15]"
+              },
+              {
+                "label": "b",
+                "value": "[14, 15, 17]"
+              },
+              {
+                "label": "Operator",
+                "value": "-"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator - means left-only; the selected elements are [13].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {13, 14, 15}; b = {14, 15, 17}. What is sorted(a - b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[13, 14, 15]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[14, 15, 17]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "-"
+                    }
+                  ],
+                  "prompt": "Python: a = {13, 14, 15}; b = {14, 15, 17}. What is sorted(a - b)?",
+                  "options": [
+                    "[13, 14, 15, 17]",
+                    "[13]",
+                    "[14, 15]",
+                    "[17]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The operator - means left-only; the selected elements are [13].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[13]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-014",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {14, 15, 16}; b = {15, 16, 18}. What is sorted(a ^ b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[14]",
+        "[14, 15, 16, 18]",
+        "[14, 18]",
+        "[15, 16]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[14, 18]",
+      "explanation": "The operator ^ means exactly one set; the selected elements are [14, 18].",
+      "hints": [
+        "Apply ^ to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[14, 15, 16]"
+            },
+            {
+              "label": "b",
+              "value": "[15, 16, 18]"
+            },
+            {
+              "label": "Operator",
+              "value": "^"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply ^ to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[14, 15, 16]"
+              },
+              {
+                "label": "b",
+                "value": "[15, 16, 18]"
+              },
+              {
+                "label": "Operator",
+                "value": "^"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator ^ means exactly one set; the selected elements are [14, 18].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {14, 15, 16}; b = {15, 16, 18}. What is sorted(a ^ b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[14, 15, 16]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[15, 16, 18]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "^"
+                    }
+                  ],
+                  "prompt": "Python: a = {14, 15, 16}; b = {15, 16, 18}. What is sorted(a ^ b)?",
+                  "options": [
+                    "[14]",
+                    "[14, 15, 16, 18]",
+                    "[14, 18]",
+                    "[15, 16]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The operator ^ means exactly one set; the selected elements are [14, 18].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[14, 18]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-015",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {15, 16, 17}; b = {16, 17, 19}. What is sorted(a & b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[15]",
+        "[15, 16, 17, 19]",
+        "[19]",
+        "[16, 17]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[16, 17]",
+      "explanation": "The operator & means both sets; the selected elements are [16, 17].",
+      "hints": [
+        "Apply & to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[15, 16, 17]"
+            },
+            {
+              "label": "b",
+              "value": "[16, 17, 19]"
+            },
+            {
+              "label": "Operator",
+              "value": "&"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply & to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[15, 16, 17]"
+              },
+              {
+                "label": "b",
+                "value": "[16, 17, 19]"
+              },
+              {
+                "label": "Operator",
+                "value": "&"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator & means both sets; the selected elements are [16, 17].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {15, 16, 17}; b = {16, 17, 19}. What is sorted(a & b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[15, 16, 17]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[16, 17, 19]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "&"
+                    }
+                  ],
+                  "prompt": "Python: a = {15, 16, 17}; b = {16, 17, 19}. What is sorted(a & b)?",
+                  "options": [
+                    "[15]",
+                    "[15, 16, 17, 19]",
+                    "[19]",
+                    "[16, 17]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The operator & means both sets; the selected elements are [16, 17].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[16, 17]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-016",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {16, 17, 18}; b = {17, 18, 20}. What is sorted(a | b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[16, 17, 18, 20]",
+        "[16]",
+        "[17, 18]",
+        "[20]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[16, 17, 18, 20]",
+      "explanation": "The operator | means either set; the selected elements are [16, 17, 18, 20].",
+      "hints": [
+        "Apply | to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[16, 17, 18]"
+            },
+            {
+              "label": "b",
+              "value": "[17, 18, 20]"
+            },
+            {
+              "label": "Operator",
+              "value": "|"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply | to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[16, 17, 18]"
+              },
+              {
+                "label": "b",
+                "value": "[17, 18, 20]"
+              },
+              {
+                "label": "Operator",
+                "value": "|"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator | means either set; the selected elements are [16, 17, 18, 20].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {16, 17, 18}; b = {17, 18, 20}. What is sorted(a | b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[16, 17, 18]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[17, 18, 20]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "|"
+                    }
+                  ],
+                  "prompt": "Python: a = {16, 17, 18}; b = {17, 18, 20}. What is sorted(a | b)?",
+                  "options": [
+                    "[16, 17, 18, 20]",
+                    "[16]",
+                    "[17, 18]",
+                    "[20]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The operator | means either set; the selected elements are [16, 17, 18, 20].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[16, 17, 18, 20]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-017",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {17, 18, 19}; b = {18, 19, 21}. What is sorted(a - b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[17, 18, 19, 21]",
+        "[17]",
+        "[18, 19]",
+        "[21]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[17]",
+      "explanation": "The operator - means left-only; the selected elements are [17].",
+      "hints": [
+        "Apply - to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[17, 18, 19]"
+            },
+            {
+              "label": "b",
+              "value": "[18, 19, 21]"
+            },
+            {
+              "label": "Operator",
+              "value": "-"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply - to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[17, 18, 19]"
+              },
+              {
+                "label": "b",
+                "value": "[18, 19, 21]"
+              },
+              {
+                "label": "Operator",
+                "value": "-"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator - means left-only; the selected elements are [17].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {17, 18, 19}; b = {18, 19, 21}. What is sorted(a - b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[17, 18, 19]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[18, 19, 21]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "-"
+                    }
+                  ],
+                  "prompt": "Python: a = {17, 18, 19}; b = {18, 19, 21}. What is sorted(a - b)?",
+                  "options": [
+                    "[17, 18, 19, 21]",
+                    "[17]",
+                    "[18, 19]",
+                    "[21]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The operator - means left-only; the selected elements are [17].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[17]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-018",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {18, 19, 20}; b = {19, 20, 22}. What is sorted(a ^ b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[18]",
+        "[18, 19, 20, 22]",
+        "[18, 22]",
+        "[19, 20]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[18, 22]",
+      "explanation": "The operator ^ means exactly one set; the selected elements are [18, 22].",
+      "hints": [
+        "Apply ^ to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[18, 19, 20]"
+            },
+            {
+              "label": "b",
+              "value": "[19, 20, 22]"
+            },
+            {
+              "label": "Operator",
+              "value": "^"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply ^ to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[18, 19, 20]"
+              },
+              {
+                "label": "b",
+                "value": "[19, 20, 22]"
+              },
+              {
+                "label": "Operator",
+                "value": "^"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator ^ means exactly one set; the selected elements are [18, 22].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {18, 19, 20}; b = {19, 20, 22}. What is sorted(a ^ b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[18, 19, 20]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[19, 20, 22]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "^"
+                    }
+                  ],
+                  "prompt": "Python: a = {18, 19, 20}; b = {19, 20, 22}. What is sorted(a ^ b)?",
+                  "options": [
+                    "[18]",
+                    "[18, 19, 20, 22]",
+                    "[18, 22]",
+                    "[19, 20]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The operator ^ means exactly one set; the selected elements are [18, 22].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[18, 22]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-019",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {19, 20, 21}; b = {20, 21, 23}. What is sorted(a & b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[19]",
+        "[19, 20, 21, 23]",
+        "[23]",
+        "[20, 21]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[20, 21]",
+      "explanation": "The operator & means both sets; the selected elements are [20, 21].",
+      "hints": [
+        "Apply & to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[19, 20, 21]"
+            },
+            {
+              "label": "b",
+              "value": "[20, 21, 23]"
+            },
+            {
+              "label": "Operator",
+              "value": "&"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply & to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[19, 20, 21]"
+              },
+              {
+                "label": "b",
+                "value": "[20, 21, 23]"
+              },
+              {
+                "label": "Operator",
+                "value": "&"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator & means both sets; the selected elements are [20, 21].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {19, 20, 21}; b = {20, 21, 23}. What is sorted(a & b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[19, 20, 21]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[20, 21, 23]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "&"
+                    }
+                  ],
+                  "prompt": "Python: a = {19, 20, 21}; b = {20, 21, 23}. What is sorted(a & b)?",
+                  "options": [
+                    "[19]",
+                    "[19, 20, 21, 23]",
+                    "[23]",
+                    "[20, 21]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The operator & means both sets; the selected elements are [20, 21].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[20, 21]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-set-difference-symmetric-020",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "sets",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = {20, 21, 22}; b = {21, 22, 24}. What is sorted(a | b)?",
+      "title": "Set differences and symmetric difference",
+      "options": [
+        "[20, 21, 22, 24]",
+        "[20]",
+        "[21, 22]",
+        "[24]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[20, 21, 22, 24]",
+      "explanation": "The operator | means either set; the selected elements are [20, 21, 22, 24].",
+      "hints": [
+        "Apply | to membership, then sort the distinct result."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-set-difference-symmetric",
+      "proposed_lesson_id": "python.collections.sets.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "[20, 21, 22]"
+            },
+            {
+              "label": "b",
+              "value": "[21, 22, 24]"
+            },
+            {
+              "label": "Operator",
+              "value": "|"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Apply | to membership, then sort the distinct result.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[20, 21, 22]"
+              },
+              {
+                "label": "b",
+                "value": "[21, 22, 24]"
+              },
+              {
+                "label": "Operator",
+                "value": "|"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Set differences and symmetric difference",
+          "goal": "The operator | means either set; the selected elements are [20, 21, 22, 24].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = {20, 21, 22}; b = {21, 22, 24}. What is sorted(a | b)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "[20, 21, 22]"
+                    },
+                    {
+                      "label": "b",
+                      "value": "[21, 22, 24]"
+                    },
+                    {
+                      "label": "Operator",
+                      "value": "|"
+                    }
+                  ],
+                  "prompt": "Python: a = {20, 21, 22}; b = {21, 22, 24}. What is sorted(a | b)?",
+                  "options": [
+                    "[20, 21, 22, 24]",
+                    "[20]",
+                    "[21, 22]",
+                    "[24]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The operator | means either set; the selected elements are [20, 21, 22, 24].",
+                  "next_state": [
+                    {
+                      "label": "Selected",
+                      "value": "[20, 21, 22, 24]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

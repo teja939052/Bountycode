@@ -1,0 +1,3568 @@
+{
+  "schema_version": 1,
+  "batch": 127,
+  "family": "parametric:pseudo-precedence-mod",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 7 + 2 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "11",
+        "1",
+        "12",
+        "13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "11",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "7"
+            },
+            {
+              "label": "B",
+              "value": "2"
+            },
+            {
+              "label": "C",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "7"
+              },
+              {
+                "label": "B",
+                "value": "2"
+              },
+              {
+                "label": "C",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 7 + 2 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "7"
+                    },
+                    {
+                      "label": "B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 7 + 2 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "11",
+                    "1",
+                    "12",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 8 + 3 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "8"
+                    },
+                    {
+                      "label": "B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 8 + 3 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "2",
+                    "17",
+                    "13",
+                    "12"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 8 + 3 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "2",
+        "17",
+        "13",
+        "12"
+      ],
+      "correct_index": 3,
+      "correct_answer": "12",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "8"
+            },
+            {
+              "label": "B",
+              "value": "3"
+            },
+            {
+              "label": "C",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "8"
+              },
+              {
+                "label": "B",
+                "value": "3"
+              },
+              {
+                "label": "C",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 8 + 3 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "8"
+                    },
+                    {
+                      "label": "B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 8 + 3 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "2",
+                    "17",
+                    "13",
+                    "12"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 9 + 4 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "9"
+                    },
+                    {
+                      "label": "B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 9 + 4 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "25",
+                    "11",
+                    "10",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 9 + 4 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "25",
+        "11",
+        "10",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "10",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "9"
+            },
+            {
+              "label": "B",
+              "value": "4"
+            },
+            {
+              "label": "C",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "9"
+              },
+              {
+                "label": "B",
+                "value": "4"
+              },
+              {
+                "label": "C",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 9 + 4 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "9"
+                    },
+                    {
+                      "label": "B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 9 + 4 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "25",
+                    "11",
+                    "10",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 10 + 5 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 10 + 5 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "11",
+                    "10",
+                    "0",
+                    "20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 10 + 5 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "11",
+        "10",
+        "0",
+        "20"
+      ],
+      "correct_index": 1,
+      "correct_answer": "10",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "10"
+            },
+            {
+              "label": "B",
+              "value": "5"
+            },
+            {
+              "label": "C",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "10"
+              },
+              {
+                "label": "B",
+                "value": "5"
+              },
+              {
+                "label": "C",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 10 + 5 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 10 + 5 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "11",
+                    "10",
+                    "0",
+                    "20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 11 + 2 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "11"
+                    },
+                    {
+                      "label": "B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 11 + 2 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "12",
+                    "2",
+                    "17",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 11 + 2 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "12",
+        "2",
+        "17",
+        "13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "12",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "11"
+            },
+            {
+              "label": "B",
+              "value": "2"
+            },
+            {
+              "label": "C",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "11"
+              },
+              {
+                "label": "B",
+                "value": "2"
+              },
+              {
+                "label": "C",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 11 + 2 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "11"
+                    },
+                    {
+                      "label": "B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 11 + 2 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "12",
+                    "2",
+                    "17",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 12 + 3 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "12"
+                    },
+                    {
+                      "label": "B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 12 + 3 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "4",
+                    "24",
+                    "15",
+                    "14"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 12 + 3 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "4",
+        "24",
+        "15",
+        "14"
+      ],
+      "correct_index": 3,
+      "correct_answer": "14",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "12"
+            },
+            {
+              "label": "B",
+              "value": "3"
+            },
+            {
+              "label": "C",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "12"
+              },
+              {
+                "label": "B",
+                "value": "3"
+              },
+              {
+                "label": "C",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 12 + 3 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "12"
+                    },
+                    {
+                      "label": "B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 12 + 3 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "4",
+                    "24",
+                    "15",
+                    "14"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 13 + 4 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "13"
+                    },
+                    {
+                      "label": "B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 13 + 4 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "21",
+                    "17",
+                    "16",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 13 + 4 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "21",
+        "17",
+        "16",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "16",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "13"
+            },
+            {
+              "label": "B",
+              "value": "4"
+            },
+            {
+              "label": "C",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "13"
+              },
+              {
+                "label": "B",
+                "value": "4"
+              },
+              {
+                "label": "C",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 13 + 4 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "13"
+                    },
+                    {
+                      "label": "B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 13 + 4 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "21",
+                    "17",
+                    "16",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 14 + 5 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "14"
+                    },
+                    {
+                      "label": "B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 14 + 5 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "15",
+                    "14",
+                    "4",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 14 + 5 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "15",
+        "14",
+        "4",
+        "29"
+      ],
+      "correct_index": 1,
+      "correct_answer": "14",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "14"
+            },
+            {
+              "label": "B",
+              "value": "5"
+            },
+            {
+              "label": "C",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "14"
+              },
+              {
+                "label": "B",
+                "value": "5"
+              },
+              {
+                "label": "C",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 14 + 5 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "14"
+                    },
+                    {
+                      "label": "B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 14 + 5 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "15",
+                    "14",
+                    "4",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 15 + 2 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "15"
+                    },
+                    {
+                      "label": "B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 15 + 2 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "18",
+                    "3",
+                    "23",
+                    "19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 15 + 2 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "18",
+        "3",
+        "23",
+        "19"
+      ],
+      "correct_index": 0,
+      "correct_answer": "18",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "15"
+            },
+            {
+              "label": "B",
+              "value": "2"
+            },
+            {
+              "label": "C",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "15"
+              },
+              {
+                "label": "B",
+                "value": "2"
+              },
+              {
+                "label": "C",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 15 + 2 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "15"
+                    },
+                    {
+                      "label": "B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 15 + 2 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "18",
+                    "3",
+                    "23",
+                    "19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 16 + 3 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "16"
+                    },
+                    {
+                      "label": "B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 16 + 3 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "2",
+                    "22",
+                    "18",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 16 + 3 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "2",
+        "22",
+        "18",
+        "17"
+      ],
+      "correct_index": 3,
+      "correct_answer": "17",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "16"
+            },
+            {
+              "label": "B",
+              "value": "3"
+            },
+            {
+              "label": "C",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "16"
+              },
+              {
+                "label": "B",
+                "value": "3"
+              },
+              {
+                "label": "C",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 16 + 3 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "16"
+                    },
+                    {
+                      "label": "B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 16 + 3 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "2",
+                    "22",
+                    "18",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 17 + 4 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "17"
+                    },
+                    {
+                      "label": "B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 17 + 4 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "29",
+                    "20",
+                    "19",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 17 + 4 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "29",
+        "20",
+        "19",
+        "4"
+      ],
+      "correct_index": 2,
+      "correct_answer": "19",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "17"
+            },
+            {
+              "label": "B",
+              "value": "4"
+            },
+            {
+              "label": "C",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "17"
+              },
+              {
+                "label": "B",
+                "value": "4"
+              },
+              {
+                "label": "C",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 17 + 4 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "17"
+                    },
+                    {
+                      "label": "B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 17 + 4 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "29",
+                    "20",
+                    "19",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 18 + 5 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "18"
+                    },
+                    {
+                      "label": "B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 18 + 5 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "19",
+                    "18",
+                    "3",
+                    "38"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 18 + 5 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "19",
+        "18",
+        "3",
+        "38"
+      ],
+      "correct_index": 1,
+      "correct_answer": "18",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "18"
+            },
+            {
+              "label": "B",
+              "value": "5"
+            },
+            {
+              "label": "C",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "18"
+              },
+              {
+                "label": "B",
+                "value": "5"
+              },
+              {
+                "label": "C",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 18 + 5 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "18"
+                    },
+                    {
+                      "label": "B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 18 + 5 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "19",
+                    "18",
+                    "3",
+                    "38"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 19 + 2 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "19"
+                    },
+                    {
+                      "label": "B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 19 + 2 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "23",
+                    "3",
+                    "24",
+                    "25"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 19 + 2 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "23",
+        "3",
+        "24",
+        "25"
+      ],
+      "correct_index": 0,
+      "correct_answer": "23",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "19"
+            },
+            {
+              "label": "B",
+              "value": "2"
+            },
+            {
+              "label": "C",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "19"
+              },
+              {
+                "label": "B",
+                "value": "2"
+              },
+              {
+                "label": "C",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 19 + 2 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "19"
+                    },
+                    {
+                      "label": "B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 19 + 2 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "23",
+                    "3",
+                    "24",
+                    "25"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 20 + 3 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "20"
+                    },
+                    {
+                      "label": "B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 20 + 3 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "4",
+                    "29",
+                    "25",
+                    "24"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 20 + 3 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "4",
+        "29",
+        "25",
+        "24"
+      ],
+      "correct_index": 3,
+      "correct_answer": "24",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "20"
+            },
+            {
+              "label": "B",
+              "value": "3"
+            },
+            {
+              "label": "C",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "20"
+              },
+              {
+                "label": "B",
+                "value": "3"
+              },
+              {
+                "label": "C",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 20 + 3 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "20"
+                    },
+                    {
+                      "label": "B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 20 + 3 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "4",
+                    "29",
+                    "25",
+                    "24"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 21 + 4 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "21"
+                    },
+                    {
+                      "label": "B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 21 + 4 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "37",
+                    "23",
+                    "22",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 21 + 4 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "37",
+        "23",
+        "22",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "22",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "21"
+            },
+            {
+              "label": "B",
+              "value": "4"
+            },
+            {
+              "label": "C",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "21"
+              },
+              {
+                "label": "B",
+                "value": "4"
+              },
+              {
+                "label": "C",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 21 + 4 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "21"
+                    },
+                    {
+                      "label": "B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 21 + 4 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "37",
+                    "23",
+                    "22",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 22 + 5 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "22"
+                    },
+                    {
+                      "label": "B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 22 + 5 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "23",
+                    "22",
+                    "2",
+                    "32"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 22 + 5 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "23",
+        "22",
+        "2",
+        "32"
+      ],
+      "correct_index": 1,
+      "correct_answer": "22",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "22"
+            },
+            {
+              "label": "B",
+              "value": "5"
+            },
+            {
+              "label": "C",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "22"
+              },
+              {
+                "label": "B",
+                "value": "5"
+              },
+              {
+                "label": "C",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 22 + 5 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "22"
+                    },
+                    {
+                      "label": "B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 22 + 5 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "23",
+                    "22",
+                    "2",
+                    "32"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 23 + 2 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "23"
+                    },
+                    {
+                      "label": "B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 23 + 2 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "24",
+                    "4",
+                    "29",
+                    "25"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 23 + 2 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "24",
+        "4",
+        "29",
+        "25"
+      ],
+      "correct_index": 0,
+      "correct_answer": "24",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "23"
+            },
+            {
+              "label": "B",
+              "value": "2"
+            },
+            {
+              "label": "C",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "23"
+              },
+              {
+                "label": "B",
+                "value": "2"
+              },
+              {
+                "label": "C",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 23 + 2 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "23"
+                    },
+                    {
+                      "label": "B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 23 + 2 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "24",
+                    "4",
+                    "29",
+                    "25"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 24 + 3 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "24"
+                    },
+                    {
+                      "label": "B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 24 + 3 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "1",
+                    "36",
+                    "27",
+                    "26"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 24 + 3 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "1",
+        "36",
+        "27",
+        "26"
+      ],
+      "correct_index": 3,
+      "correct_answer": "26",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "24"
+            },
+            {
+              "label": "B",
+              "value": "3"
+            },
+            {
+              "label": "C",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "24"
+              },
+              {
+                "label": "B",
+                "value": "3"
+              },
+              {
+                "label": "C",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 24 + 3 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "24"
+                    },
+                    {
+                      "label": "B",
+                      "value": "3"
+                    },
+                    {
+                      "label": "C",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Evaluate 24 + 3 * 4 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "1",
+                    "36",
+                    "27",
+                    "26"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 25 + 4 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "25"
+                    },
+                    {
+                      "label": "B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 25 + 4 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "33",
+                    "29",
+                    "28",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 25 + 4 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "33",
+        "29",
+        "28",
+        "3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "28",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "25"
+            },
+            {
+              "label": "B",
+              "value": "4"
+            },
+            {
+              "label": "C",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "25"
+              },
+              {
+                "label": "B",
+                "value": "4"
+              },
+              {
+                "label": "C",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 25 + 4 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "25"
+                    },
+                    {
+                      "label": "B",
+                      "value": "4"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 25 + 4 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "33",
+                    "29",
+                    "28",
+                    "3"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 26 + 5 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "26"
+                    },
+                    {
+                      "label": "B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 26 + 5 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "27",
+                    "26",
+                    "1",
+                    "41"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-mod-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 26 + 5 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+      "title": "pseudo precedence mod",
+      "options": [
+        "27",
+        "26",
+        "1",
+        "41"
+      ],
+      "correct_index": 1,
+      "correct_answer": "26",
+      "explanation": "Use the stated precedence and associativity.",
+      "hints": [
+        "Multiply then take remainder then add."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-mod",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "26"
+            },
+            {
+              "label": "B",
+              "value": "5"
+            },
+            {
+              "label": "C",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Multiply then take remainder then add.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "26"
+              },
+              {
+                "label": "B",
+                "value": "5"
+              },
+              {
+                "label": "C",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo precedence mod",
+          "goal": "Use the stated precedence and associativity.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate 26 + 5 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "26"
+                    },
+                    {
+                      "label": "B",
+                      "value": "5"
+                    },
+                    {
+                      "label": "C",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Evaluate 26 + 5 * 3 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "27",
+                    "26",
+                    "1",
+                    "41"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate 7 + 2 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "7"
+                    },
+                    {
+                      "label": "B",
+                      "value": "2"
+                    },
+                    {
+                      "label": "C",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Evaluate 7 + 2 * 2 MOD 5, multiplication and MOD equal precedence, left-associative, before addition.",
+                  "options": [
+                    "11",
+                    "1",
+                    "12",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Use the stated precedence and associativity.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Remainder",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

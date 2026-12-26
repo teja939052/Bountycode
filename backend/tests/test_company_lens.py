@@ -29,9 +29,9 @@ def test_letter_text_conflicts_fail():
 
 def test_real_merged_sources_are_staged_without_publication():
     assert len(BANKS)==26
-    bindings=json.loads((BACKEND_ROOT/"app/data/releases/company_bank_bindings.json").read_text())
+    bindings=json.loads((BACKEND_ROOT/"app/data/releases/company_bank_bindings.json").read_text(encoding="utf-8"))
     payload=stage(bindings)
-    stored=json.loads((BACKEND_ROOT/"app/data/releases/company_bank_candidates.json").read_text())
+    stored=json.loads((BACKEND_ROOT/"app/data/releases/company_bank_candidates.json").read_text(encoding="utf-8"))
     assert payload==stored
     assert [q["options"][q["correct_index"]] for q in payload["questions"]]==["1200","9360","communicating"]
     for q in payload["questions"]:
