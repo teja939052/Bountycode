@@ -48,7 +48,8 @@ def practice_visuals(q, *, hints_used, answered):
     if solution is None:
         return None
     # No answer-bearing lab before a persisted accepted formative attempt.
-    result={"neutral":neutral,"hints":[frame(h) if h is not None else None for h in hints[:max(0,hints_used)]]}
+    result={"neutral":neutral,"hints":[frame(h) if h is not None else None for h in hints[:max(0,hints_used)]],
+            "provenance":"authored_model", "execution_verified":False}
     if answered is True:
         result["solution"]=deepcopy(solution)
     return result

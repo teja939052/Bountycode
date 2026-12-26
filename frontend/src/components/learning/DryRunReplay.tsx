@@ -5,6 +5,7 @@ import {clampCursor,changedCells} from "../../utils/learningTimeline.mjs";
 import TraceControls from "./TraceControls";
 import VisualState from "./VisualState";
 import SnapshotChanges from "./SnapshotChanges";
+import {assessVisualFrames} from "../../utils/visualClarity.mjs";
 
 export default function DryRunReplay({run}:{run:DryRun}){
  return <Replay key={JSON.stringify(run)} run={run}/>;
@@ -12,6 +13,7 @@ export default function DryRunReplay({run}:{run:DryRun}){
 function Replay({run}:{run:DryRun}){
  const [scenario,setScenario]=useState(0),[cursor,setCursor]=useState(0),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1.5);
  const active=run.scenarios[scenario],frames=active.frames,index=clampCursor(cursor,frames.length),current=frames[index],prior=frames[index-1],last=index===frames.length-1;
+ const clarity=assessVisualFrames(frames,"authored_model");
  useEffect(()=>{
   if(!playing)return;
   if(last){setPlaying(false);return;}
@@ -20,7 +22,7 @@ function Replay({run}:{run:DryRun}){
  },[playing,index,last,speed,frames.length]);
  const move=(i:number)=>{setPlaying(false);setCursor(clampCursor(i,frames.length));};
  return <section className="min-w-0 space-y-3 rounded-xl border p-4" aria-label="Worked dry run">
-  <header><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Cresnel · Worked model</p><h3 className="text-lg font-semibold">{run.title}</h3><p className="text-sm text-slate-600">Authored reasoning states, not recorded compiler execution.</p></header>
+  <header><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Cresnel · Worked model</p><h3 className="text-lg font-semibold">{run.title}</h3><p className="text-sm text-slate-600">{clarity.evidenceLabel}. {clarity.ok?`${clarity.changedTransitions} clear state changes.`:"This walkthrough needs content review before display."}</p></header>
   {run.scenarios.length>1&&<div className="flex flex-wrap gap-2" role="group" aria-label="Choose example">{run.scenarios.map((s,i)=><button type="button" key={i} aria-pressed={i===scenario} className={"rounded-lg border px-3 py-2 text-sm "+(i===scenario?"bg-emerald-50 border-emerald-700":"")} onClick={()=>{setScenario(i);move(0)}}>{s.label}</button>)}</div>}
   <p aria-live={playing?"off":"polite"} className="whitespace-pre-wrap break-words text-sm">{current.caption}</p>
   <VisualState layout={current.layout} cells={prior?changedCells(prior.cells,current.cells):current.cells} label="Illustrative dry-run state"/>

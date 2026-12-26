@@ -40,3 +40,12 @@ def test_rejects_arbitrary_frame_keys_and_misaligned_hints():
     q=item()
     q["practice_visuals"]["hints"]=[]
     assert practice_visuals(q,hints_used=0,answered=False) is None
+
+def test_labels_authored_visuals_and_rejects_static_sequences():
+    q = item()
+    result = practice_visuals(q, hints_used=0, answered=False)
+    assert result["provenance"] == "authored_model"
+    assert result["execution_verified"] is False
+    for scenario in q["practice_visuals"]["solution"]["scenarios"]:
+        scenario["steps"][0]["next_state"] = scenario["steps"][0]["state"]
+    assert practice_visuals(q, hints_used=0, answered=False) is None

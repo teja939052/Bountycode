@@ -2,6 +2,7 @@
 from copy import deepcopy
 from app.services.cognitive_lab import text
 from app.services.practice_visuals import frame
+from app.services.visual_rubric import assess_frame_sequence
 
 VERSION = "practice-walkthrough-v1"
 MAX_FRAMES = 80
@@ -20,6 +21,8 @@ def validate_walkthrough(raw, answer):
     if not isinstance(frames, list) or not 2 <= len(frames) <= MAX_FRAMES:
         return None
     if any(frame(f) is None for f in frames):
+        return None
+    if not assess_frame_sequence(frames)["ok"]:
         return None
     complexity = raw["complexity"]
     if complexity is not None:
