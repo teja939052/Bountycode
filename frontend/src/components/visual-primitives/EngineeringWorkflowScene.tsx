@@ -1,0 +1,29 @@
+import type {Frame} from "../learning/foundation-labs/contracts";
+import {clamp01,phaseBetween,springProgress} from "./geometry";
+import {useStageWidth} from "./useStageWidth";
+import "./visualPrimitives.css";
+export const engineeringSceneIds=Object.freeze(["blame","stash","feature-branch","release-branch","trunk","feature-flag","cherry-pick","merge-abort","boundary-test","partitions","stub","fake","integration","contract","migration","rollback","e2e","smoke","regression","flaky"].map(n=>"git-workflow-"+n));
+type Props={id:string;values:Record<string,number>;before:Frame;after:Frame;phase:number;history:readonly Frame[];initial:Frame};
+const read=(f:Frame,k:string)=>f.cells.find(c=>c.label===k)?.value;
+const short=(s:string,n:number)=>s.length>n?s.slice(0,n-1)+"…":s;
+export default function EngineeringWorkflowScene({id,values:v,before,after,phase,history,initial}:Props){
+ const {ref,width}=useStageWidth(),p=clamp01(springProgress(phaseBetween(phase,.05,.85))),done=phase>=.85,cur=done?after:before,kind=id.replace("git-workflow-","");
+ let height=210,picture:import("react").ReactNode;
+ if(kind==="boundary-test"||kind==="partitions"){
+  const lo=v.low,hi=lo+v.width,min=lo-1,max=hi+1,s=(width-48)/(max-min),x=(n:number)=>24+(n-min)*s;
+  const values=kind==="boundary-test"?[...new Set([lo-1,lo,lo+1,hi-1,hi,hi+1])]:[lo-1,Math.floor((lo+hi)/2),hi+1];
+  picture=<><rect x={x(lo)} y="75" width={x(hi)-x(lo)} height="42" rx="8" fill="#dcfce7"/><line x1="24" y1="96" x2={width-24} y2="96" stroke="#94a3b8" strokeWidth="2"/>{values.map((n,i)=>{const state=read(cur,String(n)),color=state==="FAIL"?"#b91c1c":state==="pass"?"#047857":"#64748b";return <g key={n} opacity={cur===initial ? .5 : 1}><circle cx={x(n)} cy="96" r="6" fill={color}/><text x={x(n)} y={i%2?65:138} textAnchor="middle" fill={color} fontSize="10" fontWeight="700">{n}</text></g>})}<text x={width/2} y="162" textAnchor="middle" fontSize="12" fill="#475569">Accepted interval [{lo}, {hi}]</text><text x="16" y="192" fontSize="12" fill="#334155">{cur.output!==undefined?"Result: "+cur.output:cur.title}</text></>;
+ }else if(kind==="flaky"){
+  const max=Math.max(v.ready,v.sleep),scale=(width-44)/max,check=read(cur,"Check tick"),at=Number(check??0);
+  picture=<><line x1="22" y1="96" x2={width-22} y2="96" stroke="#cbd5e1" strokeWidth="5" strokeLinecap="round"/><rect x={22+v.ready*scale-4} y="76" width="8" height="40" rx="4" fill="#047857"/><text x={22+v.ready*scale} y="63" textAnchor="middle" fontSize="10" fill="#047857">Ready</text>{check!==undefined&&<g transform={"translate("+(22+at*scale*p)+" 128)"}><path d="M-5 0 H5 L0 -8 Z" fill="#be185d"/><text y="19" textAnchor="middle" fill="#be185d" fontSize="11">Check {at}</text></g>}<text x="16" y="186" fontSize="12" fill="#475569">{cur.output??"Wait for the actual completion event."}</text></>;
+ }else if(kind==="migration"){
+  const original=Array.from({length:v.rows},(_,i)=>i+1),current=(read(cur,"After IDs")??read(before,"After IDs")??original.join(",")).split(",").filter(s=>/^\d+$/.test(s)).map(Number),cw=Math.min(44,(width-36)/Math.max(1,Math.min(8,v.rows))),base=(width-cw*v.rows)/2;
+  picture=<><text x="16" y="52" fontSize="11" fill="#475569">OLD ROW IDENTITIES</text>{original.map((n,i)=><g key={n}><rect x={base+i*cw} y="64" width={cw-3} height="30" rx="5" fill="#dbeafe" stroke="#93c5fd"/><text x={base+i*cw+(cw-3)/2} y="84" textAnchor="middle" fontSize="11" fill="#1d4ed8">{n}</text></g>)}<text x="16" y="120" fontSize="11" fill="#475569">AFTER UPGRADE</text>{original.map((n,i)=><g key={n} opacity={current.includes(n)?p:.24}><rect x={base+i*cw} y="133" width={cw-3} height="30" rx="5" fill={current.includes(n)?"#ccfbf1":"#fee2e2"} stroke={current.includes(n)?"#0f766e":"#b91c1c"}/><text x={base+i*cw+(cw-3)/2} y="153" textAnchor="middle" fontSize="11" fill="#334155">{current.includes(n)?n:"×"}</text></g>)}<text x="16" y="192" fontSize="12" fill="#475569">{cur.output??"Verify preservation of every original ID."}</text></>;
+ }else{
+  // An operation timeline, not a made-up commit graph: the original trace defines every station.
+  const events=history.filter(f=>f.output===undefined),n=events.length,boxW=width-60,x=44,y0=62,gap=74; height=y0+Math.max(1,n)*gap+27;
+  const at=Math.max(0,events.findIndex(f=>f.title===cur.title)),previous=Math.max(0,events.findIndex(f=>f.title===before.title)),next=Math.max(0,events.findIndex(f=>f.title===after.title)),cursor=previous+(next-previous)*p;
+  picture=<><path d={"M24 "+(y0+24)+" V"+(y0+Math.max(0,n-1)*gap+24)} stroke="#cbd5e1" strokeWidth="3"/>{events.map((f,i)=>{const y=y0+i*gap,status=read(f,"Status")??read(f,"Check")??read(f,"Contract"),color=status==="fail"?"#b91c1c":status==="pass"?"#047857":"#be185d";return <g key={i} transform={"translate("+x+" "+y+")"} opacity={i>at ? .5 : 1}><rect width={boxW} height="60" rx="9" fill="white" stroke={color}/><text x="9" y="17" fill={color} fontSize="11" fontWeight="750">{short(f.title,Math.floor(boxW/6))}</text>{f.cells.slice(0,2).map((c,j)=><text key={j} x="9" y={34+j*14} fontSize="11" fill="#334155">{short(c.label+": "+c.value,Math.floor(boxW/6))}</text>)}<title>{f.narration+" · "+f.cells.map(c=>c.label+": "+c.value).join("; ")}</title></g>})}<circle cx="24" cy={y0+24+cursor*gap} r="7" fill="#be185d"/><text x="16" y={height-13} fontSize="12" fill="#475569">{cur.output!==undefined?"Outcome: "+short(cur.output,Math.floor(width/7)):cur.title}</text></>;
+ }
+ return <div ref={ref} className="bc-vp-root"><svg viewBox={"0 0 "+width+" "+height} role="img" data-primitive="engineering-workflow" aria-label="Engineering workflow and test results"><text x="16" y="24" fontSize="12" fontWeight="750" fill="#be185d">{kind.replaceAll("-"," ").toUpperCase()}</text>{picture}</svg><p className="bc-vp-help">Each station represents an authored operation or check. Outcomes are the trace values, not simulated deployment or Git execution.</p></div>
+}

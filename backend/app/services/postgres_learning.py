@@ -702,6 +702,7 @@ class PostgresLearningService:
             # 8. Gamification / XP — shares this session, never commits independently
             diamonds = 0
             xp_awarded = 0
+            reward_receipt = None
             if award_reward and independent:
                 try:
                     gamification_service = PostgresGamificationService(session)
@@ -726,6 +727,8 @@ class PostgresLearningService:
                     if isinstance(prac_result, dict):
                         xp_awarded = int(prac_result.get("xp_gained", 0) or 0)
                         diamonds = xp_awarded
+                        if not prac_result.get('deduplicated'):
+                            reward_receipt = {k: prac_result[k] for k in ('new_badges', 'new_level', 'old_level', 'level_up', 'coins_earned', 'stars_earned') if k in prac_result}
                 except Exception as exc:
                     logger.exception("Reward write failed for %s", user_id)
                     raise
@@ -740,6 +743,7 @@ class PostgresLearningService:
             "diamonds": diamonds,
             "xp_awarded": xp_awarded,
             "xp_applied": xp_awarded > 0,
+            "reward_receipt": reward_receipt,
             "mastery_before": mastery_before,
             "mastery_after": mastery_after,
             "diagnosis_codes": diagnosis_codes,

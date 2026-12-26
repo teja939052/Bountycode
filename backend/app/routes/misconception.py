@@ -114,21 +114,22 @@ async def record_misconception_evidence(
     except (ValueError, AttributeError):
         raise HTTPException(status_code=400, detail="Invalid attempt_id")
 
-    # Derive evidence server-side from the referenced attempt outcome.
-    from app.repositories.learning import LearningAttemptRepository
-    async with get_session() as session:
-        repo = LearningAttemptRepository(session)
-        attempt = await repo.get_by_id(UUID(request.attempt_id))
-        if not attempt:
-            raise HTTPException(status_code=404, detail="Attempt not found")
-        if str(attempt.user_id) != str(uid):
-            raise HTTPException(status_code=403, detail="Attempt belongs to another user")
-
-    # Build diagnosis codes from the actual attempt result (server-derived)
-    attempt_data = getattr(attempt, "to_dict", lambda: {})()
-    score = float(attempt_data.get("score", 0) or 0)
-    passed = attempt_data.get("passed", False)
-    error_message = attempt_data.get("error_message", "")
+    # Read immutable server-owned attempt and resolve the actual skill.
+    from app.repositories.learning import LearningAttemptRepository, SkillRepository
+    attempt = await LearningAttemptRepository(session).get_by_id(UUID(request.attempt_id))
+    if not attempt:
+        raise HTTPException(status_code=404, detail="Attempt not found")
+    if str(attempt.user_id) != str(uid):
+        raise HTTPException(status_code=403, detail="Attempt belongs to another user")
+    skill = await SkillRepository(session).get_by_id(attempt.skill_id) if attempt.skill_id else None
+    if not skill or request.skill_id not in (str(skill.id), skill.name):
+        raise HTTPException(status_code=400, detail="Attempt skill mismatch")
+    subject = skill.name.split(".", 1)[0]
+    subject = {"coding": "programming", "quant": "aptitude", "logical_reasoning": "reasoning"}.get(subject, subject)
+    score = float(attempt.score)
+    passed = attempt.passed
+    metadata = attempt.attempt_metadata or {}
+    error_message = str(metadata.get("error_message") or "")
 
     diagnosis_codes: List[str] = []
     if not passed:
@@ -142,15 +143,15 @@ async def record_misconception_evidence(
                 diagnosis_codes.append(IMPLEMENTATION_ERROR)
             else:
                 diagnosis_codes.append(IMPLEMENTATION_ERROR)
-        elif score < 50:
+        elif score < 5:
             diagnosis_codes.append(CONCEPT_GAP)
-        elif score < 70:
+        elif score < 7:
             diagnosis_codes.append(CARELESS_ERROR)
 
     matches = diagnose_misconceptions(
         diagnosis_codes,
         {"error_message": error_message, "score": score, "passed": passed},
-        "programming",
+        subject,
     )
 
     return {
@@ -160,7 +161,9 @@ async def record_misconception_evidence(
         "diagnosis_codes": diagnosis_codes,
         "matches": matches,
         "count": len(matches),
-        "evidence_source": "server_verified",
+        "evidence_source": "server_attempt_read",
+        "persisted": False,
+        "subject": subject,
     }
 
 
@@ -187,7 +190,7 @@ async def create_repair_plan(
     misconception_dict = {
         "misconception_id": misconception.id,
         "name": misconception.name,
-        "confidence": 1.0,
+        "confidence": 0.0,
         "repair_activity": misconception.repair_activity,
         "unfamiliar_retest": misconception.unfamiliar_retest,
         "resolution_criteria": misconception.resolution_criteria,
@@ -235,26 +238,16 @@ async def verify_resolution(
     if not misconception:
         raise HTTPException(status_code=404, detail="Misconception not found")
 
-    repair_evidence = {
-        "unfamiliar_retest_attempted": True,
-        "unfamiliar_retest_correct": retest_passed,
-        "hints_used_on_retest": 0 if retest_unassisted else 1,
-    }
-
-    resolved = is_misconception_resolved(
-        repair_evidence,
-        misconception.resolution_criteria,
-    )
-
+    # Legacy clients supply booleans, not an authoritative retest identity.
+    # Never claim resolution from these assertions. Keep the response shape
+    # compatible while the server-owned retest verification is integrated.
     return {
         "user_id": str(uid),
         "skill_id": skill_id,
         "misconception_code": misconception_code,
-        "resolved": resolved,
-        "reason": "Independent unfamiliar retest passed without hints."
-        if resolved
-        else "Resolution requires independent success on unfamiliar retest without assistance.",
-        "state": "resolved" if resolved else "retest_required",
+        "resolved": False,
+        "reason": "Server-verified independent retest evidence is required.",
+        "state": "retest_required",
     }
 
 

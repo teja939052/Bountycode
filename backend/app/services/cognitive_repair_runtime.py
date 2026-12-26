@@ -111,6 +111,12 @@ async def advance(session,uid,mission_id):
     mission,skill,row=await _owned(session,uid,mission_id)
     if mission.status not in {"open","in_progress"}:
         return _dto(row,mission,skill)
+    if row is None:
+        from app.services.released_assessment import targeted_repair_catalog, _sessions
+        active = any(not r.completed and r.simulation_states.get("repair_mission_id") == str(mission_id) for r in await _sessions(session, uid))
+        targeted = any(x["mission_id"] == str(mission_id) for x in await targeted_repair_catalog(session, uid))
+        if active or targeted:
+            raise HTTPException(409, "Resume the available repair follow-up from this mission")
     if row and (row.simulation_states or {}).get("current"):
         return _dto(row,mission,skill,await _question(session,row,skill))
     history=_history(row)
