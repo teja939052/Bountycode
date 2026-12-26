@@ -14,7 +14,7 @@ import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
 import CaptainBytePanel from "@/components/captain-byte/CaptainBytePanel";
 import useAuthStore from "@/store/authStore";
-import { draftKey, functionStarter, isCurrentExecution, LANGUAGE_STARTERS, normalizeVerifiedSubmission, readDrafts } from "./workspaceState";
+import { draftKey, executionInputKey, functionStarter, isCurrentExecution, LANGUAGE_STARTERS, normalizeVerifiedSubmission, readDrafts } from "./workspaceState";
 
 // ─── Code Editor Component ─────────────────────────────────────────────
 
@@ -250,7 +250,10 @@ function CodingWorkspaceSession({
 }: CodingWorkspaceProps) {
   const { starterCode, language, testCases, problemTitle, problemStatement, constraints, examples, functionName } = configuration;
   const userId = useAuthStore((state) => state.user?.id);
-  const draftIdentity = configuration.questionId ?? configuration.draftId;
+  // Assessment sessions receive a session-scoped draft ID. Prefer it over the
+  // reusable question ID so a draft from one assessment cannot leak into
+  // ordinary practice or another assessment attempt.
+  const draftIdentity = configuration.draftId ?? configuration.questionId;
   const contractStarter = functionStarter(language, configuration.browserFunction);
   const initialStarter = contractStarter ?? starterCode;
   const [code, setCode] = useState(()=>readDrafts(userId,draftIdentity)[language]??initialStarter);
@@ -272,7 +275,41 @@ function CodingWorkspaceSession({
   const precompileAbortRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
   const executionVersionRef = useRef(0);
+  const executionInputRef = useRef("");
   const submissionInFlightRef = useRef(false);
+
+  const currentExecutionInput = useMemo(() => executionInputKey({
+    source: code,
+    language: currentLanguage,
+    stdin: customInput,
+    visibleCases: testCases,
+  }), [code, currentLanguage, customInput, testCases]);
+
+  const invalidateExecution = useCallback((nextInput?: string) => {
+    if (nextInput !== undefined) executionInputRef.current = nextInput;
+    executionVersionRef.current += 1;
+    abortRef.current?.abort("execution-input-changed");
+    abortRef.current = null;
+    setRunning(false);
+    setResults([]);
+    setCustomOutput(null);
+    setSubmissionResult(null);
+    setRunError("");
+    setRuntimeStatus("");
+    setRuntimeProgress(null);
+  }, []);
+
+  // A result is a snapshot, never a live view of the editor. In particular,
+  // this also catches in-place mutation of a visible-case array because the
+  // key is derived from its values rather than its object identity.
+  useEffect(() => {
+    if (!executionInputRef.current) {
+      executionInputRef.current = currentExecutionInput;
+      return;
+    }
+    if (executionInputRef.current === currentExecutionInput) return;
+    invalidateExecution(currentExecutionInput);
+  }, [currentExecutionInput, invalidateExecution]);
 
   // Identity changes remount this session. Old async work cannot mutate a new
   // question or write an old draft into a different user's storage key.
@@ -369,8 +406,18 @@ function CodingWorkspaceSession({
     if(key){try{window.localStorage.setItem(key,JSON.stringify(next));}catch{}}
   },[userId,draftIdentity]);
   const editCode=(next:string)=>{
-    if (next !== code) precompileAbortRef.current?.abort("draft-edited");
+    if (next !== code) {
+      precompileAbortRef.current?.abort("draft-edited");
+      invalidateExecution(executionInputKey({source: next, language: currentLanguage, stdin: customInput, visibleCases: testCases}));
+    }
     setCode(next);saveDraft({...draftRef.current,[currentLanguage]:next});
+  };
+
+  const editCustomInput = (next: string) => {
+    if (next !== customInput) {
+      invalidateExecution(executionInputKey({source: code, language: currentLanguage, stdin: next, visibleCases: testCases}));
+    }
+    setCustomInput(next);
   };
 
   const handleRun = useCallback(async () => {
@@ -461,15 +508,12 @@ function CodingWorkspaceSession({
   const handleLanguageChange = useCallback((nextLanguage: string) => {
     if(submissionInFlightRef.current||nextLanguage===currentLanguage)return;
     abortRef.current?.abort();abortRef.current=null;
-    executionVersionRef.current += 1;
-    setRunning(false);setRuntimeStatus("");setRunError("");
     saveDraft({...draftRef.current,[currentLanguage]:code});
+    const nextCode = drafts[nextLanguage] ?? (nextLanguage === language ? initialStarter : functionStarter(nextLanguage, configuration.browserFunction) ?? LANGUAGE_STARTERS[nextLanguage] ?? "");
+    invalidateExecution(executionInputKey({source: nextCode, language: nextLanguage, stdin: customInput, visibleCases: testCases}));
     setCurrentLanguage(nextLanguage);
-    setCode(drafts[nextLanguage] ?? (nextLanguage === language ? initialStarter : functionStarter(nextLanguage, configuration.browserFunction) ?? LANGUAGE_STARTERS[nextLanguage] ?? ""));
-    setResults([]);
-    setSubmissionResult(null);
-    setCustomOutput(null);
-  }, [code, currentLanguage, drafts, language, initialStarter, configuration.browserFunction,saveDraft]);
+    setCode(nextCode);
+  }, [code, currentLanguage, drafts, language, initialStarter, configuration.browserFunction, customInput, testCases, invalidateExecution, saveDraft]);
 
   const handleSubmit = useCallback(async () => {
     if (configuration.allowVerifiedSubmit === false || abortRef.current) return;
@@ -600,7 +644,7 @@ function CodingWorkspaceSession({
             {running && abortRef.current && <Button variant="outline" size="sm" onClick={handleCancel}><StopCircle size={14} className="mr-1" />Cancel</Button>}
           </div>
         </div>
-        <textarea id="custom-stdin" value={customInput} onChange={(e) => setCustomInput(e.target.value)} placeholder={functionName || configuration.browserFunction != null ? "Enter a JSON argument array, e.g. [[1,2,3]]" : "Enter stdin for your complete program"} className="mt-2 min-h-16 w-full rounded-lg border border-brand-primary/10 bg-white p-2 font-mono text-xs text-text-primary" />
+        <textarea id="custom-stdin" value={customInput} onChange={(e) => editCustomInput(e.target.value)} placeholder={functionName || configuration.browserFunction != null ? "Enter a JSON argument array, e.g. [[1,2,3]]" : "Enter stdin for your complete program"} className="mt-2 min-h-16 w-full rounded-lg border border-brand-primary/10 bg-white p-2 font-mono text-xs text-text-primary" />
         {customOutput && <pre className="mt-2 max-h-32 overflow-auto rounded-lg bg-white p-2 font-mono text-xs text-text-primary">{customOutput.error ? `Error: ${customOutput.error}\n` : ""}{customOutput.stdout}{customOutput.stderr ? `\n${customOutput.stderr}` : ""}</pre>}
       </div>
 

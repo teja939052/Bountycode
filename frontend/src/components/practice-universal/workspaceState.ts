@@ -49,6 +49,32 @@ export function isCurrentExecution(version: number, currentVersion: number) {
   return version === currentVersion;
 }
 
+type ExecutionCase = { input: string; expected: string };
+
+/**
+ * Stable identity for a local execution request. Results are only valid for
+ * the exact source, language, stdin and visible-case snapshot that produced
+ * them; hidden cases are never part of this client-side identity.
+ */
+export function executionInputKey({
+  source,
+  language,
+  stdin = "",
+  visibleCases = [],
+}: {
+  source: string;
+  language: string;
+  stdin?: string;
+  visibleCases?: ReadonlyArray<ExecutionCase>;
+}) {
+  return JSON.stringify([
+    language,
+    source,
+    stdin,
+    visibleCases.map(({ input, expected }) => [input, expected]),
+  ]);
+}
+
 export type VerifiedSubmissionResult = {
   score: number;
   passed: boolean;

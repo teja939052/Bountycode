@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { draftKey, functionStarter, isCurrentExecution, normalizeVerifiedSubmission } from "./workspaceState";
+import { draftKey, executionInputKey, functionStarter, isCurrentExecution, normalizeVerifiedSubmission } from "./workspaceState";
 
 describe("coding workspace state boundaries", () => {
   it("scopes drafts by user and canonical question", () => {
@@ -30,6 +30,15 @@ describe("coding workspace state boundaries", () => {
   it("rejects results from an older execution generation", () => {
     expect(isCurrentExecution(3, 3)).toBe(true);
     expect(isCurrentExecution(2, 3)).toBe(false);
+  });
+  it("changes the execution snapshot for every student-editable run input", () => {
+    const base = { source: "print(input())", language: "python", stdin: "1", visibleCases: [{ input: "", expected: "1" }] } as const;
+    const key = executionInputKey(base);
+    expect(executionInputKey({ ...base, source: "print(input()+1)" })).not.toBe(key);
+    expect(executionInputKey({ ...base, language: "java" })).not.toBe(key);
+    expect(executionInputKey({ ...base, stdin: "2" })).not.toBe(key);
+    expect(executionInputKey({ ...base, visibleCases: [{ input: "", expected: "2" }] })).not.toBe(key);
+    expect(executionInputKey(base)).toBe(key);
   });
   it("normalizes visible results without forwarding hidden cases", () => {
     const result = normalizeVerifiedSubmission({
