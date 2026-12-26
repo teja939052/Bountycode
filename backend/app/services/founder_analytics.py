@@ -20,6 +20,43 @@ AREAS = frozenset({"today", "journey", "practice", "companies", "assessments", "
 DEVICES = frozenset({"desktop", "mobile", "tablet", "unknown"})
 SOURCES = frozenset({"direct", "search", "social", "referral", "internal", "unknown"})
 
+# Journey telemetry is deliberately narrower than the general product event
+# endpoint. It is an observation, never grading evidence.
+REPAIR_RETEST_COMPLETED = "repair_retest_completed"
+JOURNEY_SIGNAL_VERSION = "v1"
+
+
+def normalize_journey_signal(event: str, properties: dict) -> dict | None:
+    """Validate the one persisted journey signal currently supported."""
+    if event != REPAIR_RETEST_COMPLETED:
+        return None
+    values = properties or {}
+    repair_id = values.get("repair_id")
+    attempt_id = values.get("attempt_id")
+    if not all(isinstance(value, str) and value.strip() for value in (repair_id, attempt_id)):
+        return None
+    if len(repair_id) > 100 or len(attempt_id) > 100:
+        return None
+    return {
+        "repair_id": repair_id.strip(),
+        "attempt_id": attempt_id.strip(),
+        "journey_signal_version": JOURNEY_SIGNAL_VERSION,
+    }
+
+
+def reconcile_journey_signal_counts(server_authoritative_retests: int,
+                                    observed_retest_completions: int) -> dict:
+    """Compare telemetry with canonical retest rows without merging authority."""
+    difference = server_authoritative_retests - observed_retest_completions
+    return {
+        "repair_retest_completed_observed": observed_retest_completions,
+        "server_authoritative_retests": server_authoritative_retests,
+        "difference": difference,
+        "status": "matched" if difference == 0 else "needs_reconciliation",
+        "definition": "consented client telemetry compared with server-owned retest_attempts; telemetry is observational and never grading evidence",
+        "consent_required": True,
+    }
+
 
 def _ratio(numerator: int | None, denominator: int | None) -> float | None:
     """Return a bounded ratio only when both real counts support it."""
@@ -97,6 +134,19 @@ async def record_event(db: AsyncSession, *, event: str, properties: dict,
     await db.execute(text(sql), values)
 
 
+async def record_journey_signal(db: AsyncSession, *, event: str, properties: dict,
+                                user_id: UUID | None,
+                                analytics_consent: str | None) -> bool:
+    """Persist one consented, non-authoritative journey observation."""
+    if analytics_consent != "granted":
+        return False
+    normalized = normalize_journey_signal(event, properties)
+    if normalized is None:
+        return False
+    await record_event(db, event=event, properties=normalized, user_id=user_id)
+    return True
+
+
 async def founder_overview(db: AsyncSession, days: int) -> dict:
     now = datetime.now(timezone.utc)
     today = now.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -157,6 +207,12 @@ async def founder_overview(db: AsyncSession, days: int) -> dict:
         count(*) as retests,
         count(*) filter(where resolved is true) as resolved_retests
         from retest_attempts where created_at >= :start and created_at <= :now"""))[0]
+    journey_signal_metrics = (await rows(f"""with e as ({all_events})
+        select count(*) filter(where event_type = '{REPAIR_RETEST_COMPLETED}')
+            as observed_retest_completions
+        from e"""))[0]
+    canonical_retests = int(repair_metrics["retests"] or 0)
+    observed_retests = int(journey_signal_metrics["observed_retest_completions"] or 0)
     error_metrics = (await rows(f"""with e as ({all_events})
         select count(*) filter(where lower(coalesce(event_type, '')) in
             ('error','client_error','request_error')) as consented_errors
@@ -206,11 +262,14 @@ async def founder_overview(db: AsyncSession, days: int) -> dict:
             "definition": "server-graded independent attempts; mastery pair means learner_skill_state score >= 80 with a passed independent attempt",
         },
         "repair_effectiveness": {
-            "retests": int(repair_metrics["retests"] or 0),
+            "retests": canonical_retests,
             "resolved_retests": int(repair_metrics["resolved_retests"] or 0),
             "resolved_rate": _ratio(repair_metrics["resolved_retests"], repair_metrics["retests"]),
             "definition": "resolved server-owned retest_attempts divided by retests in the selected window",
         },
+        "journey_reconciliation": reconcile_journey_signal_counts(
+            canonical_retests, observed_retests
+        ),
         "errors": {
             "consented_client_errors": int(error_metrics["consented_errors"] or 0),
             "definition": "allowlisted error event types in consented page-view telemetry; not a complete server error count",

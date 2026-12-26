@@ -4,7 +4,13 @@ from typing import Literal
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
-from app.services.founder_analytics import clean_page, record_event, record_page
+from app.services.founder_analytics import (
+    REPAIR_RETEST_COMPLETED,
+    clean_page,
+    record_event,
+    record_journey_signal,
+    record_page,
+)
 from app.database import get_session
 from app.middleware.auth import optional_get_current_user
 from app.middleware.auth import get_current_user
@@ -74,6 +80,16 @@ async def track_page_view(
             return {"accepted": False}
         await record_page(session, path=normalized_path, user_id=user_id,
                           device="unknown", source="unknown", country="")
+    elif body.event == REPAIR_RETEST_COMPLETED:
+        accepted = await record_journey_signal(
+            session,
+            event=body.event,
+            properties=properties,
+            user_id=user_id,
+            analytics_consent=body.analytics_consent,
+        )
+        if not accepted:
+            return {"accepted": False}
     else:
         properties.pop("code", None)
         properties["path"] = body.path or properties.get("path", "")
