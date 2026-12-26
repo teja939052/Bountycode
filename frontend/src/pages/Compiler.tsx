@@ -564,10 +564,11 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
     setError(null);
     setSubmissionResult(null);
     try {
-      const data: any = await executeCompilerJob({
-        run: () => api.submitQuestionCode(problemId, { code, language }),
-        submitAsync: () => api.submitQuestionCode(problemId, { code, language, async_mode: true }),
-      });
+      // Scored question submissions are persisted and graded by the
+      // server-authoritative question route. They are not compiler jobs, so
+      // do not send them through the optional async execution queue (which
+      // would otherwise submit twice when the endpoint returns no job_id).
+      const data: any = await api.submitQuestionCode(problemId, { code, language });
       setSubmissionResult(data);
       setActiveTab("console");
       if (data.solved) {

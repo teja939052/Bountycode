@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from app.database import get_session
 from app.middleware.auth import get_current_user
 from app.services import question_store
+from app.services.coding_submission import CodingSubmissionService
 
 router = APIRouter(prefix="/api/v1/questions", tags=["questions"])
 
@@ -44,6 +45,32 @@ class PracticeAnswer(BaseModel):
 class PracticeHint(BaseModel):
     version: str = Field(min_length=1, max_length=100)
     operation_id: UUID
+
+
+class SubmitCode(BaseModel):
+    code: str = Field(min_length=1, max_length=120000)
+    language: str = Field(min_length=1, max_length=32)
+    async_mode: bool = False
+    idempotency_key: Optional[str] = Field(default=None, max_length=255)
+
+
+@router.post("/{question_id}/submit")
+async def submit_released_code(
+    question_id: str,
+    payload: SubmitCode,
+    user=Depends(get_current_user),
+    session=Depends(get_session),
+):
+    """Server-authoritative submission for a released coding question."""
+    result = await CodingSubmissionService(session).submit(
+        user_id=str(user["id"]),
+        question_id=question_id,
+        code=payload.code,
+        language=payload.language,
+        idempotency_key=payload.idempotency_key,
+    )
+    await session.commit()
+    return result
 
 @router.post("/practice/start")
 async def start_released_practice(req: PracticeStart, user=Depends(get_current_user), session=Depends(get_session)):
