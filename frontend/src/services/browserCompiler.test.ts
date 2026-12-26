@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { precompileBrowserCode } from "./browserCompiler";
+import { prepareBrowserRuntime, precompileBrowserCode } from "./browserCompiler";
 
 it("cancels superseded draft compilation instead of blocking the next run", async () => {
   const origin = "https://draft.example.net";
@@ -56,6 +56,50 @@ it("cancels superseded draft compilation instead of blocking the next run", asyn
     vi.unstubAllEnvs();
   }
 });
+
+it("coalesces concurrent runtime preparation without merging caller progress", async () => {
+  const origin = "https://warm.example.net";
+  vi.useFakeTimers();
+  vi.stubEnv("VITE_BROWSER_COMPILER_ORIGIN", origin);
+  const sandbox = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "sandbox");
+  Object.defineProperty(HTMLIFrameElement.prototype, "sandbox", {configurable:true, value:{add:vi.fn()}});
+  try {
+    const firstProgress: number[] = [];
+    const secondProgress: number[] = [];
+    const first = prepareBrowserRuntime("c", undefined, progress => firstProgress.push(progress.loaded));
+    const second = prepareBrowserRuntime("c", undefined, progress => secondProgress.push(progress.loaded));
+    await Promise.resolve();
+
+    const frame = document.querySelector("iframe")!;
+    const source = frame.contentWindow!;
+    const post = vi.spyOn(source, "postMessage").mockImplementation(() => {});
+    const receive = (type: string, extra = {}) => window.dispatchEvent(new MessageEvent("message", {
+      origin,
+      source,
+      data: { protocol: "bountyforge-v1", type, ccSplitWorkers: true, ...extra },
+    }));
+
+    receive("ready");
+    const prefetchCalls = post.mock.calls.filter(([message]) => (message as {type?: string}).type === "prefetch");
+    expect(prefetchCalls).toHaveLength(1);
+    const request = prefetchCalls[0][0] as {id: string};
+    receive("runtime-progress", {id: request.id, loaded: 1, total: 2});
+    receive("prefetch-ready", {id: request.id});
+
+    await Promise.all([first, second]);
+    expect(firstProgress).toEqual([1]);
+    expect(secondProgress).toEqual([1]);
+    vi.advanceTimersByTime(10 * 60_000 + 1);
+  } finally {
+    if (sandbox) Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",sandbox);
+    else Reflect.deleteProperty(HTMLIFrameElement.prototype,"sandbox");
+    document.querySelectorAll("iframe").forEach(frame => frame.remove());
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    vi.useRealTimers();
+  }
+});
+
 import { compilerBaseUrl, compilerPoolKey, compilerOrigin, normalizePracticeResult, supportsBrowserLanguage, visiblePracticeCases, isStandaloneProgram } from "./browserCompiler";
 describe("browser compiler trust boundary", () => {
   it("admits exactly the four curriculum languages", () => {

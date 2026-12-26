@@ -322,19 +322,26 @@ addEventListener("message", async (event: MessageEvent) => {
     const reused=Boolean(compiler);
     if(prefetch && reused && compilerRuns<20){profile.compilerReused=1;finish("result",0,undefined,true);return;}
     if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;moduleImage=undefined;imageOwner=undefined;throw e;});
-    const [url,assets]=await retained;
+    // Static javac has its own SDK. Start it while the independent execution
+    // assets load, but never claim an executor before verification completes.
+    const owner = retained;
+    const loaded = owner.then(([url,assets]) => {
+      if (finished || owner !== retained) return;
+      profile.assetsMs=Math.round(performance.now()-started);
+      if (prepareSingleUse && staticCompilerPath) {
+        retainRuntimeModules(assets);
+        if (imageOwner !== owner) void prepareImage(assets).then(()=>{
+          if (parallelBoot && owner===retained && moduleImage && !finished) prepareExecutor(url,assets);
+        }).catch(()=>{});
+        if (cacheJdkImage) prepareExecutor(url,assets);
+      }
+      profile.immutableModuleCount=immutableModules.size;
+    });
+    const failed = () => { if (!finished) finish("unavailable"); };
+    void loaded.catch(failed);
+    const legacy = staticCompilerPath ? undefined : await owner;
     if(finished)return;
-    if (prepareSingleUse && staticCompilerPath) {
-      retainRuntimeModules(assets);
-      const owner = retained;
-      if (imageOwner !== owner) void prepareImage(assets).then(()=>{
-        if (parallelBoot && owner===retained && moduleImage && !finished) prepareExecutor(url,assets);
-      }).catch(()=>{}); // Standard verified ZIP loader remains available.
-      if (cacheJdkImage) prepareExecutor(url,assets);
-    }
-    profile.immutableModuleCount=immutableModules.size;
     if(freshReactor&&prefetch){finish("result",0);return;}
-    profile.assetsMs=Math.round(performance.now()-started);
     const cacheKey = prefetch ? "" : await classCacheKey(m.code);
     if(finished)return;
     const cached = cacheKey ? classCache.get(cacheKey) : undefined;
@@ -346,8 +353,12 @@ addEventListener("message", async (event: MessageEvent) => {
     const compileId=++nextId;
     let compiled: number[][] | undefined;
     let compiling=false;
-    const runExecution = (classFiles: ClassFiles) => {
+    const runExecution = async (classFiles: ClassFiles) => {
       if (compiler) compiler.onmessage=null;
+      await loaded;
+      const [url,assets] = await owner;
+      if (finished || owner !== retained) return;
+      if (prefetch) { finish("result",0,undefined,true); return; }
       if (freshReactor) discardCompiler();
       phaseChange("executionLoading","initializing"); deadline(240000);
       profile.readyBeforeClaim = spares.filter(s=>s.ready).length;
@@ -368,11 +379,11 @@ addEventListener("message", async (event: MessageEvent) => {
       if (prepareSingleUse && !parallelBoot && navigator.hardwareConcurrency >= 4 && ((navigator as Navigator & {deviceMemory?:number}).deviceMemory ?? 0) >= 4)
         prepareExecutor(url, assets);
     };
-    if (cached) { profile.compilerReused=0; runExecution(cached.files); return; }
+    if (cached) { profile.compilerReused=0; void runExecution(cached.files).catch(failed); return; }
     if(compilerRuns>=20)discardCompiler();
     const fresh=!compiler;
     profile.compilerReused=fresh?0:1;
-    compiler??=startWorker(staticCompilerPath?new URL(staticCompilerPath,location.href).href:url);
+    compiler??=startWorker(staticCompilerPath?new URL(staticCompilerPath,location.href).href:legacy![0]);
     phaseChange("compilerLoading","initializing");
     wire(compiler,compileId,e=>{
       if(e.type==="phase"&&e.phase==="compiling"&&!compiling) {
@@ -394,13 +405,12 @@ addEventListener("message", async (event: MessageEvent) => {
         if(e.fatal||e.exitCode!==undefined&&e.exitCode!==0||!compiled){finish("unavailable");return;}
         compilerRuns++;
         if (cacheKey) rememberClassFiles(cacheKey, compiled);
-        if(prefetch){finish("result",0,undefined,true);return;}
-        runExecution(compiled);
+        void runExecution(compiled).catch(failed);
         compiled=undefined;
       }
     });
     const source=prefetch?"public class Main { public static void main(String[] args) {} }":m.code;
     if(staticCompilerPath)compiler.postMessage({id:String(compileId),source,backend:"js",reuse:true});
-    else post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source,stdin:"",emitClassFiles:true},fresh?assets:undefined);
+    else post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source,stdin:"",emitClassFiles:true},fresh?legacy![1]:undefined);
   } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
 });

@@ -53,6 +53,14 @@ type FrameLease = { frame: HTMLIFrameElement; created: boolean; release: (discar
 type FrameWaiter = { grant: () => void; reject: (error: Error) => void; timer: number; signal?: AbortSignal; abort?: () => void };
 type FramePoolEntry = { frame?: HTMLIFrameElement; busy: boolean; waiters: FrameWaiter[]; idleTimer?: number };
 const framePool = new Map<string, FramePoolEntry>();
+type PreparationTask = {
+  controller: AbortController;
+  promise: Promise<void>;
+  listeners: Set<(progress: RuntimeProgress) => void>;
+  users: number;
+  settled: boolean;
+};
+const preparationTasks = new Map<string, PreparationTask>();
 let preconnectedOrigin = "";
 function preconnectCompiler(origin: string) {
   if (preconnectedOrigin === origin || typeof document === "undefined") return;
@@ -148,9 +156,7 @@ function acquireFrame(base: string, language: BrowserLanguage, reusable: boolean
     entry!.waiters.push(waiter);
   });
 }
-export function prepareBrowserRuntime(language: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
-  if (language !== "c" && language !== "cpp" && !(language === "python" && import.meta.env.VITE_BROWSER_PYTHON_PREWARM === "true") && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
-  if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
+function prepareBrowserRuntimeOnce(language: BrowserLanguage, signal: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
   const base = compilerBaseUrl(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   const origin = new URL(base).origin;
   preconnectCompiler(origin);
@@ -168,7 +174,7 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
       window.clearTimeout(timer);
       window.clearInterval(retry);
       window.removeEventListener("message", receive);
-      signal?.removeEventListener("abort", cancel);
+      signal.removeEventListener("abort", cancel);
       lease.release(Boolean(error));
       if (error) reject(error); else resolve();
     };
@@ -196,12 +202,59 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
       }
     };
     window.addEventListener("message", receive);
-    signal?.addEventListener("abort", cancel, {once:true});
+    signal.addEventListener("abort", cancel, {once:true});
     if (lease.created) lease.frame.addEventListener("load",hello,{once:true});
     if (!lease.frame.isConnected) document.body.appendChild(lease.frame);
     hello();
-    if (signal?.aborted) finish(new Error("Run cancelled."));
+    if (signal.aborted) finish(new Error("Run cancelled."));
   }));
+}
+
+/**
+ * Coalesce concurrent warmups for one language and runner revision. Multiple
+ * pages can request preparation during navigation, editor mount, and an
+ * explicit "prepare" click. They should share one isolated frame handshake
+ * and one runtime download, while each caller keeps its own abort semantics.
+ */
+export function prepareBrowserRuntime(language: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
+  if (language !== "c" && language !== "cpp" && !(language === "python" && import.meta.env.VITE_BROWSER_PYTHON_PREWARM === "true") && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
+  if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
+  const browserLanguage = language as BrowserLanguage;
+  const base = compilerBaseUrl(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const key = `${base}:${browserLanguage}`;
+  let task = preparationTasks.get(key);
+  if (!task) {
+    const controller = new AbortController();
+    const listeners = new Set<(progress: RuntimeProgress) => void>();
+    const promise = prepareBrowserRuntimeOnce(browserLanguage, controller.signal, progress => {
+      for (const listener of listeners) listener(progress);
+    });
+    task = {controller, promise, listeners, users: 0, settled: false};
+    preparationTasks.set(key, task);
+    const current = task;
+    promise.then(() => { current.settled = true; }, () => { current.settled = true; })
+      .then(() => { if (preparationTasks.get(key) === current) preparationTasks.delete(key); });
+  }
+  const current = task;
+  current.users += 1;
+  return new Promise<void>((resolve, reject) => {
+    let settled = false;
+    const listener = (progress: RuntimeProgress) => onProgress?.(progress);
+    const finish = (error?: unknown) => {
+      if (settled) return;
+      settled = true;
+      current.listeners.delete(listener);
+      signal?.removeEventListener("abort", cancel);
+      current.users -= 1;
+      if (!current.users && !current.settled) current.controller.abort();
+      if (error) reject(error); else resolve();
+    };
+    const cancel = () => finish(new Error("Run cancelled."));
+    current.listeners.add(listener);
+    signal?.addEventListener("abort", cancel, {once:true});
+    current.promise.then(() => finish(), finish);
+    if (signal?.aborted) cancel();
+  });
 }
 // Compile the current native draft during an editor idle window. The runtime
 // stores only verified output bytes keyed by the exact source, so Run can skip
