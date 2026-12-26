@@ -52,6 +52,7 @@ const SKILL_RINGS = [
 ];
 
 const DEFAULT_MISSION = { label: "Start Today's Practice", to: "/practice", minutes: 15, xp: 50 };
+export const STUDENT_STATE_ENDPOINT = "/api/v1/auth/me/state";
 
 export default function Home() {
   const storeUser = useAuthStore((s) => s.user);
@@ -63,7 +64,7 @@ export default function Home() {
     let active = true;
     (async () => {
       try {
-        const res = await request<StudentState>("/api/v1/auth/state");
+        const res = await request<StudentState>(STUDENT_STATE_ENDPOINT);
         if (!active) return;
         setState({
           readiness: res?.readiness ?? null,
