@@ -51,7 +51,6 @@ async def register(client: AsyncClient, email: str, name: str = "Test User"):
     )
 
 
-@pytest.mark.asyncio
 async def test_register_persists_a_postgres_user(client, email_for_test):
     response = await register(client, email_for_test())
 
@@ -62,7 +61,6 @@ async def test_register_persists_a_postgres_user(client, email_for_test):
     assert data["token"]
 
 
-@pytest.mark.asyncio
 async def test_register_rejects_duplicate_email(client, email_for_test):
     email = email_for_test("duplicate")
     assert (await register(client, email)).status_code == 200
@@ -73,7 +71,6 @@ async def test_register_rejects_duplicate_email(client, email_for_test):
     assert response.json()["detail"] == "Email already registered"
 
 
-@pytest.mark.asyncio
 async def test_login_returns_a_server_signed_session(client, email_for_test):
     email = email_for_test("login")
     assert (await register(client, email)).status_code == 200
@@ -89,7 +86,6 @@ async def test_login_returns_a_server_signed_session(client, email_for_test):
     assert "pp_access_token" in response.cookies
 
 
-@pytest.mark.asyncio
 async def test_login_rejects_invalid_credentials(client, email_for_test):
     email = email_for_test("invalid")
     assert (await register(client, email)).status_code == 200
@@ -103,7 +99,6 @@ async def test_login_rejects_invalid_credentials(client, email_for_test):
     assert response.json()["detail"] == "Invalid email or password"
 
 
-@pytest.mark.asyncio
 async def test_me_reads_the_authenticated_postgres_user(client, email_for_test):
     email = email_for_test("me")
     registration = await register(client, email)
@@ -120,7 +115,6 @@ async def test_me_reads_the_authenticated_postgres_user(client, email_for_test):
     assert "usage" in response.json()
 
 
-@pytest.mark.asyncio
 async def test_logout_clears_the_access_cookie(client, email_for_test):
     email = email_for_test("logout")
     registration = await register(client, email)
@@ -136,7 +130,6 @@ async def test_logout_clears_the_access_cookie(client, email_for_test):
     assert "pp_access_token=" in response.headers.get("set-cookie", "")
 
 
-@pytest.mark.asyncio
 async def test_login_lockout_is_server_enforced(client, email_for_test):
     email = email_for_test("lockout")
     assert (await register(client, email)).status_code == 200
@@ -152,7 +145,6 @@ async def test_login_lockout_is_server_enforced(client, email_for_test):
     assert responses[-1].status_code == 429
 
 
-@pytest.mark.asyncio
 async def test_health_reports_database_backed_service(client):
     response = await client.get("/health")
 
@@ -161,13 +153,11 @@ async def test_health_reports_database_backed_service(client):
     assert "version" in response.json()
 
 
-@pytest.mark.asyncio
 async def test_protected_routes_reject_missing_auth(client):
     assert (await client.get("/api/v1/questions/browse")).status_code == 401
     assert (await client.get("/api/v1/gamification/profile")).status_code == 401
 
 
-@pytest.mark.asyncio
 async def test_protected_route_accepts_a_valid_bearer_token(client, email_for_test):
     email = email_for_test("protected")
     registration = await register(client, email)
