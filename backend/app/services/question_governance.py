@@ -29,7 +29,6 @@ TRUST_STATES = ("UNVERIFIED", "AUTOMATED_CHECKED", "HUMAN_REVIEWED", "TRUSTED")
 # ---------------------------------------------------------------------------
 BANK_OWNERSHIP: List[Dict[str, str]] = [
     # Verified-only runtime banks (loaded by default into question_store).
-    {"bank": "app/data/tranche_promoted.json",              "owner": "question_store", "trust": "TRUSTED"},
     {"bank": "app/data/verified_placement_questions.json",  "owner": "question_store", "trust": "TRUSTED"},
     {"bank": "app/data/sql_practice_bank.json",             "owner": "question_store", "trust": "TRUSTED"},
     {"bank": "app/data/interview_practice_bank.json",       "owner": "question_store", "trust": "TRUSTED"},
