@@ -26,8 +26,8 @@ import AdminGuard from "./components/AdminGuard";
 import SupabaseAuthCallback from "./pages/SupabaseAuthCallback";
 const LinkLegacyAccount=lazy(()=>import("./pages/LinkLegacyAccount"));
 const SecurityMFA=lazy(()=>import("./pages/SecurityMFA"));
-import { isSupabaseAuth, isSupabaseGoogle, hasSupabaseSession, getSupabaseAccessToken } from "./services/auth/supabaseClient";
-import { API_BASE } from "./services/api/request";
+import { isSupabaseGoogle } from "./services/auth/supabaseClient";
+import analyticsApi from "./services/api/analytics";
 import { browserCompilerEnabled, compilerWarmupLanguages, prepareBrowserRuntime } from "./services/browserCompiler";
 import OnboardingGuard from "./components/OnboardingGuard";
 const CustomCursor=lazy(()=>import("./components/CustomCursor"));
@@ -178,29 +178,15 @@ function AnimatedRoutes() {
 
   // Track page views for analytics (throttled: once per path, StrictMode-safe)
   useEffect(() => {
-    if (window.localStorage.getItem("cookie_consent") !== "accepted") return;
     if (lastTrackedPath.current === location.pathname) return;
     lastTrackedPath.current = location.pathname;
 
     if (window.gtag) {
       window.gtag("event", "page_view", { page_path: location.pathname });
     }
-    // Send only the normalized route; no search parameters, emails or user IDs.
-    // In Supabase mode the verified bearer allows owner analytics to count
-    // registered activity, without trusting a client-provided user_id.
-    const track = async () => {
-      const token = (isSupabaseAuth || hasSupabaseSession()) ? await getSupabaseAccessToken().catch(() => null) : null;
-      await fetch(`${API_BASE}/api/v1/analytics/track`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({ event: "page_view", path: location.pathname, analytics_consent: "granted" }),
-      }).catch(() => {});
-    };
-    const timer=window.setTimeout(()=>{void track()},1500);
+    // Keep page telemetry non-blocking. Network failures are queued by the
+    // analytics adapter and replayed only for the same account/anonymous scope.
+    const timer=window.setTimeout(()=>{void analyticsApi.track("page_view",{path:location.pathname})},1500);
     return ()=>{window.clearTimeout(timer);lastTrackedPath.current=null};
   }, [location.pathname]);
 

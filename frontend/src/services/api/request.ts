@@ -28,7 +28,15 @@ export interface ApiRequestOptions extends RequestInit {
 
 // No authenticated response cache. Concurrent refreshes are scoped to an identity epoch.
 let refreshPromise:{epoch:number;promise:Promise<void>}|null=null;
+const inFlightReads = new Map<string, Promise<unknown>>();
 export function clearApiCache(){/* compatibility: authenticated responses are never cached */}
+
+function readSignature(endpoint:string, options:ApiRequestOptions):string {
+ const headers=Object.entries(options.headers??{})
+  .filter(([key])=>key.toLowerCase()!=="authorization")
+  .sort(([a],[b])=>a.localeCompare(b));
+ return JSON.stringify([apiSessionEpoch,getAuthToken()??"cookie",endpoint,options.method??"GET",options.body??null,headers]);
+}
 function captureSession(){
  const epoch=apiSessionEpoch,supaEpoch=getSupabaseSessionEpoch();
  return ()=>epoch===apiSessionEpoch&&supaEpoch===getSupabaseSessionEpoch();
@@ -211,6 +219,10 @@ function isRetryable(status: number | undefined, error: unknown) {
   if (error && (error as Error).name === "AbortError") return true;
   return false;
 }
+function isOfflineFailure(error: unknown){
+ return (error as {name?:string})?.name==="TypeError"||
+   (typeof navigator!=="undefined"&&navigator.onLine===false);
+}
 
 export async function requestWithRetry<T = any>(
   endpoint: string,
@@ -219,8 +231,16 @@ export async function requestWithRetry<T = any>(
 ): Promise<T> {
   const { timeoutMs, ...requestOptions } = options;
   const method = (options.method || "GET").toUpperCase();
+  const canCoalesce=method==="GET"&&!options.signal;
+  const key=canCoalesce?readSignature(endpoint,options):null;
+  if(key){const existing=inFlightReads.get(key);if(existing)return existing as Promise<T>;}
   const deadline = timeoutMs ?? (["GET", "HEAD", "OPTIONS"].includes(method) ? 20_000 : undefined);
-  if (deadline === undefined) return performRequest<T>(endpoint, requestOptions, maxRetries);
+  if (deadline === undefined){
+    const direct=performRequest<T>(endpoint, requestOptions, maxRetries);
+    if(!key)return direct;
+    const shared=direct.finally(()=>{if(inFlightReads.get(key)===shared)inFlightReads.delete(key);});
+    inFlightReads.set(key,shared);return shared;
+  }
   const controller = new AbortController();
   const caller = options.signal;
   const cancel = () => controller.abort();
@@ -234,23 +254,29 @@ export async function requestWithRetry<T = any>(
     if (controller.signal.aborted) rejectAbort();
     else controller.signal.addEventListener("abort", rejectAbort, { once: true });
   });
-  try {
+  const run=async()=>{
+   try {
     return await Promise.race([
       aborted,
       performRequest<T>(endpoint, { ...requestOptions, signal: controller.signal }, maxRetries),
     ]);
-  } catch (error) {
+   } catch (error) {
     if (timedOut && !caller?.aborted) {
       const err = new Error("The API is taking longer than expected. Your connection or the server may be starting; please retry.") as ApiError;
       err.status = 408;
       throw err;
     }
     throw error;
-  } finally {
+   } finally {
     clearTimeout(timer);
     if (rejectAbort) controller.signal.removeEventListener("abort", rejectAbort);
     caller?.removeEventListener("abort", cancel);
-  }
+   }
+  };
+  if(!key)return run();
+  const shared=run().finally(()=>{if(inFlightReads.get(key)===shared)inFlightReads.delete(key);});
+  inFlightReads.set(key,shared);
+  return shared;
 }
 
 async function performRequest<T>(
@@ -299,7 +325,12 @@ async function performRequest<T>(
             requestToken = getAuthToken();
             attempt--;
             continue;
-          } catch {
+          } catch (error) {
+            if(isOfflineFailure(error)){
+              const offlineError=new Error("You appear to be offline. Reconnect and try again.") as ApiError;
+              offlineError.status=0;
+              throw offlineError;
+            }
             throw new Error("Session expired");
           }
         }

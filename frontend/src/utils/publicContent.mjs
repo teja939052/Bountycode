@@ -59,7 +59,10 @@ export function createContentLoader({fetcher=(...args)=>fetch(...args),persisten
  async function index(){
   if(manifest&&now()<expires)return manifest;
   if(manifestPending)return manifestPending;
-  manifestPending=(async()=>{try{const next=JSON.parse(await fetchText("manifest.json","no-store"));if(!validManifest(next))throw Error("Invalid manifest");manifest=next;expires=now()+TTL;return next;}catch{manifest=null;expires=0;return null;}finally{manifestPending=null;}})();
+  // Public formative content is safe to revalidate conditionally. `no-cache`
+  // lets the browser/CDN use ETag/Last-Modified while still requiring a
+  // fresh manifest; authenticated API data never enters this loader.
+  manifestPending=(async()=>{try{const next=JSON.parse(await fetchText("manifest.json","no-cache"));if(!validManifest(next))throw Error("Invalid manifest");manifest=next;expires=now()+TTL;return next;}catch{manifest=null;expires=0;return null;}finally{manifestPending=null;}})();
   return manifestPending;
  }
  async function object(key){

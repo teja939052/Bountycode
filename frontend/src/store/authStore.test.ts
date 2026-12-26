@@ -69,6 +69,18 @@ describe("authStore", () => {
     expect(useAuthStore.getState().loading).toBe(false);
   });
 
+  it("keeps the signed-in student during a network outage for online recovery", async () => {
+    const existing = { id: "1", email: "test@test.com", name: "Test User", plan: "free" };
+    useAuthStore.setState({ user: existing as any, loading: false });
+    const error = Object.assign(new Error("Cannot reach the API server"), { status: 0 });
+    vi.mocked(authApi.getMe).mockRejectedValue(error);
+
+    await useAuthStore.getState().loadUser();
+
+    expect(useAuthStore.getState().user).toEqual(existing);
+    expect(useAuthStore.getState().loading).toBe(false);
+  });
+
   it("refreshToken rejects and clears user on failure", async () => {
     vi.spyOn(global, "fetch").mockResolvedValue({
       ok: false,
