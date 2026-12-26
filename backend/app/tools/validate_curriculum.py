@@ -45,20 +45,26 @@ except Exception:  # pragma: no cover - fallback for direct script execution
 
 
 def _load_skill_ids(path: str | None) -> Set[str]:
-    if not path:
+    if path is None:
         return set()
-    try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
-    except Exception as exc:
-        print(f"warning: could not read skills file {path}: {exc}", file=sys.stderr)
-        return set()
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    domains = data.get("domains") if isinstance(data, dict) else None
+    if not isinstance(domains, dict) or not domains:
+        raise ValueError("skill contract must contain nonempty domains")
     ids: Set[str] = set()
-    domains = data.get("domains", {}) if isinstance(data, dict) else {}
-    for domain in domains.values():
-        for skill in domain.get("skills", []) if isinstance(domain, dict) else []:
-            sid = skill.get("id")
-            if sid:
-                ids.add(sid)
+    for domain_name, domain in domains.items():
+        skills = domain.get("skills") if isinstance(domain, dict) else None
+        if not isinstance(skills, list):
+            raise ValueError(f"domain {domain_name!r} must contain a skills list")
+        for skill in skills:
+            sid = skill.get("id") if isinstance(skill, dict) else None
+            if not isinstance(sid, str) or not sid.strip():
+                raise ValueError(f"invalid skill ID in domain {domain_name!r}")
+            if sid in ids:
+                raise ValueError(f"duplicate canonical skill ID: {sid}")
+            ids.add(sid)
+    if not ids:
+        raise ValueError("skill contract contains no canonical skill IDs")
     return ids
 
 
@@ -127,19 +133,30 @@ def main(argv: List[str] | None = None) -> int:
         default=None,
         help="Path to skill_contract.json (validates skill_id references)",
     )
+    parser.add_argument(
+        "--release-check", action="store_true",
+        help="Require a readable nonempty canonical skill contract for release validation",
+    )
     args = parser.parse_args(argv)
+    if args.release_check and args.skills is None:
+        print("error: --release-check requires --skills", file=sys.stderr)
+        return 2
 
     root = Path(args.path)
     if not root.exists():
         print(f"error: path not found: {root}", file=sys.stderr)
         return 2
 
-    skill_ids = _load_skill_ids(args.skills)
+    try:
+        skill_ids = _load_skill_ids(args.skills)
+    except (OSError, ValueError) as exc:
+        print(f"error: invalid skill contract: {exc}", file=sys.stderr)
+        return 2
     files = _iter_json_files(root)
 
     if not files:
-        print(f"no JSON lesson packages found under {root}")
-        return 0
+        print(f"error: no JSON lesson packages found under {root}", file=sys.stderr)
+        return 2
 
     total_errors = 0
     for file_path in files:
