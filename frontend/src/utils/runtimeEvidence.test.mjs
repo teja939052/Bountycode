@@ -1,5 +1,6 @@
-import test from "node:test";
 import assert from "node:assert/strict";
+import test from "node:test";
+
 import {normalizeBrowserObservation,canCompareObservation,normalizeRuntimePhase,runtimeProfile,runIdentity,isCurrentEvidenceRequest,diagnoseObservation,MAX_OUTPUT} from "./runtimeEvidence.mjs";
 import {normalizeTrace} from "./tracePresentation.mjs";
 const sample={success:true,stdout:"42",stderr:"",exit_code:0,execution_time:.1};

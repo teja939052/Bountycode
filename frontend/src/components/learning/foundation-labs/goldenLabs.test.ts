@@ -1,7 +1,8 @@
-import {describe,it,expect} from "vitest";
+import { describe, expect, it } from "vitest";
+
+import {initialValues,updateControl} from "./contracts";
 import {goldenLabs,goldenBindings} from "./goldenLabs";
 import {demoForLesson} from "./registry";
-import {initialValues,updateControl} from "./contracts";
 
 const last=(id:string,v:Record<string,number>)=>goldenLabs.find(d=>d.id===id)!.trace(v).at(-1)?.output;
 describe("Golden 20 visual contracts",()=>{

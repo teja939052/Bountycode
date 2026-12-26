@@ -1,7 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,12 +7,16 @@ import {
   Loader2,
   Trophy,
 } from "lucide-react";
-import api from "../services/api";
-import { Card } from "../design-system/Card";
-import { Button } from "../design-system/Button";
-import { PageShell } from "../design-system/PageShell";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
+import { Link, useParams } from "react-router-dom";
+
 import Markdown from "../components/learning/Markdown";
 import CodingWorkspace from "../components/practice-universal/CodingWorkspace";
+import { Button } from "../design-system/Button";
+import { Card } from "../design-system/Card";
+import { PageShell } from "../design-system/PageShell";
+import api from "../services/api";
 
 const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
 
