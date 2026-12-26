@@ -48,6 +48,10 @@ export default function VisualReplay({frames,title,source,extra=[]}:Props) {
   const groups=[{label:"Problem",frames},...extra.flatMap((f,i)=>f?.length?[{label:"Hint "+(i+1),frames:f}]:[])];
   const safeGroup=Math.min(group,groups.length-1), active=groups[safeGroup]?.frames??[];
   const index=Math.min(step,Math.max(0,active.length-1)), frame=active[index], previous=active[index-1];
+  const changed=previous ? frame?.cells.flatMap(cell=>{
+    const before=previous.cells.find(item=>item.label===cell.label);
+    return before && before.value!==cell.value ? [`${cell.label}: ${before.value} → ${cell.value}`] : [];
+  }) ?? [] : [];
   useEffect(()=>{
     if (!playing) return;
     if (index>=active.length-1) {setPlaying(false);return;}
@@ -63,8 +67,12 @@ export default function VisualReplay({frames,title,source,extra=[]}:Props) {
         onClick={()=>{setPlaying(false);setGroup(i);setStep(0);}}>{g.label}</button>)}
     </div>}
     <p className="vr-caption" aria-live={playing?"off":"polite"}>{frame.caption}</p>
+    {active.length>1&&<p className="vr-change" aria-live={playing?"off":"polite"}>
+      <strong>Step {index+1} of {active.length}</strong>
+      <span>{changed.length ? `Changed · ${changed.join("; ")}` : index===0 ? "Starting state" : "No value changed in this step"}</span>
+    </p>}
     {source&&<pre className="vr-source" aria-label="Authored source with current line highlighted"><code>{source.split("\n").map((line,i)=><span key={i} data-active={frame.source_line===i+1}><b>{i+1}</b>{line||" "}</span>)}</code></pre>}
-    <div className="vr-canvas" data-layout={frame.layout}>
+    <div key={`${safeGroup}:${index}`} className="vr-canvas" data-layout={frame.layout}>
       {frame.visual&&<Graphic visual={frame.visual}/>}
       <div className="vr-cells">
         {frame.cells.map((c,i)=><div key={c.label} className="vr-cell" data-changed={!!previous&&!previous.cells.some(p=>p.label===c.label&&p.value===c.value)}>

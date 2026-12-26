@@ -13,7 +13,8 @@ describe("FiveModuleCheckpoint",()=>{
       modules:Array.from({length:5},(_,i)=>({lesson_id:"lesson"+i,title:"Lesson "+i,questions:[{prompt:"Question "+i,options:["A","B"]}]}))};
     render(<MemoryRouter><FiveModuleCheckpoint data={data}/></MemoryRouter>);
     fireEvent.click(screen.getByRole("button",{name:"Open checkpoint"}));
-    for(const button of screen.getAllByRole("button",{name:"A"}))fireEvent.click(button);
+    for(const option of screen.getAllByRole("radio",{name:"A"}))fireEvent.click(option);
+    expect(screen.getByText("5 of 5 questions answered")).toBeTruthy();
     fireEvent.click(screen.getByRole("button",{name:"Submit checkpoint"}));
     await waitFor(()=>expect(check).toHaveBeenCalledTimes(5));
     await waitFor(()=>expect(screen.getByText("5 of 5 module checks passed.")).toBeTruthy());

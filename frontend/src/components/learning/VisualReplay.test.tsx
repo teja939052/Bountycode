@@ -13,6 +13,7 @@ describe("VisualReplay",()=>{
     expect(screen.getByText("Initial input")).toBeTruthy();
     fireEvent.click(screen.getByRole("button",{name:"Next"}));
     expect(screen.getByText("Update state")).toBeTruthy();
+    expect(screen.getByText("Changed · index 0: 4 → 7")).toBeTruthy();
     expect(screen.getByText("x += 3").closest("span")?.getAttribute("data-active")).toBe("true");
     fireEvent.change(screen.getByRole("slider",{name:"Jump to illustration step"}),{target:{value:"0"}});
     expect(screen.getByText("Initial input")).toBeTruthy();
