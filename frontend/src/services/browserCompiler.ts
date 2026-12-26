@@ -41,6 +41,10 @@ export function initialCompilerLanguage(pathname: string): BrowserLanguage | nul
   if (pathname === "/" || pathname === "/dashboard" || pathname === "/prepare") return "c";
   return null;
 }
+export function compilerWarmupLanguages(pathname: string): BrowserLanguage[] {
+  const preferred = initialCompilerLanguage(pathname) ?? "c";
+  return [preferred, ...(["c", "cpp", "python", "java"] as BrowserLanguage[]).filter(language => language !== preferred)];
+}
 // Conservative entrypoint check for LeetCode-style function-only templates.
 export function isStandaloneProgram(language: string, code: string): boolean {
   if (language === "c" || language === "cpp") return /\bmain\s*\(/.test(code);
@@ -223,7 +227,9 @@ function prepareBrowserRuntimeOnce(language: BrowserLanguage, signal: AbortSigna
  * and one runtime download, while each caller keeps its own abort semantics.
  */
 export function prepareBrowserRuntime(language: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
-  if (language !== "c" && language !== "cpp" && !(language === "python" && import.meta.env.VITE_BROWSER_PYTHON_PREWARM === "true") && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
+  const pythonPrewarm = import.meta.env.VITE_BROWSER_PYTHON_PREWARM !== "false";
+  const javaPrewarm = import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM !== "false";
+  if (language !== "c" && language !== "cpp" && !(language === "python" && pythonPrewarm) && !(language === "java" && javaPrewarm)) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   const browserLanguage = language as BrowserLanguage;
   const base = compilerBaseUrl(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);

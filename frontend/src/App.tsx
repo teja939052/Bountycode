@@ -28,7 +28,7 @@ const LinkLegacyAccount=lazy(()=>import("./pages/LinkLegacyAccount"));
 const SecurityMFA=lazy(()=>import("./pages/SecurityMFA"));
 import { isSupabaseAuth, isSupabaseGoogle, hasSupabaseSession, getSupabaseAccessToken } from "./services/auth/supabaseClient";
 import { API_BASE } from "./services/api/request";
-import { browserCompilerEnabled, initialCompilerLanguage, prepareBrowserRuntime } from "./services/browserCompiler";
+import { browserCompilerEnabled, compilerWarmupLanguages, prepareBrowserRuntime } from "./services/browserCompiler";
 import OnboardingGuard from "./components/OnboardingGuard";
 const CustomCursor=lazy(()=>import("./components/CustomCursor"));
 import { DashboardSkeleton } from "./components/ui/Skeleton";
@@ -797,11 +797,19 @@ function PageSuspense({ children }) {
 
 function CompilerWarmupOnEntry() {
   const location = useLocation();
+  const started = useRef(false);
   useEffect(() => {
-    const language = initialCompilerLanguage(location.pathname);
-    if (!language || !browserCompilerEnabled(language)) return;
-    const controller = new AbortController();
-    const start = () => { void prepareBrowserRuntime(language, controller.signal).catch(() => {}); };
+    if (started.current) return;
+    started.current = true;
+    const controllers: AbortController[] = [];
+    const languages = compilerWarmupLanguages(location.pathname).filter(browserCompilerEnabled);
+    const start = () => {
+      languages.forEach(language => {
+        const controller = new AbortController();
+        controllers.push(controller);
+        void prepareBrowserRuntime(language, controller.signal).catch(() => {});
+      });
+    };
     const idleWindow = window as Window & {
       requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
       cancelIdleCallback?: (handle: number) => void;
@@ -815,7 +823,7 @@ function CompilerWarmupOnEntry() {
     return () => {
       if (usedIdleCallback && typeof idleWindow.cancelIdleCallback === "function") idleWindow.cancelIdleCallback(idle);
       else window.clearTimeout(idle as number);
-      controller.abort();
+      controllers.forEach(controller => controller.abort());
     };
   }, [location.pathname]);
   return null;

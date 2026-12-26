@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { initialCompilerLanguage, prepareBrowserRuntime, precompileBrowserCode } from "./browserCompiler";
+import { compilerWarmupLanguages, initialCompilerLanguage, prepareBrowserRuntime, precompileBrowserCode } from "./browserCompiler";
 
 describe("compiler entry warmup routing", () => {
   it("warms the default compiler without delaying other routes", () => {
@@ -9,6 +9,8 @@ describe("compiler entry warmup routing", () => {
     expect(initialCompilerLanguage("/compiler/java")).toBe("java");
     expect(initialCompilerLanguage("/compiler/python/examples")).toBe("python");
     expect(initialCompilerLanguage("/learn/python")).toBeNull();
+    expect(compilerWarmupLanguages("/compiler/java")).toEqual(["java", "c", "cpp", "python"]);
+    expect(compilerWarmupLanguages("/")).toEqual(["c", "cpp", "python", "java"]);
   });
 });
 
