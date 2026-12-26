@@ -28,6 +28,7 @@ const LinkLegacyAccount=lazy(()=>import("./pages/LinkLegacyAccount"));
 const SecurityMFA=lazy(()=>import("./pages/SecurityMFA"));
 import { isSupabaseAuth, isSupabaseGoogle, hasSupabaseSession, getSupabaseAccessToken } from "./services/auth/supabaseClient";
 import { API_BASE } from "./services/api/request";
+import { browserCompilerEnabled, initialCompilerLanguage, prepareBrowserRuntime } from "./services/browserCompiler";
 import OnboardingGuard from "./components/OnboardingGuard";
 const CustomCursor=lazy(()=>import("./components/CustomCursor"));
 import { DashboardSkeleton } from "./components/ui/Skeleton";
@@ -794,6 +795,32 @@ function PageSuspense({ children }) {
   return <Suspense fallback={<DashboardSkeleton />}>{children}</Suspense>;
 }
 
+function CompilerWarmupOnEntry() {
+  const location = useLocation();
+  useEffect(() => {
+    const language = initialCompilerLanguage(location.pathname);
+    if (!language || !browserCompilerEnabled(language)) return;
+    const controller = new AbortController();
+    const start = () => { void prepareBrowserRuntime(language, controller.signal).catch(() => {}); };
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    let idle: number;
+    let usedIdleCallback = false;
+    if (typeof idleWindow.requestIdleCallback === "function") {
+      idle = idleWindow.requestIdleCallback(start, { timeout: 700 });
+      usedIdleCallback = true;
+    } else idle = window.setTimeout(start, 300);
+    return () => {
+      if (usedIdleCallback && typeof idleWindow.cancelIdleCallback === "function") idleWindow.cancelIdleCallback(idle);
+      else window.clearTimeout(idle as number);
+      controller.abort();
+    };
+  }, [location.pathname]);
+  return null;
+}
+
 function AppContent() {
   const launchLocation = useLocation();
   const signedIn = useAuthStore(s => Boolean(s.user));
@@ -890,6 +917,7 @@ function AppContent() {
 
   return (
     <>
+      <CompilerWarmupOnEntry />
       <div className="min-h-screen flex flex-col relative">
         {!focusedLaunch && <Suspense fallback={null}><CustomCursor /></Suspense>}
         <div className="relative z-10 flex flex-col min-h-screen">

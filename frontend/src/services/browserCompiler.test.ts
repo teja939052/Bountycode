@@ -1,5 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
-import { prepareBrowserRuntime, precompileBrowserCode } from "./browserCompiler";
+import { initialCompilerLanguage, prepareBrowserRuntime, precompileBrowserCode } from "./browserCompiler";
+
+describe("compiler entry warmup routing", () => {
+  it("warms the default compiler without delaying other routes", () => {
+    expect(initialCompilerLanguage("/")).toBe("c");
+    expect(initialCompilerLanguage("/dashboard")).toBe("c");
+    expect(initialCompilerLanguage("/compiler")).toBe("c");
+    expect(initialCompilerLanguage("/compiler/java")).toBe("java");
+    expect(initialCompilerLanguage("/compiler/python/examples")).toBe("python");
+    expect(initialCompilerLanguage("/learn/python")).toBeNull();
+  });
+});
 
 it("cancels superseded draft compilation instead of blocking the next run", async () => {
   const origin = "https://draft.example.net";
