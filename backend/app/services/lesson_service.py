@@ -156,6 +156,65 @@ async def get_user_progress(user_id: str, lesson_id: str) -> dict:
     return await _run(_op)
 
 
+async def record_lesson_checkpoint(
+    user_id: str,
+    lesson_id: str,
+    step_id: str,
+    *,
+    completed: bool = True,
+) -> dict:
+    """Persist formative position without creating mastery or reward evidence.
+
+    The lesson player is allowed to remember where a learner stopped, but a
+    checkpoint is not a completion claim. Scoring, mastery, SRS and rewards
+    remain owned by the existing formative/independent assessment services.
+    """
+    lesson = await get_public_lesson(lesson_id)
+    if not lesson:
+        raise ValueError("Lesson not found")
+    steps = lesson.get("steps", [])
+    step_index = next(
+        (index for index, step in enumerate(steps)
+         if step.get("step_id") == step_id),
+        None,
+    )
+    if step_index is None:
+        raise ValueError("Step not found")
+
+    uid = UUID(str(user_id))
+
+    async def _op(session: AsyncSession):
+        module_id = await _get_or_create_module_id(session, lesson_id)
+        repo = UserLearningProgressRepository(session)
+        progress = await repo.get_by_user_and_module(uid, module_id)
+        completed_steps = list(progress.completed_steps or []) if progress else []
+        if completed and step_id not in completed_steps:
+            completed_steps.append(step_id)
+        next_step = step_index + (2 if completed else 1)
+        if progress is None:
+            progress = await repo.create({
+                "user_id": uid,
+                "module_id": module_id,
+                "completed_steps": completed_steps,
+                "current_step": next_step,
+            })
+        else:
+            progress = await repo.update(uid, module_id, {
+                "completed_steps": completed_steps,
+                "current_step": max(int(progress.current_step or 1), next_step),
+            })
+        return {
+            "lesson_id": lesson_id,
+            "step_id": step_id,
+            "current_step": int(progress.current_step),
+            "completed_steps": list(progress.completed_steps or []),
+            "checkpoint_saved": True,
+            "verified_completion": False,
+        }
+
+    return await _run(_op)
+
+
 async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> dict:
     """Legacy score-only writes cannot establish verified completion."""
     raise ValueError("Verified lesson completion requires an owned assessment encounter")

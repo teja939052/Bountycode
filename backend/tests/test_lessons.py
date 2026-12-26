@@ -137,6 +137,7 @@ def test_static_lesson_routes_precede_dynamic_route():
     dynamic = paths.index("/api/v1/lessons/{lesson_id}")
     assert paths.index("/api/v1/lessons/progress") < dynamic
     assert paths.index("/api/v1/lessons/next") < dynamic
+    assert paths.index("/api/v1/lessons/checkpoint") < dynamic
 
 
 @pytest.mark.parametrize("answer,correct", [("0", True), ("1", False), ("bad", False), ("", None)])

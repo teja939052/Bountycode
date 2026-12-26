@@ -83,6 +83,20 @@ export const lessonsApi = {
 
   progress: () => requestWithRetry("/api/v1/lessons/progress"),
 
+  progressFor: (lessonId: string) =>
+    requestWithRetry<{ current_step: number; completed_steps: string[]; completed: boolean }>(
+      `/api/v1/lessons/${encodeURIComponent(lessonId)}/progress`, { cache: "no-store" }
+    ),
+
+  checkpoint: (body: { lesson_id: string; step_id: string; completed?: boolean }) =>
+    requestWithRetry<{ current_step: number; completed_steps: string[]; checkpoint_saved: boolean }>(
+      "/api/v1/lessons/checkpoint", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }, 0
+    ),
+
   completeStep: (body: {
     lesson_id: string;
     step_id: string;

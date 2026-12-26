@@ -19,6 +19,8 @@ from app.services.lesson_service import (
     search_lessons,
     get_public_lesson,
     get_progress,
+    get_user_progress,
+    record_lesson_checkpoint,
     complete_step,
     sanitize_lesson,
     submit_exercise,
@@ -46,6 +48,12 @@ class ExerciseSubmit(BaseModel):
     step_id: str
     code: str = ""
     answer: Optional[str] = None
+
+
+class LessonCheckpoint(BaseModel):
+    lesson_id: str = Field(min_length=1, max_length=255)
+    step_id: str = Field(min_length=1, max_length=255)
+    completed: bool = True
 
 
 @router.get("")
@@ -108,6 +116,27 @@ async def search_lessons_route(q: str, track: Optional[str] = None, user=Depends
 async def get_lesson_progress(user=Depends(get_current_user)):
     """Get the user's lesson progress."""
     return await get_progress(user["id"])
+
+
+@router.get("/{lesson_id}/progress")
+async def get_lesson_progress_for_lesson(lesson_id: str, user=Depends(get_current_user)):
+    """Return the authenticated learner's formative checkpoint for one lesson."""
+    if not is_servable(lesson_id):
+        raise HTTPException(status_code=404, detail="Lesson not available")
+    return await get_user_progress(str(user["id"]), lesson_id)
+
+
+@router.post("/checkpoint")
+async def checkpoint_lesson(req: LessonCheckpoint, user=Depends(get_current_user)):
+    """Remember a lesson position; this never awards mastery, XP or SRS."""
+    if not is_servable(req.lesson_id):
+        raise HTTPException(status_code=404, detail="Lesson not available")
+    try:
+        return await record_lesson_checkpoint(
+            str(user["id"]), req.lesson_id, req.step_id, completed=req.completed
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 
 @router.get("/next")
