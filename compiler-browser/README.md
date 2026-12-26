@@ -18,9 +18,11 @@ Host that directory at the root of a **separate HTTPS site**, preferably a separ
 Frontend settings (off by default):
 ```
 VITE_BROWSER_COMPILER_ENABLED=true
+# Java is explicitly off until independent end-to-end certification.
+VITE_BROWSER_JAVA_ENABLED=false
 VITE_BROWSER_COMPILER_ORIGIN=https://your-separate-runner-origin
 ```
-No automatic paid fallback for the four languages when enabled. Existing server Run remains the rollback path when flag is off. Official Submit, lesson grading, hidden tests and evidence stay server-side. The isolated frame validates parent origin, the app validates response origin/source/request id; local verdicts are untrusted. Each run uses a disposable worker/frame. Output and time are bounded; strict guest memory caps, full offline caching, warm runtime reuse, and function-signature adapters are not implemented yet.
+No automatic paid fallback after an enabled browser run fails. Java requires a separate explicit opt-in (`VITE_BROWSER_JAVA_ENABLED=true`) even when the master flag is enabled. With Java disabled, authenticated workspaces retain their existing server routing; the guest workspace retains editing and downloading but blocks local Java execution. Verify server-side capacity and isolation separately. Existing server Run remains the rollback path when flag is off. Official Submit, lesson grading, hidden tests and evidence stay server-side. The isolated frame validates parent origin, the app validates response origin/source/request id; local verdicts are untrusted. Each run uses a disposable worker/frame. Output and time are bounded; strict guest memory caps, full offline caching, warm runtime reuse, and function-signature adapters are not implemented yet.
 
 ## Required browser smoke tests
 Use real Chromium/Firefox/Android with the actual deployed runner: C scanf/arrays/pointers; C++ vector/sort/iostream; Python input()/sys.stdin.read()/collections; Java Scanner/BufferedReader/HashMap/PriorityQueue. For each language test empty stdin EOF, Unicode, compile error, runtime error/nonzero exit, infinite loop, large output, multiple visible cases, and repeat runs. Check blocked third-party network, inability to access app tokens, cancellation and cold/warm performance. Verify official submissions are still server-graded; do not use local results for rewards. Run frontend npm ci, npm run check:ts, npm test and npm run build. Rollback by disabling the flag.
