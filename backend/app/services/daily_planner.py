@@ -754,7 +754,11 @@ async def get_weekly_plan(user_id: str, start: date) -> list[dict]:
             snapshot={**snapshot, "forecast_excluded": frozenset(forecast_excluded)})
         view = serialize_daily_plan(plan)
         view["forecast_only"] = offset > 0
-        if offset > 0 and forecast_excluded and view["status"] in {"no_eligible_activity", "no_released_content"}:
+        # Reservations remove records from the forecast candidate catalog, but
+        # they are not evidence that published content is missing or completed.
+        if offset > 0 and forecast_excluded and view["status"] in (
+            "no_eligible_activity", "no_released_content",
+        ):
             view["status"] = "awaiting_progress"
         days.append(view)
         # Forecast reservations are NOT completions and cannot unlock prerequisites.
