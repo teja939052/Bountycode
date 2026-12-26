@@ -1,5 +1,5 @@
 -- BountyCode — Learning Module and User Learning Progress Tables
--- Migration: 007_learning_module_and_user_progress_tables
+-- Migration: 012_learning_module_and_user_progress_tables
 --
 -- Adds tables for learning module persistence:
 --   learning_modules   (lesson definitions)
