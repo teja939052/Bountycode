@@ -38,18 +38,18 @@ jobs:
   backend:
     runs-on: ubuntu-latest
     env:
-      SUPABASE_DB_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
+      SUPABASE_DB_URL: postgresql+asyncpg://bountyops_test:postgres@127.0.0.1:5432/bountycode_test
     services:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: postgres
+          POSTGRES_USER: bountyops_test
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: bountycode_test
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -d bountycode_test"
+          --health-cmd "pg_isready -U bountyops_test -d bountycode_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
