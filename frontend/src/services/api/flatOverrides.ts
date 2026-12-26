@@ -98,24 +98,51 @@ export const flatOverrides = {
     }),
 
   // ---- aptitude (convenience aliases) ----
-  startAptitudeTest: (payload: Record<string, unknown>) =>
-    requestWithRetry("/api/v1/aptitude/start", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    }),
-  submitAptitudeAnswer: (payload: Record<string, unknown>) =>
-    requestWithRetry("/api/v1/aptitude/answer", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    }),
-  completeAptitudeTest: (testId: string, timeTaken: number, answers: Record<string, any>, category?: string, questions?: any[]) =>
-    requestWithRetry(
-      `/api/v1/aptitude/${encodeURIComponent(testId)}/complete`,
-      {
-        method: "POST",
-        body: JSON.stringify({ test_id: testId, time_taken: timeTaken, answers, category, questions }),
-      },
-    ),
+  startAptitudeTest: (
+    categoryOrPayload: string | Record<string, unknown>,
+    difficulty = "medium",
+    questionCount = 20,
+  ) => {
+    const payload = typeof categoryOrPayload === "string"
+      ? { category: categoryOrPayload, difficulty, question_count: questionCount }
+      : categoryOrPayload;
+    const category = String(payload.category || "mixed");
+    const selectedDifficulty = String(payload.difficulty || "medium");
+    const count = Number(payload.question_count || 20);
+    const config = count <= 5 ? "quick" : count <= 15 ? "standard" : count <= 25 ? "advanced" : "mock";
+    const params = new URLSearchParams({ category, difficulty: selectedDifficulty, config });
+    return requestWithRetry(`/api/v1/aptitude-tests/start?${params.toString()}`, { method: "POST" });
+  },
+  submitAptitudeAnswer: async (
+    testIdOrPayload: string | Record<string, unknown>,
+    questionIndex?: number,
+    answer?: number | string,
+  ) => {
+    const payload = typeof testIdOrPayload === "string"
+      ? { test_id: testIdOrPayload, question_index: questionIndex, answer }
+      : testIdOrPayload;
+    const params = new URLSearchParams({
+      question_index: String(payload.question_index ?? 0),
+      answer: String(payload.answer ?? ""),
+    });
+    const data = await requestWithRetry(`/api/v1/aptitude-tests/${encodeURIComponent(String(payload.test_id))}/answer?${params.toString()}`);
+    return { ...data, correct: Boolean(data.is_correct) };
+  },
+  completeAptitudeTest: async (
+    testId: string,
+    _timeTaken = 0,
+    _answers: Record<string, any> = {},
+    _category?: string,
+    _questions?: any[],
+  ) => {
+    const data = await requestWithRetry(`/api/v1/aptitude-tests/${encodeURIComponent(testId)}/complete`, { method: "POST" });
+    return {
+      ...data,
+      percentage: Number(data.score || 0),
+      score: Number(data.correct_answers || 0),
+      total_questions: Number(data.total_questions || 0),
+    };
+  },
 
   // ---- repair loop (closed-loop return path) ----
   getRepairMissions: () => requestWithRetry("/api/v1/repair/missions"),
