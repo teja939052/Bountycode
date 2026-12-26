@@ -39,14 +39,14 @@ def test_bkt_guards_degenerate_prior_without_division_error():
     assert math.isfinite(result["mastery_after_transition"])
 
 
-def test_learner_state_requires_distinct_server_graded_questions():
+def test_learner_state_counts_distinct_server_graded_questions():
     state = estimate_skill_state("coding.loops", [
         {"question_id": "q1", "correct": True, "server_graded": True},
         {"question_id": "q1", "correct": False, "server_graded": True},
         {"question_id": "q2", "correct": True, "server_graded": True},
         {"question_id": "q3", "correct": True, "server_graded": False},
     ])
-    assert state["distinct_questions"] == 1
+    assert state["distinct_questions"] == 2
     assert state["status"] == "insufficient_evidence"
     assert state["ignored_observations"] == 2
 
