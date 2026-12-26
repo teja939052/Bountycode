@@ -26,7 +26,10 @@ from app.repositories.learning import DailyChallengeUserRepository
 from app.repositories.identity import UserRepository
 from app.models.identity import User
 from app.models.gamification import GamificationProfile
+from app.models.assessments import SolvedProblem
 from sqlalchemy import update
+from app.services.question_store import get_grading_question
+from app.services.code_executor import CodeExecutionEngine
 
 router = APIRouter(prefix="/api/v1/daily", tags=["daily-challenge"])
 
@@ -69,22 +72,22 @@ def get_user_league(diamonds):
     return {"key": "bronze", **LEAGUES["bronze"]}
 
 
-def _get_featured_daily_problem(config: dict, day_key: str):
+async def _get_featured_daily_problem(config: dict, day_key: str, session: AsyncSession):
     """Pick a deterministic featured problem for the day from the in-memory
     canonical store (Residency Rule): verified content first."""
     from app.services import question_store
-    pool = question_store.find({
+    pool = await question_store.find({
         "topic": config["category"],
         "difficulty": config["difficulty"],
         "type": "coding",
-    }).prefer_verified().to_list()
+    }, session=session)
     if not pool:
-        pool = question_store.find({"type": "coding"}).prefer_verified().to_list()
+        pool = await question_store.find({"type": "coding"}, session=session)
     if not pool:
         return None
     seed = int(hashlib.sha256(f"{day_key}:{config['category']}:{config['difficulty']}".encode("utf-8")).hexdigest(), 16)
     q = pool[seed % len(pool)]
-    return question_store.get_question_for_serving(q.get("id"))
+    return q
 
 
 async def _get_daily_leaderboard(session: AsyncSession, day_key: str):
@@ -99,12 +102,13 @@ async def _get_daily_leaderboard(session: AsyncSession, day_key: str):
     today_end = today_start + timedelta(days=1)
 
     solved_repo = SolvedProblemRepository(session)
-    results = await solved_repo.list_by_user(UUID("00000000-0000-0000-0000-000000000000"), limit=1000, offset=0)
-    # Filter to today's date
-    today_results = [
-        r for b in results
-        if b.created_at and today_start <= b.created_at < today_end
-    ]
+    result = await session.execute(
+        select(SolvedProblem)
+        .where(SolvedProblem.created_at >= today_start, SolvedProblem.created_at < today_end)
+        .order_by(SolvedProblem.created_at.desc())
+        .limit(1000)
+    )
+    today_results = list(result.scalars().all())
     today_results.sort(key=lambda x: (x.time_taken_seconds or 999999, - (x.score or 0)))
     leaderboard = []
     for r in today_results[:10]:
@@ -147,54 +151,45 @@ async def get_daily_challenge(user=Depends(get_current_user), session: AsyncSess
     db_user = await user_repo.get_by_id(uid)
     target_company = None
     skill_graph = {}
+    weak_domains = ["arrays", "strings", "graphs"]
     if db_user:
-        # Weak domains - use a default set since skill_graph is separate
-        weak_domains = ["aptitude", "dsa", "coding"]
+        # Skill evidence is persisted separately; keep a deterministic fallback
+        # until the canonical skill aggregation is available to this route.
+        weak_domains = ["arrays", "strings", "graphs"]
 
     # Build daily mission: 1 problem per weak domain
     from app.services import question_store
     mission_problems = []
     used_ids = set()
     for domain in weak_domains[:3]:
-        pool = question_store.find({
-            "topic": domain,
-            "type": {"$in": ["coding", "aptitude"]},
-        }).prefer_verified().to_list()
+        pool = await question_store.find({"topic": domain, "type": "coding"}, session=session)
         pool.sort(key=lambda q: (0 if q.get("difficulty") == "easy" else 1, 0 if q.get("id") not in used_ids else 1))
         if pool:
             q = pool[0]
             used_ids.add(q.get("id"))
             mission_problems.append({
                 "id": str(q.get("id", "")),
-                "question_title": q.get("question_title"),
-                "statement": q.get("statement", q.get("question", "")),
+                "question_title": q.get("title") or q.get("question", ""),
+                "statement": q.get("question", ""),
                 "difficulty": q.get("difficulty"),
-                "topics": q.get("topics", [q.get("topic", domain)]),
+                "topics": [q.get("topic", domain)],
                 "company": (q.get("companies") or [None])[0],
-                "visible_test_cases": q.get("visible_test_cases", []),
-                "constraints": q.get("constraints", []),
-                "examples": q.get("examples", []),
-                "hints": q.get("hints", []),
                 "type": q.get("type", "coding"),
                 "domain": domain,
             })
 
     # Fallback: if no weak-domain problems found, use generic pool
     if not mission_problems:
-        pool = question_store.find({"type": "coding"}).prefer_verified().to_list()
+        pool = await question_store.find({"type": "coding"}, session=session)
         if pool:
             q = pool[0]
             mission_problems.append({
                 "id": str(q.get("id", "")),
-                "question_title": q.get("question_title"),
-                "statement": q.get("statement", q.get("question", "")),
+                "question_title": q.get("title") or q.get("question", ""),
+                "statement": q.get("question", ""),
                 "difficulty": q.get("difficulty"),
-                "topics": q.get("topics", [q.get("topic", "general")]),
+                "topics": [q.get("topic", "general")],
                 "company": (q.get("companies") or [None])[0],
-                "visible_test_cases": q.get("visible_test_cases", []),
-                "constraints": q.get("constraints", []),
-                "examples": q.get("examples", []),
-                "hints": q.get("hints", []),
                 "type": q.get("type", "coding"),
                 "domain": "general",
             })
@@ -224,8 +219,32 @@ async def submit_daily_challenge(
     if existing:
         raise HTTPException(status_code=400, detail="Daily challenge already completed today")
 
-    # Simple scoring: if code submitted, mark as completed with score
-    score = 8.0 if code and len(code.strip()) > 0 else 0.0
+    if not code or not code.strip():
+        raise HTTPException(status_code=400, detail="Code is required")
+
+    problem = await get_grading_question(problem_id, session=session)
+    if not problem:
+        raise HTTPException(status_code=404, detail="Problem not found")
+    test_cases = (problem.get("visible_test_cases") or []) + (problem.get("hidden_test_cases") or [])
+    if not test_cases:
+        raise HTTPException(status_code=409, detail="This problem has no executable test contract")
+
+    engine = CodeExecutionEngine()
+    passed = 0
+    for case in test_cases:
+        execution = await engine.execute_code(code, language, case.get("input", ""), timeout=5)
+        if execution.get("success") and execution.get("stdout", "").strip() == str(case.get("expected", "")).strip():
+            passed += 1
+    score = round(passed / len(test_cases) * 10, 1)
+    all_passed = passed == len(test_cases)
+    if not all_passed:
+        return {
+            "status": "needs_fix",
+            "score": score,
+            "passed_count": passed,
+            "total_cases": len(test_cases),
+            "xp_gained": 0,
+        }
 
     # Record solved problem
     solved_repo = SolvedProblemRepository(session)

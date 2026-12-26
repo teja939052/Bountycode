@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import select
 
 from app.database import get_session
 from app.middleware.auth import get_current_user
@@ -21,9 +22,16 @@ from app.repositories.learning import (
 from app.models.identity import User as UserModel
 
 ROLE_SKILLS: Dict[str, List[str]] = {
-    "sde": ["programming_fundamentals", "arrays_hashing", "sql", "system_design", "debugging", "testing"],
-    "software_engineer": ["programming_fundamentals", "arrays_hashing", "sql", "system_design", "debugging", "testing"],
-    "undecided": ["programming_fundamentals", "arrays_hashing", "computer_science"],
+    "sde": ["programming_fundamentals", "arrays_hashing", "sql", "computer_science"],
+    "software_engineer": ["programming_fundamentals", "arrays_hashing", "computer_science", "sql"],
+    "full_stack_developer": ["programming_fundamentals", "arrays_hashing", "sql", "computer_science"],
+    "backend_developer": ["programming_fundamentals", "arrays_hashing", "sql", "computer_science"],
+    "frontend_developer": ["programming_fundamentals", "arrays_hashing", "verbal_ability"],
+    "qa_engineer": ["programming_fundamentals", "sql", "logical_reasoning", "computer_science"],
+    "data_analyst": ["sql", "quantitative_aptitude", "programming_fundamentals"],
+    "devops_engineer": ["programming_fundamentals", "computer_science", "logical_reasoning"],
+    "support_engineer": ["programming_fundamentals", "logical_reasoning", "verbal_ability"],
+    "undecided": ["programming_fundamentals", "quantitative_aptitude", "logical_reasoning", "verbal_ability", "arrays_hashing"],
 }
 
 LEVEL_PATH: List[dict] = [
@@ -36,30 +44,62 @@ LEVEL_PATH: List[dict] = [
 ]
 
 LESSON_BY_DOMAIN: Dict[str, str] = {
-    "programming_fundamentals": "c-l01-01",
-    "arrays_hashing": "c-l05-01",
-    "sql": "c-l09-01",
-    "system_design": "system_design_basics",
-    "debugging": "debugging_intro",
-    "testing": "testing_intro",
-    "computer_science": "cs_intro",
+    **DOMAIN_ENTRY_LESSON,
+    "programming_fundamentals": "variables_basics",
+    "arrays_hashing": "arrays_basics",
+    "quantitative_aptitude": "number_systems",
+    "logical_reasoning": "number_series",
+    "verbal_ability": "vocabulary_cloze",
+    "computer_science": "oops_basics",
+    "sql": "dbms_basics",
 }
 
 DOMAIN_PREREQUISITES: Dict[str, List[str]] = {
     "arrays_hashing": ["programming_fundamentals"],
     "sql": ["programming_fundamentals"],
-    "system_design": ["arrays_hashing", "computer_science"],
-    "debugging": ["programming_fundamentals"],
-    "testing": ["programming_fundamentals"],
+    "computer_science": ["programming_fundamentals"],
 }
 
 ASSESSMENT_BLUEPRINTS: Dict[str, dict] = {
-    "service_company_core": {"sections": ["aptitude", "logical", "verbal", "coding"], "total_questions": 50},
-    "product_company": {"sections": ["coding", "system_design", "behavioral"], "total_questions": 30},
+    "service_company_core": {
+        "sections": ["Numerical Ability", "Logical Reasoning", "Verbal Ability", "Programming and SQL"],
+        "duration_minutes": None,
+        "confidence": "Product recommendation",
+        "source_label": "Shared service-company foundation",
+        "source_url": None,
+    },
+    "tcs_foundation": {
+        "sections": ["Numerical Ability", "Verbal Ability", "Reasoning Ability"],
+        "duration_minutes": 75,
+        "confidence": "Official drive pattern",
+        "source_label": "TCS All India NQT drive",
+        "source_url": "https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring",
+    },
+    "tcs_advanced": {
+        "sections": ["Advanced Quantitative and Reasoning Ability", "Advanced Coding"],
+        "duration_minutes": 115,
+        "confidence": "Official drive pattern",
+        "source_label": "TCS All India NQT drive",
+        "source_url": "https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring",
+    },
+    "product_company": {
+        "sections": ["Coding", "System Design", "Behavioral"],
+        "duration_minutes": 90,
+        "confidence": "Product recommendation",
+        "source_label": "BountyCode product-company track",
+        "source_url": None,
+    },
 }
 
 ASSESSMENT_TRACK_LABELS: Dict[str, str] = {
     "service_company_core": "Service Company Core",
+    "tcs_foundation": "TCS Foundation",
+    "tcs_advanced": "TCS Advanced",
+    "infosys_infytq": "Infosys InfyTQ",
+    "hackwithinfy": "HackWithInfy",
+    "wipro": "Wipro WILP / NTH",
+    "accenture": "Accenture campus",
+    "cognizant": "Cognizant GenC",
     "product_company": "Product Company",
 }
 
@@ -106,7 +146,7 @@ def build_plan(profile: Dict[str, Any], diagnostic: Dict[str, Any] | None, compa
 
     prioritized = sorted(
         desired,
-        key=lambda domain: (scores.get(domain, -1), desired.index(domain)),
+        key=lambda domain: (scores.get(domain, -1) < 0, scores.get(domain, -1), desired.index(domain)),
     )
 
     ordered: List[str] = []
@@ -234,7 +274,7 @@ def build_plan(profile: Dict[str, Any], diagnostic: Dict[str, Any] | None, compa
         "assessment_track_label": ASSESSMENT_TRACK_LABELS.get(assessment_track, ASSESSMENT_TRACK_LABELS["service_company_core"]),
         "assessment_date": profile.get("assessment_date"),
         "assessment_blueprint": assessment_blueprint,
-        "readiness_actions": {
+        "assessment_readiness": {
             "stage": "diagnostic" if current_level == 0 else "build" if current_level < 3 else "timed" if current_level < 5 else "interview",
             "action": readiness_actions[current_level],
             "mock_ready": current_level >= 3,
@@ -289,7 +329,7 @@ async def get_personalized_plan(user=Depends(get_current_user)):
             "weekly_minutes": 300,
         }
         async with get_session() as session:
-            _get_plan_repo(session).create(user.id, plan)
+            await _get_plan_repo(session).create(user.id, plan)
 
     skill_assessment = await assess_user_skills(user.id)
 

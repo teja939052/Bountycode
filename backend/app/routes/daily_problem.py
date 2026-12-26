@@ -1,4 +1,5 @@
 """Daily problem — PostgreSQL-backed, no MongoDB."""
+import hashlib
 from datetime import datetime, timezone, date as date_type
 from fastapi import APIRouter, Depends, HTTPException
 from typing import Optional
@@ -7,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.middleware.auth import get_current_user
 from app.database import get_session
-from app.services.question_store import find as question_store_find
+from app.services.question_store import find as question_store_find, get_grading_question
 from app.services.code_executor import CodeExecutionEngine
 from app.repositories.assessments import SolvedProblemRepository
 from app.services.postgres_gamification import record_practice as pg_record_practice
@@ -54,15 +55,13 @@ def _is_real_question(q: dict) -> bool:
     return False
 
 
-def _pick_problem(config: dict, day_key: str):
+async def _pick_problem(config: dict, day_key: str, session: AsyncSession):
+    query = {"topic": config["topic"], "difficulty": config["difficulty"], "type": "coding"}
     seed = int(hashlib.sha256(f"{day_key}:{config['topic']}:{config['difficulty']}".encode()).hexdigest(), 16)
-    verified = question_store_find(query).prefer_verified().to_list()
-    if verified:
-        return verified[seed % len(verified)]
-    all_qs = question_store_find(query).to_list()
-    curated = [q for q in all_qs if _is_real_question(q)]
-    if curated:
-        return curated[seed % len(curated)]
+    released = await question_store_find(query, session=session)
+    if released:
+        return released[seed % len(released)]
+    # A missing topic should fail closed rather than inventing a question.
     return None
 
 
@@ -70,10 +69,17 @@ def _pick_problem(config: dict, day_key: str):
 async def get_today_problem(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
     day_key = _today_key()
     config = _today_config()
-    problem = _pick_problem(config, day_key)
+    problem = await _pick_problem(config, day_key, session)
 
     if not problem:
         raise HTTPException(status_code=404, detail="No problem available for today")
+
+    # Resolve the private grading payload only on the server. The response
+    # below deliberately projects away hidden tests and answer-bearing fields.
+    grading_problem = await get_grading_question(problem["id"], session=session)
+    if not grading_problem:
+        raise HTTPException(status_code=404, detail="No executable problem available for today")
+    problem = grading_problem
 
     title = problem.get("question_title") or problem.get("title") or ""
     statement = problem.get("statement") or problem.get("question") or problem.get("description") or ""
@@ -93,9 +99,8 @@ async def get_today_problem(user=Depends(get_current_user), session: AsyncSessio
             "statement": statement,
             "difficulty": problem.get("difficulty", "medium"),
             "topics": [problem.get("topic", "")] if problem.get("topic") else [],
-            "company": problem.get("company", []),
-            "visible_test_cases": problem.get("visible_test_cases") or problem.get("testcases", []),
-            "hidden_test_cases": problem.get("hidden_test_cases") or problem.get("hidden_testcases", []),
+            "company": problem.get("companies") or problem.get("company", []),
+            "visible_test_cases": problem.get("visible_test_cases", []),
             "constraints": problem.get("constraints", []),
             "examples": problem.get("examples", []),
             "hints": problem.get("hints", []),
@@ -129,12 +134,14 @@ async def submit_daily_problem(
     if already:
         raise HTTPException(status_code=400, detail="Already completed today's problem")
 
-    problem = question_store_find({"id": problem_id})
+    problem = await get_grading_question(problem_id, session=session)
     if not problem:
         raise HTTPException(status_code=404, detail="Problem not found")
 
     engine = CodeExecutionEngine()
     test_cases = problem.get("visible_test_cases", []) + problem.get("hidden_test_cases", [])
+    if not test_cases:
+        raise HTTPException(status_code=409, detail="This problem has no executable test contract")
 
     passed = 0
     total = len(test_cases)
@@ -148,6 +155,19 @@ async def submit_daily_problem(
 
     all_passed = total == 0 or passed == total
     xp_gained = 50 if all_passed else max(0, 25 - (total - passed) * 5)
+
+    if not all_passed:
+        # A failed attempt is feedback, not a solved-problem record. Keeping it
+        # out of the completion table also allows a student to repair and retry
+        # the same daily problem without awarding XP for an incomplete result.
+        return {
+            "all_passed": False,
+            "passed_count": passed,
+            "total_cases": total,
+            "xp_gained": 0,
+            "streak_bonus": 0,
+            "time_taken": 0,
+        }
 
     await solved_repo.create({
         "user_id": UUID(user["id"]),
