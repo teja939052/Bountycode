@@ -15,12 +15,23 @@ import "./DashboardOverview.css";
 import "./StudentExperienceRedesign.css";
 type Activity=Consistency;
 type Evidence={skills:{skill_id:string;distinct_questions:number;mastery_level:unknown;status?:string}[];reviews_due:number|null;independent_attempts:number|null};
-type Data={today:DailyPlan;week:{days:DailyPlan[]};preferences:StudyProfile;activity:Activity;evidence:Evidence};
+type StudentState={
+ contract_version:string;
+ resume:{session_id:string;lesson_id:string;current_step_index:number;updated_at:string|null}|null;
+ evidence:{independent:{retention_checks:number|null;transfer_checks:number|null}};
+ misconceptions:{misconception_id:string;name:string|null;observations:number}[];
+ repairs:{open:number;completed:number};
+ revisions:{due_count:number;next_due_at:string|null};
+ pace:{window_days:number;attempts:number;previous_window_attempts:number;trend:"up"|"down"|"flat";minutes:number|null};
+ readiness:{score:number|null;status:string;evidence_coverage:number};
+ integrity:{server_authoritative:boolean};
+};
+type Data={today:DailyPlan;week:{days:DailyPlan[]};preferences:StudyProfile;activity:Activity;evidence:Evidence;state:StudentState};
 type Result<T>={status:"loading"|"error"|"ready";data?:T;error?:string};
 type Snapshot={[K in keyof Data]:Result<Data[K]>};
-const blank:Snapshot={today:{status:"loading"},week:{status:"loading"},preferences:{status:"loading"},activity:{status:"loading"},evidence:{status:"loading"}};
-const endpoints={today:"/api/v1/study/today",week:"/api/v1/study/week",preferences:"/api/v1/study/preferences",activity:"/api/v1/study/activity-summary",evidence:"/api/v1/study/evidence"} as const;
-function validate(key:keyof Data,value:any){if(!value||typeof value!=="object")throw Error("Invalid response");if(key==="today"&&(!Array.isArray(value.missions)||!Array.isArray(value.targets)||!Number.isInteger(value.revision)))throw Error("Invalid daily plan");if(key==="week"&&!Array.isArray(value.days))throw Error("Invalid weekly forecast");if(key==="preferences"&&!Array.isArray(value.weekday_minutes))throw Error("Invalid preferences");if(key==="activity"&&(!Array.isArray(value.calendar)||!Array.isArray(value.consistency_badges)))throw Error("Invalid activity summary");if(key==="evidence"&&!Array.isArray(value.skills))throw Error("Invalid evidence");return value}
+const blank:Snapshot={today:{status:"loading"},week:{status:"loading"},preferences:{status:"loading"},activity:{status:"loading"},evidence:{status:"loading"},state:{status:"loading"}};
+const endpoints={today:"/api/v1/study/today",week:"/api/v1/study/week",preferences:"/api/v1/study/preferences",activity:"/api/v1/study/activity-summary",evidence:"/api/v1/study/evidence",state:"/api/v1/personal-dashboard/overview"} as const;
+function validate(key:keyof Data,value:any){if(!value||typeof value!=="object")throw Error("Invalid response");if(key==="today"&&(!Array.isArray(value.missions)||!Array.isArray(value.targets)||!Number.isInteger(value.revision)))throw Error("Invalid daily plan");if(key==="week"&&!Array.isArray(value.days))throw Error("Invalid weekly forecast");if(key==="preferences"&&!Array.isArray(value.weekday_minutes))throw Error("Invalid preferences");if(key==="activity"&&(!Array.isArray(value.calendar)||!Array.isArray(value.consistency_badges)))throw Error("Invalid activity summary");if(key==="evidence"&&!Array.isArray(value.skills))throw Error("Invalid evidence");if(key==="state"&&(!Array.isArray(value.misconceptions)||!value.evidence?.independent||!value.revisions||!value.readiness||!value.pace||value.integrity?.server_authoritative!==true))throw Error("Invalid student state");return value}
 const duration=(n:number)=>n>=60?Math.floor(n/60)+"h"+(n%60?" "+n%60+"m":""):n+"m";
 function Status({result}:{result:Result<unknown>}){return result.status==="loading"?<p role="status" className="db-muted">Loading live data…</p>:result.status==="error"?<p role="alert" className="db-muted">{result.error||"Could not load this section."} Refresh to retry.</p>:null}
 const navigation=[{label:"Today",to:"/dashboard",icon:LayoutDashboard},{label:"Journey",to:"/prepare?area=journey",icon:BookOpen},{label:"Practice",to:"/prepare?area=practice",icon:Code2},{label:"Placements",to:"/prepare?area=companies",icon:Building2},{label:"Progress",to:"/prepare?area=progress",icon:BarChart3}];
@@ -46,7 +57,7 @@ export default function DashboardOverview(){
  const companionRef=useRef<HTMLDivElement>(null);
  useEffect(()=>{const node=companionRef.current;if(!node)return;if(typeof IntersectionObserver==="undefined"){setCompanionVisible(true);return;}const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){setCompanionVisible(true);observer.disconnect()}},{rootMargin:"150px"});observer.observe(node);return()=>observer.disconnect()},[]);
  useEffect(()=>{const controller=new AbortController();let active=true;setData(blank);
-  async function load(key:Exclude<keyof Data,"week">){
+   async function load(key:Exclude<keyof Data,"week">){
    try{
     const v=await request(endpoints[key],{signal:controller.signal,cache:"no-store",timeoutMs:key==="today"?70_000:20_000},0);
     const value=validate(key,v);
@@ -54,33 +65,34 @@ export default function DashboardOverview(){
    }catch(e){if(active)setData(old=>({...old,[key]:{status:"error",error:e instanceof Error?e.message:"Unavailable"}}))}
   }
   // Give the canonical daily plan the first connection and avoid a cold-start fan-out.
-  void load("today");
+   void load("today");
+   void load("state");
   return()=>{active=false;controller.abort()}
  },[refresh,user?.id]);
  useEffect(()=>{
-  if(data.today.status==="loading"||!companionVisible&&!evidenceRequested)return;
+   if(!companionVisible&&!evidenceRequested)return;
   const c=new AbortController();let active=true;
   const keys:("preferences"|"activity")[]=companionVisible?["preferences","activity"]:["preferences"];
   for(const key of keys)void request(endpoints[key],{signal:c.signal,cache:"no-store",timeoutMs:20_000},0).then(v=>{const value=validate(key,v);if(active)setData(old=>({...old,[key]:{status:"ready",data:value}}))}).catch(e=>{if(active)setData(old=>({...old,[key]:{status:"error",error:e instanceof Error?e.message:"Unavailable"}}))});
   return()=>{active=false;c.abort()};
- },[companionVisible,evidenceRequested,data.today.status,refresh,user?.id]);
+  },[companionVisible,evidenceRequested,refresh,user?.id]);
  useEffect(()=>{
-  if(!evidenceRequested||data.today.status==="loading")return;
+   if(!evidenceRequested)return;
   const c=new AbortController();let active=true;
   void request(endpoints.evidence,{signal:c.signal,cache:"no-store",timeoutMs:20_000},0).then(v=>{const value=validate("evidence",v);if(active)setData(old=>({...old,evidence:{status:"ready",data:value}}))}).catch(e=>{if(active)setData(old=>({...old,evidence:{status:"error",error:e instanceof Error?e.message:"Unavailable"}}))});
   return()=>{active=false;c.abort()};
- },[evidenceRequested,data.today.status,refresh,user?.id]);
+  },[evidenceRequested,refresh,user?.id]);
  useEffect(()=>{
-  if(!weekRequested||data.today.status!=="ready")return;
+   if(!weekRequested)return;
   const controller=new AbortController();let active=true;
   setData(old=>({...old,week:{status:"loading"}}));
   request(endpoints.week,{signal:controller.signal,cache:"no-store",timeoutMs:25_000},0)
    .then(v=>{const value=validate("week",v);if(active)setData(old=>({...old,week:{status:"ready",data:value}}))})
    .catch(e=>{if(active)setData(old=>({...old,week:{status:"error",error:e instanceof Error?e.message:"Unavailable"}}))});
   return()=>{active=false;controller.abort()}
- },[weekRequested,data.today.status,refresh,user?.id]);
+  },[weekRequested,refresh,user?.id]);
  useEffect(()=>{const onShow=(e:PageTransitionEvent)=>{if(e.persisted)reload()};window.addEventListener("pageshow",onShow);return()=>window.removeEventListener("pageshow",onShow)},[reload]);
- const plan=data.today.data,pref=data.preferences.data,activity=data.activity.data,evidence=data.evidence.data,week=data.week.data?.days??[];
+  const plan=data.today.data,pref=data.preferences.data,activity=data.activity.data,evidence=data.evidence.data,state=data.state.data,week=data.week.data?.days??[];
  const next=plan?.missions.find(m=>m.id===plan.next_action_id&&(m.status==="planned"||m.status==="in_progress"));
  const completed=plan?.missions.filter(m=>m.status==="completed")??[],valid=/^\d+$/.test(budget)&&Number(budget)<=720;
  async function saveBudget(e:FormEvent){e.preventDefault();if(!plan||!valid||budgetLock.current)return;budgetLock.current=true;setBusy(true);setError("");try{await request("/api/v1/study/today/budget",{method:"PUT",timeoutMs:25_000,body:JSON.stringify({date:plan.date,revision:plan.revision,minutes:Number(budget)})},0);reload()}catch(e){setError(e instanceof Error?e.message:"Budget not confirmed; refresh to reconcile.")}finally{budgetLock.current=false;setBusy(false)}}
@@ -88,6 +100,10 @@ export default function DashboardOverview(){
  const day=shownWeek[selected]??shownWeek[0],weekMax=Math.max(1,...shownWeek.map(d=>d.budget_minutes));
  const measured=evidence?.skills.filter(s=>s.distinct_questions>0&&s.status!=="insufficient_evidence"&&((typeof s.mastery_level==="number"&&Number.isInteger(s.mastery_level)&&s.mastery_level>=0&&s.mastery_level<=5)||(typeof s.mastery_level==="string"&&/^level_[0-5]$/.test(s.mastery_level))))??[];
  const levelCounts=Array.from({length:6},(_,i)=>measured.filter(s=>s.mastery_level===i||s.mastery_level==="level_"+i).length);
+  const resumePath=state?.resume?.lesson_id?"/lessons/"+encodeURIComponent(state.resume.lesson_id):null;
+  const retentionChecks=state?.evidence.independent.retention_checks;
+  const readinessScore=typeof state?.readiness.score==="number"?Math.round(state.readiness.score):null;
+  const nextRevision=state?.revisions.next_due_at?new Date(state.revisions.next_due_at).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):null;
  const firstName=user?.name?.trim().split(/\s+/)[0]||"there";
  const dateLabel=plan?.date?new Date(plan.date+"T12:00:00+05:30").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Kolkata"}):"Your personal preparation space";
  return <div className="db-shell"><DeskNav open={menu} onClose={()=>setMenu(false)}/>{menu&&<button aria-label="Close navigation" className="db-backdrop" onClick={()=>setMenu(false)}/>}
@@ -102,8 +118,16 @@ export default function DashboardOverview(){
  <div className="db-main-grid db-learning-session"><section className="db-card db-timeline-card"><div className="db-section-head"><div><p className="db-kicker">YOUR STUDY SESSION</p><h2>Today's work</h2></div><Link to="/prepare?area=today" className="db-textlink">Full plan <ArrowUpRight size={16}/></Link></div><Status result={data.today}/>{plan&&<><div className="db-timeline-caption"><span>{completed.length} of {plan.missions.length} listed missions completed</span><strong>{duration(plan.scheduled_minutes)} scheduled</strong></div><div className="db-progress-track"><span style={{width:plan.missions.length?100*completed.length/plan.missions.length+"%":"0%"}}/></div>{plan.missions.length?<ol className="db-timeline">{plan.missions.map((m,i)=><li key={m.id} className={m.status==="completed"?"db-task-complete":m.id===plan.next_action_id?"db-task-next":""}><span className="db-step">{m.status==="completed"?<CheckCircle2 size={20}/>:String(i+1).padStart(2,"0")}</span><details className="db-task-body min-w-0 flex-1"><summary className="cursor-pointer"><strong>{displayTopic(m.skill_id,m.title,topicLabels)}</strong></summary><div className="mt-2 space-y-2"><small>{m.domain} · {m.kind}</small><p>{m.title}</p><span>{m.status.replaceAll("_"," ")}</span>{m.reason.length>0&&<p className="db-muted">{m.reason.join(" · ")}</p>}{(m.status==="planned"||m.status==="in_progress")&&missionDestination(m)&&<Link to={missionDestination(m)!} className="db-textlink">Open activity <ArrowRight size={15}/></Link>}</div></details><span className="db-task-minutes">{m.estimated_minutes}m</span></li>)}</ol>:<div className="db-empty-state"><BookOpen size={30} strokeWidth={1.4}/><p>{planEmptyMessage(plan)}</p><Link to="/prepare?area=companies" className="db-textlink">Explore question library <ArrowRight size={15}/></Link></div>}</>}</section>
 </div>
 
- 
- <div ref={companionRef} className="db-main-grid db-daily-companion" style={{minHeight:160}}>{companionVisible&&data.today.status==="ready"&&<Suspense fallback={<p role="status">Loading preparation horizon…</p>}><StudyHorizonCard/></Suspense>}<div><Status result={data.activity}/>{activity&&<ConsistencyPanel data={activity} weekly={pref?.weekday_minutes}/>}</div></div>
+  <section className="db-card db-intelligence-card" aria-labelledby="db-intelligence-heading"><div className="db-section-head"><div><p className="db-kicker">CANONICAL LEARNER STATE</p><h2 id="db-intelligence-heading">Evidence that guides your next move</h2></div><span className="db-muted">Server-owned signals</span></div><Status result={data.state}/>{state&&<div className="db-signal-grid">
+    <article className="db-signal"><span className="db-signal-label">Resume</span>{state.resume&&resumePath?<><strong>Lesson in progress</strong><small>Step {state.resume.current_step_index+1} · {state.resume.lesson_id}</small><Link className="db-textlink" to={resumePath}>Resume lesson <ArrowRight size={15}/></Link></>:<><strong>Nothing paused</strong><small>No unfinished lesson session is recorded.</small></>}</article>
+    <article className="db-signal"><span className="db-signal-label">Weekly progress</span><strong>{state.pace.attempts} recorded attempts</strong><small>Last {state.pace.window_days} days · trend {state.pace.trend}</small><small>{state.pace.minutes===null?"Time not recorded":"Server-recorded time: "+state.pace.minutes+" min"}</small></article>
+    <article className="db-signal"><span className="db-signal-label">Retention</span><strong>{retentionChecks===null?"Not measured":retentionChecks+" delayed checks"}</strong><small>Independent evidence only; assisted practice is excluded.</small><Link className="db-textlink" to="/prepare?area=progress">View evidence <ArrowRight size={15}/></Link></article>
+    <article className="db-signal"><span className="db-signal-label">Misconceptions</span><strong>{state.misconceptions.length?state.misconceptions.length+" recorded":"None recorded"}</strong>{state.misconceptions.length?<small>{state.misconceptions.slice(0,2).map(item=>item.name||item.misconception_id).join(" · ")}</small>:<small>No misconception observation is stored in the current state.</small>}<Link className="db-textlink" to="/prepare?area=today">Open today's repair plan <ArrowRight size={15}/></Link></article>
+    <article className="db-signal"><span className="db-signal-label">Revision</span><strong>{state.revisions.due_count} due for review</strong><small>{nextRevision?"Next due "+nextRevision:"No next review date is recorded."}</small><Link className="db-textlink" to="/prepare?area=progress">Open revision <ArrowRight size={15}/></Link></article>
+    <article className="db-signal"><span className="db-signal-label">Readiness</span><strong>{readinessScore===null?"Not enough evidence":readinessScore+" / 100"}</strong><small>{state.readiness.status.replaceAll("_"," ")} · {Math.round(state.readiness.evidence_coverage*100)}% coverage</small><Link className="db-textlink" to="/skills">View skill evidence <ArrowRight size={15}/></Link></article>
+  </div>}</section>
+
+  <div ref={companionRef} className="db-main-grid db-daily-companion" style={{minHeight:160}}>{companionVisible&&<Suspense fallback={<p role="status">Loading preparation horizon…</p>}><StudyHorizonCard/></Suspense>}<div><Status result={data.activity}/>{activity&&<ConsistencyPanel data={activity} weekly={pref?.weekday_minutes}/>}</div></div>
  <details className="db-card db-secondary-details" onToggle={e=>{if(e.currentTarget.open)setWeekRequested(true)}}><summary className="db-routine-summary">Your next seven days</summary> <section className="db-card db-week-card"><div className="db-section-head"><div><p className="db-kicker">THE WEEK AHEAD</p><h2>Your study rhythm</h2></div><span className="db-muted">Conditional forecasts · not completed work</span></div><Status result={data.week}/>{shownWeek.length>0&&<><div className="db-week">{shownWeek.map((d,i)=><button key={d.date} aria-pressed={selected===i} onClick={()=>setSelected(i)} aria-label={d.date+", "+d.budget_minutes+" minutes available, "+d.scheduled_minutes+" scheduled"}><div className="db-week-bar"><span style={{height:100*d.budget_minutes/weekMax+"%"}}><i style={{height:Math.min(100,100*d.scheduled_minutes/Math.max(1,d.budget_minutes))+"%"}}/></span></div><strong>{duration(d.budget_minutes)}</strong><small>{i===0?"Today":new Date(d.date+"T12:00:00+05:30").toLocaleDateString("en-IN",{weekday:"short",timeZone:"Asia/Kolkata"})}</small></button>)}</div>{day&&<div className="db-week-detail"><div><strong>{day.date}</strong><span>{day.missions.length?day.missions.map(m=>m.title).join(" · "):planEmptyMessage(day)}</span></div><b>{day.scheduled_minutes}m scheduled</b></div>}</>}</section>
 </details>
  <details className="db-card db-secondary-details" onToggle={e=>{if(e.currentTarget.open)setEvidenceRequested(true)}}><summary className="db-routine-summary">Targets and learning evidence</summary>{evidenceRequested&&data.today.status==="ready"&&<Suspense fallback={null}><RewardHud/></Suspense>} <section className="db-card db-target-card"><div className="db-section-head"><div><p className="db-kicker">YOUR DIRECTION</p><h2>Placement targets</h2></div><Target size={23} strokeWidth={1.6}/></div><Status result={data.preferences}/>{pref&&<><div className="db-profile-line"><span>Language <b>{pref.language==="cpp"?"C++":pref.language.toUpperCase()}</b></span><span>Weekly capacity <b>{duration(pref.weekday_minutes.reduce((a,b)=>a+b,0))}</b></span></div>{pref.targets.length?<div className="db-target-list">{pref.targets.map(t=>{const company=pref.options.find(o=>o.id===t.company_id);return <div className="db-target" key={t.company_id+":"+t.role_id}><span className="db-company-mark"><Building2 size={19}/></span><div><strong>{company?.name??t.company_id}</strong><small>{company?.roles.find(r=>r.id===t.role_id)?.name??t.role_id}{t.deadline?" · "+t.deadline:""}</small></div><ArrowUpRight size={15}/></div>})}</div>:<div className="db-empty-state db-target-empty"><Target size={30} strokeWidth={1.4}/><p>Choose the companies and roles you want to prepare for. Your plan can then prioritize relevant skills.</p></div>}</>}<Link to="/prepare?area=profile" className="db-secondary db-target-action">{pref?.targets.length?"Edit targets":"Choose targets"} <ArrowRight size={16}/></Link></section> <div className="db-insights"><section className="db-card"><div className="db-section-head"><div><p className="db-kicker">UNDERSTANDING</p><h2>Skill evidence</h2></div><BarChart3 size={21}/></div><Status result={data.evidence}/>{evidence&&<><p className="db-muted">{measured.length} of {evidence.skills.length} skills have a recorded mastery level and independent evidence.</p><div className="db-levels">{levelCounts.map((n,i)=><div key={i}><span>L{i}</span><div><i style={{width:100*n/Math.max(1,...levelCounts)+"%"}}/></div><b>{n}</b></div>)}</div><p className="db-muted">Unmeasured skills are not counted as level zero.</p></>}<Link className="db-textlink" to="/prepare?area=progress">View learning evidence <ArrowRight size={16}/></Link></section></div></details>
