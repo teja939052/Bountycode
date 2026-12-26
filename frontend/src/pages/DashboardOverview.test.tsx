@@ -42,7 +42,23 @@ describe("DashboardOverview canonical learner state",()=>{
     expect(screen.getByText("1 recorded")).toBeInTheDocument();
     expect(screen.getByText("2 due for review")).toBeInTheDocument();
     expect(screen.getByText("72 / 100")).toBeInTheDocument();
-    expect(screen.getByRole("link",{name:/Resume lesson/})).toHaveAttribute("href","/lessons/arrays");
+    expect(screen.getAllByRole("link",{name:/Resume lesson/})).toHaveLength(2);
+    expect(screen.getAllByRole("link",{name:/Resume lesson/})[0]).toHaveAttribute("href","/lessons/arrays");
+    expect(screen.getByRole("heading",{name:"Continue where you left off."})).toBeInTheDocument();
+  });
+
+  it("uses the saved lesson as the primary action while the daily plan is unavailable",async()=>{
+    vi.mocked(requestWithRetry).mockImplementation((endpoint)=>{
+      if(endpoint==="/api/v1/study/today")return Promise.reject(new Error("Daily plan unavailable"));
+      if(endpoint==="/api/v1/personal-dashboard/overview")return Promise.resolve(learnerState);
+      return Promise.resolve({days:[]});
+    });
+    render(<MemoryRouter><DashboardOverview/></MemoryRouter>);
+
+    expect(await screen.findByRole("heading",{name:"Continue where you left off."})).toBeInTheDocument();
+    expect(screen.getByText(/daily plan can continue loading in the background/)).toBeInTheDocument();
+    expect(screen.getAllByRole("link",{name:/Resume lesson/})[0]).toHaveAttribute("href","/lessons/arrays");
+    expect(screen.queryByRole("link",{name:/Open today's plan/})).not.toBeInTheDocument();
   });
 
   it("does not turn an unavailable projection into invented learner data",async()=>{
