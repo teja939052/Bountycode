@@ -1,16 +1,16 @@
 import { requestWithRetry as request } from "./request";
-import type { ExperiencePort, LinkTarget, Screen, Command, Skill, StudyProfile } from "@/components/learning/experience/contracts";
+import type { ExperiencePort, LinkTarget, Screen, Command, Skill, StudyProfile, ActivityCard, RepairObligation } from "@/components/learning/experience/contracts";
 import type { DailyPlan } from "@/components/learning/PreparationWorkspace";
 
-type EvidenceRow = { skill_id: string; name: string; domain: string; mastery_level: unknown; status?:string; distinct_questions: number };
-type Evidence = { skills: EvidenceRow[]; reviews_due: number | null; completed_missions: number | null; independent_attempts: number | null; as_of: string };
+type EvidenceRow = { skill_id: string; name: string; domain: string; mastery_level: unknown; status?: string; distinct_questions: number };
+type Evidence = { skills: EvidenceRow[]; repairs?: RepairObligation[]; reviews_due: number | null; completed_missions: number | null; independent_attempts: number | null; as_of: string };
 
 function canonicalLevel(value: unknown): number | null {
   if (typeof value === "string" && /^level_[0-5]$/.test(value)) return Number(value.slice(-1));
   return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 5 ? value : null;
 }
 function mapSkill(row: EvidenceRow): Skill {
-  const mastery = row.distinct_questions===0 ? null : canonicalLevel(row.mastery_level);
+  const mastery = row.status === "insufficient_evidence" || row.distinct_questions === 0 ? null : canonicalLevel(row.mastery_level);
   return {
     id: row.skill_id, title: row.name, domain: row.domain, mastery,
     independent_count: row.distinct_questions,
@@ -28,6 +28,28 @@ async function today(minutes?: number): Promise<Screen> {
 async function profile(): Promise<StudyProfile> {
   return request<StudyProfile>("/api/v1/study/preferences", fresh);
 }
+type ReleasedQuestion = { id: string; title: string; skill_id: string; type: string; format?: string; difficulty: string; estimated_minutes: number; companies: string[] };
+async function releasedActivities(company?: string): Promise<ActivityCard[]> {
+  const query = new URLSearchParams({ limit: "100" });
+  if (company) query.set("company", company);
+  const first = await request<{ questions: ReleasedQuestion[]; pages: number; total: number }>("/api/v1/questions/browse?" + query, fresh);
+  // Bound the initial workspace payload. The catalog route supports pagination.
+  return first.questions.map(q => ({ id: q.id, title: q.title, domain: q.skill_id.split(".")[0],
+    kind: q.type, minutes: q.estimated_minutes, difficulty: q.difficulty, launchable: q.format === "single",
+    reason: q.format === "single" ? "Released question · server-owned formative practice" : "This question format requires a separate grading integration." }));
+}
+type ReleasedLesson = {id:string;title?:string;domain?:string;skill_id?:string;difficulty?:string;duration_min?:number;est_minutes?:number;language?:string|null};
+async function releasedLessons():Promise<ActivityCard[]> {
+  const [catalog, preferences] = await Promise.all([
+    request<{lessons:ReleasedLesson[]}>("/api/v1/lessons",fresh), profile()
+  ]);
+  return catalog.lessons.filter(l=>!l.language || l.language===preferences.language).map(l=>({
+    id:l.id,title:l.title||l.id,domain:l.domain||l.skill_id?.split(".")[0]||"foundations",
+    kind:"Interactive lesson",minutes:l.duration_min??l.est_minutes??0,difficulty:l.difficulty||"mixed",
+    launchable:true,destination:"/lessons/"+encodeURIComponent(l.id),
+    reason:"Released formative teaching · independent checks establish mastery separately."
+  }));
+}
 function unavailable(feature: string): never {
   throw new Error(feature + " is not connected to a verified, server-owned activity session yet.");
 }
@@ -43,14 +65,14 @@ export const experienceApi: ExperiencePort = {
       case "progress": {
         const evidence = await request<Evidence>("/api/v1/study/evidence", fresh);
         const skills = evidence.skills.map(mapSkill);
-        return target.area === "journey" ? { kind: "journey", skills } :
-          { kind: "progress", skills, reviews_due: evidence.reviews_due,
+        return target.area === "journey" ? { kind: "journey", skills, lessons: await releasedLessons() } :
+          { kind: "progress", skills, repairs: evidence.repairs, reviews_due: evidence.reviews_due,
             completed_missions: evidence.completed_missions, independent_attempts: evidence.independent_attempts,
             as_of: evidence.as_of };
       }
       case "companies": {
         const p = await profile();
-        return { kind: "companies", targets: await Promise.all(p.targets.map(async t => {
+        return { kind: "companies", available_companies: p.options, targets: await Promise.all(p.targets.map(async t => {
           const company = p.options.find(c => c.id === t.company_id);
           const role = company?.roles.find(r => r.id === t.role_id);
           return { id: t.company_id + ":" + t.role_id, company: company?.name ?? t.company_id,
@@ -78,7 +100,9 @@ export const experienceApi: ExperiencePort = {
         const saved = await request<StudyProfile>("/api/v1/study/preferences", {
           method: "PUT", cache: "no-store",
           body: JSON.stringify({ revision: command.revision, language: command.language,
-            targets: command.targets, weekday_minutes: command.weekday_minutes, preparation_deadline:command.preparation_deadline, preparation_goal:command.preparation_goal }),
+            targets: command.targets, weekday_minutes: command.weekday_minutes,
+            preparation_deadline: command.preparation_deadline, preparation_goal: command.preparation_goal,
+            academic_year: command.academic_year, experience_level: command.experience_level }),
         });
         return { kind: "profile", profile: saved };
       }

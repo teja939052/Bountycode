@@ -33,6 +33,7 @@ from app.services.candidate_catalog import (
 )
 from app.services.preparation_schedule import Target, ExistingMission
 from app.services.adaptive_action_planner import score_action
+from app.services.learning_preference_fit import preference_fit
 from app.data.company_blueprints import get_blueprint
 from app.content.curriculum.registry import LESSON_REGISTRY, LESSON_SLUGS, get_lesson_dict
 from app.content.curriculum_quarantine import is_servable
@@ -592,7 +593,9 @@ class DailyPlanner:
                 action_id=f"lesson_{lesson_id}", content_id=slug, version=str(version),
                 skill_id=skill_id, domain=skill_id.split(".", 1)[0], kind="lesson",
                 minutes=minutes, trust=trust, publication=publication, available=True,
-                quality=0.9, difficulty_fit=adaptive_difficulty(self._difficulty_fit(lesson.get("difficulty", "beginner"), preferences, skill_id.split(".", 1)[0]), lesson.get("difficulty","beginner"), skill_by_id.get(skill_id)),
+                quality=0.9, difficulty_fit=adaptive_difficulty(
+                    preference_fit(lesson.get("difficulty", "beginner"), skill_id.split(".", 1)[0], preferences),
+                    lesson.get("difficulty", "beginner"), skill_by_id.get(skill_id)),
                 prerequisites=tuple(sorted(prereqs)), language=language,
             ))
         return records
