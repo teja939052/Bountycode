@@ -144,6 +144,8 @@ async def get_lesson_route(lesson_id: str, user=Depends(get_current_user)):
 class FormativeCheck(BaseModel):
     lesson_id: str = Field(min_length=1, max_length=255)
     answers: Dict[str, StrictInt]
+    mission_id: Optional[UUID] = None
+    mission_version: Optional[str] = Field(default=None,max_length=100)
 
 
 @router.post("/formative-check")
@@ -180,9 +182,23 @@ async def formative_check(req: FormativeCheck, user=Depends(get_current_user), s
     passed = score >= threshold
     saved = False
     raw = get_lesson_dict(req.lesson_id)
+    uid = UUID(str(user["id"]))
+    if req.mission_id is not None:
+        from app.services.daily_reservations import lock_user, owned, steps
+        await lock_user(session, uid)
+        row = await owned(session, uid, req.mission_id, lock=True)
+        meta = row.simulation_states or {}
+        if meta.get("content_id") != req.lesson_id or row.content_version != req.mission_version or meta.get("status") not in {"in_progress","completed"}:
+            raise HTTPException(409,"Mission or lesson version changed")
+        steps(row)
     if passed and lesson_available(raw, req.lesson_id, preview=False):
         from app.services.formative_progress import record_pass
-        saved = await record_pass(session, UUID(str(user["id"])), req.lesson_id, raw)
+        from app.services.daily_reservations import lock_user, finish_matching
+        uid = UUID(str(user["id"]))
+        await lock_user(session, uid)
+        saved = await record_pass(session, uid, req.lesson_id, raw)
+        if saved:
+            await finish_matching(session, uid, req.lesson_id, str(raw.get("content_version", raw.get("version"))))
     return {"score": round(score, 2), "passed": passed,
             "mastery_threshold": threshold, "results": results,
             "formative_progress_saved": saved,

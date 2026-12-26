@@ -1,99 +1,91 @@
-"""MongoDB source readers using Motor (async driver).
+"""Read historical JSON exports without a database server or database driver.
 
-Reads documents from MongoDB collections. Handles connection failures
-gracefully and supports synthetic-data mode for testing without a live
-MongoDB instance.
+Files must be local, immutable, explicitly supplied exports. Missing source
+files are errors, not empty collections. No connection to the retired store.
 """
-
-import logging
-from typing import Any, AsyncIterator, Optional
-
-from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
-from bson import ObjectId
-
-logger = logging.getLogger(__name__)
+import json
+from pathlib import Path
+import re
+from typing import AsyncIterator, Optional
+from datetime import datetime, timezone
 
 
-class MongoReader:
-    """Reads documents from MongoDB collections via Motor.
+def _decode(value):
+    if isinstance(value, list):
+        return [_decode(v) for v in value]
+    if isinstance(value, dict):
+        if set(value) == {"$oid"}:
+            ident = value["$oid"]
+            if not isinstance(ident, str) or not re.fullmatch(r"[0-9a-fA-F]{24}", ident):
+                raise ValueError("Malformed archived identifier")
+            return ident.lower()
+        if set(value) == {"$date"}:
+            date = value["$date"]
+            if isinstance(date, dict) and set(date) == {"$numberLong"}:
+                return datetime.fromtimestamp(int(date["$numberLong"])/1000, tz=timezone.utc)
+            if isinstance(date, str):
+                return datetime.fromisoformat(date.replace("Z","+00:00"))
+            raise ValueError("Unsupported archived date")
+        if set(value) in ({"$numberLong"}, {"$numberInt"}):
+            return int(next(iter(value.values())))
+        if set(value) == {"$numberDouble"}:
+            return float(value["$numberDouble"])
+        return {k:_decode(v) for k,v in value.items()}
+    return value
 
-    In synthetic mode, generates placeholder documents instead of connecting
-    to MongoDB — useful for testing the import pipeline offline.
-    """
 
-    def __init__(
-        self,
-        mongodb_url: str = "mongodb://localhost:27017",
-        database_name: str = "placementpro",
-        synthetic: bool = False,
-    ):
-        self.mongodb_url = mongodb_url
-        self.database_name = database_name
-        self.synthetic = synthetic
-        self._client: Optional[AsyncIOMotorClient] = None
-        self._db: Optional[AsyncIOMotorDatabase] = None
+class ExportReader:
+    def __init__(self, source_dir: str | Path):
+        self.root = Path(source_dir).expanduser().resolve()
+        self.connected = False
 
-    async def connect(self) -> None:
-        if self.synthetic:
-            logger.info("MongoReader in synthetic mode — no connection")
-            return
-        if self._client is None:
-            self._client = AsyncIOMotorClient(
-                self.mongodb_url,
-                serverSelectionTimeoutMS=5000,
-                connectTimeoutMS=5000,
-            )
-            self._db = self._client[self.database_name]
-            await self._db.command("ping")
-            logger.info("Connected to MongoDB: %s/%s", self.database_name, self.mongodb_url)
+    async def connect(self):
+        if not self.root.is_dir():
+            raise FileNotFoundError("Historical export directory does not exist")
+        self.connected = True
 
-    async def disconnect(self) -> None:
-        if self._client is not None:
-            self._client.close()
-            self._client = None
-            self._db = None
+    async def disconnect(self):
+        self.connected = False
 
-    @property
-    def db(self) -> AsyncIOMotorDatabase:
-        if self._db is None:
-            raise RuntimeError("MongoReader not connected — call connect() first")
-        return self._db
+    def _documents(self, name: str):
+        if not self.connected:
+            raise RuntimeError("Export reader is not open")
+        if not re.fullmatch(r"[a-zA-Z0-9_]+", name):
+            raise ValueError("Invalid export filename")
+        json_path = self.root / (name + ".json")
+        ndjson_path = self.root / (name + ".jsonl")
+        if json_path.is_file() == ndjson_path.is_file():
+            raise ValueError(f"Exactly one explicit export required for {name}")
+        if json_path.is_file():
+            rows = json.loads(json_path.read_text(encoding="utf-8"))
+            if not isinstance(rows, list):
+                raise ValueError("JSON export must be an array")
+        else:
+            with ndjson_path.open(encoding="utf-8") as stream:
+                rows = [json.loads(line) for line in stream if line.strip()]
+        docs = [_decode(row) for row in rows]
+        if any(not isinstance(row, dict) or not isinstance(row.get("_id"),str) or not row["_id"] for row in docs):
+            raise ValueError(f"Missing or unsupported source identifier in {name}")
+        ids = [row["_id"] for row in docs]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"Duplicate source identifiers in {name}")
+        return sorted(docs,key=lambda row:row["_id"])
 
     async def collection_count(self, collection_name: str) -> int:
-        """Return document count for a collection (0 in synthetic mode)."""
-        if self.synthetic:
-            return 0
-        return await self.db[collection_name].count_documents({})
+        return len(self._documents(collection_name))
 
-    async def find_all(
-        self,
-        collection_name: str,
-        batch_size: int = 100,
-        after_id: Optional[str] = None,
-    ) -> AsyncIterator[list[dict]]:
-        """Yield batches of documents from a collection.
-
-        In synthetic mode, yields nothing.
-        """
-        if self.synthetic:
-            return
-        query: dict[str, Any] = {}
-        if after_id:
-            try:
-                query["_id"] = {"$gt": ObjectId(after_id)}
-            except Exception:
-                logger.warning("Invalid after_id %s — skipping resume filter", after_id)
-        cursor = self.db[collection_name].find(query).sort("_id", 1).batch_size(batch_size)
-        batch: list[dict] = []
-        async for doc in cursor:
-            batch.append(doc)
-            if len(batch) >= batch_size:
-                yield batch
-                batch = []
-        if batch:
-            yield batch
+    async def find_all(self, collection_name: str, batch_size: int=100,
+                       after_id: Optional[str]=None) -> AsyncIterator[list[dict]]:
+        if batch_size < 1:
+            raise ValueError("Positive batch size required")
+        rows = self._documents(collection_name)
+        if after_id is not None:
+            if after_id not in {row["_id"] for row in rows}:
+                raise ValueError("Checkpoint not found in source export")
+            rows = [row for row in rows if row["_id"] > after_id]
+        for i in range(0,len(rows),batch_size):
+            yield rows[i:i+batch_size]
 
     async def find_one(self, collection_name: str, query: dict) -> Optional[dict]:
-        if self.synthetic:
-            return None
-        return await self.db[collection_name].find_one(query)
+        return next((row for row in self._documents(collection_name)
+                     if all(row.get(k)==v for k,v in query.items())), None)

@@ -16,6 +16,9 @@ import os
 import asyncio
 import smtplib
 import ssl
+import logging
+import httpx
+from html import escape
 from email.message import EmailMessage
 from datetime import datetime, timezone
 
@@ -39,7 +42,7 @@ def _brand() -> str:
 
 def _button(label: str, url: str) -> str:
     return (
-        f'<a href="{url}" style="display:inline-block;background:#38bdf8;color:#0b1020;'
+        f'<a href="{escape(url, quote=True)}" style="display:inline-block;background:#38bdf8;color:#0b1020;'
         f'font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:10px;'
         f'font-family:sans-serif;font-size:15px">{label}</a>'
     )
@@ -59,7 +62,7 @@ def _wrap(inner: str) -> str:
 def welcome_email(name: str):
     subject = "Welcome to BountyCode — your first AI interview is 60 seconds away"
     inner = (
-        f"<h1 style='font-size:20px;margin:0 0 12px'>Hi {name or 'there'}, you're in.</h1>"
+        f"<h1 style='font-size:20px;margin:0 0 12px'>Hi {escape(name or 'there')}, you're in.</h1>"
         "<p style='line-height:1.5'>BountyCode gives you unlimited AI mock interviews, "
         "resume optimization, and 53 company-specific prep kits. Most users land their "
         "first actionable feedback within 5 minutes.</p>"
@@ -73,7 +76,7 @@ def welcome_email(name: str):
 def trial_started_email(name: str, days: int = 7):
     subject = f"Your BountyCode Pro trial is live — {days} days of unlimited practice"
     inner = (
-        f"<h1 style='font-size:20px;margin:0 0 12px'>Hi {name or 'there'}, you now have Pro.</h1>"
+        f"<h1 style='font-size:20px;margin:0 0 12px'>Hi {escape(name or 'there')}, you now have Pro.</h1>"
         "<p style='line-height:1.5'>Everything is unlocked for the next "
         f"{days} days: unlimited AI interviews, resume optimization, system design, "
         "coding challenges, and placement mock tests.</p>"
@@ -88,7 +91,7 @@ def limit_reached_email(name: str, feature: str):
     feature_label = feature.replace("_", " ").title()
     subject = f"You've hit your free {feature_label} limit — upgrade to keep going"
     inner = (
-        f"<h1 style='font-size:20px;margin:0 0 12px'>Hi {name or 'there'}, that's your last free one.</h1>"
+        f"<h1 style='font-size:20px;margin:0 0 12px'>Hi {escape(name or 'there')}, that's your last free one.</h1>"
         f"<p style='line-height:1.5'>You just used your free <b>{feature_label}</b> for this month. "
         "The users who improve fastest are the ones who practice without limits.</p>"
         "<p style='margin:20px 0'>" + _button("Unlock unlimited — Upgrade to Pro", PRICING_URL) + "</p>"
@@ -101,7 +104,7 @@ def limit_reached_email(name: str, feature: str):
 def trial_expired_email(name: str):
     subject = "Your BountyCode trial ended — keep your momentum with Pro"
     inner = (
-        f"<h1 style='font-size:20px;margin:0 0 12px'>Hi {name or 'there'}, your trial just ended.</h1>"
+        f"<h1 style='font-size:20px;margin:0 0 12px'>Hi {escape(name or 'there')}, your trial just ended.</h1>"
         "<p style='line-height:1.5'>You had unlimited practice for a week. Users who keep a daily "
         "streak are the ones who walk into real interviews calm and prepared.</p>"
         "<p style='margin:20px 0'>" + _button("Continue with Pro — $19/mo", PRICING_URL) + "</p>"
@@ -113,7 +116,7 @@ def trial_expired_email(name: str):
 def password_reset_email(name: str, reset_link: str):
     subject = "Reset your BountyCode password"
     inner = (
-        f"<h1 style='font-size:20px;margin:0 0 12px'>Hi {name or 'there'}, reset your password.</h1>"
+        f"<h1 style='font-size:20px;margin:0 0 12px'>Hi {escape(name or 'there')}, reset your password.</h1>"
         "<p style='line-height:1.5'>We received a request to reset your BountyCode password. "
         "This link expires in 15 minutes.</p>"
         f"<p style='margin:20px 0'>{_button('Reset password', reset_link)}</p>"
@@ -123,20 +126,28 @@ def password_reset_email(name: str, reset_link: str):
     return subject, _wrap(inner)
 
 
+def recovery_mail_configured() -> bool:
+    return bool((settings.RESEND_API_KEY and settings.RECOVERY_EMAIL_FROM) or settings.SMTP_HOST)
+
+
 async def send_email(to: str, subject: str, html: str, text: str | None = None) -> bool:
     if not to:
         return False
 
-    # Always log (audit trail + dev visibility) before attempting SMTP.
-    try:
-        os.makedirs(_DATA_DIR, exist_ok=True)
-        with open(OUTBOX_PATH, "a", encoding="utf-8") as f:
-            f.write(f"\n--- {datetime.now(timezone.utc).isoformat()} TO:{to} SUBJ:{subject} ---\n{html}\n")
-    except Exception:
-        pass
-
+    # Do not persist message bodies, email addresses, or credential links.
+    # Development and production share this rule.
+    if settings.RESEND_API_KEY and settings.RECOVERY_EMAIL_FROM:
+        try:
+            async with httpx.AsyncClient(timeout=10) as client:
+                result = await client.post("https://api.resend.com/emails", headers={"Authorization": "Bearer " + settings.RESEND_API_KEY}, json={"from": settings.RECOVERY_EMAIL_FROM, "to": [to], "subject": subject, "html": html, **({"text": text} if text else {})})
+                result.raise_for_status()
+                return True
+        except Exception:
+            logging.getLogger(__name__).warning("Email API delivery failed")
+            return False
     if not settings.SMTP_HOST:
-        return True  # dev/test fallback: logged only
+        logging.getLogger(__name__).warning("Email delivery unavailable: SMTP not configured")
+        return False
 
     try:
         msg = EmailMessage()
@@ -147,22 +158,21 @@ async def send_email(to: str, subject: str, html: str, text: str | None = None) 
         msg.add_alternative(html, subtype="html")
         await asyncio.to_thread(_smtp_send, msg)
         return True
-    except Exception as exc:  # never break the caller
-        try:
-            with open(OUTBOX_PATH, "a", encoding="utf-8") as f:
-                f.write(f"\n[SMTP ERROR] {datetime.now(timezone.utc).isoformat()} {exc!r}\n")
-        except Exception:
-            pass
+    except Exception:
+        logging.getLogger(__name__).warning("Email delivery failed")
         return False
 
 
 def _smtp_send(msg: EmailMessage) -> None:
-    with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=10) as server:
-        if settings.SMTP_PORT == 465:
-            ctx = ssl.create_default_context()
-            server.starttls(context=ctx)
-        elif settings.SMTP_PORT not in (25,):
-            server.starttls()
-        if settings.SMTP_USER:
-            server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
-        server.send_message(msg)
+    context = ssl.create_default_context()
+    if settings.SMTP_PORT == 465:
+        with smtplib.SMTP_SSL(settings.SMTP_HOST, settings.SMTP_PORT, timeout=10, context=context) as server:
+            if settings.SMTP_USER:
+                server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
+            server.send_message(msg)
+    else:
+        with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=10) as server:
+            server.starttls(context=context)
+            if settings.SMTP_USER:
+                server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
+            server.send_message(msg)

@@ -10,14 +10,14 @@ from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.scripts.migration.checkpoint import load
-from app.scripts.migration.reader import MongoReader
+from app.scripts.migration.reader import ExportReader
 from app.scripts.migration.types import ImportResult
 
 logger = logging.getLogger(__name__)
 
 
 class ReconciliationReport:
-    def __init__(self, session: AsyncSession, reader: MongoReader):
+    def __init__(self, session: AsyncSession, reader: ExportReader):
         self.session = session
         self.reader = reader
         self.domain_reports: list[dict] = []
@@ -88,7 +88,7 @@ class ReconciliationReport:
 
 async def run_reconciliation(
     session: AsyncSession,
-    reader: MongoReader,
+    reader: ExportReader,
     domain_results: dict[str, ImportResult],
 ) -> dict:
     report = ReconciliationReport(session, reader)

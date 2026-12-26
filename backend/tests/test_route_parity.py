@@ -100,3 +100,18 @@ def test_route_parity():
             if not _matches(link, patterns, redirects):
                 dead.append(f"{tsx.relative_to(SRC)} -> {link}")
     assert dead == [], f"Dead internal links (no App route):\n" + "\n".join(sorted(set(dead)))
+
+
+def test_route_patterns_are_unique():
+    from collections import Counter
+    text = _read(APP_TSX)
+    paths = re.findall(r'<Route\s+path="([^"]+)"', text)
+    normalized = [re.sub(r":[^/]+", ":param", p).rstrip("/") or "/" for p in paths]
+    duplicate = [p for p, n in Counter(normalized).items() if n > 1]
+    assert len(paths) >= 100, "Unexpected loss of application routes"
+    assert not duplicate, f"Conflicting route patterns: {duplicate}"
+
+
+def test_literal_redirects_do_not_contain_placeholders():
+    for dest in re.findall(r'<Navigate\s+to="([^"]+)"', _read(APP_TSX)):
+        assert not re.search(r"/:[A-Za-z_]", dest), f"Literal redirect contains unresolved parameter: {dest}"

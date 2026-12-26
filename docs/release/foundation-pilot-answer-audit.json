@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "mode": "automated_answer_audit_and_ai_review",
+  "source_commit": "e5c584b63fca461d0d6af5a901b6708affdb60e0",
+  "source_git_blob_sha": {
+    "foundation": "1f3fc82d0a4c9ceb088ebc799368688e0128b0a3",
+    "company": "9634964b04408a5e50b788d2592a314141b1fb60"
+  },
+  "human_review_status": "PENDING",
+  "publication_authorized": false,
+  "foundation": [
+    {
+      "id": "bc-launch-vars-practice-reassign",
+      "actual": "9",
+      "expected": "9",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": false,
+      "family": "guided-reassign",
+      "hints": 2,
+      "misconception": null,
+      "retest": null
+    },
+    {
+      "id": "bc-launch-vars-practice-copy",
+      "actual": "6",
+      "expected": "6",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": false,
+      "family": "guided-copy",
+      "hints": 2,
+      "misconception": null,
+      "retest": null
+    },
+    {
+      "id": "bc-launch-vars-check-literal",
+      "actual": "14",
+      "expected": "14",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": true,
+      "family": "literal-expression",
+      "hints": 2,
+      "misconception": null,
+      "retest": null
+    },
+    {
+      "id": "bc-launch-vars-check-target",
+      "actual": "2 2",
+      "expected": "2 2",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": true,
+      "family": "assignment-direction",
+      "hints": 2,
+      "misconception": null,
+      "retest": null
+    },
+    {
+      "id": "bc-launch-vars-check-update",
+      "actual": "9",
+      "expected": "9",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": true,
+      "family": "sequential-update",
+      "hints": 2,
+      "misconception": null,
+      "retest": null
+    },
+    {
+      "id": "bc-launch-vars-check-dependent",
+      "actual": "14 7",
+      "expected": "14 7",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": true,
+      "family": "dependency-trace",
+      "hints": 2,
+      "misconception": null,
+      "retest": null
+    },
+    {
+      "id": "bc-launch-vars-check-swap",
+      "actual": "9 4",
+      "expected": "9 4",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": true,
+      "family": "temporary-swap",
+      "hints": 2,
+      "misconception": null,
+      "retest": null
+    },
+    {
+      "id": "bc-launch-vars-check-independent",
+      "actual": "7 8 7",
+      "expected": "7 8 7",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": true,
+      "family": "independent-bindings",
+      "hints": 2,
+      "misconception": null,
+      "retest": null
+    },
+    {
+      "id": "bc-launch-vars-check-lost-value",
+      "actual": "5 5",
+      "expected": "5 5",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": true,
+      "family": "overwritten-original",
+      "hints": 2,
+      "misconception": {
+        "0": "swap_without_temporary"
+      },
+      "retest": null
+    },
+    {
+      "id": "bc-launch-vars-check-accumulator",
+      "actual": "7",
+      "expected": "7",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": true,
+      "family": "running-total",
+      "hints": 2,
+      "misconception": null,
+      "retest": null
+    },
+    {
+      "id": "bc-launch-vars-check-retest",
+      "actual": "-9",
+      "expected": "-9",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": true,
+      "family": "swap-application",
+      "hints": 2,
+      "misconception": null,
+      "retest": [
+        "swap_without_temporary"
+      ]
+    },
+    {
+      "id": "bc-launch-vars-check-delayed",
+      "actual": "11 2",
+      "expected": "11 2",
+      "match": true,
+      "skill": "coding.variables",
+      "assessment_only": true,
+      "family": "updated-source",
+      "hints": 2,
+      "misconception": null,
+      "retest": null
+    }
+  ],
+  "company": [
+    {
+      "id": "QA-451",
+      "expected": "1200",
+      "computed": "1200",
+      "match": true,
+      "method": "Arithmetic recomputation",
+      "skill": "aptitude.successive_percentage"
+    },
+    {
+      "id": "LR-351",
+      "expected": "9360",
+      "computed": "9360",
+      "match": true,
+      "method": "Arithmetic recomputation",
+      "skill": "reasoning.number_series"
+    },
+    {
+      "id": "VA-201",
+      "expected": "communicating",
+      "computed": "communicating",
+      "match": true,
+      "method": "AI grammar review: parallel gerunds",
+      "skill": "verbal.grammar"
+    }
+  ],
+  "limitations": [
+    "Programming outputs checked using a restricted integer-assignment interpreter, not an unrestricted Python executor.",
+    "Company sources, employer attribution, pedagogy, and release authorization require separate human review.",
+    "Only one programming skill and three company-pattern practice skills are covered.",
+    "No student content metadata or production database rows changed."
+  ]
+}

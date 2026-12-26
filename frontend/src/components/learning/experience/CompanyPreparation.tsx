@@ -28,7 +28,7 @@ export default function CompanyPreparation({initialCompany,initialRole}:{initial
  const [loading,setLoading]=useState(true);
  const [directoryReady,setDirectoryReady]=useState(false);
  const [retry,setRetry]=useState(0);
- useEffect(()=>{let live=true;request<{companies:Company[]}>('/api/v1/company-prep/directory',{cache:'no-store'}).then(r=>{if(live){setCompanies(r.companies);setDirectoryReady(true);const selected=r.companies.find(c=>c.id===company);if(selected?.roles.length&&!selected.roles.includes(role))setRole(selected.roles[0]);}}).catch(e=>{if(live){setError(e instanceof Error?e.message:'Unable to load company directory');setLoading(false)}});return()=>{live=false}},[retry]);
+ useEffect(()=>{let live=true;setError('');request<{companies:Company[]}>('/api/v1/company-prep/directory',{cache:'no-store'}).then(r=>{if(live){setCompanies(r.companies);setDirectoryReady(true);const selected=r.companies.find(c=>c.id===company);if(selected?.roles.length&&!selected.roles.includes(role))setRole(selected.roles[0]);}}).catch(e=>{if(live){setError(e instanceof Error?e.message:'Unable to load company directory');setLoading(false)}});return()=>{live=false}},[retry]);
  useEffect(()=>{if(!directoryReady||mode!=='guided')return;const selected=companies.find(c=>c.id===company);if(selected?.roles.length&&!selected.roles.includes(role))return;let live=true;setLoading(true);setLens(null);setError('');
  const query=new URLSearchParams({role,domain,skill,page:String(page),limit:'24'});
  request<Lens>('/api/v1/company-prep/lens/'+encodeURIComponent(company)+'?'+query,{cache:'no-store'}).then(r=>{if(live)setLens(r)}).catch(e=>{if(live)setError(e instanceof Error?e.message:'Unable to load preparation')}).finally(()=>{if(live)setLoading(false)});
