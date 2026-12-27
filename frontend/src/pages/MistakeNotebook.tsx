@@ -23,8 +23,8 @@ import {
 } from "../services/api/questionIntelligence";
 import {
   generateQuestionVisualization,
+  type QuestionVisualizationRequest,
   type QuestionVisualizationResponse,
-  type VisualizationPattern,
 } from "../services/api/questionVisualization";
 import { requestWithRetry as request } from "../services/api/request";
 import { Button } from "../design-system/Button";
@@ -111,21 +111,6 @@ function buildMistakes(response: QuestionAnalyticsResponse | null): MistakeRow[]
   return rows;
 }
 
-function supportedVisualization(value: QuestionIntelligenceResult): VisualizationPattern | null {
-  const diagnosis = asRecord(value.diagnosis);
-  const haystack = JSON.stringify([
-    diagnosis.subject,
-    diagnosis.question_type,
-    diagnosis.codes,
-    diagnosis.misconceptions,
-  ]).toLowerCase();
-  if (/sliding[ _.-]?window/.test(haystack)) return "dsa.sliding_window";
-  if (/two[ _.-]?pointers?/.test(haystack)) return "dsa.two_pointers";
-  if (/binary[ _.-]?search/.test(haystack)) return "dsa.binary_search";
-  if (/bubble[ _.-]?sort/.test(haystack)) return "dsa.bubble_sort";
-  return null;
-}
-
 function analyticsConsent(): "granted" | "denied" {
   return typeof window !== "undefined" && window.localStorage.getItem("cookie_consent") === "accepted"
     ? "granted"
@@ -141,6 +126,7 @@ function sendQuestionEvent(event: QuestionEventServerEnvelope) {
       properties: { ...event.payload, question_id: event.question_id },
       timestamp: event.occurred_at,
       analytics_consent: event.analytics_consent,
+      idempotency_key: event.idempotency_key,
     }),
   }, 0).then((response) => ({
     accepted: response.accepted === true,
@@ -227,11 +213,19 @@ export default function MistakeNotebook() {
     try {
       const result = await questionIntelligenceApi.analyzeIncorrectAttempt(attemptId);
       setAnalysis(result);
-      const pattern = supportedVisualization(result);
-      if (result.status === "repair_pending" && pattern) {
+      const visualizationBinding = asRecord(result.visualization);
+      const visualizationRequest = asRecord(visualizationBinding.request);
+      const inputData = asRecord(visualizationRequest.input_data);
+      if (
+        result.status === "repair_pending" &&
+        visualizationBinding.status === "available" &&
+        Object.keys(inputData).length > 0
+      ) {
         setVisualizationLoading(true);
         try {
-          const trace = await generateQuestionVisualization({ pattern, playback: { mode: "manual", start_step: 0 } });
+          const trace = await generateQuestionVisualization(
+            visualizationRequest as QuestionVisualizationRequest,
+          );
           setVisualization(trace);
           setVisualStep(Math.min(trace.playback.start_step, Math.max(trace.steps.length - 1, 0)));
         } catch (error) {
@@ -239,6 +233,13 @@ export default function MistakeNotebook() {
         } finally {
           setVisualizationLoading(false);
         }
+      } else if (result.status === "repair_pending") {
+        setVisualizationError(
+          text(
+            visualizationBinding.reason,
+            "The released question has no deterministic visual trace available.",
+          ),
+        );
       }
       if (user?.id) void recordNotebookEvent(user.id, "question_intelligence_opened");
     } catch (error) {
@@ -280,6 +281,9 @@ export default function MistakeNotebook() {
     ? `/repair/${encodeURIComponent(subject)}?mission=${encodeURIComponent(missionId)}`
     : null;
   const currentVisualStep = visualization?.steps[visualStep] || null;
+  const visualizationBinding = asRecord(analysis?.visualization);
+  const visualizationContext = asRecord(visualizationBinding.context);
+  const observedFailure = asRecord(visualizationContext.observed_failure);
 
   return (
     <motion.div
@@ -416,12 +420,18 @@ export default function MistakeNotebook() {
                 <div>
                   <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.24em] text-brand-muted"><BarChart3 size={13} /> Deterministic visual trace</div>
                   <h2 className="mt-1 text-lg font-bold text-text-primary">{visualization.algorithm}</h2>
+                  <p className="mt-1 text-xs text-text-muted">
+                    Bound to released question {text(visualizationBinding.question_id, "unknown")} · {text(visualizationBinding.content_version, "version unavailable")}
+                  </p>
                 </div>
                 <span className="text-xs text-text-muted">Step {visualStep + 1} of {visualization.steps.length}</span>
               </div>
               <pre className="mt-4 max-h-64 overflow-auto rounded-xl border border-brand-primary/10 bg-brand-bg p-4 text-xs text-text-primary whitespace-pre-wrap">{JSON.stringify(currentVisualStep, null, 2)}</pre>
               <div className="mt-3 flex items-center justify-between">
-                <span className="text-[10px] text-text-muted">{visualization.provenance.execution_verified ? "Execution verified" : "Deterministic trace"}</span>
+               <span className="text-[10px] text-text-muted">
+                 {visualization.provenance.execution_verified ? "Execution verified" : "Deterministic trace"}
+                 {text(observedFailure.error_type) ? ` · observed ${text(observedFailure.error_type)}` : ""}
+               </span>
                 <div className="flex gap-2">
                   <button type="button" className="rounded-lg border border-brand-primary/10 p-2 text-brand-muted disabled:opacity-40" disabled={visualStep === 0} onClick={() => setVisualStep((step) => Math.max(0, step - 1))} aria-label="Previous visual step"><ChevronLeft size={15} /></button>
                   <button type="button" className="rounded-lg border border-brand-primary/10 p-2 text-brand-muted disabled:opacity-40" disabled={visualStep >= visualization.steps.length - 1} onClick={() => setVisualStep((step) => Math.min(visualization.steps.length - 1, step + 1))} aria-label="Next visual step"><ChevronRight size={15} /></button>

@@ -10,6 +10,113 @@ from app.services.question_visualization import (
 )
 
 
+EXPANDED_ENGINE_PATTERNS = (
+    "dsa.dp.fibonacci",
+    "dsa.dp.grid_paths",
+    "dsa.dp.stairs",
+    "dsa.dp.knapsack",
+    "dsa.trees.level_count",
+    "dsa.trees.edge_invariant",
+    "dsa.graphs.complete_edges",
+    "dsa.graphs.bfs",
+    "dsa.graphs.mst",
+    "dsa.dp.lcs",
+    "dsa.dp.edit_distance",
+    "dsa.trees.trie",
+    "dsa.trees.fenwick",
+    "dsa.recursion.permutations",
+    "sql.select.filter",
+    "sql.joins.inner_or_left",
+    "sql.group_by.having",
+    "sql.null.count",
+    "sql.select.distinct",
+    "sql.joins.cross",
+    "sql.set.union_all",
+    "sql.select.offset",
+    "dbms.keys",
+    "dbms.relational.cartesian",
+    "dbms.isolation.read_committed",
+    "os.scheduling.fcfs",
+    "os.scheduling.round_robin",
+    "os.memory.fifo",
+    "os.memory.page_offset",
+    "os.memory.page_number",
+    "os.scheduling.turnaround",
+    "os.sync.semaphore",
+    "os.sync.race",
+    "networking.subnetting",
+    "networking.latency",
+    "networking.bandwidth",
+    "networking.packet_segmentation",
+    "networking.stop_wait",
+)
+
+
+@pytest.mark.parametrize("pattern", EXPANDED_ENGINE_PATTERNS)
+def test_expanded_registration_uses_a_real_ordered_engine(pattern):
+    result = build_visualization({"pattern": pattern}).model_dump()
+
+    assert result["status"] == "ok"
+    assert result["provenance"]["execution_verified"] is True
+    assert result["provenance"]["runtime_state_inferred"] is False
+    assert result["provenance"]["source"].startswith("app.services.")
+    assert result["steps"]
+    assert [step["step"] for step in result["steps"]] == list(range(1, len(result["steps"]) + 1))
+
+
+def test_expanded_engine_accepts_bounded_inputs_and_recomputes_state():
+    result = build_visualization(
+        {
+            "pattern": "dsa.dp.fibonacci",
+            "input_data": {"n": 6},
+        }
+    ).model_dump()
+
+    assert result["inputs"] == {"n": 6}
+    assert result["provenance"]["source"] == "app.services.learning_studio.domains.model"
+    assert result["steps"][-1]["rows"][-1] == [8, "integer"]
+
+
+def test_bfs_input_is_bound_to_the_existing_graph_engine():
+    result = build_visualization(
+        {
+            "pattern": "dsa.graphs.bfs",
+            "input_data": {"graph": {"A": ["B"], "B": ["C"], "C": []}, "start": "A"},
+        }
+    ).model_dump()
+
+    assert result["inputs"]["graph"] == {"A": ["B"], "B": ["C"], "C": []}
+    assert [step["event"] for step in result["steps"]] == [
+        "initialize", "visit", "discover", "visit", "discover", "visit", "complete"
+    ]
+    assert result["steps"][-1]["visited"] == ["A", "B", "C"]
+
+
+@pytest.mark.asyncio
+async def test_route_exposes_expanded_engine_provenance():
+    result = await generate_question_visualization(
+        VisualizationRequest(
+            topic="dsa.dp",
+            pattern="dsa.dp.lcs",
+            input_data={"first": 123, "second": 132},
+        )
+    )
+
+    assert result.kind == "question_visualization"
+    assert result.canonical_topic == "dsa.dp.lcs"
+    assert result.engine == "learning_studio_deep_experiments"
+    assert result.provenance["source"] == "app.services.learning_studio.deep_experiments.model"
+    assert result.provenance["runtime_state_inferred"] is False
+
+
+def test_new_input_validation_fails_closed_without_fabricating_a_trace():
+    with pytest.raises(InvalidVisualizationInput, match="integer"):
+        build_visualization({"pattern": "dsa.dp.fibonacci", "input_data": {"n": 13}})
+
+    with pytest.raises(InvalidVisualizationInput, match="adjacency-list"):
+        build_visualization({"pattern": "dsa.graphs.bfs", "input_data": {"graph": {}, "start": "A"}})
+
+
 def test_sliding_window_returns_actual_ordered_values_and_provenance():
     result = build_visualization(
         VisualizationRequest(

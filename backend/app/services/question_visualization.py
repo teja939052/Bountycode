@@ -53,6 +53,8 @@ class InputManipulation(_StrictModel):
     outer: StrictInt | None = Field(default=None, ge=1, le=8)
     inner: StrictInt | None = Field(default=None, ge=1, le=8)
     increment: StrictInt | None = Field(default=None, ge=1, le=5)
+    graph: dict[str, list[str]] | None = None
+    start: str | None = Field(default=None, min_length=1, max_length=30)
 
 
 class PlaybackOptions(_StrictModel):
@@ -122,6 +124,35 @@ class _EngineSpec:
     engine: str = ENGINE_NAME
     source: str = ENGINE_SOURCE
     trace_kind: str = "deterministic_algorithm"
+    parameter_order: tuple[str, ...] = ()
+    parameter_bounds: tuple[tuple[str, int, int], ...] = ()
+
+
+def _model_spec(
+    canonical_topic: str,
+    algorithm: str,
+    defaults: dict[str, Any],
+    bounds: tuple[tuple[str, int, int], ...],
+    *,
+    adapter: str,
+    engine: str,
+    source: str,
+    trace_kind: str = "deterministic_domain_model",
+) -> _EngineSpec:
+    """Describe an existing bounded model without duplicating its algorithm."""
+
+    return _EngineSpec(
+        canonical_topic=canonical_topic,
+        algorithm=algorithm,
+        defaults=defaults,
+        allowed_inputs=frozenset(defaults),
+        adapter=adapter,
+        engine=engine,
+        source=source,
+        trace_kind=trace_kind,
+        parameter_order=tuple(defaults),
+        parameter_bounds=bounds,
+    )
 
 
 # These are explicit canonical IDs, not fuzzy text matching.  A bare alias is
@@ -268,6 +299,238 @@ _ENGINES: dict[str, _EngineSpec] = {
         source="app.services.learning_studio.domains.model",
         trace_kind="deterministic_domain_model",
     ),
+    # These adapters expose the ordered frames already produced by the
+    # learning-studio models.  They do not recreate the algorithms here.
+    "dsa.dp.fibonacci": _model_spec(
+        "dsa.dp.fibonacci", "dsa_fibonacci", {"n": 8}, (("n", 0, 12),),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_dynamic_programming",
+    ),
+    "dsa.dp.grid_paths": _model_spec(
+        "dsa.dp.grid_paths", "dsa_grid_paths", {"right": 3, "down": 2},
+        (("right", 1, 8), ("down", 1, 8)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_dynamic_programming",
+    ),
+    "dsa.dp.stairs": _model_spec(
+        "dsa.dp.stairs", "dsa_stairs", {"stairs": 5}, (("stairs", 1, 12),),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_dynamic_programming",
+    ),
+    "dsa.dp.knapsack": _model_spec(
+        "dsa.dp.knapsack", "dsa_knapsack",
+        {"weight_a": 3, "value_a": 7, "weight_b": 4, "value_b": 9, "capacity": 5},
+        (("weight_a", 1, 10), ("value_a", 1, 10), ("weight_b", 1, 10),
+         ("value_b", 1, 10), ("capacity", 1, 10)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_dynamic_programming",
+    ),
+    "dsa.trees.level_count": _model_spec(
+        "dsa.trees.level_count", "dsa_tree_nodes", {"levels": 4}, (("levels", 1, 8),),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_tree_state",
+    ),
+    "dsa.trees.edge_invariant": _model_spec(
+        "dsa.trees.edge_invariant", "dsa_tree_edges", {"nodes": 8}, (("nodes", 1, 100),),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_tree_state",
+    ),
+    "dsa.graphs.complete_edges": _model_spec(
+        "dsa.graphs.complete_edges", "dsa_complete_edges", {"vertices": 5}, (("vertices", 1, 30),),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_graph_state",
+    ),
+    "dsa.graphs.bfs": _EngineSpec(
+        "dsa.graphs.bfs", "bfs", {"graph": {"A": ["B", "C"], "B": ["D"], "C": [], "D": []}, "start": "A"},
+        frozenset({"graph", "start"}), adapter="domain_bfs", engine="domain_laboratories",
+        source="app.services.domain_laboratories.bfs_frames", trace_kind="deterministic_graph_traversal",
+    ),
+    "dsa.graphs.mst": _model_spec(
+        "dsa.graphs.mst", "deep_mst",
+        {"weight_01": 1, "weight_02": 5, "weight_12": 2, "weight_13": 4, "weight_23": 3},
+        (("weight_01", 1, 20), ("weight_02", 1, 20), ("weight_12", 1, 20),
+         ("weight_13", 1, 20), ("weight_23", 1, 20)),
+        adapter="learning_studio_deep", engine="learning_studio_deep_experiments",
+        source="app.services.learning_studio.deep_experiments.model", trace_kind="deterministic_graph_traversal",
+    ),
+    "dsa.dp.lcs": _model_spec(
+        "dsa.dp.lcs", "deep_lcs", {"first": 123, "second": 132}, (("first", 100, 999), ("second", 100, 999)),
+        adapter="learning_studio_deep", engine="learning_studio_deep_experiments",
+        source="app.services.learning_studio.deep_experiments.model", trace_kind="deterministic_dynamic_programming",
+    ),
+    "dsa.dp.edit_distance": _model_spec(
+        "dsa.dp.edit_distance", "deep_edit", {"first": 123, "second": 312}, (("first", 100, 999), ("second", 100, 999)),
+        adapter="learning_studio_deep", engine="learning_studio_deep_experiments",
+        source="app.services.learning_studio.deep_experiments.model", trace_kind="deterministic_dynamic_programming",
+    ),
+    "dsa.trees.trie": _model_spec(
+        "dsa.trees.trie", "deep_trie", {"word_a": 123, "word_b": 124, "word_c": 231, "prefix": 1},
+        (("word_a", 100, 999), ("word_b", 100, 999), ("word_c", 100, 999), ("prefix", 1, 9)),
+        adapter="learning_studio_deep", engine="learning_studio_deep_experiments",
+        source="app.services.learning_studio.deep_experiments.model", trace_kind="deterministic_tree_state",
+    ),
+    "dsa.trees.fenwick": _model_spec(
+        "dsa.trees.fenwick", "deep_range",
+        {"a1": 2, "a2": 4, "a3": 6, "a4": 8, "left": 2, "right": 4},
+        (("a1", -5, 20), ("a2", -5, 20), ("a3", -5, 20), ("a4", -5, 20),
+         ("left", 1, 2), ("right", 3, 4)),
+        adapter="learning_studio_deep", engine="learning_studio_deep_experiments",
+        source="app.services.learning_studio.deep_experiments.model", trace_kind="deterministic_tree_state",
+    ),
+    "dsa.recursion.permutations": _model_spec(
+        "dsa.recursion.permutations", "deep_permutations", {"symbols": 4, "length": 2},
+        (("symbols", 2, 4), ("length", 1, 2)), adapter="learning_studio_deep",
+        engine="learning_studio_deep_experiments", source="app.services.learning_studio.deep_experiments.model",
+        trace_kind="deterministic_recursion",
+    ),
+    "sql.select.filter": _model_spec(
+        "sql.select.filter", "sql_filter", {"minimum_salary": 4, "department": 1, "salary_offset": 0},
+        (("minimum_salary", 1, 10), ("department", 1, 2), ("salary_offset", 0, 5)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_sql_query",
+    ),
+    "sql.joins.inner_or_left": _model_spec(
+        "sql.joins.inner_or_left", "sql_join", {"orders_a": 2, "orders_b": 1, "left_join": 1},
+        (("orders_a", 0, 5), ("orders_b", 0, 5), ("left_join", 0, 1)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_sql_query",
+    ),
+    "sql.group_by.having": _model_spec(
+        "sql.group_by.having", "sql_group", {"minimum_total": 5, "quantity_a": 3, "quantity_b": 2},
+        (("minimum_total", 1, 20), ("quantity_a", 1, 10), ("quantity_b", 1, 10)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_sql_query",
+    ),
+    "sql.null.count": _model_spec(
+        "sql.null.count", "sql_null", {"known_values": 2, "null_values": 3, "count_non_null": 1},
+        (("known_values", 1, 5), ("null_values", 1, 5), ("count_non_null", 0, 1)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_sql_query",
+    ),
+    "sql.select.distinct": _model_spec(
+        "sql.select.distinct", "sql_distinct", {"a": 1, "b": 2, "c": 1, "d": 3},
+        (("a", 0, 4), ("b", 0, 4), ("c", 0, 4), ("d", 0, 4)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_sql_query",
+    ),
+    "sql.joins.cross": _model_spec(
+        "sql.joins.cross", "sql_cross", {"left_rows": 3, "right_rows": 4},
+        (("left_rows", 1, 12), ("right_rows", 1, 12)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_sql_query",
+    ),
+    "sql.set.union_all": _model_spec(
+        "sql.set.union_all", "sql_union_all", {"first_rows": 3, "second_rows": 4},
+        (("first_rows", 1, 12), ("second_rows", 1, 12)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_sql_query",
+    ),
+    "sql.select.offset": _model_spec(
+        "sql.select.offset", "sql_offset", {"rows": 8, "offset": 6, "limit": 5},
+        (("rows", 1, 12), ("offset", 1, 12), ("limit", 1, 12)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_sql_query",
+    ),
+    "dbms.keys": _model_spec(
+        "dbms.keys", "db_keys", {"first_id": 1, "second_id": 1, "first_term": 2, "second_term": 2},
+        (("first_id", 1, 5), ("second_id", 1, 5), ("first_term", 1, 3), ("second_term", 1, 3)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_dbms_state",
+    ),
+    "dbms.relational.cartesian": _model_spec(
+        "dbms.relational.cartesian", "db_cartesian", {"a_tuples": 2, "b_tuples": 5},
+        (("a_tuples", 1, 12), ("b_tuples", 1, 12)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_dbms_state",
+    ),
+    "dbms.isolation.read_committed": _model_spec(
+        "dbms.isolation.read_committed", "deep_isolation", {"committed": 30, "proposed": 80, "commits": 0},
+        (("committed", 0, 100), ("proposed", 0, 100), ("commits", 0, 1)),
+        adapter="learning_studio_deep", engine="learning_studio_deep_experiments",
+        source="app.services.learning_studio.deep_experiments.model", trace_kind="deterministic_dbms_state",
+    ),
+    "os.scheduling.fcfs": _model_spec(
+        "os.scheduling.fcfs", "os_fcfs", {"burst_1": 3, "burst_2": 5, "burst_3": 2},
+        (("burst_1", 1, 10), ("burst_2", 1, 10), ("burst_3", 1, 10)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_os_schedule",
+    ),
+    "os.scheduling.round_robin": _model_spec(
+        "os.scheduling.round_robin", "os_rr", {"burst_1": 3, "burst_2": 5, "burst_3": 2, "quantum": 2},
+        (("burst_1", 1, 8), ("burst_2", 1, 8), ("burst_3", 1, 8), ("quantum", 1, 5)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_os_schedule",
+    ),
+    "os.memory.fifo": _model_spec(
+        "os.memory.fifo", "os_fifo", {"frames": 2, "page_1": 1, "page_2": 2, "page_3": 3},
+        (("frames", 1, 4), ("page_1", 1, 4), ("page_2", 1, 4), ("page_3", 1, 4)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_os_memory",
+    ),
+    "os.memory.page_offset": _model_spec(
+        "os.memory.page_offset", "os_page_offset", {"address": 35, "page_size": 8},
+        (("address", 0, 100), ("page_size", 4, 16)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_os_memory",
+    ),
+    "os.memory.page_number": _model_spec(
+        "os.memory.page_number", "os_page_number", {"address": 35, "page_size": 8},
+        (("address", 0, 100), ("page_size", 4, 16)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_os_memory",
+    ),
+    "os.scheduling.turnaround": _model_spec(
+        "os.scheduling.turnaround", "os_turnaround", {"arrival": 3, "elapsed": 7},
+        (("arrival", 0, 12), ("elapsed", 0, 12)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_os_schedule",
+    ),
+    "os.sync.semaphore": _model_spec(
+        "os.sync.semaphore", "os_semaphore", {"initial": 2, "released": 3, "acquired": 4},
+        (("initial", 1, 12), ("released", 1, 12), ("acquired", 1, 5)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_os_synchronization",
+    ),
+    "os.sync.race": _model_spec(
+        "os.sync.race", "deep_race", {"initial": 0, "locked": 0, "increment_a": 1, "increment_b": 1},
+        (("initial", 0, 20), ("locked", 0, 1), ("increment_a", 1, 5), ("increment_b", 1, 5)),
+        adapter="learning_studio_deep", engine="learning_studio_deep_experiments",
+        source="app.services.learning_studio.deep_experiments.model", trace_kind="deterministic_os_synchronization",
+    ),
+    "networking.subnetting": _model_spec(
+        "networking.subnetting", "cn_subnet", {"prefix": 26}, (("prefix", 24, 30),),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_network_state",
+    ),
+    "networking.latency": _model_spec(
+        "networking.latency", "cn_latency", {"packet_kilobits": 10, "link_kilobits_per_ms": 3, "propagation_ms": 2},
+        (("packet_kilobits", 1, 100), ("link_kilobits_per_ms", 1, 10), ("propagation_ms", 1, 20)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_network_state",
+    ),
+    "networking.bandwidth": _model_spec(
+        "networking.bandwidth", "cn_bandwidth", {"megabits_per_second": 8}, (("megabits_per_second", 1, 100),),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_network_state",
+    ),
+    "networking.packet_segmentation": _model_spec(
+        "networking.packet_segmentation", "cn_packet_count", {"payload_bytes": 25, "max_payload": 8},
+        (("payload_bytes", 1, 100), ("max_payload", 1, 12)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_network_state",
+    ),
+    "networking.stop_wait": _model_spec(
+        "networking.stop_wait", "cn_stop_wait", {"transmit_ms": 3, "round_trip_ms": 7},
+        (("transmit_ms", 1, 12), ("round_trip_ms", 1, 12)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_network_state",
+    ),
 }
 
 _ALIASES: dict[str, str] = {
@@ -340,6 +603,86 @@ _ALIASES: dict[str, str] = {
     "aptitude.ratios.01": "aptitude.ratio",
 }
 
+_ALIASES.update({
+    "dsa.fibonacci": "dsa.dp.fibonacci",
+    "dsa.dp.fibonacci": "dsa.dp.fibonacci",
+    "dsa.grid_paths": "dsa.dp.grid_paths",
+    "dsa.dp.grid_paths": "dsa.dp.grid_paths",
+    "dsa.stairs": "dsa.dp.stairs",
+    "dsa.dp.stairs": "dsa.dp.stairs",
+    "dsa.knapsack": "dsa.dp.knapsack",
+    "dsa.dp.knapsack": "dsa.dp.knapsack",
+    "dsa.tree_nodes": "dsa.trees.level_count",
+    "dsa.trees.level_count": "dsa.trees.level_count",
+    "dsa.tree_edges": "dsa.trees.edge_invariant",
+    "dsa.trees.edge_invariant": "dsa.trees.edge_invariant",
+    "dsa.complete_edges": "dsa.graphs.complete_edges",
+    "dsa.graphs.complete_edges": "dsa.graphs.complete_edges",
+    "dsa.bfs": "dsa.graphs.bfs",
+    "dsa.graph.bfs": "dsa.graphs.bfs",
+    "dsa.graphs.bfs": "dsa.graphs.bfs",
+    "bfs": "dsa.graphs.bfs",
+    "dsa.mst": "dsa.graphs.mst",
+    "dsa.graphs.mst": "dsa.graphs.mst",
+    "dsa.lcs": "dsa.dp.lcs",
+    "dsa.dp.lcs": "dsa.dp.lcs",
+    "dsa.edit_distance": "dsa.dp.edit_distance",
+    "dsa.dp.edit_distance": "dsa.dp.edit_distance",
+    "dsa.trie": "dsa.trees.trie",
+    "dsa.trees.trie": "dsa.trees.trie",
+    "dsa.fenwick": "dsa.trees.fenwick",
+    "dsa.trees.fenwick": "dsa.trees.fenwick",
+    "dsa.backtracking": "dsa.recursion.permutations",
+    "dsa.recursion.permutations": "dsa.recursion.permutations",
+    "sql.filter": "sql.select.filter",
+    "sql.select.filter": "sql.select.filter",
+    "sql.join": "sql.joins.inner_or_left",
+    "sql.joins.inner_or_left": "sql.joins.inner_or_left",
+    "sql.group_by": "sql.group_by.having",
+    "sql.group_by.having": "sql.group_by.having",
+    "sql.null": "sql.null.count",
+    "sql.null.count": "sql.null.count",
+    "sql.distinct": "sql.select.distinct",
+    "sql.select.distinct": "sql.select.distinct",
+    "sql.cross_join": "sql.joins.cross",
+    "sql.joins.cross": "sql.joins.cross",
+    "sql.union_all": "sql.set.union_all",
+    "sql.set.union_all": "sql.set.union_all",
+    "sql.offset": "sql.select.offset",
+    "sql.select.offset": "sql.select.offset",
+    "dbms.keys": "dbms.keys",
+    "dbms.cartesian": "dbms.relational.cartesian",
+    "dbms.relational.cartesian": "dbms.relational.cartesian",
+    "dbms.isolation": "dbms.isolation.read_committed",
+    "dbms.isolation.read_committed": "dbms.isolation.read_committed",
+    "os.fcfs": "os.scheduling.fcfs",
+    "os.scheduling.fcfs": "os.scheduling.fcfs",
+    "os.round_robin": "os.scheduling.round_robin",
+    "os.scheduling.round_robin": "os.scheduling.round_robin",
+    "os.fifo": "os.memory.fifo",
+    "os.memory.fifo": "os.memory.fifo",
+    "os.page_offset": "os.memory.page_offset",
+    "os.memory.page_offset": "os.memory.page_offset",
+    "os.page_number": "os.memory.page_number",
+    "os.memory.page_number": "os.memory.page_number",
+    "os.turnaround": "os.scheduling.turnaround",
+    "os.scheduling.turnaround": "os.scheduling.turnaround",
+    "os.semaphore": "os.sync.semaphore",
+    "os.sync.semaphore": "os.sync.semaphore",
+    "os.race": "os.sync.race",
+    "os.sync.race": "os.sync.race",
+    "cn.subnet": "networking.subnetting",
+    "networking.subnetting": "networking.subnetting",
+    "cn.latency": "networking.latency",
+    "networking.latency": "networking.latency",
+    "cn.bandwidth": "networking.bandwidth",
+    "networking.bandwidth": "networking.bandwidth",
+    "cn.packet_count": "networking.packet_segmentation",
+    "networking.packet_segmentation": "networking.packet_segmentation",
+    "cn.stop_wait": "networking.stop_wait",
+    "networking.stop_wait": "networking.stop_wait",
+})
+
 # Broad canonical topics are valid context only when paired with a supported
 # pattern.  They must never select an engine by themselves.
 _CONTEXT_TOPICS = frozenset({
@@ -354,6 +697,17 @@ _CONTEXT_TOPICS = frozenset({
     "programming",
     "coding",
     "ct",
+    "dsa",
+    "dsa.dp",
+    "dsa.graph",
+    "dsa.graphs",
+    "dsa.recursion",
+    "dsa.trees",
+    "sql",
+    "dbms",
+    "os",
+    "networking",
+    "computer_networks",
 })
 
 
@@ -455,9 +809,9 @@ def _validated_inputs(spec: _EngineSpec, raw: Any, manipulation: Any) -> tuple[d
         values["k"] = _strict_int(values.get("k"), "k", minimum=1, maximum=MAX_ARRAY_LENGTH)
         if values["k"] > len(values["array"]):
             raise InvalidVisualizationInput("k cannot be greater than the array length.")
-    if "left" in spec.allowed_inputs:
+    if "left" in spec.allowed_inputs and "array" in spec.allowed_inputs:
         values["left"] = _strict_int(values.get("left"), "left", minimum=0, maximum=len(values["array"]) - 1)
-    if "right" in spec.allowed_inputs:
+    if "right" in spec.allowed_inputs and "array" in spec.allowed_inputs:
         values["right"] = _strict_int(values.get("right"), "right", minimum=0, maximum=len(values["array"]) - 1)
         if values["right"] < values.get("left", 0):
             raise InvalidVisualizationInput("right must be greater than or equal to left.")
@@ -481,6 +835,27 @@ def _validated_inputs(spec: _EngineSpec, raw: Any, manipulation: Any) -> tuple[d
     ):
         if name in spec.allowed_inputs:
             values[name] = _strict_int(values.get(name), name, minimum=minimum, maximum=maximum)
+
+    for name, minimum, maximum in spec.parameter_bounds:
+        values[name] = _strict_int(values.get(name), name, minimum=minimum, maximum=maximum)
+
+    if spec.adapter == "domain_bfs":
+        graph = values.get("graph")
+        start = values.get("start")
+        if not isinstance(graph, dict) or not 1 <= len(graph) <= 32:
+            raise InvalidVisualizationInput("graph must contain 1–32 adjacency-list nodes.")
+        if not isinstance(start, str) or not start or start not in graph:
+            raise InvalidVisualizationInput("start must name a node in graph.")
+        for node, neighbors in graph.items():
+            if (
+                not isinstance(node, str)
+                or not node
+                or len(node) > 30
+                or not isinstance(neighbors, list)
+                or len(neighbors) > 32
+                or any(not isinstance(neighbor, str) or neighbor not in graph for neighbor in neighbors)
+            ):
+                raise InvalidVisualizationInput("graph must be a bounded adjacency list of known string nodes.")
 
     if spec.algorithm == "binary_search" and values["array"] != sorted(values["array"]):
         raise InvalidVisualizationInput("binary_search requires a non-decreasing array.")
@@ -548,11 +923,24 @@ def _trace_for(spec: _EngineSpec, values: dict[str, Any]) -> dict[str, Any]:
         elif spec.adapter == "learning_studio_domains":
             from app.services.learning_studio.domains import model
 
-            if spec.algorithm == "ratio":
+            if spec.parameter_order:
+                parameters = [values[name] for name in spec.parameter_order]
+                trace = _frames_trace(spec, model(spec.algorithm, parameters)["frames"])
+            elif spec.algorithm == "ratio":
                 parameters = [values["first_ratio"], values["second_ratio"], values["value_per_part"]]
+                trace = _frames_trace(spec, model(spec.algorithm, parameters)["frames"])
             else:
                 parameters = [values["outer"], values["inner"], values["increment"]]
+                trace = _frames_trace(spec, model(spec.algorithm, parameters)["frames"])
+        elif spec.adapter == "learning_studio_deep":
+            from app.services.learning_studio.deep_experiments import model
+
+            parameters = [values[name] for name in spec.parameter_order]
             trace = _frames_trace(spec, model(spec.algorithm, parameters)["frames"])
+        elif spec.adapter == "domain_bfs":
+            from app.services.domain_laboratories import bfs_frames
+
+            trace = _frames_trace(spec, bfs_frames(values["graph"], values["start"]))
         else:
             raise UnsupportedVisualization(f"No adapter is registered for {spec.canonical_topic}.")
     except Exception as exc:

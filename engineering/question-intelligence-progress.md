@@ -23,17 +23,18 @@ authorize database writes to live systems or promotion of unverified content.
 | 0 | Baseline inventory and branch isolation | COMPLETE | Branch created from the confirmed checkpoint; existing summary reported 6,389 legacy records |
 | 1 | Question schema/deduplication audit | COMPLETE | 17,462 records / 46 batches; 8,648 schema-valid; 8,814 invalid; 3,699 duplicate-ID groups; 7,126 hidden-test contract violations; read-only |
 | 2 | Visual trace provenance and playback contract | COMPLETE | Deterministic trace API; focused 9 tests plus adjacent visualization/practice tests |
-| 3 | Compiler/function-contract grading | COMPLETE | Strict C/C++/Python/Java contracts; 17 focused tests; timeout/cancellation persistence |
+| 3 | Compiler/function-contract grading | COMPLETE | Strict C/C++/Python/Java contracts; executor count and score are derived from per-case outcomes; 22 focused tests; timeout/cancellation persistence |
 | 4 | Diagnostic → repair → retest intelligence | COMPLETE | Canonical persisted-attempt orchestration; 49 focused/adjacent tests; fresh independent retest gate |
-| 5 | Founder/student analytics and offline event durability | COMPLETE | PostgreSQL projections with insufficient-data/privacy states; 3 backend tests and 5 Vitest tests |
+| 5 | Founder/student analytics and offline event durability | COMPLETE | PostgreSQL projections with insufficient-data/privacy states; consented analytics retries are server-deduplicated by owner/event/key; focused idempotency tests pass |
 | 6 | Grading integrity, persistence and offline isolation | COMPLETE | 19 compiler-contract tests pass; zero-of-zero, missing case evidence, invalid payloads, and durable 503 error state fail closed; 7 Vitest offline-queue tests pass with owner-scoped flushes |
 | 7 | PostgreSQL/compiler E2E | PENDING | Local runtime availability check pending; no live database access |
 | 8 | Question-bank reconciliation manifest | COMPLETE | 10 focused tests pass; real `verified_question_bank.json` scan processed 9,620 records in 20 batches of 500, emitted no payloads, performed no promotion, and quarantined all records lacking required provenance |
-| 9 | Notebook/question intelligence integration | COMPLETE | 6 focused UI integration tests pass; canonical Mistake Notebook now renders server evidence, diagnosis → repair → independent retest, and deterministic trace states |
-| 10 | Remaining deterministic visual adapters | COMPLETE | 17 focused visualization tests plus 40 related deterministic-engine regressions pass; unsupported patterns remain explicit |
+| 9 | Notebook/question intelligence integration | COMPLETE | Released-question-bound visualization requests, observed failure context, explicit unsupported states, and idempotency propagation; 8 focused notebook tests pass |
+| 10 | Remaining deterministic visual adapters | COMPLETE | 59 visualization tests pass across 38 added registrations over existing pure engines; unsupported patterns remain explicit |
 | 11 | Student/founder analytics UI | COMPLETE | Student and admin surfaces use PostgreSQL-backed projections with privacy, consent, loading, error, and insufficient-evidence states; 13 UI tests and the frontend TypeScript check pass |
 | 12 | Controlled branch integration | PENDING | Requires integration testing with `integration/bountycode-p0e` |
 | 13 | End-to-end release certification | PENDING | Requires real database/compiler/mobile evidence |
+| 14 | Correctness and privacy closure | COMPLETE | 98 focused backend tests pass across compiler, analytics, intelligence, visualization and idempotency; 15 focused UI tests and TypeScript pass |
 
 ## Baseline observations
 

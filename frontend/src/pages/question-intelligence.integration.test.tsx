@@ -8,6 +8,7 @@ import { questionAnalyticsApi } from "../services/api/questionAnalytics";
 import { questionIntelligenceApi } from "../services/api/questionIntelligence";
 import { generateQuestionVisualization } from "../services/api/questionVisualization";
 import { founderMissionControlApi } from "../services/api/founderMissionControl";
+import { requestWithRetry } from "../services/api/request";
 import {
   enqueueOfflineQuestionEvent,
   flushOfflineQuestionEvents,
@@ -27,6 +28,7 @@ vi.mock("../services/api/questionVisualization", () => ({
 vi.mock("../services/api/founderMissionControl", () => ({
   founderMissionControlApi: { getSnapshot: vi.fn(), getDirectory: vi.fn() },
 }));
+vi.mock("../services/api/request", () => ({ requestWithRetry: vi.fn() }));
 vi.mock("../utils/offlineQuestionEvents", () => ({
   enqueueOfflineQuestionEvent: vi.fn(),
   flushOfflineQuestionEvents: vi.fn(),
@@ -66,6 +68,30 @@ const intelligence = {
     plan: { steps: [{ step: 1, title: "Trace the pointers", description: "Work through a guided trace." }] },
   },
   retest: { required: true, status: "ready", independent: true, fresh_question: true, hints_allowed: false },
+  visualization: {
+    status: "available",
+    question_id: "trusted-two-sum-1",
+    content_version: "release-2026-01",
+    binding: {
+      question_id: "trusted-two-sum-1",
+      content_version: "release-2026-01",
+      input_source: "released_question.examples[0]",
+    },
+    request: {
+      topic: "dsa.two_pointers",
+      pattern: "dsa.two_pointers",
+      input_data: { array: [3, 2, 4], target: 6 },
+      speed: 1,
+      playback: { mode: "manual", start_step: 0, loop: false },
+    },
+    context: {
+      question_id: "trusted-two-sum-1",
+      content_version: "release-2026-01",
+      diagnosis_codes: ["dsa.two_pointers"],
+      observed_failure: { passed_count: 0, total: 1, error_type: "wrong_answer" },
+    },
+    reason: "Bound to the released question input and observed failure context.",
+  },
 };
 
 function renderNotebook(path = "/mistake-notebook") {
@@ -79,6 +105,7 @@ beforeEach(() => {
   vi.mocked(getOfflineQuestionEventState).mockResolvedValue({ total: 0, pending: 0, retrying: 0, quarantined: 0, nextRetryAt: null, capacity: 200, capacityRemaining: 200 });
   vi.mocked(enqueueOfflineQuestionEvent).mockResolvedValue({} as never);
   vi.mocked(flushOfflineQuestionEvents).mockResolvedValue({ acknowledged: 1, retried: 0, quarantined: 0, skipped: 0, remaining: 0 });
+  vi.mocked(requestWithRetry).mockResolvedValue({ accepted: true } as never);
   vi.mocked(questionIntelligenceApi.analyzeIncorrectAttempt).mockResolvedValue(intelligence);
   vi.mocked(generateQuestionVisualization).mockResolvedValue({
     version: "question-visualization-v1",
@@ -125,9 +152,53 @@ describe("question intelligence student surfaces", () => {
     expect(screen.getByRole("link", { name: /Start independent retest/i })).toHaveAttribute("href", "/repair/dsa.two_pointers?mission=mission-1");
     expect(await screen.findByText("Deterministic visual trace")).toBeInTheDocument();
     expect(questionIntelligenceApi.analyzeIncorrectAttempt).toHaveBeenCalledWith("attempt-1");
-    expect(generateQuestionVisualization).toHaveBeenCalledWith({ pattern: "dsa.two_pointers", playback: { mode: "manual", start_step: 0 } });
+    expect(generateQuestionVisualization).toHaveBeenCalledWith(intelligence.visualization.request);
+    expect(screen.getByText(/Bound to released question trusted-two-sum-1/)).toBeInTheDocument();
     expect(enqueueOfflineQuestionEvent).toHaveBeenCalled();
     expect(flushOfflineQuestionEvents).toHaveBeenCalled();
+  });
+
+  it("does not fabricate a visual trace when the server marks the released question unsupported", async () => {
+    vi.mocked(questionAnalyticsApi.getMine).mockResolvedValue(analytics() as never);
+    vi.mocked(questionIntelligenceApi.analyzeIncorrectAttempt).mockResolvedValue({
+      ...intelligence,
+      visualization: {
+        status: "unsupported",
+        question_id: "trusted-dbms-1",
+        request: null,
+        reason: "The released question has no explicit deterministic visualization pattern.",
+        context: { question_id: "trusted-dbms-1", observed_failure: { error_type: "wrong_answer" } },
+      },
+    } as never);
+    renderNotebook("/mistake-notebook?attempt_id=attempt-1");
+
+    expect(await screen.findByText(/Visual trace unavailable for this diagnosis/)).toHaveTextContent(
+      "The released question has no explicit deterministic visualization pattern.",
+    );
+    expect(generateQuestionVisualization).not.toHaveBeenCalled();
+  });
+
+  it("sends the queued event idempotency key to the analytics endpoint", async () => {
+    vi.mocked(questionAnalyticsApi.getMine).mockResolvedValue(analytics() as never);
+    vi.mocked(flushOfflineQuestionEvents).mockImplementation(async (_owner, send) => {
+      await send(
+        {
+          event_type: "mistake_notebook_viewed",
+          kind: "question",
+          occurred_at: "2026-01-01T00:00:00.000Z",
+          payload: { surface: "mistake_notebook" },
+          idempotency_key: "offline-event-42",
+          analytics_consent: "granted",
+        },
+        {} as never,
+      );
+      return { acknowledged: 1, retried: 0, quarantined: 0, skipped: 0, remaining: 0 };
+    });
+    renderNotebook();
+
+    await waitFor(() => expect(requestWithRetry).toHaveBeenCalled());
+    const [, options] = vi.mocked(requestWithRetry).mock.calls[0];
+    expect(JSON.parse(String(options?.body))).toMatchObject({ idempotency_key: "offline-event-42" });
   });
 
   it("renders the API error state without hiding the notebook route", async () => {

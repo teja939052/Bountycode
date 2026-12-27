@@ -116,6 +116,261 @@ def _iso(value: Any) -> Optional[str]:
     return _string(value)
 
 
+_VISUAL_INPUT_ORDER = {
+    "dsa.sliding_window": ("array", "k"),
+    "dsa.two_pointers": ("array", "target"),
+    "dsa.binary_search": ("array", "target"),
+    "dsa.bubble_sort": ("array",),
+    "dsa.prefix_sum": ("array", "left", "right"),
+    "dsa.hashing": ("array", "target"),
+    "dsa.monotonic_stack": ("array",),
+    "dsa.kadane": ("array",),
+    "dsa.selection_sort": ("array",),
+    "dsa.merge_sort": ("array",),
+    "dsa.quick_sort": ("array",),
+    "ct.iteration": ("array",),
+    "programming.loops": ("limit", "inclusive"),
+    "pseudocode.loops": ("outer", "inner", "increment"),
+    "aptitude.percentages": ("base", "up", "down"),
+    "aptitude.ratio": ("first_ratio", "second_ratio", "value_per_part"),
+}
+
+
+def _visualization_spec(question: dict) -> tuple[Any, Optional[str]]:
+    """Resolve an engine from an explicit released-question tag only.
+
+    Question text, diagnosis prose, and broad topics are intentionally not
+    used here.  A visualization is safe only when the released content names a
+    canonical pattern that the deterministic visualization service recognizes.
+    """
+
+    from app.services.question_visualization import VisualizationError, resolve_engine
+
+    candidates = (
+        question.get("visualization_pattern"),
+        question.get("pattern"),
+        question.get("skill_id"),
+    )
+    saw_candidate = False
+    for candidate in candidates:
+        value = _string(candidate)
+        if not value:
+            continue
+        saw_candidate = True
+        try:
+            return resolve_engine(None, value), None
+        except VisualizationError:
+            continue
+    if saw_candidate:
+        return None, "The released question has no registered deterministic visualization engine."
+    return None, "The released question has no explicit deterministic visualization pattern."
+
+
+def _visualization_input(raw: Any, spec: Any) -> Optional[dict[str, Any]]:
+    """Project one structured released example into the engine's input DTO.
+
+    Stringified inputs, solution text, hidden cases, and engine defaults are
+    rejected.  This keeps the request bound to values that were actually
+    published with the question.
+    """
+
+    order = _VISUAL_INPUT_ORDER.get(spec.canonical_topic)
+    if order is None:
+        return None
+    if isinstance(raw, dict):
+        values = {key: raw[key] for key in order if key in raw}
+        if set(values) != set(order):
+            return None
+    elif isinstance(raw, list) and len(raw) == len(order):
+        values = dict(zip(order, raw))
+    else:
+        return None
+
+    for key, value in values.items():
+        if key == "array":
+            min_length = 2 if spec.adapter == "learning_studio_patterns" else 1
+            max_length = 10 if spec.adapter == "learning_studio_patterns" else 32
+            if (
+                not isinstance(value, list)
+                or not min_length <= len(value) <= max_length
+                or any(type(item) is not int for item in value)
+            ):
+                return None
+            if spec.adapter == "learning_studio_patterns" and any(
+                item < -30 or item > 30 for item in value
+            ):
+                return None
+        elif key == "inclusive":
+            if type(value) is not bool:
+                return None
+        elif type(value) is not int:
+            return None
+
+    if "target" in values and not -100_000 <= values["target"] <= 100_000:
+        return None
+    if "k" in values and not 1 <= values["k"] <= len(values["array"]):
+        return None
+    if "left" in values and not 0 <= values["left"] < len(values["array"]):
+        return None
+    if "right" in values and not 0 <= values["right"] < len(values["array"]):
+        return None
+    if "left" in values and "right" in values and values["right"] < values["left"]:
+        return None
+    if "limit" in values and not 0 <= values["limit"] <= 50:
+        return None
+    if "base" in values and not 1 <= values["base"] <= 1_000_000:
+        return None
+    for key in ("up", "down"):
+        if key in values and not 0 <= values[key] <= 100:
+            return None
+    for key in ("first_ratio", "second_ratio", "value_per_part"):
+        if key in values and not 1 <= values[key] <= (12 if key != "value_per_part" else 100):
+            return None
+    for key in ("outer", "inner"):
+        if key in values and not 1 <= values[key] <= 8:
+            return None
+    if "increment" in values and not 1 <= values["increment"] <= 5:
+        return None
+    return values
+
+
+def _released_visual_input(question: dict, spec: Any) -> tuple[Optional[dict[str, Any]], Optional[str]]:
+    explicit = question.get("visualization_input")
+    if explicit is not None:
+        projected = _visualization_input(explicit, spec)
+        if projected is not None:
+            return projected, "released_question.visualization_input"
+        return None, "The released visualization input is not valid for its deterministic engine."
+
+    examples = question.get("examples")
+    if isinstance(examples, list):
+        for index, example in enumerate(examples):
+            if not isinstance(example, dict) or "input" not in example:
+                continue
+            projected = _visualization_input(example["input"], spec)
+            if projected is not None:
+                return projected, f"released_question.examples[{index}]"
+
+    visible_cases = question.get("test_cases")
+    if isinstance(visible_cases, list):
+        for index, case in enumerate(visible_cases):
+            if not isinstance(case, dict) or case.get("hidden") is True or "input" not in case:
+                continue
+            projected = _visualization_input(case["input"], spec)
+            if projected is not None:
+                return projected, f"released_question.test_cases[{index}]"
+
+    return None, "The released question has no structured visible input for this engine."
+
+
+def _visualization_context(
+    attempt_id: str,
+    question_id: str,
+    question: dict,
+    failure_fields: dict,
+    diagnosis_codes: Iterable[str] = (),
+    misconceptions: Iterable[dict] = (),
+) -> dict[str, Any]:
+    observed_failure = {
+        key: failure_fields[key]
+        for key in (
+            "score",
+            "passed",
+            "passed_count",
+            "total",
+            "all_passed",
+            "error_type",
+            "time_spent_seconds",
+        )
+        if failure_fields.get(key) is not None
+    }
+    observed_misconceptions = []
+    for item in misconceptions:
+        if not isinstance(item, dict):
+            continue
+        safe = {
+            key: item[key]
+            for key in ("misconception_id", "code", "name")
+            if item.get(key) is not None
+        }
+        if safe:
+            observed_misconceptions.append(safe)
+    return {
+        "attempt_id": attempt_id,
+        "question_id": question_id,
+        "content_version": _string(question.get("version")),
+        "diagnosis_codes": list(diagnosis_codes),
+        "misconceptions": observed_misconceptions,
+        "observed_failure": observed_failure,
+    }
+
+
+def _visualization_projection(
+    attempt_id: str,
+    question_id: str,
+    question: dict,
+    failure_fields: dict,
+    diagnosis_codes: Iterable[str] = (),
+    misconceptions: Iterable[dict] = (),
+) -> dict[str, Any]:
+    context = _visualization_context(
+        attempt_id, question_id, question, failure_fields, diagnosis_codes, misconceptions
+    )
+    if not question or _string(question.get("id")) not in {None, question_id}:
+        return {
+            "status": "unavailable",
+            "question_id": question_id,
+            "request": None,
+            "context": context,
+            "reason": "The trusted released question is unavailable or no longer matches this attempt.",
+        }
+    if not _string(question.get("version")):
+        return {
+            "status": "unavailable",
+            "question_id": question_id,
+            "request": None,
+            "context": context,
+            "reason": "The trusted released question has no content version binding.",
+        }
+
+    spec, reason = _visualization_spec(question)
+    if spec is None:
+        return {
+            "status": "unsupported",
+            "question_id": question_id,
+            "content_version": question["version"],
+            "request": None,
+            "context": context,
+            "reason": reason,
+        }
+    input_data, source = _released_visual_input(question, spec)
+    if input_data is None or source is None:
+        return {
+            "status": "unsupported",
+            "question_id": question_id,
+            "content_version": question["version"],
+            "request": None,
+            "context": context,
+            "reason": reason or "The released question has no structured visible input for this engine.",
+        }
+    request = {
+        "topic": spec.canonical_topic,
+        "pattern": spec.canonical_topic,
+        "input_data": input_data,
+        "speed": 1.0,
+        "playback": {"mode": "manual", "start_step": 0, "loop": False},
+    }
+    return {
+        "status": "available",
+        "question_id": question_id,
+        "content_version": question["version"],
+        "binding": {"question_id": question_id, "content_version": question["version"], "input_source": source},
+        "request": request,
+        "context": context,
+        "reason": "Bound to the released question input and observed failure context.",
+    }
+
+
 class QuestionIntelligenceService:
     """Read an incorrect attempt and coordinate its canonical repair loop.
 
@@ -204,6 +459,10 @@ class QuestionIntelligenceService:
         skill_name = _string(getattr(skill, "name", None)) or _string(getattr(attempt, "skill_id", None))
         q_type = _question_type(question, metadata, skill_name)
         subject = _subject_for(skill_name, question, q_type)
+        question_id = _string(getattr(attempt, "question_id", None)) or ""
+        visualization = _visualization_projection(
+            str(aid), question_id, question, failure_fields
+        )
 
         insufficient_reason = self._evidence_problem(attempt, evidence, metadata, failure_fields, skill)
         if insufficient_reason is not None:
@@ -214,6 +473,7 @@ class QuestionIntelligenceService:
                 failure_fields=failure_fields,
                 subject=subject,
                 evidence_type=_string(getattr(attempt, "evidence_type", None)),
+                visualization=visualization,
             )
 
         score = float(getattr(attempt, "score", 0) or 0)
@@ -255,6 +515,9 @@ class QuestionIntelligenceService:
         misconception_matches = (
             diagnose_misconceptions(codes, activity_context, subject)
             if subject else []
+        )
+        visualization = _visualization_projection(
+            str(aid), question_id, question, failure_fields, codes, misconception_matches
         )
         plan = build_repair_plan(
             diagnosis_codes=codes,
@@ -305,6 +568,7 @@ class QuestionIntelligenceService:
                 "reason": diagnosis.get("reason"),
                 "misconceptions": misconception_matches,
             },
+            "visualization": visualization,
             "repair": {
                 "status": "open" if mission_id else "plan_ready",
                 "mission_id": mission_id,
@@ -596,6 +860,7 @@ class QuestionIntelligenceService:
         failure_fields: dict,
         subject: Optional[str],
         evidence_type: Optional[str],
+        visualization: Optional[dict] = None,
     ) -> dict:
         return {
             "user_id": user_id,
@@ -616,6 +881,11 @@ class QuestionIntelligenceService:
                 "codes": [],
                 "misconceptions": [],
                 "reason": "No deterministic diagnosis was asserted because the persisted evidence is insufficient.",
+            },
+            "visualization": visualization or {
+                "status": "unavailable",
+                "request": None,
+                "reason": "Visualization requires a trusted, independently diagnosed attempt.",
             },
             "repair": {"status": "not_created", "mission_id": None, "plan": None},
             "retest": {
