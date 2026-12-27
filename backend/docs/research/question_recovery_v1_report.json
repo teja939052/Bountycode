@@ -1,0 +1,89 @@
+{
+  "bank_layout": "one versioned JSON bank per mapped canonical domain",
+  "bank_manifest": "backend/app/data/candidates/question_recovery_v1/manifest.json",
+  "content_policy": {
+    "automatic_validation_scope": "schema, content-field completeness, and explicit hidden-contract shape only",
+    "candidate_status": "UNVERIFIED",
+    "correctness_claim": "none until independent solver/compiler evidence and human review",
+    "no_fabricated_provenance": true,
+    "no_fabricated_visual_traces": true,
+    "no_llm": true,
+    "serving_status": "QUARANTINED"
+  },
+  "mapping_counts": {
+    "assessment_categories": 10,
+    "canonical_domains": 11,
+    "company_pathways": 20,
+    "selected_questions": 10000,
+    "visual_mapping_attempted": 10000
+  },
+  "report_version": "question-recovery-report.v1",
+  "source_inventory": {
+    "discovered_question_shaped_records": 85526,
+    "discovered_sources": 164,
+    "non_question_shape_candidates": 84,
+    "path_candidate_files": 264,
+    "quarantined_sources": 164,
+    "registered_files_skipped": 16,
+    "scanned_json_files": 1604,
+    "schema_shape_counts": {
+      "canonical_question_shape": 35726,
+      "question_like": 49800
+    },
+    "unreadable_candidates": 0
+  },
+  "summary": {
+    "auto_validated": 9457,
+    "corrected": 42225,
+    "deduplicated": 43966,
+    "duplicate_groups": 19690,
+    "emitted_candidates": 10000,
+    "fingerprint_failures": 0,
+    "human_review_pending": 41560,
+    "inventory_question_shaped_records": 85526,
+    "loaded_records": 111696,
+    "non_question_records": 26170,
+    "potential": 85526,
+    "quarantined": 32589,
+    "question_records_loaded": 85526,
+    "recovered": 37296,
+    "release_eligible": 0,
+    "runtime_execution_checked": 321,
+    "runtime_execution_failed": 51,
+    "runtime_execution_passed": 270,
+    "selected_domain_counts": {
+      "aptitude": 5013,
+      "behavioral": 50,
+      "coding": 500,
+      "computational_thinking": 1,
+      "cs_fundamentals": 85,
+      "dsa": 3000,
+      "interview": 150,
+      "pseudocode": 25,
+      "reasoning": 719,
+      "sql": 337,
+      "verbal": 120
+    },
+    "source_files_discovered": 164,
+    "source_files_loaded": 164,
+    "source_read_errors": 0,
+    "status_counts": {
+      "HUMAN_REVIEW_PENDING": 8971,
+      "QUARANTINED": 32589
+    },
+    "unique_candidates": 41560
+  },
+  "validation_counts": {
+    "python_execution_failed": 51,
+    "python_execution_passed": 270,
+    "python_execution_pending": 179,
+    "python_execution_checked": 321,
+    "release_eligible": 0
+  },
+  "verification": {
+    "native_compiler_e2e": "pending: local gcc, g++, javac and java unavailable",
+    "postgresql_e2e": "pending: local PostgreSQL/Docker unavailable",
+    "browser_e2e": "pending",
+    "trust_transition": "not performed"
+  }
+}

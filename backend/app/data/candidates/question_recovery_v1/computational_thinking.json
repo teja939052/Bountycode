@@ -1,0 +1,376 @@
+{
+  "candidate_code_executed": true,
+  "content_mutated": false,
+  "content_policy": {
+    "automatic_validation_scope": "schema, content-field completeness, and explicit hidden-contract shape only",
+    "candidate_status": "UNVERIFIED",
+    "correctness_claim": "none until independent solver/compiler evidence and human review",
+    "no_fabricated_provenance": true,
+    "no_fabricated_visual_traces": true,
+    "no_llm": true,
+    "serving_status": "QUARANTINED"
+  },
+  "database_accessed": false,
+  "decision_policy": {
+    "no_automatic_promotion": true,
+    "release_eligible_count": 0,
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "runtime_evidence": "not executed by recovery; native/compiler validation remains a separate gate",
+    "serving_status": "QUARANTINED",
+    "source_claims": "UNVERIFIED",
+    "trust_status": "UNVERIFIED"
+  },
+  "deterministic": true,
+  "domain": "computational_thinking",
+  "inventory": {
+    "discovered_question_shaped_records": 85526,
+    "discovered_sources": 164,
+    "non_question_shape_candidates": 84,
+    "path_candidate_files": 264,
+    "quarantined_sources": 164,
+    "registered_files_skipped": 16,
+    "scanned_json_files": 1604,
+    "schema_shape_counts": {
+      "canonical_question_shape": 35726,
+      "question_like": 49800
+    },
+    "unreadable_candidates": 0
+  },
+  "questions": [
+    {
+      "assessment_category": "coding",
+      "assessment_competency": "logical_operators",
+      "assessment_family": "deterministic_single_choice",
+      "automated_validation": {
+        "checks": {
+          "candidate_code_executed": false,
+          "content_fields_complete": true,
+          "hidden_test_contract": true,
+          "release_schema_normalized": true
+        },
+        "passed": true
+      },
+      "candidate_id": "question-candidate:e66d3d1afbec5475253894729d087da828b35ad722339d9a05d7d5b77400f880",
+      "candidate_status": "HUMAN_REVIEW_PENDING",
+      "canonical_skill_id": "computational_thinking.logical_operators",
+      "company_ids": [
+        "accenture",
+        "capgemini",
+        "cognizant",
+        "infosys",
+        "tcs_nqt",
+        "wipro_nlth"
+      ],
+      "company_tags_status": "UNVERIFIED",
+      "concept_id": "computational_thinking.logical_operators",
+      "content_completeness": {
+        "missing_fields": [],
+        "present_fields": [
+          "correct_index",
+          "difficulty",
+          "explanation",
+          "id",
+          "options",
+          "question",
+          "topic",
+          "type"
+        ],
+        "required_fields": [
+          "id",
+          "question",
+          "type",
+          "topic",
+          "difficulty",
+          "options",
+          "correct_index",
+          "explanation"
+        ],
+        "score": 100
+      },
+      "domain": "computational_thinking",
+      "fingerprint": "e66d3d1afbec5475253894729d087da828b35ad722339d9a05d7d5b77400f880",
+      "lesson_slug": null,
+      "mapping": {
+        "assessment_category": "coding",
+        "assessment_competency": "logical_operators",
+        "assessment_family": "deterministic_single_choice",
+        "canonical_skill_id": "computational_thinking.logical_operators",
+        "company_ids": [
+          "accenture",
+          "capgemini",
+          "cognizant",
+          "infosys",
+          "tcs_nqt",
+          "wipro_nlth"
+        ],
+        "company_tags_status": "UNVERIFIED",
+        "concept_id": "computational_thinking.logical_operators",
+        "domain": "computational_thinking",
+        "lesson_slug": null,
+        "mapping_conflicts": [],
+        "mapping_source": "sub_topic",
+        "pattern": "logical_operators",
+        "repair_family": "concept_accuracy",
+        "retention_policy": "srs_default",
+        "retention_schedule": {
+          "authoritative_state": "PostgreSQL_review_cards",
+          "engine": "SpacedRepetitionEngine",
+          "initial_step": "10_minutes",
+          "next_good_steps": [
+            "1_day",
+            "3_days",
+            "adaptive_interval"
+          ],
+          "policy": "SM-2"
+        },
+        "target_company_lenses": {
+          "accenture": "source_company_tag",
+          "capgemini": "source_company_tag",
+          "cgi": "shared_pattern",
+          "coforge": "shared_pattern",
+          "cognizant": "source_company_tag",
+          "deloitte": "shared_pattern",
+          "dxc": "shared_pattern",
+          "genpact": "shared_pattern",
+          "hcltech": "shared_pattern",
+          "hexaware": "shared_pattern",
+          "ibm": "shared_pattern",
+          "infosys": "source_company_tag",
+          "ltimindtree": "shared_pattern",
+          "mphasis": "shared_pattern",
+          "ntt_data": "shared_pattern",
+          "persistent": "shared_pattern",
+          "tcs_nqt": "source_company_tag",
+          "tech_mahindra": "shared_pattern",
+          "virtusa": "shared_pattern",
+          "wipro_nlth": "source_company_tag"
+        },
+        "visualization": {
+          "available": false
+        }
+      },
+      "mapping_conflicts": [],
+      "mapping_source": "sub_topic",
+      "normalization": {
+        "conflicts": [],
+        "corrections": [],
+        "error": null,
+        "passed": true
+      },
+      "pattern": "logical_operators",
+      "payload": {
+        "candidate_status": "HUMAN_REVIEW_PENDING",
+        "companies": [
+          "accenture",
+          "capgemini",
+          "cognizant",
+          "infosys",
+          "tcs",
+          "wipro"
+        ],
+        "content_fingerprint": "e66d3d1afbec5475253894729d087da828b35ad722339d9a05d7d5b77400f880",
+        "correct_answer": "No",
+        "correct_index": 0,
+        "difficulty": "medium",
+        "explanation": "a > 3 is true (5 > 3). b != 0 is false (0 != 0 is false). && requires both true, so condition is false. Prints \"No\".",
+        "format": "single",
+        "id": "programming_logic_2034",
+        "is_active": false,
+        "options": [
+          "No",
+          "Yes",
+          "Compile error",
+          "Runtime error"
+        ],
+        "provenance_status": "UNVERIFIED",
+        "question": "What is the output?\nint a = 5, b = 0;\nif (a > 3 && b != 0) printf(\"Yes\");\nelse printf(\"No\");",
+        "question_title": "What is the output?\nint a = 5, b = 0;\nif (a > 3 && b != 0) printf(\"Yes\");\nelse p",
+        "role": [
+          "campus"
+        ],
+        "serving_status": "QUARANTINED",
+        "source_bank": "tcs_nqt_mcq_verified",
+        "sub_topic": "Logical Operators",
+        "test_cases": [],
+        "topic": "Programming Logic",
+        "trick": "['Thinking && means OR', 'Not evaluating both sides']",
+        "trust_status": "UNVERIFIED",
+        "type": "aptitude",
+        "verified_at": "2026-09-21T04:13:12.013742+00:00",
+        "verified_by": "auto_verify_tcs_nqt",
+        "worked_solution": "a > 3 is true (5 > 3). b != 0 is false (0 != 0 is false). && requires both true, so condition is false. Prints \"No\"."
+      },
+      "quarantine_reasons": [],
+      "release_eligible": false,
+      "repair_family": "concept_accuracy",
+      "retention_policy": "srs_default",
+      "retention_schedule": {
+        "authoritative_state": "PostgreSQL_review_cards",
+        "engine": "SpacedRepetitionEngine",
+        "initial_step": "10_minutes",
+        "next_good_steps": [
+          "1_day",
+          "3_days",
+          "adaptive_interval"
+        ],
+        "policy": "SM-2"
+      },
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "runtime_availability": {
+        "c": {
+          "available": false,
+          "contract_declared": false,
+          "reason": "No explicit source contract or reference solution for this runtime.",
+          "reference_evidence": false,
+          "runtime_evidence": false
+        },
+        "cpp": {
+          "available": false,
+          "contract_declared": false,
+          "reason": "No explicit source contract or reference solution for this runtime.",
+          "reference_evidence": false,
+          "runtime_evidence": false
+        },
+        "java": {
+          "available": false,
+          "contract_declared": false,
+          "reason": "No explicit source contract or reference solution for this runtime.",
+          "reference_evidence": false,
+          "runtime_evidence": false
+        },
+        "python": {
+          "available": false,
+          "contract_declared": false,
+          "reason": "No explicit source contract or reference solution for this runtime.",
+          "reference_evidence": false,
+          "runtime_evidence": false
+        }
+      },
+      "serving_status": "QUARANTINED",
+      "source_completeness": {
+        "missing_fields": [
+          "section",
+          "source_url"
+        ],
+        "present_fields": [
+          "company",
+          "difficulty",
+          "topic"
+        ],
+        "required_fields": [
+          "company",
+          "difficulty",
+          "section",
+          "source_url",
+          "topic"
+        ],
+        "score": 60,
+        "verification_status": "UNVERIFIED"
+      },
+      "source_evidence": {
+        "duplicate_count": 0,
+        "inventory_decision": "QUARANTINED",
+        "inventory_quarantine_reason": "discovered_outside_canonical_registry",
+        "occurrences": [
+          {
+            "content_fingerprint": "e66d3d1afbec5475253894729d087da828b35ad722339d9a05d7d5b77400f880",
+            "id": "programming_logic_2034",
+            "path": "app/data/tcs_nqt_mcq_verified.json",
+            "record_index": 2034,
+            "record_number": 2035,
+            "source_file_sha256": "c1a7aa7a16c96b4abb4e45b77ad0d9a60d5490955390139f0c0be602eeecb021"
+          }
+        ],
+        "provenance": {
+          "fields_present": [
+            "provenance",
+            "trust_status",
+            "verification_version"
+          ],
+          "promotion_allowed": false,
+          "provenance_present": true,
+          "status": "UNVERIFIED"
+        },
+        "record": {
+          "content_fingerprint": "e66d3d1afbec5475253894729d087da828b35ad722339d9a05d7d5b77400f880",
+          "id": "programming_logic_2034",
+          "path": "app/data/tcs_nqt_mcq_verified.json",
+          "record_index": 2034,
+          "record_number": 2035,
+          "source_file_sha256": "c1a7aa7a16c96b4abb4e45b77ad0d9a60d5490955390139f0c0be602eeecb021"
+        },
+        "source_file_sha256": "c1a7aa7a16c96b4abb4e45b77ad0d9a60d5490955390139f0c0be602eeecb021"
+      },
+      "status": "HUMAN_REVIEW_PENDING",
+      "target_company_lenses": {
+        "accenture": "source_company_tag",
+        "capgemini": "source_company_tag",
+        "cgi": "shared_pattern",
+        "coforge": "shared_pattern",
+        "cognizant": "source_company_tag",
+        "deloitte": "shared_pattern",
+        "dxc": "shared_pattern",
+        "genpact": "shared_pattern",
+        "hcltech": "shared_pattern",
+        "hexaware": "shared_pattern",
+        "ibm": "shared_pattern",
+        "infosys": "source_company_tag",
+        "ltimindtree": "shared_pattern",
+        "mphasis": "shared_pattern",
+        "ntt_data": "shared_pattern",
+        "persistent": "shared_pattern",
+        "tcs_nqt": "source_company_tag",
+        "tech_mahindra": "shared_pattern",
+        "virtusa": "shared_pattern",
+        "wipro_nlth": "source_company_tag"
+      },
+      "trust_status": "UNVERIFIED",
+      "visualization": {
+        "available": false
+      }
+    }
+  ],
+  "service_version": "question-candidate-recovery.v1",
+  "summary": {
+    "auto_validated": 9457,
+    "corrected": 42225,
+    "deduplicated": 43966,
+    "duplicate_groups": 19690,
+    "emitted_candidates": 1,
+    "fingerprint_failures": 0,
+    "human_review_pending": 41560,
+    "inventory_question_shaped_records": 85526,
+    "loaded_records": 111696,
+    "non_question_records": 26170,
+    "potential": 85526,
+    "quarantined": 32589,
+    "question_records_loaded": 85526,
+    "recovered": 37296,
+    "release_eligible": 0,
+    "runtime_execution_checked": 321,
+    "runtime_execution_failed": 51,
+    "runtime_execution_passed": 270,
+    "selected_domain": "computational_thinking",
+    "selected_domain_counts": {
+      "aptitude": 5013,
+      "behavioral": 50,
+      "coding": 500,
+      "computational_thinking": 1,
+      "cs_fundamentals": 85,
+      "dsa": 3000,
+      "interview": 150,
+      "pseudocode": 25,
+      "reasoning": 719,
+      "sql": 337,
+      "verbal": 120
+    },
+    "source_files_discovered": 164,
+    "source_files_loaded": 164,
+    "source_read_errors": 0,
+    "status_counts": {
+      "HUMAN_REVIEW_PENDING": 8971,
+      "QUARANTINED": 32589
+    },
+    "unique_candidates": 41560
+  }
+}

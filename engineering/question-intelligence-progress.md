@@ -42,6 +42,7 @@ authorize database writes to live systems or promotion of unverified content.
 | 19 | Per-record question recovery ledger | COMPLETE | Deterministic ledger reuses inventory, canonical normalization and fingerprints; a real batch processed 500 of 85,526 question-shaped records across 164 sources, emitted no payloads, and quarantined all 500; focused recovery tests pass |
 | 20 | Founder company target reconciliation | COMPLETE | Existing company lens now exposes the ordered 20-company target, preserves Birlasoft/UST as legacy unconfigured labels, and adds safe spacing/hyphen aliases; focused lens tests pass (one unrelated fixture encoding test remains) |
 | 21 | Infrastructure/content failure guard | COMPLETE | Persisted compiler/grader/content failure classifications return insufficient evidence, create no student repair, and never become misconceptions; 3 new behavioral tests pass |
+| 22 | Full question payload recovery and versioned candidate banks | COMPLETE WITH TRUST GATE | Entire 85,526-record recoverable inventory scanned across 164 sources; 37,296 payloads recovered, 42,225 schema repairs applied, 43,966 duplicate records removed, 41,560 globally unique candidates retained, and 10,000 selected into 11 domain banks; 321 Python cases executed (270 pass, 51 fail), all candidates remain UNVERIFIED/QUARANTINED, release-eligible count is 0 |
 
 ## Baseline observations
 
@@ -67,6 +68,13 @@ authorize database writes to live systems or promotion of unverified content.
   content fingerprint, normalization result, duplicate status, explicit tags,
   educational-contract presence, and quarantine decision. It never emits
   prompts, answers, hidden tests, solutions, or provenance claims.
+
+- Batch 22 is the first payload-recovery pass rather than an audit-only ledger.
+  It preserves normalized question payloads in `backend/app/data/candidates/question_recovery_v1/`,
+  split by canonical domain, with source evidence and trust state attached to
+  every row. It does not promote content: independent correctness review,
+  native compiler evidence, PostgreSQL release metadata, and human review
+  remain required.
 
 ## Batch 1 evidence
 

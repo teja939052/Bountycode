@@ -84,6 +84,7 @@ _INVENTORY_PATH_EXCLUSIONS = frozenset(
         "private",
         "quality_reports",
         "research",
+        "recovery",
         "report",
         "reports",
         "resource",

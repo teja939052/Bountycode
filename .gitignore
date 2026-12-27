@@ -129,6 +129,10 @@ backend/docs/research/*_inventory.json
 backend/docs/research/*_audit.json
 backend/docs/research/*_ledger*.json
 
+# The recovery CLI's unsplit compatibility packet is a local staging artifact;
+# versioned candidate content lives in the domain-split recovery directory.
+backend/app/data/candidates/question_recovery_v1.json
+
 # Pytest output logs
 backend/test_out.txt
 backend/test_output.txt
