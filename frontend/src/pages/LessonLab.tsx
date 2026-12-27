@@ -256,8 +256,6 @@ export default function LessonLab() {
     </div>}>
       <WidgetComponent
         skillId={lesson.canonical_skill}
-        sessionId={sessionId}
-        sessionStudentId={sessionStudentId}
         currentValue={simulationView?.current_value}
         memory={simulationView?.memory}
         pointers={simulationView?.pointers}
@@ -351,17 +349,7 @@ export default function LessonLab() {
               )}
 
               {/* Widget renderer */}
-              {WidgetComponent && (
-                <WidgetComponent
-                  skillId={lesson.canonical_skill}
-                  currentValue={simulationView?.current_value}
-                  memory={simulationView?.memory}
-                  pointers={simulationView?.pointers}
-                  output={simulationView?.output}
-                  variables={simulationView?.variables}
-                  current_line={simulationView?.current_line}
-                />
-              )}
+              {WidgetComponentWithFallback}
 
               {/* Fallback: decision card for steps with options but no widget */}
               {!WidgetComponentWithFallback && currentStep.options && currentStep.correct_index !== undefined && (

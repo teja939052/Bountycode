@@ -41,6 +41,7 @@ import { Button } from "../components/design-system/Button";
 import CodeTracer from "../components/learning/CodeTracer";
 import {revealHints} from "../utils/learningTimeline.mjs";
 import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBuilder, MemoryDiagram, AlgorithmDesigner } from "../components/learning";
+import { WIDGET_REGISTRY } from "../components/widgets/widgetRegistry";
 
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
@@ -54,7 +55,7 @@ type Step = {
   cresnel_phase?: string;
   cresnel_lab?: boolean;
   step_number: number;
-  step_type: "explain" | "interactive" | "practice" | "assessment" | "predict_output" | "fill_blank" | "order_steps" | "code_lab" | "sql_lab" | "debug_choice" | "api_scenario" | "ct_interactive";
+  step_type: "explain" | "interactive" | "practice" | "assessment" | "predict_output" | "fill_blank" | "order_steps" | "code_lab" | "sql_lab" | "debug_choice" | "api_scenario" | "ct_interactive" | "visual_lab";
   title: string;
   question?: string;
   content?: string;
@@ -81,6 +82,10 @@ type Step = {
   component_id?: string;
   props?: Record<string, any>;
   page_type?: PageType;
+  visual?: string;
+  widget_id?: string;
+  simulation_engine_id?: string;
+  simulation_parameters?: Record<string, unknown>;
 };
 
 
@@ -187,6 +192,8 @@ export default function LessonPlayer() {
   const progressLoaded = useRef(false);
   const [resumedFromStep, setResumedFromStep] = useState(false);
   const [resumeWarning, setResumeWarning] = useState("");
+  const [runtimeSession, setRuntimeSession] = useState<{session_id: string; student_id: string} | null>(null);
+  const [simulationView, setSimulationView] = useState<Record<string, unknown> | null>(null);
   useEffect(() => {
     let cancelled = false;
     progressLoaded.current = false;
@@ -213,6 +220,8 @@ export default function LessonPlayer() {
     setCodeDraft("");
     setCodeLabResult(null);
     setHintsRevealed(0);
+    setRuntimeSession(null);
+    setSimulationView(null);
 
     // The approved public projection is read-only and never becomes a gradable lesson.
     void publicContent.get("lesson", lessonSlug).then(payload => {
@@ -257,6 +266,20 @@ export default function LessonPlayer() {
     };
   }, [lessonSlug, trackId, moduleId, topicId]);
 
+  useEffect(() => {
+    if (!lesson?.steps.some((item) => Boolean(item.widget_id))) return;
+    let cancelled = false;
+    void api.lessonRuntime.startSession(lessonSlug)
+      .then((session) => {
+        if (!cancelled) setRuntimeSession({session_id: session.session_id, student_id: session.student_id});
+      })
+      .catch(() => {
+        // A visual can still run as a formative local interaction when a
+        // durable session is unavailable; it never writes mastery or rewards.
+      });
+    return () => { cancelled = true; };
+  }, [lesson, lessonSlug]);
+
   // Reading a step must not submit an empty graded answer.
   useEffect(() => {
     setTextAnswer("");
@@ -271,7 +294,35 @@ export default function LessonPlayer() {
         : [],
     );
     setCodeDraft(activeStep?.step_type === "code_lab" ? activeStep.starter_code || "" : "");
+    setSimulationView(null);
   }, [currentStep, lessonSlug, lesson]);
+
+  const handleVisualAction = useCallback(async (action: string, payload: Record<string, unknown> = {}) => {
+    if (!lesson) return;
+    setStepError("");
+    setCtInteracted(true);
+    if (!runtimeSession) return;
+    try {
+      const result = await api.lessonRuntime.submitInteraction(
+        runtimeSession.session_id,
+        runtimeSession.student_id,
+        action,
+        { ...payload, submission_id: `visual_${lessonSlug}_${currentStep}_${Date.now()}` },
+      );
+      if (result.correct === false) {
+        setStepError(result.feedback || "Try the interaction again.");
+        setCtInteracted(false);
+      }
+      const view = await api.lessonRuntime.getSimulationView(
+        runtimeSession.session_id,
+        runtimeSession.student_id,
+        `${lessonSlug}_step_${currentStep}`,
+      ).catch(() => null);
+      if (view?.view) setSimulationView(view.view);
+    } catch (error: any) {
+      setStepError(error?.message || "The visual interaction could not be saved. You can continue exploring locally.");
+    }
+  }, [lesson, runtimeSession, lessonSlug, currentStep]);
 
   const handleAnswer = useCallback(
     async (index: number) => {
@@ -449,11 +500,13 @@ export default function LessonPlayer() {
   const goNext = useCallback(async () => {
     if (!lesson) return;
     const step = lesson.steps[currentStep];
-    const mustAttempt = ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "code_lab", "sql_lab", "debug_choice", "api_scenario"].includes(step.step_type);
+    const mustAttempt = ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "code_lab", "sql_lab", "debug_choice", "api_scenario", "visual_lab"].includes(step.step_type);
     const stepCompleted = step.step_type === "code_lab"
       ? Boolean(codeLabResult?.passed)
       : step.step_type === "sql_lab"
         ? Boolean(answerResult?.correct)
+        : step.step_type === "visual_lab"
+          ? ctInteracted
         : Boolean(answerResult?.correct);
     if (mustAttempt && !stepCompleted) {
       setStepError(
@@ -490,7 +543,7 @@ export default function LessonPlayer() {
       setPhase("assessment");
       setAssessmentError("");
     }
-  }, [lesson, lessonSlug, currentStep, answerResult, codeLabResult, saving]);
+  }, [lesson, lessonSlug, currentStep, answerResult, codeLabResult, saving, ctInteracted]);
 
   const goBack = useCallback(() => {
     if (phase === "assessment") {
@@ -744,6 +797,7 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
+  const StepWidget = step.widget_id ? WIDGET_REGISTRY[step.widget_id]?.component : null;
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
   );
@@ -932,6 +986,33 @@ export default function LessonPlayer() {
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
+
+          {step.visual && (
+            <section className="mb-4 rounded-2xl border border-slate-200 bg-slate-50 p-4" aria-label="Lesson visual model">
+              <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-brand-sky">BountyForge · visual model</p>
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-text-primary">{step.visual}</p>
+            </section>
+          )}
+
+          {StepWidget && (
+            <section className="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-3" aria-label="Interactive lesson visual">
+              <Suspense fallback={<p role="status" className="p-4 text-sm text-text-secondary">Opening interactive visual…</p>}>
+                <StepWidget
+                  {...(step.simulation_parameters || {})}
+                  parameters={step.simulation_parameters}
+                  skillId={lesson.skill_id}
+                  currentValue={simulationView?.current_value}
+                  memory={simulationView?.memory}
+                  pointers={simulationView?.pointers}
+                  output={simulationView?.output}
+                  variables={simulationView?.variables}
+                  current_line={simulationView?.current_line}
+                  onAction={handleVisualAction}
+                />
+              </Suspense>
+              <p className="mt-2 text-xs leading-5 text-text-secondary">Explore the model, then continue. This interaction is formative and does not by itself change mastery, XP or readiness.</p>
+            </section>
+          )}
 
           {currentStep===0&&!lesson.cresnel_theme&&lesson.skill_id&&<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
           {GoldenCTLab && !lesson.cresnel_theme && searchParams.get("golden")==="1" && currentStep===0 && lesson.skill_id && <Suspense fallback={<p>Loading formative developer preview…</p>}><GoldenCTLab key={lessonSlug} skill={lesson.skill_id} lesson={lesson.slug || lesson.id}/></Suspense>}
@@ -1410,7 +1491,7 @@ export default function LessonPlayer() {
               disabled={saving || (
                 ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "debug_choice", "api_scenario"].includes(step.step_type)
                 && !answerResult?.correct
-               ) || (step.step_type === "code_lab" && !codeLabResult?.passed) || (step.step_type === "sql_lab" && !answerResult?.correct) || (step.step_type === "ct_interactive" && !ctInteracted)}
+               ) || (step.step_type === "code_lab" && !codeLabResult?.passed) || (step.step_type === "sql_lab" && !answerResult?.correct) || (step.step_type === "ct_interactive" && !ctInteracted) || (step.step_type === "visual_lab" && !ctInteracted)}
               className="rounded-xl bg-brand-sky px-4 py-2 text-sm text-white hover:bg-brand-sky/90 disabled:opacity-50"
             >
               {saving ? (
