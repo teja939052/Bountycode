@@ -39,6 +39,9 @@ authorize database writes to live systems or promotion of unverified content.
 | 16 | Opt-in question-source recovery inventory | COMPLETE | Real filesystem scan covered 1,603 JSON files and 164 conservative unregistered sources / 85,526 question-shaped records; hash/counts only, all quarantined, no payloads or promotion; 11 focused tests pass |
 | 17 | Analytics query performance indexes | COMPLETE | Additive owner/time indexes for learning attempts, coding submissions and analytics events; 13 static PostgreSQL SQL/privacy tests pass; no live database used |
 | 18 | Native compiler evidence harness | PARTIAL | 13 tests collected: 6 real Python/contract/process tests passed and 7 explicitly skipped because gcc, g++, javac and java are unavailable; this is not native-runtime certification |
+| 19 | Per-record question recovery ledger | COMPLETE | Deterministic ledger reuses inventory, canonical normalization and fingerprints; a real batch processed 500 of 85,526 question-shaped records across 164 sources, emitted no payloads, and quarantined all 500; focused recovery tests pass |
+| 20 | Founder company target reconciliation | COMPLETE | Existing company lens now exposes the ordered 20-company target, preserves Birlasoft/UST as legacy unconfigured labels, and adds safe spacing/hyphen aliases; focused lens tests pass (one unrelated fixture encoding test remains) |
+| 21 | Infrastructure/content failure guard | COMPLETE | Persisted compiler/grader/content failure classifications return insufficient evidence, create no student repair, and never become misconceptions; 3 new behavioral tests pass |
 
 ## Baseline observations
 
@@ -59,6 +62,11 @@ authorize database writes to live systems or promotion of unverified content.
   unregistered files. These are recovery evidence only: every source remains
   quarantined until the independent correctness, provenance and contract gates
   are satisfied. This count is not a verified-question or publication count.
+
+- The recovery ledger is metadata-only and per-record: source row, file hash,
+  content fingerprint, normalization result, duplicate status, explicit tags,
+  educational-contract presence, and quarantine decision. It never emits
+  prompts, answers, hidden tests, solutions, or provenance claims.
 
 ## Batch 1 evidence
 

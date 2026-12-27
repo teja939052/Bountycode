@@ -263,3 +263,45 @@ async def test_visualization_never_uses_engine_defaults_without_released_input()
     assert result["visualization"]["request"] is None
     assert "structured visible input" in result["visualization"]["reason"]
     assert len(creator_calls) == 1
+
+
+@pytest.mark.asyncio
+async def test_infrastructure_failure_does_not_create_student_repair():
+    service, user_id, attempt_id, _missions, creator_calls = make_service()
+    service.attempt_repo.attempt.attempt_metadata["failure_category"] = "compiler_unavailable"
+
+    result = await service.analyze_incorrect_attempt(user_id, attempt_id)
+
+    assert result["status"] == "insufficient_evidence"
+    assert result["reason"] == "infrastructure_failure"
+    assert result["evidence"]["failure_classification"] == "infrastructure_failure"
+    assert result["diagnosis"]["status"] == "unknown"
+    assert result["repair"]["status"] == "not_created"
+    assert len(creator_calls) == 0
+
+
+@pytest.mark.asyncio
+async def test_invalid_grading_evidence_does_not_reduce_mastery():
+    service, user_id, attempt_id, _missions, creator_calls = make_service()
+    service.attempt_repo.attempt.attempt_metadata["grading_valid"] = False
+
+    result = await service.analyze_incorrect_attempt(user_id, attempt_id)
+
+    assert result["status"] == "insufficient_evidence"
+    assert result["reason"] == "invalid_grading_evidence"
+    assert result["mastery"]["advance_allowed"] is False
+    assert result["repair"]["mission_id"] is None
+    assert len(creator_calls) == 0
+
+
+@pytest.mark.asyncio
+async def test_broken_question_does_not_become_a_misconception():
+    service, user_id, attempt_id, _missions, creator_calls = make_service()
+    service.attempt_repo.attempt.attempt_metadata["question_valid"] = False
+
+    result = await service.analyze_incorrect_attempt(user_id, attempt_id)
+
+    assert result["status"] == "insufficient_evidence"
+    assert result["reason"] == "question_content_invalid"
+    assert result["diagnosis"]["misconceptions"] == []
+    assert len(creator_calls) == 0

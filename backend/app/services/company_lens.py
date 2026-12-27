@@ -8,11 +8,35 @@ from app.services.question_release import normalize_tag
 from app.services.skill_taxonomy import all_canonical_ids
 
 BLUEPRINTS = company_blueprints["company_blueprints"]
-ALIASES = {"tcs":"tcs_nqt","tcs_nqt":"tcs_nqt","tata_consultancy_services":"tcs_nqt",
-           "wipro":"wipro_nlth","wipro_nlth":"wipro_nlth",
-           "cognizant_genc":"cognizant","cognizant_gen_c":"cognizant","hcl_tech":"hcltech",
-           "hcl_technologies":"hcltech","lti_mindtree":"ltimindtree","nttdata":"ntt_data",
-           "dxc_technology":"dxc","persistent_systems":"persistent","techmahindra":"tech_mahindra"}
+# The founder's initial company-lens target.  Keep this ordered tuple as the
+# source of directory order; blueprint and planned dictionaries are lookup
+# tables, not an implicit product roster.
+FOUNDER_TARGET_COMPANY_IDS = (
+    "tcs_nqt", "infosys", "wipro_nlth", "accenture", "cognizant",
+    "capgemini", "hcltech", "tech_mahindra", "ltimindtree", "ibm",
+    "deloitte", "cgi", "mphasis", "hexaware", "persistent", "virtusa",
+    "ntt_data", "dxc", "coforge", "genpact",
+)
+
+# These labels occur in historical source material, but are not part of the
+# founder target and have no configured employer blueprint here.
+LEGACY_SOURCE_LABELS = {"birlasoft": "Birlasoft", "ust": "UST"}
+
+ALIASES = {
+    "tcs": "tcs_nqt", "tcs_nqt": "tcs_nqt",
+    "tata_consultancy_services": "tcs_nqt",
+    "wipro": "wipro_nlth", "wipro_nlth": "wipro_nlth",
+    "cognizant_genc": "cognizant", "cognizant_gen_c": "cognizant",
+    "cap_gemini": "capgemini",
+    "hcl_tech": "hcltech", "hcl_technologies": "hcltech",
+    "lti_mindtree": "ltimindtree", "nttdata": "ntt_data",
+    "dxc_technology": "dxc", "persistent_systems": "persistent",
+    "techmahindra": "tech_mahindra",
+    # Historical source labels are normalized only; they do not become target
+    # blueprints or acquire employer-specific requirements.
+    "birlasoft": "birlasoft", "birla_soft": "birlasoft",
+    "ust": "ust", "u_s_t": "ust", "ust_global": "ust",
+}
 GROUPS = {
     "quantitative_aptitude":{"aptitude"}, "numerical_ability":{"aptitude"},
     "logical_reasoning":{"reasoning","pseudocode"}, "reasoning_ability":{"reasoning","pseudocode"},
@@ -49,10 +73,27 @@ def role_weights(blueprint, role="", company=""):
                 1.0 if d in foundation or d=="coding" else .8)
     return {sid:weights[sid.split(".",1)[0]] for sid in all_canonical_ids() if sid.split(".",1)[0] in weights}
 
-def directory():
-    return [{"id":key,"name":bp.get("name",key),"status":"configured_unverified",
-             "roles":bp.get("hiring_tracks",[])} for key,bp in BLUEPRINTS.items()]+[
-             {"id":key,"name":name,"status":"blueprint_pending","roles":[]} for key,name in PLANNED.items()]
+def _directory_row(key):
+    blueprint = BLUEPRINTS.get(key)
+    if blueprint:
+        return {"id": key, "name": blueprint.get("name", key),
+                "status": "configured_unverified",
+                "roles": blueprint.get("hiring_tracks", [])}
+    return {"id": key, "name": PLANNED[key], "status": "blueprint_pending",
+            "roles": []}
+
+
+def directory(include_legacy=False):
+    """Return the deterministic founder target directory.
+
+    Legacy source labels are opt-in so historical tags remain inspectable
+    without changing the 20-company target or presenting them as configured.
+    """
+    rows = [_directory_row(key) for key in FOUNDER_TARGET_COMPANY_IDS]
+    if include_legacy:
+        rows.extend({"id": key, "name": name, "status": "blueprint_pending",
+                     "roles": []} for key, name in LEGACY_SOURCE_LABELS.items())
+    return rows
 
 def relevance(question, company, weights, language):
     skill=question.get("skill_id","")

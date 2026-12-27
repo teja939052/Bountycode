@@ -135,6 +135,63 @@ _VISUAL_INPUT_ORDER = {
     "aptitude.ratio": ("first_ratio", "second_ratio", "value_per_part"),
 }
 
+# These labels are written by server-owned compiler/assessment boundaries.
+# They are deliberately narrower than generic ``error``/``failed`` text:
+# syntax errors, runtime errors and student timeouts remain diagnosable
+# learning evidence, while judge/network/content failures do not reduce skill.
+_INFRASTRUCTURE_FAILURE_LABELS = frozenset({
+    "compiler_unavailable",
+    "executor_unavailable",
+    "grader_unavailable",
+    "judge_unavailable",
+    "network_error",
+    "service_unavailable",
+    "upstream_timeout",
+    "rate_limited",
+    "offline",
+    "api_error",
+})
+_CONTENT_FAILURE_LABELS = frozenset({
+    "broken_question",
+    "invalid_question",
+    "invalid_test_case",
+    "ambiguous_question",
+    "missing_expected_output",
+    "content_contract_invalid",
+})
+
+
+def _failure_exclusion(metadata: dict, evidence_data: dict, fields: dict) -> tuple[str, str] | None:
+    """Classify persisted non-student failures before diagnosis or repair.
+
+    Only server-owned classifications are trusted.  Free-form error messages
+    are never enough to label a student failure as infrastructure or content.
+    """
+
+    if metadata.get("infrastructure_failure") is True or evidence_data.get("infrastructure_failure") is True:
+        return "infrastructure_failure", "Compiler, network, or grading infrastructure failed; no student mistake was recorded."
+    if metadata.get("grading_valid") is False or evidence_data.get("grading_valid") is False:
+        return "invalid_grading_evidence", "The grader did not produce valid authoritative evidence; mastery is unchanged."
+    if metadata.get("question_valid") is False or evidence_data.get("question_valid") is False:
+        return "question_content_invalid", "The released question or its test contract is invalid; no student mistake was recorded."
+
+    labels = []
+    for value in (
+        metadata.get("failure_category"),
+        evidence_data.get("failure_category"),
+        metadata.get("error_type"),
+        evidence_data.get("error_type"),
+        fields.get("error_type"),
+    ):
+        normalized = _string(value)
+        if normalized:
+            labels.append(normalized.lower().replace("-", "_").replace(" ", "_"))
+    if any(label in _INFRASTRUCTURE_FAILURE_LABELS for label in labels):
+        return "infrastructure_failure", "Compiler, network, or grading infrastructure failed; no student mistake was recorded."
+    if any(label in _CONTENT_FAILURE_LABELS for label in labels):
+        return "question_content_invalid", "The released question or its test contract is invalid; no student mistake was recorded."
+    return None
+
 
 def _visualization_spec(question: dict) -> tuple[Any, Optional[str]]:
     """Resolve an engine from an explicit released-question tag only.
@@ -452,6 +509,9 @@ class QuestionIntelligenceService:
             "passed_count": _first(source_data, "passed_count", default=None),
             "total": _first(source_data, "total", "total_cases", "total_count", default=None),
             "all_passed": _first(source_data, "all_passed", default=None),
+            "failure_category": _first(source_data, "failure_category", "failure_classification", default=None),
+            "grading_valid": _first(source_data, "grading_valid", default=None),
+            "question_valid": _first(source_data, "question_valid", default=None),
         }
 
         question = await self._question_for_attempt(attempt, metadata)
@@ -463,6 +523,21 @@ class QuestionIntelligenceService:
         visualization = _visualization_projection(
             str(aid), question_id, question, failure_fields
         )
+
+        excluded_failure = _failure_exclusion(metadata, evidence_data, failure_fields)
+        if excluded_failure is not None:
+            classification, exclusion_reason = excluded_failure
+            return self._insufficient(
+                str(uid),
+                str(aid),
+                reason=classification,
+                failure_fields=failure_fields,
+                subject=subject,
+                evidence_type=_string(getattr(attempt, "evidence_type", None)),
+                visualization=visualization,
+                failure_classification=classification,
+                exclusion_reason=exclusion_reason,
+            )
 
         insufficient_reason = self._evidence_problem(attempt, evidence, metadata, failure_fields, skill)
         if insufficient_reason is not None:
@@ -861,18 +936,25 @@ class QuestionIntelligenceService:
         subject: Optional[str],
         evidence_type: Optional[str],
         visualization: Optional[dict] = None,
+        failure_classification: Optional[str] = None,
+        exclusion_reason: Optional[str] = None,
     ) -> dict:
+        evidence_projection = {
+            "quality": "insufficient",
+            "server_graded": None,
+            "trust_status": None,
+            "evidence_type": evidence_type,
+            "failure_fields": failure_fields,
+        }
+        if failure_classification:
+            evidence_projection["failure_classification"] = failure_classification
         return {
             "user_id": user_id,
             "attempt_id": attempt_id,
             "status": "insufficient_evidence",
             "reason": reason,
             "evidence": {
-                "quality": "insufficient",
-                "server_graded": None,
-                "trust_status": None,
-                "evidence_type": evidence_type,
-                "failure_fields": failure_fields,
+                **evidence_projection,
             },
             "diagnosis": {
                 "status": "unknown",
@@ -880,7 +962,7 @@ class QuestionIntelligenceService:
                 "subject": subject or "unknown",
                 "codes": [],
                 "misconceptions": [],
-                "reason": "No deterministic diagnosis was asserted because the persisted evidence is insufficient.",
+                "reason": exclusion_reason or "No deterministic diagnosis was asserted because the persisted evidence is insufficient.",
             },
             "visualization": visualization or {
                 "status": "unavailable",

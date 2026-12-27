@@ -1,7 +1,16 @@
 import json
 from copy import deepcopy
 import pytest
-from app.services.company_lens import directory,company_id,role_weights,BLUEPRINTS,relevance
+from app.services.company_lens import (
+    BLUEPRINTS,
+    FOUNDER_TARGET_COMPANY_IDS,
+    LEGACY_SOURCE_LABELS,
+    PLANNED,
+    company_id,
+    directory,
+    relevance,
+    role_weights,
+)
 from app.services.question_release import digest,resolve_release
 from app.services.question_store import BACKEND_ROOT
 from scripts.company_bank_inventory import normalized_choice,BANKS
@@ -9,7 +18,10 @@ from scripts.stage_company_bank import stage
 
 def test_directory_and_role_lenses():
     rows=directory()
+    assert tuple(r["id"] for r in rows)==FOUNDER_TARGET_COMPANY_IDS
     assert len(rows)==20 and len({r["id"] for r in rows})==20
+    assert all(row["id"] in BLUEPRINTS or row["id"] in PLANNED for row in rows)
+    assert [company_id(row["id"]) for row in rows] == list(FOUNDER_TARGET_COMPANY_IDS)
     assert sum(r["status"]=="blueprint_pending" for r in rows)==14
     assert company_id("TCS")=="tcs_nqt" and company_id("Wipro")=="wipro_nlth"
     ninja=role_weights(BLUEPRINTS["tcs_nqt"],"ninja","tcs_nqt")
@@ -20,6 +32,43 @@ def test_directory_and_role_lenses():
     assert relevance(q,"tcs_nqt",ninja,"python")=="source_company_tag"
     assert relevance(q,"infosys",ninja,"python")=="shared_pattern"
     assert relevance({**q,"language":"java"},"tcs_nqt",ninja,"python") is None
+
+
+@pytest.mark.parametrize(
+    ("label", "expected"),
+    [
+        ("TCS NQT", "tcs_nqt"),
+        ("Cap Gemini", "capgemini"),
+        ("HCL Tech", "hcltech"),
+        ("Tech-Mahindra", "tech_mahindra"),
+        ("LTI Mindtree", "ltimindtree"),
+        ("NTT Data", "ntt_data"),
+        ("DXC Technology", "dxc"),
+        ("Persistent Systems", "persistent"),
+    ],
+)
+def test_safe_spacing_and_hyphen_aliases(label, expected):
+    assert company_id(label) == expected
+
+
+def test_historical_source_labels_remain_legacy_and_unconfigured():
+    assert LEGACY_SOURCE_LABELS == {"birlasoft": "Birlasoft", "ust": "UST"}
+    assert company_id("Birlasoft") == "birlasoft"
+    assert company_id("Birla-Soft") == "birlasoft"
+    assert company_id("U S T") == "ust"
+    assert company_id("UST Global") == "ust"
+
+    rows = directory(include_legacy=True)
+    legacy = {row["id"]: row for row in rows if row["id"] in LEGACY_SOURCE_LABELS}
+    assert set(legacy) == set(LEGACY_SOURCE_LABELS)
+    assert all(row["status"] == "blueprint_pending" and row["roles"] == []
+               for row in legacy.values())
+    assert not set(legacy) & set(FOUNDER_TARGET_COMPANY_IDS)
+    from app.services.company_lens import preparation_weights
+    with pytest.raises(ValueError, match="Unknown company lens"):
+        preparation_weights("Birlasoft")
+    with pytest.raises(ValueError, match="Unknown company lens"):
+        preparation_weights("UST")
 
 def test_letter_text_conflicts_fail():
     raw={"id":"x","topic":"Percentages","difficulty":"easy","question":"Which?",
