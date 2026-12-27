@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
 import type { CompilerRuntimeTrace, CompilerVisualTrace, VisualEvent, VisualFrame } from "../../services/compilerVisualization";
 
@@ -89,8 +89,8 @@ function StructureRenderer({ family, frame, event, evidence, events, index }: { 
         <span className="rounded-full border border-[#cbdcf2] bg-[#f5f9ff] px-2 py-1 text-[10px] font-black text-[#315d8f]">{familyLabels[family]}</span>
       </div>
       <ArrayRenderer frame={frame} evidence={evidence} />
-      {stack.length > 0 && <div className="mt-3 rounded-xl border border-[#ddcfee] bg-[#fbf7ff] p-3" aria-label="Observed call stack renderer"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#6a4c93]">Observed call stack</p><div className="mt-2 space-y-1">{stack.map((name, stackIndex) => <div key={`${name}-${stackIndex}`} className="rounded-lg border border-[#ddcfee] bg-white px-2.5 py-2 font-mono text-xs text-[#6a4c93]">frame {stackIndex + 1} · {name}</div>)}</div></div>}
-      {heap.length > 0 && <div className="mt-3 rounded-xl border border-[#cbdcf2] bg-[#f5f9ff] p-3" aria-label="Observed heap allocation renderer"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#315d8f]">Observed heap allocations</p><div className="mt-2 grid gap-2 sm:grid-cols-2">{heap.map((allocation, allocationIndex) => <div key={`${allocationIndex}-${allocation.size}`} className="rounded-lg border border-[#cbdcf2] bg-white px-2.5 py-2 font-mono text-xs text-[#315d8f]">block {allocationIndex + 1} · {String(allocation.size)} bytes · {String(allocation.address)}</div>)}</div></div>}
+      {stack.length > 0 && <div className="mt-3 rounded-xl border border-[#ddcfee] bg-[#fbf7ff] p-3" aria-label="Observed call stack renderer"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#6a4c93]">Observed call stack</p><div className="mt-2 space-y-1">{stack.map((name, stackIndex) => <div key={`${name}-${stackIndex}`} data-arena-stack className="rounded-lg border border-[#ddcfee] bg-white px-2.5 py-2 font-mono text-xs text-[#6a4c93]">frame {stackIndex + 1} · {name}</div>)}</div></div>}
+      {heap.length > 0 && <div className="mt-3 rounded-xl border border-[#cbdcf2] bg-[#f5f9ff] p-3" aria-label="Observed heap allocation renderer"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#315d8f]">Observed heap allocations</p><div className="mt-2 grid gap-2 sm:grid-cols-2">{heap.map((allocation, allocationIndex) => <div key={`${allocationIndex}-${allocation.size}`} data-arena-heap className="rounded-lg border border-[#cbdcf2] bg-white px-2.5 py-2 font-mono text-xs text-[#315d8f]">block {allocationIndex + 1} · {String(allocation.size)} bytes · {String(allocation.address)}</div>)}</div></div>}
       {runtimeValue !== undefined && (
         <div className="mt-3 rounded-xl border border-[#cfe2d4] bg-white p-3">
           <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#718077]">Observed value</p>
@@ -145,10 +145,17 @@ export default function AlgorithmArena({ source, trace, runtimeTrace }: Algorith
     void import("gsap").then(({ gsap }) => {
       if (cancelled || !arenaRef.current) return;
       gsap.fromTo(arenaRef.current.querySelectorAll("[data-arena-cell]"), { y: 8, opacity: .45 }, { y: 0, opacity: 1, duration: .32, stagger: .035, ease: "power2.out", overwrite: true });
+      gsap.fromTo(arenaRef.current.querySelectorAll("[data-arena-stack], [data-arena-heap]"), { x: 10, opacity: .4 }, { x: 0, opacity: 1, duration: .28, stagger: .04, ease: "power2.out", overwrite: true });
       gsap.fromTo(arenaRef.current.querySelector('[data-arena-event]'), { x: -8, opacity: .55 }, { x: 0, opacity: 1, duration: .28, ease: "power2.out", overwrite: true });
     });
     return () => { cancelled = true; };
   }, [index, event?.id]);
+
+  const handleKeyDown = (keyboardEvent: KeyboardEvent<HTMLElement>) => {
+    if (keyboardEvent.key === "ArrowRight") { keyboardEvent.preventDefault(); setPlaying(false); setIndex((current) => Math.min(Math.max(0, events.length - 1), current + 1)); }
+    if (keyboardEvent.key === "ArrowLeft") { keyboardEvent.preventDefault(); setPlaying(false); setIndex((current) => Math.max(0, current - 1)); }
+    if (keyboardEvent.key === " ") { keyboardEvent.preventDefault(); setPlaying((current) => !current); }
+  };
 
   // Static source frames are never relabeled as runtime evidence. A runtime
   // trace gets a structure renderer only from its own bounded event payloads.
@@ -156,7 +163,7 @@ export default function AlgorithmArena({ source, trace, runtimeTrace }: Algorith
   const stepLabel = events.length ? `${index + 1} / ${events.length}` : "0 / 0";
 
   return (
-    <section ref={arenaRef} className="mt-5 border-t border-[#e3ece5] pt-4" aria-label="BountyForge Algorithm Arena">
+    <section ref={arenaRef} tabIndex={0} onKeyDown={handleKeyDown} className="mt-5 border-t border-[#e3ece5] pt-4 outline-none focus-visible:ring-2 focus-visible:ring-[#386bff]" aria-label="BountyForge Algorithm Arena" aria-description="Use left and right arrows to change events. Use space to play or pause.">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.18em] text-[#1f7a5c]">Algorithm Arena · universal event stage</p>
