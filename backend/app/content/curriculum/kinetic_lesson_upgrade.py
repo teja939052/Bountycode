@@ -146,9 +146,37 @@ def _scenario(row: Mapping[str, Any]) -> tuple[TopicSpec, dict[str, Any]]:
                 "algorithm": "binary_search", "array": [2, 5, 8, 11, 14, 19], "target": 11,
                 "pointers": {"lo": 0, "hi": 5}, "window_size": 1,
             }
+        if any(term in text for term in ("dynamic programming", "dynamic-programming", "memoization", "tabulation", "coin change", "knapsack")) or skill.endswith(".dp"):
+            return TopicSpec("dynamic_programming", "dp_lab", None, "dsa.misconception.state_definition"), {
+                "algorithm": "tabulation", "problem_type": "coin_change", "problem": "coin_change", "coins": [1, 3, 4], "target": 6,
+                "table": [0, None, None, None, None, None, None], "state_definition": "minimum coins for amount",
+            }
+        if any(term in text for term in ("backtracking", "permutation", "n queens", "subsets")):
+            return TopicSpec("backtracking", "recursion_lab", None, "dsa.misconception.undo_choice"), {
+                "algorithm": "backtracking", "function_type": "backtracking", "input_value": 3, "choices": [1, 2, 3], "depth": 0, "path": [], "decision": "choose_then_undo",
+            }
+        if any(term in text for term in ("recursion", "recursive", "call stack", "factorial")):
+            return TopicSpec("recursion", "recursion_lab", None, "dsa.misconception.base_case"), {
+                "algorithm": "factorial", "function_type": "factorial", "input": 4, "input_value": 4, "base_case": 0, "stack_frames": [4],
+            }
+        if any(term in text for term in ("sliding window", "window")):
+            return TopicSpec("sliding_window", "array_lab", "array_algorithm_v1", "dsa.misconception.window_boundary"), {
+                "algorithm": "sliding_window", "array": [2, 1, 5, 1, 3, 2], "window_size": 3,
+                "window": {"left": 0, "right": 2, "sum": 8}, "target": 9,
+            }
+        if any(term in text for term in ("two pointer", "two-pointer", "opposite ends")):
+            return TopicSpec("two_pointers", "array_lab", "array_algorithm_v1", "dsa.misconception.pointer_invariant"), {
+                "algorithm": "two_pointers", "array": [1, 2, 4, 7, 11], "target": 9,
+                "pointers": {"left": 0, "right": 4}, "invariant": "left + right is compared to target",
+            }
         if "sort" in text:
-            return TopicSpec("sorting", "sorting_lab", None, "dsa.misconception.invariant_break"), {
-                "algorithm": "bubble_sort", "array": [7, 2, 9, 1, 5], "highlight": "compare_adjacent",
+            algorithm = next((name for term, name in (
+                ("bubble", "bubble_sort"), ("insertion", "insertion_sort"),
+                ("selection", "selection_sort"), ("merge", "merge_sort"), ("quick", "quick_sort"),
+            ) if term in text), "bubble_sort")
+            return TopicSpec(f"sorting_{algorithm}", "sorting_lab", None, "dsa.misconception.invariant_break"), {
+                "algorithm": algorithm, "array": [7, 2, 9, 1, 5], "highlight": "compare_and_reorder",
+                "invariant": "the sorted region grows after each pass",
             }
         if "linked" in text:
             return TopicSpec("linked_list", "linked_list_lab", None, "dsa.misconception.pointer_rewire"), {
@@ -175,9 +203,16 @@ def _scenario(row: Mapping[str, Any]) -> tuple[TopicSpec, dict[str, Any]]:
             "algorithm": "traverse", "array": [12, 7, 19, 3, 15], "pointers": {"left": 0, "right": 4},
         }
     if domain == "quant":
-        return TopicSpec("quantitative_model", "math_lab", None, "aptitude.misconception.operation_order"), {
-            "problem_type": "percentage_change", "base_value": 1000, "increase_percent": 20, "decrease_percent": 10,
-            "steps": ["base", "increase", "decrease"],
+        problem_type = next((name for terms, name in (
+            (("successive", "percentage"), "successive_percentage"), (("percentage",), "percentage_change"),
+            (("ratio", "proportion"), "ratio"), (("profit", "loss", "discount"), "profit_loss"),
+            (("speed", "distance", "time"), "time_speed_distance"), (("work", "pipes"), "work_rate"),
+            (("interest", "principal"), "simple_interest"), (("probability", "chance"), "probability"),
+            (("average", "mean"), "average"),
+        ) if all(term in text for term in terms)), "percentage_change")
+        return TopicSpec(f"quant_{problem_type}", "math_lab", None, f"aptitude.misconception.{problem_type}"), {
+            "problem_type": problem_type, "base_value": 1000, "increase_percent": 20, "decrease_percent": 10,
+            "ratio": {"left": 2, "right": 3}, "rate": 5, "time": 4, "steps": ["identify quantities", "apply invariant", "check units"],
         }
     if domain == "reasoning":
         # The manifest reserves constraint_v1, but the runtime registry does
@@ -188,8 +223,26 @@ def _scenario(row: Mapping[str, Any]) -> tuple[TopicSpec, dict[str, Any]]:
             "question": "Which ordering satisfies every constraint?",
         }
     if domain == "os":
-        return TopicSpec("operating_system", "system_lab", None, "os.misconception.waiting_time"), {
-            "system_scenario": "cpu_scheduling", "processes": [{"id": "P1", "arrival": 0, "burst": 4}, {"id": "P2", "arrival": 1, "burst": 2}], "quantum": 2,
+        if any(term in text for term in ("page replacement", "paging", "fifo", "lru", "virtual memory")):
+            return TopicSpec("page_replacement", "system_lab", None, "os.misconception.page_fault_vs_latency"), {
+                "system_scenario": "page_replacement", "algorithm": "fifo", "reference_string": [1, 2, 3, 1, 4, 2],
+                "frame_count": 3, "frames": [None, None, None], "page_faults": 0,
+            }
+        if any(term in text for term in ("deadlock", "safe state", "banker's", "bankers")):
+            return TopicSpec("deadlock", "system_lab", None, "os.misconception.deadlock_cycle"), {
+                "system_scenario": "deadlock", "processes": ["P1", "P2"], "resources": ["R1", "R2"],
+                "allocation": {"P1": ["R1"], "P2": ["R2"]}, "requests": {"P1": ["R2"], "P2": ["R1"]},
+                "safe_sequence": [],
+            }
+        if any(term in text for term in ("race", "mutex", "semaphore", "synchronization", "critical section")):
+            return TopicSpec("concurrency", "system_lab", None, "os.misconception.atomicity"), {
+                "system_scenario": "race_condition", "threads": ["T1", "T2"], "shared_variable": 0,
+                "operations": [["read", "x"], ["increment", "x"], ["write", "x"]], "lock": False,
+            }
+        algorithm = "sjf" if "sjf" in text or "shortest" in text else "round_robin" if "round" in text else "fcfs"
+        return TopicSpec(f"os_{algorithm}", "system_lab", None, "os.misconception.waiting_time"), {
+            "system_scenario": "cpu_scheduling", "algorithm": algorithm,
+            "processes": [{"id": "P1", "arrival": 0, "burst": 4}, {"id": "P2", "arrival": 1, "burst": 2}, {"id": "P3", "arrival": 2, "burst": 1}], "quantum": 2,
         }
     if domain == "cn":
         return TopicSpec("network_protocol", "network_lab", None, "network.misconception.layer_responsibility"), {
@@ -208,16 +261,49 @@ def _scenario(row: Mapping[str, Any]) -> tuple[TopicSpec, dict[str, Any]]:
             "scenario": "explain_tradeoff", "constraints": ["clarity", "evidence", "tradeoff"],
         }
 
-    # Programming and computational-thinking fallback.  This is still a real
-    # deterministic state machine rather than a text-only placeholder.
+    # Programming and computational-thinking fallback. Pick a genuinely
+    # different state machine for the concept instead of showing one generic
+    # accumulator for every recovered lesson.
+    seed = sum(ord(char) for char in _text(row.get("title"), "lesson")) % 5 + 2
+    if any(term in text for term in ("loop", "iteration", "repeat", "for ", "while ")):
+        program = [
+            {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 0}},
+            {"op": "loop", "variable": "i", "condition": {"operator": "<", "right": seed}, "body": [{"op": "print", "expression": {"kind": "variable", "name": "i"}}], "update": {"operator": "+", "value": 1}},
+            {"op": "halt"},
+        ]
+        return TopicSpec("loop_state", "execution_lab", "programming_state_v1", "programming.misconception.loop_boundary"), {"program": program, "variables": {"i": 0}, "trace_focus": "condition_body_update"}
+    if any(term in text for term in ("conditional", "branch", "if ", "else", "boolean")):
+        program = [
+            {"op": "assign", "variable": "score", "expression": {"kind": "literal", "value": seed * 10}},
+            {"op": "branch", "condition": {"operator": ">=", "left": {"kind": "variable", "name": "score"}, "right": 50}, "then": [{"op": "print", "value": "pass"}], "else": [{"op": "print", "value": "retry"}]},
+            {"op": "halt"},
+        ]
+        return TopicSpec("conditional_state", "execution_lab", "programming_state_v1", "programming.misconception.branch_condition"), {"program": program, "variables": {"score": seed * 10}, "trace_focus": "condition_branch"}
+    if any(term in text for term in ("array", "list", "collection", "index")):
+        program = [
+            {"op": "assign", "variable": "values", "expression": {"kind": "array", "value": [seed, seed + 2, seed + 4]}},
+            {"op": "assign", "variable": "index", "expression": {"kind": "literal", "value": 1}},
+            {"op": "read", "variable": "selected", "from": "values", "index": {"kind": "variable", "name": "index"}},
+            {"op": "print", "expression": {"kind": "variable", "name": "selected"}},
+            {"op": "halt"},
+        ]
+        return TopicSpec("collection_state", "array_lab", "array_algorithm_v1", "programming.misconception.index_boundary"), {"program": program, "algorithm": "indexed_access", "array": [seed, seed + 2, seed + 4], "pointers": {"index": 1}, "trace_focus": "index_read"}
+    if any(term in text for term in ("function", "parameter", "argument", "call", "return")):
+        program = [
+            {"op": "call", "function": "double", "arguments": {"value": seed}},
+            {"op": "return", "expression": {"operator": "*", "left": "value", "right": 2}},
+            {"op": "print", "expression": "return_value"},
+            {"op": "halt"},
+        ]
+        return TopicSpec("function_state", "execution_lab", "programming_state_v1", "programming.misconception.parameter_binding"), {"program": program, "call_stack": ["main", "double"], "arguments": {"value": seed}, "trace_focus": "call_bind_return"}
     program = [
-        {"op": "assign", "variable": "total", "expression": {"kind": "literal", "value": 0}},
-        {"op": "assign", "variable": "value", "expression": {"kind": "literal", "value": 3}},
-        {"op": "assign", "variable": "total", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "total"}, "right": {"kind": "variable", "name": "value"}}},
-        {"op": "print", "expression": {"kind": "variable", "name": "total"}},
+        {"op": "assign", "variable": "left", "expression": {"kind": "literal", "value": seed}},
+        {"op": "assign", "variable": "right", "expression": {"kind": "literal", "value": seed + 3}},
+        {"op": "assign", "variable": "result", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "left"}, "right": {"kind": "variable", "name": "right"}}},
+        {"op": "print", "expression": {"kind": "variable", "name": "result"}},
         {"op": "halt"},
     ]
-    return TopicSpec("program_state", "execution_lab", "programming_state_v1", "programming.misconception.state_transition"), {"program": program, "variables": {}, "trace_focus": "assignment_and_output"}
+    return TopicSpec("arithmetic_state", "execution_lab", "programming_state_v1", "programming.misconception.state_transition"), {"program": program, "variables": {"left": seed, "right": seed + 3}, "trace_focus": "expression_evaluation"}
 
 
 def _prerequisites(skill_id: str, domain: str) -> list[str]:
@@ -279,25 +365,48 @@ def _assessment_ref(lesson_id: str, intent: str) -> str:
     return f"kinetic-candidate:{lesson_id}:{intent}"
 
 
-def _contract(row: Mapping[str, Any], intent: str, ref: str) -> dict[str, Any]:
-    source = _private_question(row, intent)
-    options = _public_options(source)
+def _contract(
+    row: Mapping[str, Any],
+    intent: str,
+    ref: str,
+    params: Mapping[str, Any],
+    *,
+    source: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Create the private grading contract from the exact public activity.
+
+    The old converter rebuilt the public prompt/options and then looked up a
+    different source assessment here. That made the review UI and grader
+    disagree. This function receives the already-authored activity parameters
+    and copies only the public question shape; the answer key remains private.
+    """
+    source = source or _private_question(row, intent)
+    options = [str(value) for value in params.get("options", [])] if isinstance(params.get("options"), list) else []
+    source_options = _public_options(source)
     answer_index = source.get("correct_index")
     mode = "choice" if options and type(answer_index) is int and 0 <= answer_index < len(options) else "manual_review_required"
+    if intent == "construct":
+        mode = "code_judge"
     result = {
         "assessment_ref": ref,
         "lesson_id": row["lesson_id"],
         "activity_intent": intent,
         "source_question_id": source.get("id"),
-        "question": _text(source.get("question"), f"Demonstrate the {row['title']} rule."),
+        "question": _text(params.get("prompt"), f"Demonstrate the {row['title']} rule."),
         "options": options,
         "grading_mode": mode,
         "status": "UNVERIFIED",
         "independent": intent in {"transfer", "retrieve"},
+        "source_options_match": options == source_options,
         "source_provenance": row.get("source_provenance", {}),
     }
     if mode == "choice":
-        result["answer_key"] = {"correct_index": answer_index, "explanation": source.get("explanation", "")}
+        result["answer_key"] = {
+            "correct_index": answer_index,
+            "explanation": _text(source.get("explanation"), f"The selected option applies the {row['title']} rule."),
+        }
+    elif mode == "code_judge":
+        result["grading_policy"] = "server_side_visible_and_hidden_tests"
     return result
 
 
@@ -348,16 +457,33 @@ def _activity(
     elif intent == "transfer":
         widget, engine = "decision_card", None
         transfer_text = _text((transfer or {}).get("problem"), f"Apply {title} to a new example.")
-        params = {"prompt": f"Transfer: {transfer_text}", "options": _fallback_options(title, spec)}
+        source_options = _public_options(assessment)
+        params = {
+            "prompt": f"Transfer to a new context: {transfer_text} Which option preserves the {spec.key} invariant?",
+            "options": [f"Apply the rule here: {option}" for option in (source_options or _fallback_options(title, spec))],
+            "context_variant": transfer_text,
+            "independent_context": True,
+        }
         allowed = ["select_option", "submit"]
     else:
         widget, engine = "decision_card", None
-        params = {"prompt": f"Recall without looking: {_text(assessment.get('question'), title)}", "options": _public_options(assessment) or _fallback_options(title, spec)}
+        params = {
+            "prompt": f"Recall without looking: which choice best explains {_text(assessment.get('question'), title)}?",
+            "options": _public_options(assessment) or _fallback_options(title, spec),
+            "retrieval_delay": "after_discovery_and_debug",
+        }
         allowed = ["select_option", "submit"]
 
     # Do not attach engines to widgets that cannot consume their action model.
     if engine and widget not in WIDGET_TYPES:
         engine = None
+    repair = {
+        "misconception_id": spec.misconception,
+        "failure_signal": f"A wrong {intent} choice conflicts with the {spec.key} invariant.",
+        "corrective_action": f"Replay the {spec.key} state transition, name the invariant, then retry in the transfer context.",
+        "retest_intent": "transfer",
+        "evidence_required": ["student_explanation", "corrected_prediction"],
+    }
     activity = {
         "id": f"{row['lesson_id']}.{intent}",
         "intent": intent,
@@ -371,9 +497,13 @@ def _activity(
         "hints": _hints(title, spec, intent),
         "misconception_ids": _misconceptions(spec, skill_id),
         "completion_condition": "server_evidence" if scored else "student_action_required",
-        "personalization_metadata": {"topic_key": spec.key, "source_planning_id": row["planning_id"]},
+        "personalization_metadata": {
+            "topic_key": spec.key,
+            "source_planning_id": row["planning_id"],
+            "repair": repair if intent == "debug" else {"misconception_id": spec.misconception, "retest_activity_id": f"{row['lesson_id']}.transfer"},
+        },
     }
-    return activity, (_contract(row, intent, ref) if ref else None)
+    return activity, (_contract(row, intent, ref, params, source=(practice if intent == "predict" else assessment)) if ref else None)
 
 
 def upgrade_row_to_package(row: Mapping[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -419,7 +549,13 @@ def upgrade_row_to_package(row: Mapping[str, Any]) -> tuple[dict[str, Any], list
             "review_state": row.get("review_state", "unverified"),
             "topic_key": spec.key,
             "engine_id": spec.engine,
-            "repair_links": {"misconception_ids": sorted({item for activity in activities for item in activity["misconception_ids"]}), "retest_required": True},
+            "repair_links": {
+                "misconception_ids": sorted({item for activity in activities for item in activity["misconception_ids"]}),
+                "repair_activity_id": f"{lesson_id}.debug",
+                "retest_activity_id": f"{lesson_id}.transfer",
+                "retest_required": True,
+                "independent_evidence": ["new_context_prediction", "reasoned_explanation"],
+            },
             "independent_assessment": {"required": True, "contract_refs": [item["assessment_ref"] for item in contracts]},
         },
         "prerequisites": _prerequisites(skill_id, _text(row.get("domain"), "")),

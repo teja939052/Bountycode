@@ -59,6 +59,14 @@ if _LESSON_PACKAGE_DIR.exists():
 router = APIRouter(prefix="/api/v1/lesson-runtime", tags=["lesson-runtime"])
 
 
+def _require_candidate_reviewer(user: Any) -> None:
+    """Keep unreleased content inside the explicit reviewer boundary."""
+    if not isinstance(user, dict) or not (
+        user.get("is_admin") is True or user.get("role") in {"admin", "reviewer"}
+    ):
+        raise HTTPException(status_code=403, detail="Candidate review access required")
+
+
 class StartSessionRequest(BaseModel):
     lesson_id: str = Field(..., min_length=1, max_length=255)
 
@@ -290,6 +298,7 @@ async def get_candidate_preview(slug: str = FastAPIPath(..., min_length=1, max_l
     """
     if not preview_enabled():
         raise HTTPException(status_code=404, detail="Candidate preview unavailable")
+    _require_candidate_reviewer(user)
     lesson = load_candidate_preview(slug)
     if lesson is None:
         raise HTTPException(status_code=404, detail="Candidate lesson unavailable")
@@ -301,6 +310,7 @@ async def list_candidate_preview(user=Depends(get_current_user)):
     """List unreleased candidates for the authorized review environment only."""
     if not preview_enabled():
         raise HTTPException(status_code=404, detail="Candidate preview unavailable")
+    _require_candidate_reviewer(user)
     return {"lessons": list_candidate_previews()}
 
 

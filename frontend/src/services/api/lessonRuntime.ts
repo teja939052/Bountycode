@@ -68,4 +68,18 @@ export const lessonRuntimeApi = {
       `/api/v1/lesson-runtime/content/${encodeURIComponent(slug)}`,
       { method: "GET" },
     ),
+
+  /** Fetch an unreleased candidate in the explicit reviewer environment. */
+  getCandidateContent: (slug: string) =>
+    requestWithRetry<unknown>(
+      `/api/v1/lesson-runtime/preview/content/${encodeURIComponent(slug)}`,
+      { method: "GET", cache: "no-store" },
+    ),
+
+  /** List candidate metadata without exposing private grading contracts. */
+  listCandidateContent: () =>
+    requestWithRetry<{ lessons: Array<{ id: string; title: string; skill_id: string }> }>(
+      "/api/v1/lesson-runtime/preview/content",
+      { method: "GET", cache: "no-store" },
+    ),
 };

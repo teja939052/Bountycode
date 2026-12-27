@@ -50,6 +50,7 @@ import {
   Practice,
   Concepts,
   LessonPlayer,
+  CandidateNotebook,
   Terms,
   Privacy,
   FreeTrial,
@@ -133,6 +134,16 @@ export function AnimatedRoutes() {
         element={
           <ProtectedRoute>
             <OnboardingQuest />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Unreleased lesson review is authenticated and reviewer-gated by the API. */}
+      <Route
+        path="/review/lesson/:slug"
+        element={
+          <ProtectedRoute>
+            <CandidateNotebook />
           </ProtectedRoute>
         }
       />

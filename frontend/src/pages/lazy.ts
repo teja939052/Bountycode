@@ -47,6 +47,7 @@ const routeImportFns = {
   LearningHub: () => import("./LearningHub"),
   LanguageJourney: () => import("./LanguageJourney"),
   LessonView: () => import("./LessonView"),
+  CandidateNotebook: () => import("./CandidateNotebook"),
   StudyLibrary: () => import("./StudyLibrary"),
   AdminDashboard: () => import("./AdminDashboard"),
   Topics: () => import("./Topics"),
@@ -178,6 +179,7 @@ const ResumeATS = lazy(() => import("./ResumeATS"));
 const LearningHub = lazy(() => import("./LearningHub"));
 const LanguageJourney = lazy(() => import("./LanguageJourney"));
 const LessonView = lazy(() => import("./LessonView"));
+const CandidateNotebook = lazy(() => import("./CandidateNotebook"));
 const LessonPlayer = lazy(() => import("./LessonPlayer"));
 const Lessons = lazy(() => import("./Lessons"));
 const StudyLibrary = lazy(() => import("./StudyLibrary"));
@@ -284,6 +286,7 @@ export {
   LearningHub,
   LanguageJourney,
   LessonView,
+  CandidateNotebook,
   LessonPlayer,
   Lessons,
   StudyLibrary,

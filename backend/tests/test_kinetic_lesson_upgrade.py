@@ -62,6 +62,21 @@ def test_candidate_packages_are_semantically_valid_and_prompts_are_not_repeated(
         assert package.skill_id in canonical
 
 
+def test_scored_activity_public_contracts_are_exact_and_repairs_are_linked():
+    packages, contracts, _ = upgrade_recovered_lessons()
+    for data in packages:
+        for activity in data["activities"]:
+            if not activity["scored"]:
+                continue
+            contract = contracts[activity["assessment_ref"]]
+            assert contract["question"] == activity["parameters"]["prompt"]
+            assert contract["options"] == activity["parameters"].get("options", [])
+            assert "answer_key" not in activity
+        metadata = data["personalization_metadata"]
+        assert metadata["repair_links"]["repair_activity_id"].endswith(".debug")
+        assert metadata["repair_links"]["retest_activity_id"].endswith(".transfer")
+
+
 def test_dns_and_specialized_lessons_get_real_scenarios():
     packages, contracts, _ = upgrade_recovered_lessons()
     dns = next(package for package in packages if package["personalization_metadata"]["topic_key"] == "dns_ttl_cache")
@@ -100,10 +115,14 @@ def test_candidate_preview_rejects_path_traversal_and_disabled_preview(monkeypat
 async def test_preview_route_is_separate_from_public_content_cache(monkeypatch):
     monkeypatch.setattr(lesson_runtime_route, "preview_enabled", lambda: True)
     monkeypatch.setattr(candidate_preview, "preview_enabled", lambda: True)
-    response = await lesson_runtime_route.get_candidate_preview("kinetic.c.005.v1", user={"id": "reviewer"})
+    response = await lesson_runtime_route.get_candidate_preview("kinetic.c.005.v1", user={"id": "reviewer", "is_admin": True})
     assert response["preview_only"] is True
     assert response["publication_status"] == "UNPUBLISHED"
     assert "kinetic.c.005.v1" not in lesson_runtime_route.LESSON_CONTENT_CACHE
+
+    with pytest.raises(Exception) as forbidden:
+        await lesson_runtime_route.get_candidate_preview("kinetic.c.005.v1", user={"id": "student", "is_admin": False, "role": "student"})
+    assert getattr(forbidden.value, "status_code", None) == 403
 
     monkeypatch.setattr(lesson_runtime_route, "preview_enabled", lambda: False)
     with pytest.raises(Exception) as exc:
