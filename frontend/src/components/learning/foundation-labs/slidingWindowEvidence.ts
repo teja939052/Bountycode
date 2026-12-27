@@ -1,9 +1,10 @@
 import type { EvidenceTrace } from "./EvidenceTraceRenderer";
+import type { Frame } from "./contracts";
 
-const VALUES = [2, 1, 5, 1, 3, 2] as const;
+export const SLIDING_WINDOW_VALUES = [2, 1, 5, 1, 3, 2] as const;
 
 function cellsFor(windowStart: number, windowEnd: number, best = false) {
-  return VALUES.map((value, index) => ({
+  return SLIDING_WINDOW_VALUES.map((value, index) => ({
     label: `index ${index}`,
     value: String(value),
     status: best && index >= windowStart && index <= windowEnd
@@ -14,6 +15,48 @@ function cellsFor(windowStart: number, windowEnd: number, best = false) {
           ? "checked" as const
           : "idle" as const,
   }));
+}
+
+export function maxFixedWindow(values: readonly number[], windowSize: number) {
+  if (!Number.isInteger(windowSize) || windowSize < 1 || windowSize > values.length) {
+    throw new RangeError("windowSize must be between 1 and the number of values");
+  }
+
+  let sum = values.slice(0, windowSize).reduce((total, value) => total + value, 0);
+  let best = { sum, start: 0 };
+  for (let start = 1; start <= values.length - windowSize; start += 1) {
+    sum = sum - values[start - 1] + values[start + windowSize - 1];
+    if (sum > best.sum) best = { sum, start };
+  }
+  return best;
+}
+
+export function slidingWindowFrames(windowSize: number): EvidenceTrace["frames"] {
+  const best = maxFixedWindow(SLIDING_WINDOW_VALUES, windowSize);
+  const frames: Frame[] = [];
+  let sum = 0;
+  let bestSoFar = -Infinity;
+
+  for (let start = 0; start <= SLIDING_WINDOW_VALUES.length - windowSize; start += 1) {
+    if (start === 0) {
+      sum = SLIDING_WINDOW_VALUES.slice(0, windowSize).reduce((total, value) => total + value, 0);
+    } else {
+      sum = sum - SLIDING_WINDOW_VALUES[start - 1] + SLIDING_WINDOW_VALUES[start + windowSize - 1];
+    }
+    bestSoFar = Math.max(bestSoFar, sum);
+    frames.push({
+      title: start === 0 ? "Build the first window" : `Slide to indices ${start} to ${start + windowSize - 1}`,
+      narration: start === 0
+        ? `Add the first ${windowSize} values to create the initial window sum.`
+        : `Subtract the outgoing value at index ${start - 1}, then add the incoming value at index ${start + windowSize - 1}.`,
+      cells: cellsFor(start, start + windowSize - 1, start === best.start),
+      output: `window [${start}..${start + windowSize - 1}] · sum = ${sum} · best = ${bestSoFar}`,
+    });
+  }
+
+  return frames.map((frame, index) => index === frames.length - 1
+    ? { ...frame, output: `maximum sum = ${best.sum} · winning window [${best.start}..${best.start + windowSize - 1}]` }
+    : frame);
 }
 
 /**
