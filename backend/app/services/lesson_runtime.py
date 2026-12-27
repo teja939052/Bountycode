@@ -1353,39 +1353,187 @@ class RoundRobinLaboratoryEngine(SimulationEngine):
 
 
 class JoinLaboratoryEngine(SimulationEngine):
-    engine_id = "join_v1"
+    """Server-backed relational lab used by the existing SQL table widget.
+
+    The curriculum contract calls this engine ``relational_table_v1``. Keep the
+    implementation on the existing join laboratory primitives rather than
+    introducing a second SQL simulation path.
+    """
+
+    engine_id = "relational_table_v1"
     label = "Relational Join"
     subject = "sql"
 
+    @staticmethod
+    def _result_rows(state: Dict[str, Any], pairs: List[List[Optional[int]]]) -> List[Dict[str, Any]]:
+        left_name = state["left_table"]
+        right_name = state["right_table"]
+        left = state["tables"][left_name]
+        right = state["tables"][right_name]
+        rows: List[Dict[str, Any]] = []
+        for left_index, right_index in pairs:
+            row = {
+                f"{left_name}.{column}": value
+                for column, value in left[left_index].items()
+            }
+            if right_index is None:
+                row.update({
+                    f"{right_name}.{column}": None
+                    for column in (right[0].keys() if right else [])
+                })
+            else:
+                row.update({
+                    f"{right_name}.{column}": value
+                    for column, value in right[right_index].items()
+                })
+            rows.append(row)
+        return rows
+
     def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
-        from app.services.domain_laboratories import laboratory_view as lab_view
-        return lab_view(kind="join", parameters=parameters or {}, cursor=None)
+        from copy import deepcopy
+        from app.services.domain_laboratories import join_frames
+
+        params = deepcopy(parameters or {})
+        tables = params.get("tables") or {
+            "students": [
+                {"id": 1, "name": "Arun", "dept_id": 1},
+                {"id": 2, "name": "Priya", "dept_id": 2},
+                {"id": 3, "name": "Ravi", "dept_id": 3},
+            ],
+            "departments": [
+                {"id": 1, "name": "CSE"},
+                {"id": 2, "name": "ECE"},
+            ],
+        }
+        left_name = str(params.get("left_table") or next(iter(tables)))
+        right_name = str(params.get("right_table") or list(tables)[1])
+        left_key = str(params.get("left_key") or params.get("on_column") or "dept_id")
+        right_key = str(params.get("right_key") or "id")
+        join_kind = params.get("join_kind")
+        if join_kind not in {"inner", "left"}:
+            join_kind = "left" if params.get("operation") in {"left", "left_join"} else "inner"
+
+        normalized_tables = {
+            str(name): [dict(row) for row in rows]
+            for name, rows in tables.items()
+        }
+        joined = join_frames(
+            normalized_tables[left_name],
+            normalized_tables[right_name],
+            left_key,
+            right_key,
+            kind=join_kind,
+        )
+        return {
+            "tables": normalized_tables,
+            "left_table": left_name,
+            "right_table": right_name,
+            "left_key": left_key,
+            "right_key": right_key,
+            "join_kind": join_kind,
+            "current_pairs": [],
+            "current_result": [],
+            "operation_history": [],
+            "query_executed": False,
+            "available_pairs": joined["pairs"],
+            "frame_count": len(joined["frames"]),
+            "seed": seed,
+        }
 
     def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
-        return ["submit_query", "inspect_table", "filter_rows"]
+        return ["join", "filter", "aggregate", "inspect_table", "reset"]
 
     def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
-        from app.services.domain_laboratories import laboratory_action as lab_action
-        return lab_action(kind="join", parameters={}, cursor=state, action=action)
+        from copy import deepcopy
+        from collections import Counter
+        from app.services.domain_laboratories import join_frames
+
+        new_state = deepcopy(state)
+        tables = new_state["tables"]
+        left_name = new_state["left_table"]
+        right_name = new_state["right_table"]
+        left = tables[left_name]
+        right = tables[right_name]
+
+        if action == "join":
+            requested_kind = action_payload.get("join_type")
+            kind = requested_kind if requested_kind in {"inner", "left"} else new_state["join_kind"]
+            joined = join_frames(
+                left,
+                right,
+                new_state["left_key"],
+                new_state["right_key"],
+                kind=kind,
+            )
+            new_state["current_pairs"] = joined["pairs"]
+            new_state["current_result"] = self._result_rows(new_state, joined["pairs"])
+            new_state["join_kind"] = kind
+            detail = f"{kind.upper()} JOIN {left_name} with {right_name}"
+        elif action == "filter":
+            table_name = str(action_payload.get("table") or left_name)
+            condition = action_payload.get("condition")
+            rows = tables.get(table_name, [])
+            if not isinstance(condition, dict):
+                raise ValueError("filter condition must be an object")
+            filtered = [
+                dict(row) for row in rows
+                if all(row.get(column) == value for column, value in condition.items())
+            ]
+            new_state["current_pairs"] = []
+            new_state["current_result"] = filtered
+            detail = f"FILTER {table_name} WHERE {condition}"
+        elif action == "aggregate":
+            table_name = str(action_payload.get("table") or left_name)
+            group_column = str(action_payload.get("agg_column") or new_state["left_key"])
+            groups = Counter(row.get(group_column) for row in tables.get(table_name, []))
+            new_state["current_pairs"] = []
+            new_state["current_result"] = [
+                {group_column: key, "count": count}
+                for key, count in groups.items()
+            ]
+            detail = f"COUNT {table_name} GROUP BY {group_column}"
+        elif action == "inspect_table":
+            table_name = str(action_payload.get("table") or left_name)
+            new_state["current_pairs"] = []
+            new_state["current_result"] = [dict(row) for row in tables.get(table_name, [])]
+            detail = f"INSPECT {table_name}"
+        elif action == "reset":
+            new_state["current_pairs"] = []
+            new_state["current_result"] = []
+            new_state["operation_history"] = []
+            new_state["query_executed"] = False
+            return new_state
+        else:
+            raise ValueError(f"unsupported relational action: {action}")
+
+        history = list(new_state.get("operation_history") or [])
+        history.append({"action": action, "detail": detail})
+        new_state["operation_history"] = history[-20:]
+        new_state["query_executed"] = True
+        return new_state
 
     def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
         return {
             "tables": state.get("tables", {}),
-            "result": state.get("result", []),
+            "current_result": state.get("current_result", []),
+            "result": state.get("current_result", []),
+            "operation_history": state.get("operation_history", []),
+            "query_executed": bool(state.get("query_executed", False)),
+            "allowed_actions": self.allowed_actions(state),
         }
 
     def completion_condition(self, state: Dict[str, Any]) -> bool:
         return bool(state.get("query_executed", False))
 
     def evaluate_submission(self, submission: Dict[str, Any], private_context: Dict[str, Any]) -> InteractionResult:
-        expected_rows = private_context.get("expected_rows", [])
-        actual_rows = submission.get("rows", [])
+        expected_rows = private_context.get("expected_result") or []
+        actual_rows = submission.get("rows", submission.get("submitted_result", []))
         correct = actual_rows == expected_rows
         return InteractionResult(
             correct=correct,
             score=1.0 if correct else 0.0,
             max_score=1.0,
-            feedback="Correct result." if correct else f"Expected {expected_rows}, got {actual_rows}.",
+            feedback="Correct result." if correct else "The result rows do not match the server-evaluated join.",
             next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
         )
 
