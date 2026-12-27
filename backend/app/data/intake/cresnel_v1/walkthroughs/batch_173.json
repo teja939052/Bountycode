@@ -1,0 +1,5949 @@
+{
+  "schema": 1,
+  "source_blob": "75b07dd9c32091effb98e0670f1e5a5ebcd58bac",
+  "source_batch": 173,
+  "family": "parametric:pseudo-short-circuit-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "23"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-short-circuit-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo short circuit count",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand false; skip G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "23"
+              },
+              {
+                "label": "even",
+                "value": "false"
+              },
+              {
+                "label": "calls",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First operand true; call G.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "24"
+              },
+              {
+                "label": "even",
+                "value": "true"
+              },
+              {
+                "label": "calls",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Short-circuit AND skips the right operand when the left is false.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "G has constant cost."
+        }
+      }
+    }
+  ]
+}

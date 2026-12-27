@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 20,
+  "family": "parametric:cache-miss-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-cache-miss-count-001",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 40 requests, of which 20 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "20",
+        "40",
+        "21",
+        "19"
+      ],
+      "correct_index": 0,
+      "correct_answer": "20",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "40"
+            },
+            {
+              "label": "Hits",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "40"
+              },
+              {
+                "label": "Hits",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 40 requests, of which 20 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A cache sees 40 requests, of which 20 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "20",
+                    "40",
+                    "21",
+                    "19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 42 requests, of which 21 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "42"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "A cache sees 42 requests, of which 21 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "42",
+                    "22",
+                    "20",
+                    "21"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-002",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 42 requests, of which 21 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "42",
+        "22",
+        "20",
+        "21"
+      ],
+      "correct_index": 3,
+      "correct_answer": "21",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "42"
+            },
+            {
+              "label": "Hits",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "42"
+              },
+              {
+                "label": "Hits",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 42 requests, of which 21 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "42"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "A cache sees 42 requests, of which 21 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "42",
+                    "22",
+                    "20",
+                    "21"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 44 requests, of which 22 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "44"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "A cache sees 44 requests, of which 22 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "23",
+                    "21",
+                    "22",
+                    "44"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-003",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 44 requests, of which 22 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "23",
+        "21",
+        "22",
+        "44"
+      ],
+      "correct_index": 2,
+      "correct_answer": "22",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "44"
+            },
+            {
+              "label": "Hits",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "44"
+              },
+              {
+                "label": "Hits",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 44 requests, of which 22 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "44"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "A cache sees 44 requests, of which 22 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "23",
+                    "21",
+                    "22",
+                    "44"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 46 requests, of which 23 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "A cache sees 46 requests, of which 23 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "22",
+                    "23",
+                    "46",
+                    "24"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-004",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 46 requests, of which 23 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "22",
+        "23",
+        "46",
+        "24"
+      ],
+      "correct_index": 1,
+      "correct_answer": "23",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "46"
+            },
+            {
+              "label": "Hits",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "46"
+              },
+              {
+                "label": "Hits",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 46 requests, of which 23 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "A cache sees 46 requests, of which 23 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "22",
+                    "23",
+                    "46",
+                    "24"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 48 requests, of which 24 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "A cache sees 48 requests, of which 24 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "24",
+                    "48",
+                    "25",
+                    "23"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-005",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 48 requests, of which 24 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "24",
+        "48",
+        "25",
+        "23"
+      ],
+      "correct_index": 0,
+      "correct_answer": "24",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "48"
+            },
+            {
+              "label": "Hits",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "48"
+              },
+              {
+                "label": "Hits",
+                "value": "24"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 48 requests, of which 24 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "A cache sees 48 requests, of which 24 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "24",
+                    "48",
+                    "25",
+                    "23"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 50 requests, of which 25 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "50"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "A cache sees 50 requests, of which 25 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "50",
+                    "26",
+                    "24",
+                    "25"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-006",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 50 requests, of which 25 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "50",
+        "26",
+        "24",
+        "25"
+      ],
+      "correct_index": 3,
+      "correct_answer": "25",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "50"
+            },
+            {
+              "label": "Hits",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "50"
+              },
+              {
+                "label": "Hits",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 50 requests, of which 25 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "50"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "A cache sees 50 requests, of which 25 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "50",
+                    "26",
+                    "24",
+                    "25"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 52 requests, of which 26 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "52"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "A cache sees 52 requests, of which 26 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "27",
+                    "25",
+                    "26",
+                    "52"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-007",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 52 requests, of which 26 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "27",
+        "25",
+        "26",
+        "52"
+      ],
+      "correct_index": 2,
+      "correct_answer": "26",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "52"
+            },
+            {
+              "label": "Hits",
+              "value": "26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "52"
+              },
+              {
+                "label": "Hits",
+                "value": "26"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 52 requests, of which 26 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "52"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "A cache sees 52 requests, of which 26 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "27",
+                    "25",
+                    "26",
+                    "52"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 54 requests, of which 27 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "54"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "A cache sees 54 requests, of which 27 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "26",
+                    "27",
+                    "54",
+                    "28"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-008",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 54 requests, of which 27 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "26",
+        "27",
+        "54",
+        "28"
+      ],
+      "correct_index": 1,
+      "correct_answer": "27",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "54"
+            },
+            {
+              "label": "Hits",
+              "value": "27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "54"
+              },
+              {
+                "label": "Hits",
+                "value": "27"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 54 requests, of which 27 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "54"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "A cache sees 54 requests, of which 27 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "26",
+                    "27",
+                    "54",
+                    "28"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 56 requests, of which 28 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "56"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "A cache sees 56 requests, of which 28 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "28",
+                    "56",
+                    "29",
+                    "27"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-009",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 56 requests, of which 28 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "28",
+        "56",
+        "29",
+        "27"
+      ],
+      "correct_index": 0,
+      "correct_answer": "28",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "56"
+            },
+            {
+              "label": "Hits",
+              "value": "28"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "56"
+              },
+              {
+                "label": "Hits",
+                "value": "28"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 56 requests, of which 28 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "56"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "A cache sees 56 requests, of which 28 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "28",
+                    "56",
+                    "29",
+                    "27"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 58 requests, of which 29 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "58"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "29"
+                    }
+                  ],
+                  "prompt": "A cache sees 58 requests, of which 29 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "58",
+                    "30",
+                    "28",
+                    "29"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-010",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 58 requests, of which 29 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "58",
+        "30",
+        "28",
+        "29"
+      ],
+      "correct_index": 3,
+      "correct_answer": "29",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "58"
+            },
+            {
+              "label": "Hits",
+              "value": "29"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "58"
+              },
+              {
+                "label": "Hits",
+                "value": "29"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 58 requests, of which 29 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "58"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "29"
+                    }
+                  ],
+                  "prompt": "A cache sees 58 requests, of which 29 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "58",
+                    "30",
+                    "28",
+                    "29"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 60 requests, of which 30 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "60"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "A cache sees 60 requests, of which 30 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "31",
+                    "29",
+                    "30",
+                    "60"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-011",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 60 requests, of which 30 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "31",
+        "29",
+        "30",
+        "60"
+      ],
+      "correct_index": 2,
+      "correct_answer": "30",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "60"
+            },
+            {
+              "label": "Hits",
+              "value": "30"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "60"
+              },
+              {
+                "label": "Hits",
+                "value": "30"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 60 requests, of which 30 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "60"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "A cache sees 60 requests, of which 30 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "31",
+                    "29",
+                    "30",
+                    "60"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 62 requests, of which 31 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "62"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "31"
+                    }
+                  ],
+                  "prompt": "A cache sees 62 requests, of which 31 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "30",
+                    "31",
+                    "62",
+                    "32"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "31"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-012",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 62 requests, of which 31 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "30",
+        "31",
+        "62",
+        "32"
+      ],
+      "correct_index": 1,
+      "correct_answer": "31",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "62"
+            },
+            {
+              "label": "Hits",
+              "value": "31"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "62"
+              },
+              {
+                "label": "Hits",
+                "value": "31"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 62 requests, of which 31 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "62"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "31"
+                    }
+                  ],
+                  "prompt": "A cache sees 62 requests, of which 31 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "30",
+                    "31",
+                    "62",
+                    "32"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "31"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 64 requests, of which 32 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "32"
+                    }
+                  ],
+                  "prompt": "A cache sees 64 requests, of which 32 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "32",
+                    "64",
+                    "33",
+                    "31"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-013",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 64 requests, of which 32 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "32",
+        "64",
+        "33",
+        "31"
+      ],
+      "correct_index": 0,
+      "correct_answer": "32",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "64"
+            },
+            {
+              "label": "Hits",
+              "value": "32"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "64"
+              },
+              {
+                "label": "Hits",
+                "value": "32"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 64 requests, of which 32 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "64"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "32"
+                    }
+                  ],
+                  "prompt": "A cache sees 64 requests, of which 32 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "32",
+                    "64",
+                    "33",
+                    "31"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 66 requests, of which 33 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "66"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "33"
+                    }
+                  ],
+                  "prompt": "A cache sees 66 requests, of which 33 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "66",
+                    "34",
+                    "32",
+                    "33"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "33"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-014",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 66 requests, of which 33 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "66",
+        "34",
+        "32",
+        "33"
+      ],
+      "correct_index": 3,
+      "correct_answer": "33",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "66"
+            },
+            {
+              "label": "Hits",
+              "value": "33"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "66"
+              },
+              {
+                "label": "Hits",
+                "value": "33"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 66 requests, of which 33 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "66"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "33"
+                    }
+                  ],
+                  "prompt": "A cache sees 66 requests, of which 33 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "66",
+                    "34",
+                    "32",
+                    "33"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "33"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 68 requests, of which 34 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "68"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "34"
+                    }
+                  ],
+                  "prompt": "A cache sees 68 requests, of which 34 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "35",
+                    "33",
+                    "34",
+                    "68"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "34"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-015",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 68 requests, of which 34 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "35",
+        "33",
+        "34",
+        "68"
+      ],
+      "correct_index": 2,
+      "correct_answer": "34",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "68"
+            },
+            {
+              "label": "Hits",
+              "value": "34"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "68"
+              },
+              {
+                "label": "Hits",
+                "value": "34"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 68 requests, of which 34 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "68"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "34"
+                    }
+                  ],
+                  "prompt": "A cache sees 68 requests, of which 34 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "35",
+                    "33",
+                    "34",
+                    "68"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "34"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 70 requests, of which 35 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "70"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "35"
+                    }
+                  ],
+                  "prompt": "A cache sees 70 requests, of which 35 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "34",
+                    "35",
+                    "70",
+                    "36"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "35"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-016",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 70 requests, of which 35 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "34",
+        "35",
+        "70",
+        "36"
+      ],
+      "correct_index": 1,
+      "correct_answer": "35",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "70"
+            },
+            {
+              "label": "Hits",
+              "value": "35"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "70"
+              },
+              {
+                "label": "Hits",
+                "value": "35"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 70 requests, of which 35 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "70"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "35"
+                    }
+                  ],
+                  "prompt": "A cache sees 70 requests, of which 35 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "34",
+                    "35",
+                    "70",
+                    "36"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "35"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 72 requests, of which 36 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "36"
+                    }
+                  ],
+                  "prompt": "A cache sees 72 requests, of which 36 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "36",
+                    "72",
+                    "37",
+                    "35"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-017",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 72 requests, of which 36 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "36",
+        "72",
+        "37",
+        "35"
+      ],
+      "correct_index": 0,
+      "correct_answer": "36",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "72"
+            },
+            {
+              "label": "Hits",
+              "value": "36"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "72"
+              },
+              {
+                "label": "Hits",
+                "value": "36"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 72 requests, of which 36 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "36"
+                    }
+                  ],
+                  "prompt": "A cache sees 72 requests, of which 36 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "36",
+                    "72",
+                    "37",
+                    "35"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 74 requests, of which 37 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "74"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "37"
+                    }
+                  ],
+                  "prompt": "A cache sees 74 requests, of which 37 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "74",
+                    "38",
+                    "36",
+                    "37"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-018",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 74 requests, of which 37 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "74",
+        "38",
+        "36",
+        "37"
+      ],
+      "correct_index": 3,
+      "correct_answer": "37",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "74"
+            },
+            {
+              "label": "Hits",
+              "value": "37"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "74"
+              },
+              {
+                "label": "Hits",
+                "value": "37"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 74 requests, of which 37 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "74"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "37"
+                    }
+                  ],
+                  "prompt": "A cache sees 74 requests, of which 37 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "74",
+                    "38",
+                    "36",
+                    "37"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 76 requests, of which 38 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "76"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "38"
+                    }
+                  ],
+                  "prompt": "A cache sees 76 requests, of which 38 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "39",
+                    "37",
+                    "38",
+                    "76"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-019",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 76 requests, of which 38 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "39",
+        "37",
+        "38",
+        "76"
+      ],
+      "correct_index": 2,
+      "correct_answer": "38",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "76"
+            },
+            {
+              "label": "Hits",
+              "value": "38"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "76"
+              },
+              {
+                "label": "Hits",
+                "value": "38"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 76 requests, of which 38 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "76"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "38"
+                    }
+                  ],
+                  "prompt": "A cache sees 76 requests, of which 38 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "39",
+                    "37",
+                    "38",
+                    "76"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 78 requests, of which 39 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "78"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "39"
+                    }
+                  ],
+                  "prompt": "A cache sees 78 requests, of which 39 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "38",
+                    "39",
+                    "78",
+                    "40"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cache-miss-count-020",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "cache_memory",
+      "difficulty": "easy",
+      "question": "A cache sees 78 requests, of which 39 are hits. Every request is either a hit or a miss. How many misses occur?",
+      "title": "cache miss count",
+      "options": [
+        "38",
+        "39",
+        "78",
+        "40"
+      ],
+      "correct_index": 1,
+      "correct_answer": "39",
+      "explanation": "Each request contributes to exactly one of the two counts.",
+      "hints": [
+        "Subtract the hits from all requests."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.cache_memory",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:cache-miss-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.cache_memory",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Requests",
+              "value": "78"
+            },
+            {
+              "label": "Hits",
+              "value": "39"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract the hits from all requests.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "78"
+              },
+              {
+                "label": "Hits",
+                "value": "39"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore cache miss count",
+          "goal": "Each request contributes to exactly one of the two counts.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A cache sees 78 requests, of which 39 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "78"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "39"
+                    }
+                  ],
+                  "prompt": "A cache sees 78 requests, of which 39 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "38",
+                    "39",
+                    "78",
+                    "40"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A cache sees 40 requests, of which 20 are hits. Every request is either a hit or a miss. How many misses occur?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Requests",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Hits",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A cache sees 40 requests, of which 20 are hits. Every request is either a hit or a miss. How many misses occur?",
+                  "options": [
+                    "20",
+                    "40",
+                    "21",
+                    "19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each request contributes to exactly one of the two counts.",
+                  "next_state": [
+                    {
+                      "label": "Misses",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+import {describe,it,expect} from "vitest";
+import {sqlRelationalLabs,sqlRelationalBindings} from "./sqlRelationalLabs";
+import {demoForLesson} from "./registry";
+import {initialValues} from "./contracts";
+const out=(id:string,v:Record<string,number>)=>{const lab=sqlRelationalLabs.find(d=>d.id==="sql-relational-"+id)!;const f=lab.trace(v);return f[f.length-1].output};
+describe("SQL relational operation labs",()=>{
+ it("binds 32 authored concepts",()=>{expect(Object.keys(sqlRelationalBindings)).toHaveLength(32);expect(new Set(sqlRelationalLabs.map(d=>d.id)).size).toBe(32);for(const [slug,id] of Object.entries(sqlRelationalBindings))expect(demoForLesson(slug)?.id).toBe(id)});
+ it("traces default and boundary cases",()=>{for(const d of sqlRelationalLabs){const walk=(i:number,v:Record<string,number>)=>{if(i===d.controls.length){const f=d.trace(v);expect(f.length).toBeGreaterThan(2);expect(f[f.length-1].output).toBeDefined();for(const frame of f)for(const cell of frame.cells)expect(cell.value).not.toMatch(/undefined|NaN/);return}const c=d.controls[i];for(const x of new Set([c.min,c.initial,c.max]))walk(i+1,{...v,[c.key]:x})};walk(0,initialValues(d))}});
+ it("checks NULL, first-match and boundary predicates",()=>{expect(out("project-coalesce",{first:0,fallback:9,missing:0})).toBe("0");expect(out("project-arithmetic",{score:3,factor:2,missing:1})).toBe("NULL");expect(out("predicate-between",{low:3,width:4,value:7})).toBe("TRUE");expect(out("predicate-in",{value:4,member:5,missing:1})).toBe("UNKNOWN");expect(out("predicate-like",{word:2,single:1})).toBe("FALSE")});
+ it("checks ordering and row boundaries",()=>{expect(out("order-ties",{second:5,third:5,reverse:0})).toBe("1,2,3,4");expect(out("order-ties",{second:5,third:5,reverse:1})).toBe("1,3,2,4");expect(out("order-with-ties",{second:5,third:5,count:2})).toBe("1,2,3");expect(out("order-offset",{second:5,third:5,count:4})).toBe("empty");expect(out("order-keyset",{cursor:2})).toBe("3,4")});
+ it("checks join multiplicity, preserved rows and subquery cardinality",()=>{expect(out("join-composite",{full:1})).toBe("1:X,2:Y");expect(out("join-composite",{full:0})).toBe("1:X,1:Y,2:X,2:Y");expect(out("join-full",{right:3})).toBe("1:R1,2:NULL,NULL:R2");expect(out("join-right",{right:3})).toBe("1:R1,NULL:R2");expect(out("subquery-scalar",{size:2,value:5})).toBe("cardinality error");expect(out("subquery-exists",{size:1,missing:1})).toBe("TRUE")});
+});

@@ -1,0 +1,2129 @@
+{
+  "schema": 1,
+  "source_blob": "4e12632b3596829747f5d4a9e97f4b1a884bc93b",
+  "source_batch": 75,
+  "family": "parametric:pipeline-total-duration",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pipeline-total-duration-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "3"
+              },
+              {
+                "label": "Tests",
+                "value": "2"
+              },
+              {
+                "label": "Deploy",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "3"
+              },
+              {
+                "label": "duration",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "5"
+              },
+              {
+                "label": "duration",
+                "value": "1"
+              },
+              {
+                "label": "finish",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "4"
+              },
+              {
+                "label": "Tests",
+                "value": "3"
+              },
+              {
+                "label": "Deploy",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "4"
+              },
+              {
+                "label": "duration",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "7"
+              },
+              {
+                "label": "duration",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "5"
+              },
+              {
+                "label": "Tests",
+                "value": "4"
+              },
+              {
+                "label": "Deploy",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "5"
+              },
+              {
+                "label": "duration",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "9"
+              },
+              {
+                "label": "duration",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "6"
+              },
+              {
+                "label": "Tests",
+                "value": "5"
+              },
+              {
+                "label": "Deploy",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "6"
+              },
+              {
+                "label": "duration",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "11"
+              },
+              {
+                "label": "duration",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "7"
+              },
+              {
+                "label": "Tests",
+                "value": "6"
+              },
+              {
+                "label": "Deploy",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "7"
+              },
+              {
+                "label": "finish",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "7"
+              },
+              {
+                "label": "duration",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "13"
+              },
+              {
+                "label": "duration",
+                "value": "1"
+              },
+              {
+                "label": "finish",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "8"
+              },
+              {
+                "label": "Tests",
+                "value": "7"
+              },
+              {
+                "label": "Deploy",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "8"
+              },
+              {
+                "label": "finish",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "8"
+              },
+              {
+                "label": "duration",
+                "value": "7"
+              },
+              {
+                "label": "finish",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "15"
+              },
+              {
+                "label": "duration",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "9"
+              },
+              {
+                "label": "Tests",
+                "value": "2"
+              },
+              {
+                "label": "Deploy",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "9"
+              },
+              {
+                "label": "finish",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "9"
+              },
+              {
+                "label": "duration",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "11"
+              },
+              {
+                "label": "duration",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "10"
+              },
+              {
+                "label": "Tests",
+                "value": "3"
+              },
+              {
+                "label": "Deploy",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "10"
+              },
+              {
+                "label": "finish",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "10"
+              },
+              {
+                "label": "duration",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "13"
+              },
+              {
+                "label": "duration",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "11"
+              },
+              {
+                "label": "Tests",
+                "value": "4"
+              },
+              {
+                "label": "Deploy",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "11"
+              },
+              {
+                "label": "finish",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "11"
+              },
+              {
+                "label": "duration",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "15"
+              },
+              {
+                "label": "duration",
+                "value": "1"
+              },
+              {
+                "label": "finish",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "12"
+              },
+              {
+                "label": "Tests",
+                "value": "5"
+              },
+              {
+                "label": "Deploy",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "12"
+              },
+              {
+                "label": "finish",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "12"
+              },
+              {
+                "label": "duration",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "17"
+              },
+              {
+                "label": "duration",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "13"
+              },
+              {
+                "label": "Tests",
+                "value": "6"
+              },
+              {
+                "label": "Deploy",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "13"
+              },
+              {
+                "label": "finish",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "13"
+              },
+              {
+                "label": "duration",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "19"
+              },
+              {
+                "label": "duration",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "14"
+              },
+              {
+                "label": "Tests",
+                "value": "7"
+              },
+              {
+                "label": "Deploy",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "14"
+              },
+              {
+                "label": "finish",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "14"
+              },
+              {
+                "label": "duration",
+                "value": "7"
+              },
+              {
+                "label": "finish",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "21"
+              },
+              {
+                "label": "duration",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "15"
+              },
+              {
+                "label": "Tests",
+                "value": "2"
+              },
+              {
+                "label": "Deploy",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "15"
+              },
+              {
+                "label": "finish",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "15"
+              },
+              {
+                "label": "duration",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "17"
+              },
+              {
+                "label": "duration",
+                "value": "1"
+              },
+              {
+                "label": "finish",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "16"
+              },
+              {
+                "label": "Tests",
+                "value": "3"
+              },
+              {
+                "label": "Deploy",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "16"
+              },
+              {
+                "label": "finish",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "16"
+              },
+              {
+                "label": "duration",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "19"
+              },
+              {
+                "label": "duration",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "17"
+              },
+              {
+                "label": "Tests",
+                "value": "4"
+              },
+              {
+                "label": "Deploy",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "17"
+              },
+              {
+                "label": "finish",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "17"
+              },
+              {
+                "label": "duration",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "21"
+              },
+              {
+                "label": "duration",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "18"
+              },
+              {
+                "label": "Tests",
+                "value": "5"
+              },
+              {
+                "label": "Deploy",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "18"
+              },
+              {
+                "label": "finish",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "18"
+              },
+              {
+                "label": "duration",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "23"
+              },
+              {
+                "label": "duration",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "19"
+              },
+              {
+                "label": "Tests",
+                "value": "6"
+              },
+              {
+                "label": "Deploy",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "19"
+              },
+              {
+                "label": "finish",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "19"
+              },
+              {
+                "label": "duration",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "25"
+              },
+              {
+                "label": "duration",
+                "value": "1"
+              },
+              {
+                "label": "finish",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "20"
+              },
+              {
+                "label": "Tests",
+                "value": "7"
+              },
+              {
+                "label": "Deploy",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "20"
+              },
+              {
+                "label": "finish",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "20"
+              },
+              {
+                "label": "duration",
+                "value": "7"
+              },
+              {
+                "label": "finish",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "27"
+              },
+              {
+                "label": "duration",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "21"
+              },
+              {
+                "label": "Tests",
+                "value": "2"
+              },
+              {
+                "label": "Deploy",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "21"
+              },
+              {
+                "label": "finish",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "21"
+              },
+              {
+                "label": "duration",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "23"
+              },
+              {
+                "label": "duration",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pipeline-total-duration-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pipeline total duration",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Build",
+                "value": "22"
+              },
+              {
+                "label": "Tests",
+                "value": "3"
+              },
+              {
+                "label": "Deploy",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Build"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "duration",
+                "value": "22"
+              },
+              {
+                "label": "finish",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Tests"
+              },
+              {
+                "label": "start",
+                "value": "22"
+              },
+              {
+                "label": "duration",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Start this stage only after the previous stage finishes.",
+            "cells": [
+              {
+                "label": "stage",
+                "value": "Deploy"
+              },
+              {
+                "label": "start",
+                "value": "25"
+              },
+              {
+                "label": "duration",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Parallel stages or queueing delays change the elapsed time; this pipeline is strictly sequential.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

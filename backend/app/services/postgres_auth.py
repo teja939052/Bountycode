@@ -50,6 +50,14 @@ class PostgresAuthService:
         """Look up a user by PostgreSQL UUID."""
         return await self.user_repo.get_by_id(user_id)
 
+    async def get_user_for_update(self, user_id: UUID) -> Optional[User]:
+        result = await self.session.execute(select(User).where(User.id == user_id).with_for_update())
+        return result.scalar_one_or_none()
+
+    async def get_user_by_email_for_update(self, email: str) -> Optional[User]:
+        result = await self.session.execute(select(User).where(User.email == email.strip().lower()).with_for_update())
+        return result.scalar_one_or_none()
+
     async def get_user_by_legacy_mongo_id(self, legacy_mongo_id: str) -> Optional[User]:
         """Resolve legacy MongoDB ObjectId to PostgreSQL user via identity map."""
         return await self.user_repo.get_by_legacy_mongo_id(legacy_mongo_id)

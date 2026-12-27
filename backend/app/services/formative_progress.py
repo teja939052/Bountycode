@@ -5,6 +5,7 @@ lesson completion, independent evidence, or an XP award. Preview never writes.
 The lesson route is the only caller; client-supplied scores are not accepted.
 """
 from datetime import datetime, timezone
+from collections import Counter
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from app.models.learning import LearningSession
@@ -58,18 +59,25 @@ def project_history(rows, records, *, day):
     """
     from zoneinfo import ZoneInfo
     from app.services.preparation_schedule import ExistingMission
-    by_key = {(r.kind, r.content_id, r.version): r for r in records}
+    records = tuple(records)
+    counts = Counter((r.kind, r.content_id, r.version) for r in records)
+    by_key = {(r.kind, r.content_id, r.version): r for r in records
+              if counts[(r.kind, r.content_id, r.version)] == 1 and r.available is True
+              and r.trust == "TRUSTED" and r.publication == "PUBLISHED"}
     taught, practiced, completed, today = set(), set(), set(), []
+    accounted = set()
     for row in rows:
-        if not row.completed or row.completed_at is None:
+        if (row.completed is not True or not isinstance(row.completed_at, datetime)
+                or row.completed_at.utcoffset() is None or not isinstance(row.lesson_id, str)
+                or not isinstance(row.step_results, dict)):
             continue
         if row.state == STATE and row.lesson_id.startswith(PREFIX):
-            if (row.step_results or {}).get("formative_pass") is not True:
+            if row.step_results.get("formative_pass") is not True:
                 continue
             kind, content_id = "lesson", row.lesson_id.removeprefix(PREFIX)
         elif row.state == "formative_practice" and row.lesson_id.startswith("released-practice:"):
-            verdict = (row.step_results or {}).get("verdict") or {}
-            if verdict.get("status") != "accepted" or type(verdict.get("correct")) is not bool:
+            verdict = row.step_results.get("verdict")
+            if not isinstance(verdict, dict) or verdict.get("status") != "accepted" or type(verdict.get("correct")) is not bool:
                 continue
             kind, content_id = "practice", row.lesson_id.removeprefix("released-practice:")
         else:
@@ -78,13 +86,15 @@ def project_history(rows, records, *, day):
         if record is None:
             continue
         if kind == "lesson":
-            if (row.simulation_states or {}).get("skill_id") != record.skill_id:
+            if not isinstance(row.simulation_states, dict) or row.simulation_states.get("skill_id") != record.skill_id:
                 continue
             taught.add(record.skill_id)
         else:
             practiced.add(record.skill_id)
         completed.add((record.content_id, record.version))
-        if row.completed_at.astimezone(ZoneInfo("Asia/Kolkata")).date() == day:
+        if (row.completed_at.astimezone(ZoneInfo("Asia/Kolkata")).date() == day
+                and record.action_id not in accounted):
+            accounted.add(record.action_id)
             today.append(ExistingMission(record.action_id, record.kind, record.content_id,
                          record.domain, record.skill_id, "completed", record.minutes))
     return {"taught_skills": frozenset(taught), "practiced_skills": frozenset(practiced),

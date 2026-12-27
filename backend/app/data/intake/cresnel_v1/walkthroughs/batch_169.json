@@ -1,0 +1,4869 @@
+{
+  "schema": 1,
+  "source_blob": "f8365c3cd75bf945ebac47b9beec3087abeaf0d5",
+  "source_batch": 169,
+  "family": "parametric:pseudo-accumulator-square-sum",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "55",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "91",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "91"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "140",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "140"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "204",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "204"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "285",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "285"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "385",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "385"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "506",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "square",
+                "value": "121"
+              },
+              {
+                "label": "total",
+                "value": "506"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "506"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "650",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "square",
+                "value": "121"
+              },
+              {
+                "label": "total",
+                "value": "506"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "square",
+                "value": "144"
+              },
+              {
+                "label": "total",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "650"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "819",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "square",
+                "value": "121"
+              },
+              {
+                "label": "total",
+                "value": "506"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "square",
+                "value": "144"
+              },
+              {
+                "label": "total",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "square",
+                "value": "169"
+              },
+              {
+                "label": "total",
+                "value": "819"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "819"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "1015",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "square",
+                "value": "121"
+              },
+              {
+                "label": "total",
+                "value": "506"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "square",
+                "value": "144"
+              },
+              {
+                "label": "total",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "square",
+                "value": "169"
+              },
+              {
+                "label": "total",
+                "value": "819"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "square",
+                "value": "196"
+              },
+              {
+                "label": "total",
+                "value": "1015"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1015"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "1240",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "square",
+                "value": "121"
+              },
+              {
+                "label": "total",
+                "value": "506"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "square",
+                "value": "144"
+              },
+              {
+                "label": "total",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "square",
+                "value": "169"
+              },
+              {
+                "label": "total",
+                "value": "819"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "square",
+                "value": "196"
+              },
+              {
+                "label": "total",
+                "value": "1015"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "square",
+                "value": "225"
+              },
+              {
+                "label": "total",
+                "value": "1240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1240"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "1496",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "square",
+                "value": "121"
+              },
+              {
+                "label": "total",
+                "value": "506"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "square",
+                "value": "144"
+              },
+              {
+                "label": "total",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "square",
+                "value": "169"
+              },
+              {
+                "label": "total",
+                "value": "819"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "square",
+                "value": "196"
+              },
+              {
+                "label": "total",
+                "value": "1015"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "square",
+                "value": "225"
+              },
+              {
+                "label": "total",
+                "value": "1240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "square",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "1496"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1496"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "1785",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "square",
+                "value": "121"
+              },
+              {
+                "label": "total",
+                "value": "506"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "square",
+                "value": "144"
+              },
+              {
+                "label": "total",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "square",
+                "value": "169"
+              },
+              {
+                "label": "total",
+                "value": "819"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "square",
+                "value": "196"
+              },
+              {
+                "label": "total",
+                "value": "1015"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "square",
+                "value": "225"
+              },
+              {
+                "label": "total",
+                "value": "1240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "square",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "1496"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "square",
+                "value": "289"
+              },
+              {
+                "label": "total",
+                "value": "1785"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1785"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "2109",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "square",
+                "value": "121"
+              },
+              {
+                "label": "total",
+                "value": "506"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "square",
+                "value": "144"
+              },
+              {
+                "label": "total",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "square",
+                "value": "169"
+              },
+              {
+                "label": "total",
+                "value": "819"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "square",
+                "value": "196"
+              },
+              {
+                "label": "total",
+                "value": "1015"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "square",
+                "value": "225"
+              },
+              {
+                "label": "total",
+                "value": "1240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "square",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "1496"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "square",
+                "value": "289"
+              },
+              {
+                "label": "total",
+                "value": "1785"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "square",
+                "value": "324"
+              },
+              {
+                "label": "total",
+                "value": "2109"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2109"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "2470",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "square",
+                "value": "121"
+              },
+              {
+                "label": "total",
+                "value": "506"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "square",
+                "value": "144"
+              },
+              {
+                "label": "total",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "square",
+                "value": "169"
+              },
+              {
+                "label": "total",
+                "value": "819"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "square",
+                "value": "196"
+              },
+              {
+                "label": "total",
+                "value": "1015"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "square",
+                "value": "225"
+              },
+              {
+                "label": "total",
+                "value": "1240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "square",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "1496"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "square",
+                "value": "289"
+              },
+              {
+                "label": "total",
+                "value": "1785"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "square",
+                "value": "324"
+              },
+              {
+                "label": "total",
+                "value": "2109"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "square",
+                "value": "361"
+              },
+              {
+                "label": "total",
+                "value": "2470"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2470"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "2870",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "square",
+                "value": "121"
+              },
+              {
+                "label": "total",
+                "value": "506"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "square",
+                "value": "144"
+              },
+              {
+                "label": "total",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "square",
+                "value": "169"
+              },
+              {
+                "label": "total",
+                "value": "819"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "square",
+                "value": "196"
+              },
+              {
+                "label": "total",
+                "value": "1015"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "square",
+                "value": "225"
+              },
+              {
+                "label": "total",
+                "value": "1240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "square",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "1496"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "square",
+                "value": "289"
+              },
+              {
+                "label": "total",
+                "value": "1785"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "square",
+                "value": "324"
+              },
+              {
+                "label": "total",
+                "value": "2109"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "square",
+                "value": "361"
+              },
+              {
+                "label": "total",
+                "value": "2470"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "20"
+              },
+              {
+                "label": "square",
+                "value": "400"
+              },
+              {
+                "label": "total",
+                "value": "2870"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2870"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-accumulator-square-sum-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo accumulator square sum",
+        "answer": "3311",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "square",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "square",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "square",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "square",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "square",
+                "value": "25"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "square",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "square",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "square",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "204"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "square",
+                "value": "81"
+              },
+              {
+                "label": "total",
+                "value": "285"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "square",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "385"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "square",
+                "value": "121"
+              },
+              {
+                "label": "total",
+                "value": "506"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "square",
+                "value": "144"
+              },
+              {
+                "label": "total",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "square",
+                "value": "169"
+              },
+              {
+                "label": "total",
+                "value": "819"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "square",
+                "value": "196"
+              },
+              {
+                "label": "total",
+                "value": "1015"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "square",
+                "value": "225"
+              },
+              {
+                "label": "total",
+                "value": "1240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "square",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "1496"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "square",
+                "value": "289"
+              },
+              {
+                "label": "total",
+                "value": "1785"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "square",
+                "value": "324"
+              },
+              {
+                "label": "total",
+                "value": "2109"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "square",
+                "value": "361"
+              },
+              {
+                "label": "total",
+                "value": "2470"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "20"
+              },
+              {
+                "label": "square",
+                "value": "400"
+              },
+              {
+                "label": "total",
+                "value": "2870"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add j squared to total.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "21"
+              },
+              {
+                "label": "square",
+                "value": "441"
+              },
+              {
+                "label": "total",
+                "value": "3311"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The update adds the square, not j.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3311"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Inclusive loop."
+        }
+      }
+    }
+  ]
+}

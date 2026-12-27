@@ -1,0 +1,110 @@
+"""Read-only projection of authored Cresnel drafts for explicit review environments.
+
+Not a release resolver or a grading service. No private assessment payloads or
+assessment IDs are returned. The caller must enforce preview/auth policy.
+"""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BATCHES = ("batch_001_java.json", "batch_002_golden_cross_domain.json")
+PHASES = ("feel", "discover", "predict", "build", "break", "transfer", "return")
+THEMES = {"rose", "iris", "marigold", "hydrangea", "camellia"}
+LAB_IDS = {
+    "java.jvm.architecture.01",
+    "coding.variables.intro.01",
+    "java.types_objects.01",
+    "java.arrays.declaration.01",
+    "java.methods.01",
+    "c.pointers.dereference.01",
+    "c.loops.for.01",
+    "cpp.references.intro.01",
+    "cpp.stl.vector.01",
+    "python.aliasing.mutation.01",
+    "python.loops.for_range.01",
+    "dsa.binary_search.01",
+    "dsa.sliding_window.max_sum.01",
+    "sql.join.inner.01",
+    "os.cpu_scheduling_round_robin.01",
+    "networking.dns.01",
+    "aptitude.percentage.successive.01",
+    "aptitude.ratios.01",
+    "reasoning.syllogisms.01",
+    "verbal.vocabulary_context.01",
+}
+
+
+def git_blob_hash(raw: bytes) -> str:
+    return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+
+
+def project_draft(draft, package, blob_sha):
+    if not isinstance(draft, dict) or not isinstance(package, dict):
+        return None
+    if (draft.get("status") != "UNVERIFIED" or draft.get("publication_status") != "UNPUBLISHED"
+            or draft.get("review_state") != "draft"
+            or draft.get("base_lesson_id") != package.get("lesson_id")
+            or draft.get("base_content_version") != package.get("content_version")
+            or draft.get("skill_id") != package.get("skill_id")
+            or draft.get("base_blob_sha") != blob_sha):
+        return None
+    scenes = draft.get("scenes", [])
+    if not isinstance(scenes, list) or len(scenes) != len(PHASES) or any(not isinstance(s, dict) for s in scenes):
+        return None
+    if tuple(s.get("phase") for s in scenes) != PHASES:
+        return None
+    prediction = draft.get("formative_prediction", {})
+    if not isinstance(prediction, dict) or prediction.get("scored") is not False:
+        return None
+    options = prediction.get("options")
+    correct = prediction.get("correct_index")
+    hints = prediction.get("hints")
+    if (not isinstance(options, list) or len(options) < 2 or len(options) > 6
+            or any(not isinstance(x, str) or not x.strip() for x in options)
+            or type(correct) is not int or not 0 <= correct < len(options)
+            or not isinstance(hints, list) or any(not isinstance(h, str) for h in hints)):
+        return None
+    if any(not isinstance(s.get("narration"), str) or not s["narration"].strip() for s in scenes):
+        return None
+    if any(not isinstance(draft.get(k), str) for k in ("title", "objective")):
+        return None
+    if any(not isinstance(prediction.get(k), str) for k in ("prompt", "explanation")):
+        return None
+    example = draft.get("example") or {}
+    transfer = draft.get("formative_transfer") or {}
+    if not isinstance(example, dict) or not isinstance(transfer, dict):
+        return None
+    def string(value):
+        return value if isinstance(value, str) else None
+    return {
+        "lesson_id": package["lesson_id"], "version": package["content_version"],
+        "title": draft["title"], "objective": draft["objective"],
+        "theme": draft.get("theme") if draft.get("theme") in THEMES else "iris",
+        "scenes": [{"phase": s["phase"], "narration": s["narration"],
+                    "prompt": string(s.get("prompt"))} for s in scenes],
+        "prediction": {"prompt": prediction["prompt"], "options": options,
+                       "correct_index": correct, "hints": hints,
+                       "explanation": prediction["explanation"]},
+        "example": {"language": string(example.get("language")), "code": string(example.get("code")),
+                    "expected": string(example.get("expected") or example.get("expected_stdout"))},
+        "transfer": {"prompt": string(transfer.get("prompt")), "expected": string(transfer.get("expected") or transfer.get("stdout"))},
+        "visual_lab_available": package["lesson_id"] in LAB_IDS,
+        "review_only": True,
+    }
+
+
+def load_review(slug: str, *, root=ROOT):
+    # Select only exact authored IDs from known files. Never construct a path
+    # from untrusted request input until identity is matched.
+    matches = []
+    try:
+        for name in BATCHES:
+            data = json.loads((root / "data/intake/cresnel_v1" / name).read_text(encoding="utf-8"))
+            matches.extend(d for d in data["lessons"] if d.get("base_lesson_id") == slug)
+        if len(matches) != 1 or not slug or not all(c.isascii() and (c.isalnum() or c in "._-") for c in slug) or ".." in slug:
+            return None
+        raw = (root / "content/lesson_packages" / (slug + ".json")).read_bytes()
+        return project_draft(matches[0], json.loads(raw), git_blob_hash(raw))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return None

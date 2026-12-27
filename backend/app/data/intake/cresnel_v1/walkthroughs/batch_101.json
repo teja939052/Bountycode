@@ -1,0 +1,3889 @@
+{
+  "schema": 1,
+  "source_blob": "2a87b84a02b5b2318b511fd61debee6f07e0f847",
+  "source_batch": 101,
+  "family": "parametric:prefix-zero-sum-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, -1, 2, -2, 1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "prefix",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 1:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-1"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 1:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 1:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 1:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "prefix",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 1:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "2, -2, 2, -2, 2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 2:2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 2:2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 2:3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "3, -3, 2, -2, 3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 3:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 3:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 3:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 3:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 3:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "4, -4, 2, -2, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 4:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 4:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 4:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 4:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 4:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "5, -5, 2, -2, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "prefix",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 5:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-5"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 5:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 5:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 5:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "prefix",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 5:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "6, -6, 2, -2, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "prefix",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 6:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-6"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 6:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 6:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 6:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "prefix",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 6:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "7, -7, 2, -2, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "prefix",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 7:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-7"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 7:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 7:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 7:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "prefix",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 7:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "8, -8, 2, -2, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "prefix",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 8:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-8"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 8:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 8:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 8:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "prefix",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 8:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "9, -9, 2, -2, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "prefix",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 9:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-9"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 9:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 9:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 9:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "prefix",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 9:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, -10, 2, -2, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "prefix",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 10:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-10"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 10:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 10:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 10:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "prefix",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 10:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, -11, 2, -2, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "prefix",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 11:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-11"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 11:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 11:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 11:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "prefix",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 11:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, -12, 2, -2, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "prefix",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 12:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-12"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 12:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 12:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 12:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "prefix",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 12:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, -13, 2, -2, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "prefix",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 13:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-13"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 13:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 13:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 13:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "prefix",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 13:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, -14, 2, -2, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "prefix",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 14:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-14"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 14:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 14:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 14:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "prefix",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 14:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, -15, 2, -2, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "prefix",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 15:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-15"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 15:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 15:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 15:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "prefix",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 15:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, -16, 2, -2, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 16:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-16"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 16:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 16:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 16:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 16:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, -17, 2, -2, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "prefix",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 17:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-17"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 17:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 17:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 17:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "prefix",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 17:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, -18, 2, -2, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "prefix",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 18:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-18"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 18:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 18:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 18:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "prefix",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 18:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, -19, 2, -2, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "prefix",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 19:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-19"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 19:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 19:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 19:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "prefix",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 19:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-zero-sum-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix zero sum count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "20, -20, 2, -2, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Register the empty prefix with frequency one.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "prefix",
+                "value": "20"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:1, 20:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-20"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 20:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:2, 20:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 20:1, 2:1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Count earlier prefixes equal to the current prefix, then register this prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "prefix",
+                "value": "20"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "0:3, 20:2, 2:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Hash-map lookup is expected constant time; count each nonempty position range separately."
+        }
+      }
+    }
+  ]
+}

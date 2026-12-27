@@ -1,0 +1,6389 @@
+{
+  "schema": 1,
+  "source_blob": "fdd5aa1f36f458523096555fe8f0e2d11c8b8000",
+  "source_batch": 114,
+  "family": "parametric:graph-component-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-graph-component-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "6"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "7"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "8"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "9"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "10"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "11"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "12"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "13"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "14"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "15"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "11"
+              },
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "16"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "11"
+              },
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "12"
+              },
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "discovered",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "17"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "11"
+              },
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "12"
+              },
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "discovered",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "13"
+              },
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "discovered",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "18"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "11"
+              },
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "12"
+              },
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "discovered",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "13"
+              },
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "discovered",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "14"
+              },
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "discovered",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "19"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "11"
+              },
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "12"
+              },
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "discovered",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "13"
+              },
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "discovered",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "14"
+              },
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "discovered",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "15"
+              },
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "discovered",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "20"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "11"
+              },
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "12"
+              },
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "discovered",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "13"
+              },
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "discovered",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "14"
+              },
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "discovered",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "15"
+              },
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "discovered",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "16"
+              },
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "discovered",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "21"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "11"
+              },
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "12"
+              },
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "discovered",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "13"
+              },
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "discovered",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "14"
+              },
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "discovered",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "15"
+              },
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "discovered",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "16"
+              },
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "discovered",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "17"
+              },
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "discovered",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "22"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "11"
+              },
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "12"
+              },
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "discovered",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "13"
+              },
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "discovered",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "14"
+              },
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "discovered",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "15"
+              },
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "discovered",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "16"
+              },
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "discovered",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "17"
+              },
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "discovered",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "18"
+              },
+              {
+                "label": "vertex",
+                "value": "21"
+              },
+              {
+                "label": "discovered",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "23"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "11"
+              },
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "12"
+              },
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "discovered",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "13"
+              },
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "discovered",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "14"
+              },
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "discovered",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "15"
+              },
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "discovered",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "16"
+              },
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "discovered",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "17"
+              },
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "discovered",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "18"
+              },
+              {
+                "label": "vertex",
+                "value": "21"
+              },
+              {
+                "label": "discovered",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "19"
+              },
+              {
+                "label": "vertex",
+                "value": "22"
+              },
+              {
+                "label": "discovered",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "24"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "11"
+              },
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "12"
+              },
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "discovered",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "13"
+              },
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "discovered",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "14"
+              },
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "discovered",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "15"
+              },
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "discovered",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "16"
+              },
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "discovered",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "17"
+              },
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "discovered",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "18"
+              },
+              {
+                "label": "vertex",
+                "value": "21"
+              },
+              {
+                "label": "discovered",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "19"
+              },
+              {
+                "label": "vertex",
+                "value": "22"
+              },
+              {
+                "label": "discovered",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "20"
+              },
+              {
+                "label": "vertex",
+                "value": "23"
+              },
+              {
+                "label": "discovered",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-component-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph component count",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "25"
+              },
+              {
+                "label": "Edges",
+                "value": "0-1, 1-2, 3-4, 4-5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "1"
+              },
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "0, 1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "2"
+              },
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "3"
+              },
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "4"
+              },
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "5"
+              },
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "6"
+              },
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "7"
+              },
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "8"
+              },
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "9"
+              },
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "10"
+              },
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "11"
+              },
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "12"
+              },
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "discovered",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "13"
+              },
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "discovered",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "14"
+              },
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "discovered",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "15"
+              },
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "discovered",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "16"
+              },
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "discovered",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "17"
+              },
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "discovered",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "18"
+              },
+              {
+                "label": "vertex",
+                "value": "21"
+              },
+              {
+                "label": "discovered",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "19"
+              },
+              {
+                "label": "vertex",
+                "value": "22"
+              },
+              {
+                "label": "discovered",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "20"
+              },
+              {
+                "label": "vertex",
+                "value": "23"
+              },
+              {
+                "label": "discovered",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Explore a vertex in the current connected component.",
+            "cells": [
+              {
+                "label": "component",
+                "value": "21"
+              },
+              {
+                "label": "vertex",
+                "value": "24"
+              },
+              {
+                "label": "discovered",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each isolated vertex counts as a component; directed graphs need a defined connectivity notion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists and visited set, excluding stored graph."
+        }
+      }
+    }
+  ]
+}

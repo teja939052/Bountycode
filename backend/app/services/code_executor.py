@@ -794,7 +794,11 @@ Provide 4 to 12 meaningful, educational execution steps. Focus on loop iteration
             trace_data = parse_json(result_str)
             if isinstance(trace_data, dict) and "steps" in trace_data:
                 trace_data.setdefault("language", lang)
-                trace_data.setdefault("source", "ai_trace")
+                # A model cannot certify execution, regardless of its JSON fields.
+                trace_data["source"] = "ai_trace"
+                trace_data["execution_verified"] = False
+                trace_data["trace_kind"] = "illustrative"
+                trace_data["language"] = lang
                 trace_data.setdefault("visualization_type", trace_data.get("data_structure_type", "none"))
                 trace_data.setdefault("algorithm", trace_data.get("algorithm", "unknown"))
                 trace_data["success"] = True
@@ -802,33 +806,15 @@ Provide 4 to 12 meaningful, educational execution steps. Focus on loop iteration
         except Exception as e:
             pass
 
-        # Fallback trace if AI is offline or parsing fails
-        lines = [l.strip() for l in code.strip().splitlines() if l.strip() and not l.strip().startswith("#")]
-        steps = []
-        for idx, line in enumerate(lines[:8]):
-            steps.append({
-                "step": idx + 1,
-                "line": idx + 1,
-                "code_snippet": line,
-                "action": f"Executing: {line}",
-                "variables": {"step": idx + 1},
-                "pointers": {},
-                "array_data": [],
-                "active_indices": [],
-                "explanation": f"Step {idx + 1}: Line execution"
-            })
-
+        # Never synthesize successful output, complexity, or executed lines.
         return {
-            "success": True,
+            "success": False,
             "language": lang,
-            "source": "fallback_trace",
-            "algorithm": detect_algorithm_type(code, steps),
-            "visualization_type": "array",
-            "stdout": "Executed successfully",
-            "data_structure_type": "array",
-            "steps": steps,
-            "time_complexity": "O(N)",
-            "space_complexity": "O(1)"
+            "source": "unavailable",
+            "execution_verified": False,
+            "trace_kind": "unavailable",
+            "steps": [],
+            "error": "No trace is available. Use the supported execution workspace or a reviewed algorithm lab.",
         }
 
     def get_boilerplate(self, language: str, problem_type: str = "general") -> str:

@@ -835,36 +835,28 @@ def diagnose_misconceptions(
         confidence = 0.0
         matched_evidence: List[str] = []
 
-        # Map diagnosis codes to misconception evidence
-        code_evidence_map: Dict[str, List[str]] = {
-            CONCEPT_GAP: ["conceptual gap in student work"],
-            PATTERN_RECOGNITION: ["pattern not recognized"],
-            IMPLEMENTATION_ERROR: ["logic bug in solution"],
-            EDGE_CASE_FAILURE: ["missed boundary conditions"],
-            COMPLEXITY_ERROR: ["suboptimal complexity"],
-            CARELESS_ERROR: ["minor avoidable mistake"],
-            DEBUGGING: ["cannot locate bug"],
-            KNOWLEDGE_RECALL: ["forgot key fact"],
-            TRANSFER_FAILURE: ["cannot apply in new context"],
-        }
+        # Broad failure categories are not evidence for a specific mental model.
+        # Until a server-graded discriminating probe exists, report only a
+        # candidate based on a specific observed runtime symptom.
+        if activity_context.get("passed") is True:
+            continue
+        error_message = str(activity_context.get("error_message") or "").lower()
+        if mid == "prog.null_reference" and (
+            "nullpointerexception" in error_message or
+            ("nonetype" in error_message and "attribute" in error_message)
+        ):
+            confidence = 0.3
+            matched_evidence.append("null reference symptom observed")
+        elif mid == "prog.off_by_one" and "index" in error_message and (
+            "out of range" in error_message or "out of bounds" in error_message
+        ):
+            confidence = 0.3
+            matched_evidence.append("index boundary symptom observed")
 
-        for code in diagnosis_codes:
-            if code in code_evidence_map:
-                confidence += 0.2
-                matched_evidence.extend(code_evidence_map[code])
+        # Do not promote ambiguous symptoms into a confirmed misconception.
+        # Existing consumers expect confirmed matches only.
 
-        # Check activity context for specific signals
-        error_message = activity_context.get("error_message", "")
-        if error_message:
-            # Specific error-based signals
-            if mid == "prog.null_reference" and ("None" in error_message or "null" in error_message.lower()):
-                confidence += 0.3
-                matched_evidence.append("null reference error observed")
-            if mid == "prog.off_by_one" and ("index" in error_message.lower() and ("out of range" in error_message.lower() or "out of bounds" in error_message.lower())):
-                confidence += 0.3
-                matched_evidence.append("index out of bounds error observed")
-
-        if confidence >= misconception.confidence_threshold:
+        if matched_evidence and confidence >= misconception.confidence_threshold:
             matches.append({
                 "misconception_id": mid,
                 "name": misconception.name,

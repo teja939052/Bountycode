@@ -1,17 +1,20 @@
-"""Daily problem — PostgreSQL-backed, no MongoDB."""
-from datetime import datetime, timezone, date as date_type
-from fastapi import APIRouter, Depends, HTTPException
-from typing import Optional
-from uuid import UUID
-from sqlalchemy.ext.asyncio import AsyncSession
+"""Daily coding practice over the canonical released question store and grader.
 
+This is formative practice, not a second mastery, reward or solved-problem writer.
+"""
+import hashlib
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from typing import Literal
+from uuid import UUID
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy.ext.asyncio import AsyncSession
 from app.middleware.auth import get_current_user
 from app.database import get_session
-from app.services.question_store import find as question_store_find
-from app.services.code_executor import CodeExecutionEngine
+from app.services.question_store import find, get_grading_question
 from app.repositories.assessments import SolvedProblemRepository
-from app.services.postgres_gamification import record_practice as pg_record_practice
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.routes.questions_solve import SubmitAnswer, submit_answer, validated_code_cases
 
 router = APIRouter(prefix="/api/v1/daily-problem", tags=["daily-problem"])
 
@@ -26,161 +29,54 @@ DAILY_CATEGORIES = [
 ]
 
 
-def _today_key() -> str:
-    return datetime.now(timezone.utc).date().isoformat()
+def _today():
+    return datetime.now(ZoneInfo("Asia/Kolkata")).date()
 
-
-def _today_config():
-    today = datetime.now(timezone.utc)
-    return DAILY_CATEGORIES[today.weekday() % len(DAILY_CATEGORIES)]
-
-
-def _is_real_question(q: dict) -> bool:
-    if q.get("trust_status") == "verified":
-        return True
-    title = str(q.get("question_title") or q.get("title") or q.get("question") or "")
-    if "variant" in title.lower():
-        return False
-    source = str(q.get("source") or "")
-    curated = str(q.get("curated_source") or "")
-    sources = q.get("sources") or []
-    if isinstance(sources, str):
-        sources = [sources]
-    combined_sources = source + " " + " ".join(str(s) for s in sources) + " " + curated
-    if "LeetCode" in combined_sources or curated:
-        return True
-    if len(title) > 40:
-        return True
-    return False
-
-
-def _pick_problem(config: dict, day_key: str):
-    seed = int(hashlib.sha256(f"{day_key}:{config['topic']}:{config['difficulty']}".encode()).hexdigest(), 16)
-    verified = question_store_find(query).prefer_verified().to_list()
-    if verified:
-        return verified[seed % len(verified)]
-    all_qs = question_store_find(query).to_list()
-    curated = [q for q in all_qs if _is_real_question(q)]
-    if curated:
-        return curated[seed % len(curated)]
+async def _pick_problem(session, day):
+    config = DAILY_CATEGORIES[day.weekday()]
+    pool = await find({"format": "code"}, session=session)
+    # Prefer the daily topic, then a stable hash order. No fallback to draft items.
+    ordered = sorted(pool, key=lambda q: (
+        q.get("topic", "").casefold() != config["topic"].casefold(),
+        hashlib.sha256((day.isoformat()+":"+q["id"]).encode()).hexdigest(),
+    ))
+    for q in ordered:
+        raw = await get_grading_question(q["id"], session=session, version=q["version"])
+        if not raw or raw.get("language") not in (None,"","c","cpp","python","java"):
+            continue
+        try:
+            validated_code_cases(raw)
+        except HTTPException:
+            continue
+        return raw
     return None
 
-
 @router.get("/today")
-async def get_today_problem(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
-    day_key = _today_key()
-    config = _today_config()
-    problem = _pick_problem(config, day_key)
-
+async def get_today_problem(user=Depends(get_current_user), session: AsyncSession=Depends(get_session)):
+    day = _today()
+    problem = await _pick_problem(session,day)
     if not problem:
-        raise HTTPException(status_code=404, detail="No problem available for today")
+        return {"date":day.isoformat(),"status":"no_released_content","problem":None,"mode":"formative","xp_reward":0,"streak_bonus":0,"already_completed":False}
+    return {"date":day.isoformat(),"status":"available","config":{"category":problem["topic"],"difficulty":problem["difficulty"],"focus":"Formative coding practice"},
+            "problem":{"id":problem["id"],"version":problem["version"],"question_title":problem.get("title") or problem["question"][:100],
+                       "statement":problem["question"],"difficulty":problem["difficulty"],"topics":[problem["topic"]],
+                       "language":problem.get("language"),"type":"coding"},
+            "mode":"formative","xp_reward":0,"streak_bonus":0,"already_completed":False,"leaderboard":[]}
 
-    title = problem.get("question_title") or problem.get("title") or ""
-    statement = problem.get("statement") or problem.get("question") or problem.get("description") or ""
-
-    solved_repo = SolvedProblemRepository(session)
-    existing = await solved_repo.list_by_user(UUID(user["id"]), limit=1000, offset=0)
-    already_completed = any(
-        s.problem_id == problem.get("id") for s in existing
-    )
-
-    return {
-        "date": day_key,
-        "config": config,
-        "problem": {
-            "id": problem.get("id"),
-            "question_title": title,
-            "statement": statement,
-            "difficulty": problem.get("difficulty", "medium"),
-            "topics": [problem.get("topic", "")] if problem.get("topic") else [],
-            "company": problem.get("company", []),
-            "visible_test_cases": problem.get("visible_test_cases") or problem.get("testcases", []),
-            "hidden_test_cases": problem.get("hidden_test_cases") or problem.get("hidden_testcases", []),
-            "constraints": problem.get("constraints", []),
-            "examples": problem.get("examples", []),
-            "hints": problem.get("hints", []),
-            "type": problem.get("type", "coding"),
-        },
-        "already_completed": already_completed,
-        "xp_reward": 50,
-        "user_league": {"key": "bronze", "name": "Bronze", "emoji": "🥉", "color": "#CD7F32", "min_xp": 0, "max_xp": 999},
-        "leaderboard": [],
-        "streak_bonus": 0,
-    }
-
+class DailySubmission(BaseModel):
+    problem_id: str = Field(min_length=1,max_length=200)
+    code: str = Field(min_length=1,max_length=16000)
+    language: Literal["c","cpp","python","java"]
+    version: str = Field(min_length=1,max_length=100)
 
 @router.post("/submit")
-async def submit_daily_problem(
-    problem_id: str,
-    code: str,
-    language: str = "python",
-    user=Depends(get_current_user),
-    session: AsyncSession = Depends(get_session),
-):
-    day_key = _today_key()
-    solved_repo = SolvedProblemRepository(session)
-
-    existing_list = await solved_repo.list_by_user(UUID(user["id"]), limit=1000, offset=0)
-    today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
-    already = any(
-        s.problem_id == problem_id and s.created_at and s.created_at >= today_start
-        for s in existing_list
-    )
-    if already:
-        raise HTTPException(status_code=400, detail="Already completed today's problem")
-
-    problem = question_store_find({"id": problem_id})
-    if not problem:
-        raise HTTPException(status_code=404, detail="Problem not found")
-
-    engine = CodeExecutionEngine()
-    test_cases = problem.get("visible_test_cases", []) + problem.get("hidden_test_cases", [])
-
-    passed = 0
-    total = len(test_cases)
-    for case in test_cases:
-        result = await engine.execute_code(code, language, case.get("input", ""), timeout=5)
-        if result.get("success"):
-            actual = result.get("stdout", "").strip()
-            expected = case.get("expected", "").strip()
-            if actual == expected:
-                passed += 1
-
-    all_passed = total == 0 or passed == total
-    xp_gained = 50 if all_passed else max(0, 25 - (total - passed) * 5)
-
-    await solved_repo.create({
-        "user_id": UUID(user["id"]),
-        "problem_id": problem_id,
-        "problem_type": "coding",
-        "status": "solved",
-        "score": int(xp_gained / 5),
-        "language": language,
-        "time_taken_seconds": 0,
-        "attempts": 1,
-    })
-
-    score_10 = round(passed / total * 10, 1) if total > 0 else 10.0
-    result = await pg_record_practice(
-        session,
-        user["id"],
-        "coding",
-        score_10,
-        {"problem_id": problem_id, "language": language,
-         "skill_id": "coding.daily", "passed": passed, "total": total},
-        role=user.get("role") or user.get("target_role") or "sde",
-    )
-    xp_gained = int((result or {}).get("xp_gained", 0))
-
-    return {
-        "all_passed": all_passed,
-        "passed_count": passed,
-        "total_cases": total,
-        "xp_gained": xp_gained,
-        "streak_bonus": 0,
-        "time_taken": 0,
-    }
-
+async def submit_daily_problem(payload: DailySubmission,user=Depends(get_current_user),session: AsyncSession=Depends(get_session)):
+    question = await _pick_problem(session,_today())
+    if not question or question["id"] != payload.problem_id or question["version"] != payload.version:
+        raise HTTPException(409,"Daily problem changed or was withdrawn; reload")
+    # Reuse the one server-owned formative grader. It rechecks the release after execution.
+    result = await submit_answer(SubmitAnswer(question_id=payload.problem_id,answer=payload.code,language=payload.language,content_version=payload.version),user=user)
+    return {**result,"streak_bonus":0,"time_taken":0}
 
 @router.get("/history")
 async def get_problem_history(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):

@@ -1,0 +1,1289 @@
+{
+  "schema": 1,
+  "source_blob": "862df8acd41a57c1a86defe366dcc8ab1070c7c1",
+  "source_batch": 80,
+  "family": "parametric:queen-diagonal-conflict",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "Diagonal conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "0,2"
+              },
+              {
+                "label": "Queen B",
+                "value": "1,3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "1"
+              },
+              {
+                "label": "columnDistance",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Diagonal conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Diagonal conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "No conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "1,3"
+              },
+              {
+                "label": "Queen B",
+                "value": "3,6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "2"
+              },
+              {
+                "label": "columnDistance",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "No conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "No conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "Diagonal conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "2,4"
+              },
+              {
+                "label": "Queen B",
+                "value": "5,7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "3"
+              },
+              {
+                "label": "columnDistance",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Diagonal conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Diagonal conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "No conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "3,5"
+              },
+              {
+                "label": "Queen B",
+                "value": "4,7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "1"
+              },
+              {
+                "label": "columnDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "No conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "No conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "Diagonal conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "0,6"
+              },
+              {
+                "label": "Queen B",
+                "value": "2,8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "2"
+              },
+              {
+                "label": "columnDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Diagonal conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Diagonal conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "No conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "1,7"
+              },
+              {
+                "label": "Queen B",
+                "value": "4,11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "3"
+              },
+              {
+                "label": "columnDistance",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "No conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "No conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "Diagonal conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "2,8"
+              },
+              {
+                "label": "Queen B",
+                "value": "3,9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "1"
+              },
+              {
+                "label": "columnDistance",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Diagonal conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Diagonal conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "No conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "3,9"
+              },
+              {
+                "label": "Queen B",
+                "value": "5,12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "2"
+              },
+              {
+                "label": "columnDistance",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "No conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "No conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "Diagonal conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "0,10"
+              },
+              {
+                "label": "Queen B",
+                "value": "3,13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "3"
+              },
+              {
+                "label": "columnDistance",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Diagonal conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Diagonal conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "No conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "1,11"
+              },
+              {
+                "label": "Queen B",
+                "value": "2,13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "1"
+              },
+              {
+                "label": "columnDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "No conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "No conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "Diagonal conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "2,12"
+              },
+              {
+                "label": "Queen B",
+                "value": "4,14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "2"
+              },
+              {
+                "label": "columnDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Diagonal conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Diagonal conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "No conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "3,13"
+              },
+              {
+                "label": "Queen B",
+                "value": "6,17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "3"
+              },
+              {
+                "label": "columnDistance",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "No conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "No conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "Diagonal conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "0,14"
+              },
+              {
+                "label": "Queen B",
+                "value": "1,15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "1"
+              },
+              {
+                "label": "columnDistance",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Diagonal conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Diagonal conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "No conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "1,15"
+              },
+              {
+                "label": "Queen B",
+                "value": "3,18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "2"
+              },
+              {
+                "label": "columnDistance",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "No conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "No conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "Diagonal conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "2,16"
+              },
+              {
+                "label": "Queen B",
+                "value": "5,19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "3"
+              },
+              {
+                "label": "columnDistance",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Diagonal conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Diagonal conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "No conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "3,17"
+              },
+              {
+                "label": "Queen B",
+                "value": "4,19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "1"
+              },
+              {
+                "label": "columnDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "No conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "No conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "Diagonal conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "0,18"
+              },
+              {
+                "label": "Queen B",
+                "value": "2,20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "2"
+              },
+              {
+                "label": "columnDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Diagonal conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Diagonal conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "No conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "1,19"
+              },
+              {
+                "label": "Queen B",
+                "value": "4,23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "3"
+              },
+              {
+                "label": "columnDistance",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "No conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "No conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "Diagonal conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "2,20"
+              },
+              {
+                "label": "Queen B",
+                "value": "3,21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "1"
+              },
+              {
+                "label": "columnDistance",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Diagonal conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Diagonal conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through queen diagonal conflict",
+        "answer": "No conflict",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "3,21"
+              },
+              {
+                "label": "Queen B",
+                "value": "5,24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare absolute row and column distances.",
+            "cells": [
+              {
+                "label": "rowDistance",
+                "value": "2"
+              },
+              {
+                "label": "columnDistance",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Equal nonzero distances mean a shared diagonal.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "No conflict"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: In a general queens check, equal row or equal column also conflicts.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "No conflict"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Two queens in distinct rows and columns."
+        }
+      }
+    }
+  ]
+}

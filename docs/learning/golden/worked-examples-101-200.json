@@ -1,0 +1,1408 @@
+{
+  "schema": "bountycode/golden-executable-examples/v1",
+  "notice": "Public teaching examples with expected outputs, not independent assessments. Author-only fixture suite, no trust promotion. Some examples demonstrate safe behavior rather than every semantic claim.",
+  "cases": [
+    {
+      "ordinal": 101,
+      "authoring_id": "GL-002-101",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\nint add(int,int);\nint main(void){printf(\"%d\\n\",add(2,3));return 0;}\n",
+        "math.c": "int add(int a,int b){return a+b;}"
+      },
+      "stdin": "",
+      "expected_stdout": "5\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 102,
+      "authoring_id": "GL-002-102",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){puts(\"hello\");return 1;\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "hello\n",
+      "expected_exit": 1,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 103,
+      "authoring_id": "GL-002-103",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){printf(\"%d %.1f\\n\",17,2.5);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "17 2.5\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 104,
+      "authoring_id": "GL-002-104",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int x;if(scanf(\"%d\",&x)==1)printf(\"%d\\n\",x);else puts(\"invalid\");\nreturn 0;\n}\n"
+      },
+      "stdin": "42\n",
+      "expected_stdout": "42\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 105,
+      "authoring_id": "GL-002-105",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int x=7,y=x+2;printf(\"%d\\n\",y);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "9\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 106,
+      "authoring_id": "GL-002-106",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){unsigned x=UINT_MAX;printf(\"%u\\n\",x+1u);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "0\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 107,
+      "authoring_id": "GL-002-107",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){unsigned char a=200,b=100;printf(\"%d\\n\",(int)(a+b));\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "300\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 108,
+      "authoring_id": "GL-002-108",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){printf(\"%d\\n\",(int)-3.9);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "-3\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 109,
+      "authoring_id": "GL-002-109",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int a[5]={0};printf(\"%zu\\n\",sizeof a/sizeof a[0]);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "5\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 110,
+      "authoring_id": "GL-002-110",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include \"guard.h\"\n#include \"guard.h\"\nint main(void){struct Item x={7};printf(\"%d\\n\",x.n);return 0;}\n",
+        "guard.h": "#ifndef GUARD_H\n#define GUARD_H\nstruct Item {int n;};\n#endif\n"
+      },
+      "stdin": "",
+      "expected_stdout": "7\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 111,
+      "authoring_id": "GL-002-111",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){switch(1){case 1:puts(\"one\"); /* fall through */ case 2:puts(\"two\");break;default:break;}\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "one\ntwo\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 112,
+      "authoring_id": "GL-002-112",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int x=5;do{x++;}while(x<3);printf(\"%d\\n\",x);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "6\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 113,
+      "authoring_id": "GL-002-113",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int *p=NULL;puts(p!=NULL && *p==7?\"yes\":\"no\");\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "no\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 114,
+      "authoring_id": "GL-002-114",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int x=8;x+=3;printf(\"%d\\n\",x);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "11\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 115,
+      "authoring_id": "GL-002-115",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int x=2,y=x++;int z=++x;printf(\"%d %d %d\\n\",x,y,z);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "4 2 4\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 116,
+      "authoring_id": "GL-002-116",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\nint add(int,int);\nint main(void){printf(\"%d\\n\",add(3,4));return 0;}\nint add(int a,int b){return a+b;}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "7\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 117,
+      "authoring_id": "GL-002-117",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\nint half(int n,int *out){if(n<0)return 1;*out=n/2;return 0;}\nint main(void){int x;if(half(-2,&x)==0)printf(\"%d\\n\",x);else puts(\"invalid\");return 0;}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "invalid\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 118,
+      "authoring_id": "GL-002-118",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int x=8;{int x=3;printf(\"%d \",x);}printf(\"%d\\n\",x);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "3 8\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 119,
+      "authoring_id": "GL-002-119",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\nint next(void){static int n=0;return ++n;}\nint main(void){int a=next(),b=next();printf(\"%d %d\\n\",a,b);return 0;}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "1 2\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 120,
+      "authoring_id": "GL-002-120",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\nvoid count(int n){if(n<=0)return;printf(\"%d\\n\",n);count(n-1);}\nint main(void){count(3);return 0;}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "3\n2\n1\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 121,
+      "authoring_id": "GL-002-121",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int a[4]={2,7};printf(\"%d %d\\n\",a[2],a[3]);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "0 0\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 122,
+      "authoring_id": "GL-002-122",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\nint sum(const int a[],int n){int s=0;for(int i=0;i<n;i++)s+=a[i];return s;}\nint main(void){int a[]={2,3,4};printf(\"%d\\n\",sum(a,3));return 0;}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "9\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 123,
+      "authoring_id": "GL-002-123",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int m[2][3]={{1,2,3},{4,5,6}};printf(\"%d\\n\",m[1][2]);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "6\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 124,
+      "authoring_id": "GL-002-124",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){char s[]=\"cat\";printf(\"%zu %d\\n\",sizeof s,s[3]==0);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "4 1\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 125,
+      "authoring_id": "GL-002-125",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){char s[8]=\"cat\";printf(\"%zu %zu\\n\",strlen(s),sizeof s);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "3 8\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 126,
+      "authoring_id": "GL-002-126",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){char s[5];if(fgets(s,sizeof s,stdin))printf(\"%zu\\n\",strlen(s));else puts(\"none\");\nreturn 0;\n}\n"
+      },
+      "stdin": "abcdef\n",
+      "expected_stdout": "4\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 127,
+      "authoring_id": "GL-002-127",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){printf(\"%d\\n\",strcmp(\"cat\",\"cat\")==0);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "1\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 128,
+      "authoring_id": "GL-002-128",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){char dst[3];strcpy(dst,\"hi\");puts(dst);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "hi\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 129,
+      "authoring_id": "GL-002-129",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){char s[]=\"code\";size_t n=strlen(s);for(size_t i=0;i<n/2;i++){char t=s[i];s[i]=s[n-1-i];s[n-1-i]=t;}puts(s);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "edoc\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 130,
+      "authoring_id": "GL-002-130",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int a[]={2,1,2},f[5]={0};for(int i=0;i<3;i++){if(a[i]>=0&&a[i]<5)f[a[i]]++;}printf(\"%d %d\\n\",f[1],f[2]);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "1 2\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 131,
+      "authoring_id": "GL-002-131",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int x=9,*p=&x;*p=12;printf(\"%d\\n\",x);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "12\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 132,
+      "authoring_id": "GL-002-132",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int *p=NULL;puts(p?\"present\":\"absent\");\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "absent\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 133,
+      "authoring_id": "GL-002-133",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int a[]={3,5,8};int *p=a;printf(\"%d\\n\",*(p+2));\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "8\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 134,
+      "authoring_id": "GL-002-134",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\nvoid swap(int *a,int *b){int t=*a;*a=*b;*b=t;}\nint main(void){int x=2,y=7;swap(&x,&y);printf(\"%d %d\\n\",x,y);return 0;}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "7 2\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 135,
+      "authoring_id": "GL-002-135",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int a=1,b=2,*p=&a,**pp=&p;*pp=&b;**pp=4;printf(\"%d %d\\n\",a,b);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "1 4\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 136,
+      "authoring_id": "GL-002-136",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int a=1,b=2;const int *p=&a;p=&b;printf(\"%d\\n\",*p);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "2\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 137,
+      "authoring_id": "GL-002-137",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int x=8;{int y=3;printf(\"%d \",y);}printf(\"%d\\n\",x);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "3 8\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 138,
+      "authoring_id": "GL-002-138",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int *p=malloc(3*sizeof *p);if(!p)return 2;p[0]=7;printf(\"%d\\n\",p[0]);free(p);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "7\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 139,
+      "authoring_id": "GL-002-139",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int *p=calloc(2,sizeof *p);if(!p)return 2;printf(\"%d \",p[0]);int *q=realloc(p,3*sizeof *p);if(!q){free(p);return 2;}p=q;p[2]=9;printf(\"%d\\n\",p[2]);free(p);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "0 9\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 140,
+      "authoring_id": "GL-002-140",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){int *p=malloc(sizeof *p);if(!p)return 2;*p=5;printf(\"%d\\n\",*p);free(p);p=NULL;puts(p?\"owned\":\"released\");\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "5\nreleased\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 141,
+      "authoring_id": "GL-002-141",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){struct Student{int id,marks;};struct Student a={1,80},b=a;b.marks=90;printf(\"%d %d\\n\",a.marks,b.marks);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "80 90\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 142,
+      "authoring_id": "GL-002-142",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){struct Student{int marks;};struct Student a={80},*p=&a;p->marks=90;printf(\"%d\\n\",a.marks);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "90\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 143,
+      "authoring_id": "GL-002-143",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){typedef unsigned long Count;Count n=3;printf(\"%lu\\n\",n);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "3\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 144,
+      "authoring_id": "GL-002-144",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){enum Color{RED=4,GREEN,BLUE};printf(\"%d\\n\",GREEN);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "5\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 145,
+      "authoring_id": "GL-002-145",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){union Value{int i;float f;};union Value v;v.i=7;printf(\"%d \",v.i);v.f=2.5f;printf(\"%.1f\\n\",(double)v.f);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "7 2.5\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 146,
+      "authoring_id": "GL-002-146",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){printf(\"%u\\n\",13u&5u);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "5\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 147,
+      "authoring_id": "GL-002-147",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){printf(\"%u %u\\n\",5u|3u,5u^3u);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "7 6\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 148,
+      "authoring_id": "GL-002-148",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){printf(\"%u %u\\n\",5u<<1,12u>>1);\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "10 6\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 149,
+      "authoring_id": "GL-002-149",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){FILE *f=tmpfile();if(!f)return 2;puts(\"opened\");if(fclose(f)!=0)return 3;puts(\"closed\");\nreturn 0;\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "opened\nclosed\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 150,
+      "authoring_id": "GL-002-150",
+      "language": "c",
+      "entry": "main.c",
+      "files": {
+        "main.c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nint main(void){char s[8];int lines=0;while(fgets(s,sizeof s,stdin))lines++;if(ferror(stdin))return 2;printf(\"%d\\n\",lines);\nreturn 0;\n}\n"
+      },
+      "stdin": "one\ntwo\n",
+      "expected_stdout": "2\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 151,
+      "authoring_id": "GL-002-151",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){int n;if(cin>>n)cout<<n<<'\\n';else cout<<\"invalid\\n\";\n}\n"
+      },
+      "stdin": "42\n",
+      "expected_stdout": "42\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 152,
+      "authoring_id": "GL-002-152",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){int x=3;int& r=x;r=7;cout<<x<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "7\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 153,
+      "authoring_id": "GL-002-153",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){string x=\"hello\";const string& r=x;cout<<r.size()<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "5\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 154,
+      "authoring_id": "GL-002-154",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\nvoid f(int){std::cout<<\"int\\n\";} void f(double){std::cout<<\"double\\n\";}\nint main(){f(2);f(2.5);}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "int\ndouble\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 155,
+      "authoring_id": "GL-002-155",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\nvoid f(int n=3){std::cout<<n<<'\\n';}\nint main(){f();f(8);}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "3\n8\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 156,
+      "authoring_id": "GL-002-156",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){vector<int> v{1,2};v.reserve(100);cout<<v.size()<<' ';v.push_back(3);cout<<v.size()<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "2 3\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 157,
+      "authoring_id": "GL-002-157",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){vector<int> v{7};auto cap=v.capacity();v.reserve(cap+1);auto it=v.begin();cout<<*it<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "7\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 158,
+      "authoring_id": "GL-002-158",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){string s=\"cat\";s+=\"s\";cout<<s<<' '<<s.size()<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "cats 4\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 159,
+      "authoring_id": "GL-002-159",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){vector<int> v{1,2};for(auto x:v){x++;}cout<<v[0]<<' ';for(auto& x:v)x++;cout<<v[0]<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "1 2\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 160,
+      "authoring_id": "GL-002-160",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){struct Owner{~Owner(){cout<<\"released\\n\";}};{Owner o;cout<<\"in scope\\n\";}\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "in scope\nreleased\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 161,
+      "authoring_id": "GL-002-161",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){auto a=make_unique<int>(7);auto b=move(a);cout<<(a?1:0)<<' '<<*b<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "0 7\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 162,
+      "authoring_id": "GL-002-162",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){auto a=make_shared<int>(7);weak_ptr<int> w=a;{auto b=a; a.reset();cout<<w.expired()<<' ';}cout<<w.expired()<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "0 1\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 163,
+      "authoring_id": "GL-002-163",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){string a=\"cat\";string b=move(a);cout<<b<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "cat\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 164,
+      "authoring_id": "GL-002-164",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\ntemplate<class T>T maxValue(T a,T b){return a>b?a:b;}\nint main(){std::cout<<maxValue(2,5)<<' '<<maxValue(2.5,1.5)<<'\\n';}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "5 2.5\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 165,
+      "authoring_id": "GL-002-165",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){vector<pair<int,int>> v{{2,9},{1,8},{2,3}};sort(v.begin(),v.end(),[](auto a,auto b){return a<b;});for(auto p:v)cout<<p.first<<':'<<p.second<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "1:8\n2:3\n2:9\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 166,
+      "authoring_id": "GL-002-166",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){map<int,int> m{{9,1},{2,1},{5,1}};for(auto p:m)cout<<p.first<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "2\n5\n9\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 167,
+      "authoring_id": "GL-002-167",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){unordered_map<string,int> m;for(string s:{\"red\",\"blue\",\"red\"})m[s]++;cout<<m[\"red\"]<<' '<<m[\"missing\"]<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "2 0\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 168,
+      "authoring_id": "GL-002-168",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){set<int> s{4,2,4};cout<<s.size()<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "2\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 169,
+      "authoring_id": "GL-002-169",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){priority_queue<int> q;for(int x:{4,9,2})q.push(x);cout<<q.top()<<' ';q.pop();cout<<q.top()<<'\\n';\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "9 4\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 170,
+      "authoring_id": "GL-002-170",
+      "language": "cpp",
+      "entry": "main.cpp",
+      "files": {
+        "main.cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <map>\n#include <unordered_map>\n#include <set>\n#include <queue>\n#include <memory>\n#include <stdexcept>\n#include <utility>\nusing namespace std;\nint main(){struct Owner{~Owner(){cout<<\"cleanup\\n\";}};try{Owner o;throw runtime_error(\"error\");}catch(const exception&){cout<<\"caught\\n\";}\n}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "cleanup\ncaught\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 171,
+      "authoring_id": "GL-002-171",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "a=[1];b=a;b.append(2);print(a)\n"
+      },
+      "stdin": "",
+      "expected_stdout": "[1, 2]\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 172,
+      "authoring_id": "GL-002-172",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "print(7/2, -7//2)\n"
+      },
+      "stdin": "",
+      "expected_stdout": "3.5 -4\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 173,
+      "authoring_id": "GL-002-173",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "print(bool([]),bool([0]))\n"
+      },
+      "stdin": "",
+      "expected_stdout": "False True\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 174,
+      "authoring_id": "GL-002-174",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "print(list(range(2,8,2)))\n"
+      },
+      "stdin": "",
+      "expected_stdout": "[2, 4, 6]\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 175,
+      "authoring_id": "GL-002-175",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "a,b=(3,7);print(a,b)\n"
+      },
+      "stdin": "",
+      "expected_stdout": "3 7\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 176,
+      "authoring_id": "GL-002-176",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "a=[1,2];r=a.append(3);print(a,r)\n"
+      },
+      "stdin": "",
+      "expected_stdout": "[1, 2, 3] None\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 177,
+      "authoring_id": "GL-002-177",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "print([0,1,2,3][1:3])\n"
+      },
+      "stdin": "",
+      "expected_stdout": "[1, 2]\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 178,
+      "authoring_id": "GL-002-178",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "t=([1],2);t[0].append(3);print(t)\n"
+      },
+      "stdin": "",
+      "expected_stdout": "([1, 3], 2)\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 179,
+      "authoring_id": "GL-002-179",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "d={\"a\":2};d[\"a\"]+=1;print(d[\"a\"],d.get(\"z\",0))\n"
+      },
+      "stdin": "",
+      "expected_stdout": "3 0\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 180,
+      "authoring_id": "GL-002-180",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "print(sorted({2,2,3}))\n"
+      },
+      "stdin": "",
+      "expected_stdout": "[2, 3]\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 181,
+      "authoring_id": "GL-002-181",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "print([x*x for x in [1,2,3] if x>1])\n"
+      },
+      "stdin": "",
+      "expected_stdout": "[4, 9]\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 182,
+      "authoring_id": "GL-002-182",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "def f(a,b): return a-b\nprint(f(b=2,a=5))\n"
+      },
+      "stdin": "",
+      "expected_stdout": "3\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 183,
+      "authoring_id": "GL-002-183",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "def f(a=[]):\n    a.append(1)\n    return a\nprint(f());print(f())\n"
+      },
+      "stdin": "",
+      "expected_stdout": "[1]\n[1, 1]\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 184,
+      "authoring_id": "GL-002-184",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "def outer():\n    x=3\n    def inner():\n        nonlocal x\n        x+=1\n    inner()\n    return x\nprint(outer())\n"
+      },
+      "stdin": "",
+      "expected_stdout": "4\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 185,
+      "authoring_id": "GL-002-185",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "try:\n    int(\"bad\")\nexcept ValueError:\n    print(\"invalid\")\nfinally:\n    print(\"done\")\n"
+      },
+      "stdin": "",
+      "expected_stdout": "invalid\ndone\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 186,
+      "authoring_id": "GL-002-186",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "import io\nwith io.StringIO(\"hi\") as f:\n    print(f.read())\nprint(f.closed)\n"
+      },
+      "stdin": "",
+      "expected_stdout": "hi\nTrue\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 187,
+      "authoring_id": "GL-002-187",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "it=iter([4,8]);print(next(it),next(it));print(next(it,\"end\"))\n"
+      },
+      "stdin": "",
+      "expected_stdout": "4 8\nend\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 188,
+      "authoring_id": "GL-002-188",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "def gen():\n    yield 1\n    yield 2\ng=gen();print(next(g));print(next(g))\n"
+      },
+      "stdin": "",
+      "expected_stdout": "1\n2\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 189,
+      "authoring_id": "GL-002-189",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "import copy\na=[[1]];b=a.copy();c=copy.deepcopy(a);b[0].append(2);print(a,c)\n"
+      },
+      "stdin": "",
+      "expected_stdout": "[[1, 2]] [[1]]\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 190,
+      "authoring_id": "GL-002-190",
+      "language": "python",
+      "entry": "main.py",
+      "files": {
+        "main.py": "if __name__ == \"__main__\":\n    print(__name__)\n"
+      },
+      "stdin": "",
+      "expected_stdout": "__main__\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 191,
+      "authoring_id": "GL-002-191",
+      "language": "java",
+      "entry": "Main.java",
+      "files": {
+        "Main.java": "public class Main {public static void main(String[] args){int x=4,y=x;y=7;int[] a={1},b=a;b[0]=9;System.out.println(x+\" \"+a[0]);}}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "4 9\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 192,
+      "authoring_id": "GL-002-192",
+      "language": "java",
+      "entry": "Main.java",
+      "files": {
+        "Main.java": "public class Main {public static void main(String[] args){byte a=10,b=20;int c=a+b;System.out.println(c);}}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "30\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 193,
+      "authoring_id": "GL-002-193",
+      "language": "java",
+      "entry": "Main.java",
+      "files": {
+        "Main.java": "public class Main {public static void main(String[] args){int x=Integer.MAX_VALUE;System.out.println(x+1);}}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "-2147483648\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 194,
+      "authoring_id": "GL-002-194",
+      "language": "java",
+      "entry": "Main.java",
+      "files": {
+        "Main.java": "public class Main {public static void main(String[] args){String a=new String(\"hi\"),b=new String(\"hi\");System.out.println(a.equals(b)+\" \"+(a==b));}}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "true false\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 195,
+      "authoring_id": "GL-002-195",
+      "language": "java",
+      "entry": "Main.java",
+      "files": {
+        "Main.java": "public class Main {public static void main(String[] args){StringBuilder s=new StringBuilder();s.append(\"a\").append(\"b\").append(\"c\");System.out.println(s.toString());}}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "abc\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 196,
+      "authoring_id": "GL-002-196",
+      "language": "java",
+      "entry": "Main.java",
+      "files": {
+        "Main.java": "public class Main {public static void main(String[] args){String[] a=new String[3];a[0]=\"cat\";System.out.println(a[0]+\" \"+a[1]);}}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "cat null\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 197,
+      "authoring_id": "GL-002-197",
+      "language": "java",
+      "entry": "Main.java",
+      "files": {
+        "Main.java": "public class Main {public static void main(String[] args){int[] a={1,2};for(int x:a)x++;System.out.println(a[0]);}}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "1\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 198,
+      "authoring_id": "GL-002-198",
+      "language": "java",
+      "entry": "Main.java",
+      "files": {
+        "Main.java": "public class Main {static int count=0;int id;Main(int id){this.id=id;count++;}public static void main(String[] args){Main a=new Main(1),b=new Main(2);System.out.println(count+\" \"+a.id+\" \"+b.id);}}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "2 1 2\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 199,
+      "authoring_id": "GL-002-199",
+      "language": "java",
+      "entry": "Main.java",
+      "files": {
+        "Main.java": "public class Main {public static void main(String[] args){Integer n=null;try{int x=n;System.out.println(x);}catch(NullPointerException e){System.out.println(\"null unboxing\");}}}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "null unboxing\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    },
+    {
+      "ordinal": 200,
+      "authoring_id": "GL-002-200",
+      "language": "java",
+      "entry": "Main.java",
+      "files": {
+        "Main.java": "public class Main {private int value=7;public static void main(String[] args){System.out.println(new Main().value);}}\n"
+      },
+      "stdin": "",
+      "expected_stdout": "7\n",
+      "expected_exit": 0,
+      "status": "AUTHOR_FIXTURE_UNVERIFIED",
+      "purpose": "worked_example_only"
+    }
+  ]
+}

@@ -1,0 +1,810 @@
+{
+  "schema_version": 1,
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-code-v1-first-target",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "boundary_search",
+      "difficulty": "medium",
+      "title": "First occurrence in a sorted array",
+      "question": "Read n and target on line 1, then n sorted integers. Print the first zero-based index equal to target, or -1. 1 ≤ n ≤ 100000; values and target are between -10^9 and 10^9.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:first-target",
+      "companies": [],
+      "skill_id": "dsa.boundary_search",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.boundary_search",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "Binary search for the first position that is at least target."
+      ],
+      "explanation": "Binary search for the first position that is at least target.",
+      "visible_test_cases": [
+        {
+          "input": "4 2\n1 2 2 4\n",
+          "expected": "1\n"
+        },
+        {
+          "input": "1 1\n1\n",
+          "expected": "0\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "1 0\n1\n",
+          "expected": "-1\n"
+        },
+        {
+          "input": "3 0\n0 0 0\n",
+          "expected": "0\n"
+        },
+        {
+          "input": "4 4\n-5 -2 0 4\n",
+          "expected": "3\n"
+        },
+        {
+          "input": "3 1\n2 3 5\n",
+          "expected": "-1\n"
+        },
+        {
+          "input": "3 9\n1 4 7\n",
+          "expected": "-1\n"
+        },
+        {
+          "input": "3 -2\n-2 -2 -1\n",
+          "expected": "0\n"
+        }
+      ],
+      "reference_solution": "import bisect\nn,t=map(int,input().split())\na=list(map(int,input().split()))\ni=bisect.bisect_left(a,t)\nprint(i if i<n and a[i]==t else -1)\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    },
+    {
+      "id": "bc-code-v1-window-max",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "medium",
+      "title": "Maximum sum of a fixed window",
+      "question": "Read n and k, then n integers. Print the maximum sum of any contiguous subarray of length k. 1 ≤ k ≤ n ≤ 100000; |a[i]| ≤ 10^9.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:window-max",
+      "companies": [],
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "Subtract the outgoing item and add the incoming item."
+      ],
+      "explanation": "Subtract the outgoing item and add the incoming item.",
+      "visible_test_cases": [
+        {
+          "input": "4 2\n1 3 2 5\n",
+          "expected": "7\n"
+        },
+        {
+          "input": "3 2\n-8 -2 -5\n",
+          "expected": "-7\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "1 1\n5\n",
+          "expected": "5\n"
+        },
+        {
+          "input": "3 3\n1 2 3\n",
+          "expected": "6\n"
+        },
+        {
+          "input": "3 2\n0 0 0\n",
+          "expected": "0\n"
+        },
+        {
+          "input": "4 2\n5 -1 5 -1\n",
+          "expected": "4\n"
+        },
+        {
+          "input": "2 2\n1000000000 1000000000\n",
+          "expected": "2000000000\n"
+        },
+        {
+          "input": "5 2\n2 -9 8 7 -1\n",
+          "expected": "15\n"
+        }
+      ],
+      "reference_solution": "n,k=map(int,input().split())\na=list(map(int,input().split()))\ns=sum(a[:k]); best=s\nfor i in range(k,n):\n    s+=a[i]-a[i-k]\n    best=max(best,s)\nprint(best)\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    },
+    {
+      "id": "bc-code-v1-range-sum-batch",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "prefix_sum",
+      "difficulty": "medium",
+      "title": "Answer multiple inclusive range sums",
+      "question": "Read n and q, then n integers. Read q lines l r (zero-based, inclusive). Print each sum on its own line. 1 ≤ n,q ≤ 100000; 0 ≤ l ≤ r < n; |a[i]| ≤ 10^9.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:range-sum-batch",
+      "companies": [],
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "Use p[r+1] minus p[l] for inclusive zero-based ranges."
+      ],
+      "explanation": "Use p[r+1] minus p[l] for inclusive zero-based ranges.",
+      "visible_test_cases": [
+        {
+          "input": "3 2\n2 -1 3\n0 2\n1 1\n",
+          "expected": "4\n-1\n"
+        },
+        {
+          "input": "1 1\n5\n0 0\n",
+          "expected": "5\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "3 2\n0 0 0\n0 2\n1 2\n",
+          "expected": "0\n0\n"
+        },
+        {
+          "input": "3 2\n-4 -2 -3\n0 1\n1 2\n",
+          "expected": "-6\n-5\n"
+        },
+        {
+          "input": "4 3\n1 2 3 4\n0 0\n0 3\n3 3\n",
+          "expected": "1\n10\n4\n"
+        },
+        {
+          "input": "2 1\n1000000000 1000000000\n0 1\n",
+          "expected": "2000000000\n"
+        },
+        {
+          "input": "4 2\n9 -9 8 -8\n0 3\n1 2\n",
+          "expected": "0\n-1\n"
+        },
+        {
+          "input": "5 2\n3 1 4 1 5\n2 4\n1 3\n",
+          "expected": "10\n6\n"
+        }
+      ],
+      "reference_solution": "n,q=map(int,input().split())\na=list(map(int,input().split()))\np=[0]\nfor x in a:p.append(p[-1]+x)\nfor _ in range(q):\n    l,r=map(int,input().split())\n    print(p[r+1]-p[l])\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    },
+    {
+      "id": "bc-code-v1-distinct-pair-count",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "hashing",
+      "difficulty": "medium",
+      "title": "Count index pairs with a target sum",
+      "question": "Read n and target, then n integers. Print the number of pairs i<j with a[i]+a[j]=target. 1 ≤ n ≤ 100000; |values| and |target| ≤ 10^9.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:distinct-pair-count",
+      "companies": [],
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "Count complements among already visited elements, before inserting the current value."
+      ],
+      "explanation": "Count complements among already visited elements, before inserting the current value.",
+      "visible_test_cases": [
+        {
+          "input": "4 4\n1 2 2 3\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "4 4\n2 2 2 2\n",
+          "expected": "6\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "1 0\n0\n",
+          "expected": "0\n"
+        },
+        {
+          "input": "3 0\n0 0 0\n",
+          "expected": "3\n"
+        },
+        {
+          "input": "4 0\n-2 2 -1 1\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "3 100\n1 2 3\n",
+          "expected": "0\n"
+        },
+        {
+          "input": "4 0\n5 5 -5 -5\n",
+          "expected": "4\n"
+        },
+        {
+          "input": "5 4\n1 1 3 3 2\n",
+          "expected": "4\n"
+        }
+      ],
+      "reference_solution": "n,t=map(int,input().split())\na=list(map(int,input().split()))\nf={}; ans=0\nfor x in a:\n    ans+=f.get(t-x,0)\n    f[x]=f.get(x,0)+1\nprint(ans)\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    },
+    {
+      "id": "bc-code-v1-next-greater",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "monotonic_stack",
+      "difficulty": "medium",
+      "title": "Next greater value to the right",
+      "question": "Read n then n integers. For each index print the first strictly greater value to its right, or -1 if absent. Space-separated output. 1 ≤ n ≤ 100000; 0 ≤ a[i] ≤ 10^9.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:next-greater",
+      "companies": [],
+      "skill_id": "dsa.monotonic_stack",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.monotonic_stack",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "Keep unresolved indices on a stack; equality does not resolve an index."
+      ],
+      "explanation": "Keep unresolved indices on a stack; equality does not resolve an index.",
+      "visible_test_cases": [
+        {
+          "input": "4\n2 1 3 2\n",
+          "expected": "3 3 -1 -1\n"
+        },
+        {
+          "input": "1\n1\n",
+          "expected": "-1\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "3\n3 3 4\n",
+          "expected": "4 4 -1\n"
+        },
+        {
+          "input": "3\n5 4 3\n",
+          "expected": "-1 -1 -1\n"
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "2 3 -1\n"
+        },
+        {
+          "input": "3\n0 0 0\n",
+          "expected": "-1 -1 -1\n"
+        },
+        {
+          "input": "5\n3 1 2 4 1\n",
+          "expected": "4 2 4 -1 -1\n"
+        },
+        {
+          "input": "4\n9 1 9 10\n",
+          "expected": "10 9 10 -1\n"
+        }
+      ],
+      "reference_solution": "n=int(input())\na=list(map(int,input().split()))\nans=[-1]*n; st=[]\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<x:ans[st.pop()]=x\n    st.append(i)\nprint(*ans)\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    },
+    {
+      "id": "bc-code-v1-valid-brackets",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "title": "Validate nested brackets",
+      "question": "Read a single line containing only ()[]{} (possibly empty). Print YES if correctly nested and matched, otherwise NO. Length ≤ 100000.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:valid-brackets",
+      "companies": [],
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "The newest unmatched opening bracket must match the next closing bracket."
+      ],
+      "explanation": "The newest unmatched opening bracket must match the next closing bracket.",
+      "visible_test_cases": [
+        {
+          "input": "([])\n",
+          "expected": "YES\n"
+        },
+        {
+          "input": "([)]\n",
+          "expected": "NO\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "\n",
+          "expected": "YES\n"
+        },
+        {
+          "input": "()[]{}\n",
+          "expected": "YES\n"
+        },
+        {
+          "input": "(\n",
+          "expected": "NO\n"
+        },
+        {
+          "input": "}\n",
+          "expected": "NO\n"
+        },
+        {
+          "input": "{[()]}\n",
+          "expected": "YES\n"
+        },
+        {
+          "input": "(()])\n",
+          "expected": "NO\n"
+        }
+      ],
+      "reference_solution": "s=input()\nstack=[]; pairs={')':'(',']':'[','}':'{'}\nok=True\nfor c in s:\n    if c in '([{':stack.append(c)\n    elif not stack or stack.pop()!=pairs[c]:ok=False; break\nprint('YES' if ok and not stack else 'NO')\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    },
+    {
+      "id": "bc-code-v1-components",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "title": "Count undirected connected components",
+      "question": "Read n and m, then m pairs of zero-based vertex IDs. Print the number of connected components, including isolated vertices. 1 ≤ n ≤ 100000; 0 ≤ m ≤ 200000. Self-loops and repeated edges allowed.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:components",
+      "companies": [],
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "Only a successful union reduces the component count."
+      ],
+      "explanation": "Only a successful union reduces the component count.",
+      "visible_test_cases": [
+        {
+          "input": "5 3\n0 1\n1 2\n3 4\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "1\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "4 0\n",
+          "expected": "4\n"
+        },
+        {
+          "input": "3 3\n0 0\n0 1\n0 1\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "4 3\n0 1\n1 2\n2 3\n",
+          "expected": "1\n"
+        },
+        {
+          "input": "5 4\n0 2\n2 4\n1 3\n0 4\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "2 1\n1 1\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "6 3\n1 2\n2 3\n3 1\n",
+          "expected": "4\n"
+        }
+      ],
+      "reference_solution": "n,m=map(int,input().split())\np=list(range(n)); size=[1]*n\n\ndef find(x):\n    while p[x]!=x:\n        p[x]=p[p[x]]; x=p[x]\n    return x\n\ncount=n\nfor _ in range(m):\n    a,b=map(int,input().split()); a=find(a); b=find(b)\n    if a!=b:\n        if size[a]<size[b]:a,b=b,a\n        p[b]=a; size[a]+=size[b]; count-=1\nprint(count)\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    },
+    {
+      "id": "bc-code-v1-shortest-unweighted",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "title": "Shortest path in an unweighted graph",
+      "question": "Read n m s t, then m undirected edges with zero-based vertices. Print the fewest edges from s to t, or -1 if unreachable. 1 ≤ n ≤ 100000; 0 ≤ m ≤ 200000.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:shortest-unweighted",
+      "companies": [],
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "Breadth-first search discovers vertices in nondecreasing edge distance."
+      ],
+      "explanation": "Breadth-first search discovers vertices in nondecreasing edge distance.",
+      "visible_test_cases": [
+        {
+          "input": "5 4 0 2\n0 1\n1 2\n0 3\n3 2\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "1 0 0 0\n",
+          "expected": "0\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "3 1 0 2\n0 1\n",
+          "expected": "-1\n"
+        },
+        {
+          "input": "4 4 0 3\n0 1\n1 2\n2 3\n0 3\n",
+          "expected": "1\n"
+        },
+        {
+          "input": "4 0 0 3\n",
+          "expected": "-1\n"
+        },
+        {
+          "input": "3 3 2 0\n0 0\n0 1\n1 2\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "5 5 0 4\n0 1\n1 4\n0 2\n2 3\n3 4\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "2 2 1 0\n0 1\n0 1\n",
+          "expected": "1\n"
+        }
+      ],
+      "reference_solution": "from collections import deque\nn,m,s,t=map(int,input().split())\ng=[[] for _ in range(n)]\nfor _ in range(m):\n    a,b=map(int,input().split()); g[a].append(b);g[b].append(a)\nd=[-1]*n; d[s]=0; q=deque([s])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]==-1:d[v]=d[u]+1;q.append(v)\nprint(d[t])\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    },
+    {
+      "id": "bc-code-v1-max-nonadjacent",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "title": "Maximum nonadjacent selection sum",
+      "question": "Read n then n integers. Select any subset of indices with no adjacent selected indices; the empty subset is allowed. Print maximum sum. 1 ≤ n ≤ 100000; |a[i]| ≤ 10^9.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:max-nonadjacent",
+      "companies": [],
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "Compare skipping this value with taking it plus the best prefix two positions earlier."
+      ],
+      "explanation": "Compare skipping this value with taking it plus the best prefix two positions earlier.",
+      "visible_test_cases": [
+        {
+          "input": "5\n2 7 9 3 1\n",
+          "expected": "12\n"
+        },
+        {
+          "input": "1\n-5\n",
+          "expected": "0\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "3\n-4 -3 -2\n",
+          "expected": "0\n"
+        },
+        {
+          "input": "4\n4 1 1 4\n",
+          "expected": "8\n"
+        },
+        {
+          "input": "2\n0 0\n",
+          "expected": "0\n"
+        },
+        {
+          "input": "5\n7 2 8 1 9\n",
+          "expected": "24\n"
+        },
+        {
+          "input": "2\n1 2\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "3\n1000000000 0 1000000000\n",
+          "expected": "2000000000\n"
+        }
+      ],
+      "reference_solution": "n=int(input())\na=list(map(int,input().split()))\np=q=0\nfor x in a:p,q=q,max(q,p+x)\nprint(q)\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    },
+    {
+      "id": "bc-code-v1-minimum-coins",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "title": "Minimum coins for an exact amount",
+      "question": "Read n and amount, then n distinct positive coin values. Unlimited copies of each coin. Print the minimum number of coins for the exact amount, or -1 if impossible. 1 ≤ n ≤ 50; 0 ≤ amount ≤ 10000; 1 ≤ coin ≤ 10000.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:minimum-coins",
+      "companies": [],
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "For each amount, try every coin that fits; greedy is not generally optimal."
+      ],
+      "explanation": "For each amount, try every coin that fits; greedy is not generally optimal.",
+      "visible_test_cases": [
+        {
+          "input": "3 6\n1 3 4\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "1 3\n2\n",
+          "expected": "-1\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "1 0\n5\n",
+          "expected": "0\n"
+        },
+        {
+          "input": "2 10\n7 3\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "2 11\n2 5\n",
+          "expected": "4\n"
+        },
+        {
+          "input": "2 8\n4 6\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "1 9\n1\n",
+          "expected": "9\n"
+        },
+        {
+          "input": "2 2\n9 10\n",
+          "expected": "-1\n"
+        }
+      ],
+      "reference_solution": "n,a=map(int,input().split())\nc=list(map(int,input().split()))\nd=[0]+[a+1]*a\nfor x in range(1,a+1):\n    for v in c:\n        if v<=x:d[x]=min(d[x],d[x-v]+1)\nprint(d[a] if d[a]<=a else -1)\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    },
+    {
+      "id": "bc-code-v1-longest-distinct",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "variable_sliding_window",
+      "difficulty": "medium",
+      "title": "Longest substring without repeated characters",
+      "question": "Read one line of lowercase ASCII letters (possibly empty). Print the length of the longest contiguous substring with no repeated character. Length ≤ 100000.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:longest-distinct",
+      "companies": [],
+      "skill_id": "dsa.variable_sliding_window",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.variable_sliding_window",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "Move the left boundary past the last conflicting occurrence, never backward."
+      ],
+      "explanation": "Move the left boundary past the last conflicting occurrence, never backward.",
+      "visible_test_cases": [
+        {
+          "input": "abcabcbb\n",
+          "expected": "3\n"
+        },
+        {
+          "input": "bbbbb\n",
+          "expected": "1\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "\n",
+          "expected": "0\n"
+        },
+        {
+          "input": "pwwkew\n",
+          "expected": "3\n"
+        },
+        {
+          "input": "abba\n",
+          "expected": "2\n"
+        },
+        {
+          "input": "abcdef\n",
+          "expected": "6\n"
+        },
+        {
+          "input": "a\n",
+          "expected": "1\n"
+        },
+        {
+          "input": "dvdf\n",
+          "expected": "3\n"
+        }
+      ],
+      "reference_solution": "s=input(); seen={}; l=0; best=0\nfor r,c in enumerate(s):\n    l=max(l,seen.get(c,-1)+1)\n    seen[c]=r;best=max(best,r-l+1)\nprint(best)\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    },
+    {
+      "id": "bc-code-v1-range-add",
+      "type": "coding",
+      "topic": "dsa",
+      "sub_topic": "difference_array",
+      "difficulty": "medium",
+      "title": "Apply inclusive range additions",
+      "question": "Read n and q, then q lines l r v. Start with n zero values, add v to every index l..r inclusive for each update, then print the final array. 1 ≤ n ≤ 100000; 0 ≤ q ≤ 100000; |v| ≤ 10^9.",
+      "language": "python",
+      "assessment_only": false,
+      "review_state": "unverified",
+      "family": "code-v1:range-add",
+      "companies": [],
+      "skill_id": "dsa.difference_array",
+      "estimated_minutes": 20,
+      "candidate_binding": {
+        "skill_id": "dsa.difference_array",
+        "version": "code-v1",
+        "estimated_minutes": 20
+      },
+      "hints": [
+        "Record the beginning and end of each update, then take a prefix sum."
+      ],
+      "explanation": "Record the beginning and end of each update, then take a prefix sum.",
+      "visible_test_cases": [
+        {
+          "input": "4 2\n0 2 3\n1 3 -1\n",
+          "expected": "3 2 2 -1\n"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0\n"
+        }
+      ],
+      "hidden_test_cases": [
+        {
+          "input": "1 1\n0 0 9\n",
+          "expected": "9\n"
+        },
+        {
+          "input": "4 1\n0 3 5\n",
+          "expected": "5 5 5 5\n"
+        },
+        {
+          "input": "5 2\n1 1 2\n3 3 4\n",
+          "expected": "0 2 0 4 0\n"
+        },
+        {
+          "input": "3 2\n0 2 -7\n0 2 7\n",
+          "expected": "0 0 0\n"
+        },
+        {
+          "input": "3 2\n0 2 1000000000\n1 2 1000000000\n",
+          "expected": "1000000000 2000000000 2000000000\n"
+        },
+        {
+          "input": "5 3\n4 4 3\n0 0 1\n2 3 -2\n",
+          "expected": "1 0 -2 -2 3\n"
+        }
+      ],
+      "reference_solution": "n,q=map(int,input().split()); d=[0]*(n+1)\nfor _ in range(q):\n    l,r,v=map(int,input().split());d[l]+=v;d[r+1]-=v\ns=0;a=[]\nfor i in range(n):s+=d[i];a.append(s)\nprint(*a)\n",
+      "execution_contract": "stdin_stdout",
+      "source_provenance": {
+        "source": "Original authored coding candidate; review and execution certification required",
+        "oracle": "Independent small-input model"
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { requestWithRetry as request } from "./request.ts";
+import {publicContent} from "../../utils/publicContent.mjs";
 import type {
   QuestionFilters,
   QuestionItem,
@@ -33,6 +34,8 @@ interface RandomParams {
 }
 
 export const questionsApi = {
+  getPublic: (id:string) => publicContent.get("question",id),
+  prefetchPublic: (id:string) => publicContent.prefetch("question",id),
   browse(params: BrowseParams = {}): Promise<BrowseResult> {
     const qs = new URLSearchParams();
     if (params.company) qs.set("company", params.company);

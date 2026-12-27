@@ -4,12 +4,13 @@ import {QuestionRenderer} from '../QuestionRenderer';
 import {ProgramStateWidget} from '../ProgramStateWidget';
 import {DomainLaboratory} from '../DomainLaboratory';
 import type {Answer,Result} from '../QuestionRenderer';
-import type {Guidance} from '../ContextualCoach';
+import {ContextualCoach,type Guidance} from '../ContextualCoach';
+import CresnelRoute from '../CresnelRoute';
 import type {Session,Exam,Interview} from './contracts';
 import type {Execute} from './PreparationPages';
 import {Heading,panel,primary} from './WorkspaceShell';
 export type Submit=(answer:Answer,operationId:string)=>Promise<Result>;
-export function LessonStudio({session:s,execute,submit,busy}:{session:Session;execute:Execute;submit:Submit;ask:(q:string)=>Promise<Guidance>;busy:boolean}){
+export function LessonStudio({session:s,execute,submit,ask,busy}:{session:Session;execute:Execute;submit:Submit;ask:(q:string)=>Promise<Guidance>;busy:boolean}){
  const b=s.block,done=s.steps.filter(x=>x.status==='done').length;
  const command={session_id:s.id,revision:s.revision,step_id:s.current_id};
  return <main className="mx-auto max-w-3xl text-[#172a24]">
@@ -18,6 +19,7 @@ export function LessonStudio({session:s,execute,submit,busy}:{session:Session;ex
  <div className="mt-4 flex justify-between text-xs"><span>{done} / {s.steps.length} activities</span><span>{s.completed?'Session complete':'In progress'}</span></div>
  <div className="mt-2 flex gap-1" role="progressbar" aria-label="Server-confirmed activities" aria-valuemin={0} aria-valuemax={Math.max(1,s.steps.length)} aria-valuenow={done}>{s.steps.map(x=><div key={x.id} title={x.title} className={`h-1.5 flex-1 rounded-sm ${x.status==='done'?'bg-[#155b43]':x.status==='current'?'bg-[#ff633d]':'bg-[#edf5ee]'}`}/>)}</div>
  <p className="mt-3 text-xs">{s.reason}</p></div>
+ {!s.completed&&<CresnelRoute titles={s.steps.map(x=>x.title)} current={s.steps.findIndex(x=>x.id===s.current_id)}/>}
  {s.completed?<section className="rounded-lg border border-[#dce5de] bg-white p-4"><h2 className="text-lg font-semibold">Session complete</h2><p className="mt-2 text-sm">Return to Today for your server-confirmed next activity. Completion is not by itself a mastery award.</p></section>:<section className="rounded-lg border border-[#dce5de] bg-white p-3 sm:p-5">
  <p className="mb-3 font-mono text-xs uppercase text-[#155b43]">{s.steps.find(x=>x.id===s.current_id)?.title??'Current activity'}</p>
  {b.kind==='explain'&&<><h2 className="mb-3 text-xl font-bold">{b.title}</h2><CaptainConcept key={s.current_id} title={b.title} content={b.paragraphs.join('\n\n')}/>{b.example&&<pre className="overflow-auto border-l-4 border-[#155b43] bg-[#edf5ee] p-3 text-sm">{b.example}</pre>}{b.checklist&&<ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{b.checklist.map((x,i)=><li key={i}>{x}</li>)}</ul>}</>}
@@ -26,6 +28,7 @@ export function LessonStudio({session:s,execute,submit,busy}:{session:Session;ex
  {b.kind==='question'&&<QuestionRenderer key={b.question.encounter_id} question={b.question} mode="practice" submit={submit}/>}
  <div className="mt-4 flex justify-end"><button disabled={busy||!s.can_advance} className="rounded border border-[#155b43] bg-[#155b43] text-white px-4 py-3 text-sm font-bold disabled:opacity-40" onClick={()=>void execute({kind:'advance',...command}).catch(()=>{})}>Continue →</button></div>
  <p className="mt-2 text-xs">Progression is confirmed by the learning runtime.</p>
+ {s.coach_enabled&&b.kind!=="question"&&<ContextualCoach key={s.id+":"+s.current_id+":"+s.revision} disabled={busy} ask={ask} openTool={id=>execute({kind:"open_tool",...command,tool_id:id})}/> }
  </section>}
  </main>
 }

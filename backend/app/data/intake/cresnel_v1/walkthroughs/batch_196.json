@@ -1,0 +1,1249 @@
+{
+  "schema": 1,
+  "source_blob": "0eb9fc3ad781805ae7397c1d5a7928990f0b51fb",
+  "source_batch": 196,
+  "family": "parametric:cpp-set-erase-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[1, 4, 7]"
+              },
+              {
+                "label": "Erase",
+                "value": "1"
+              },
+              {
+                "label": "Insert",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[1, 4, 7]"
+              },
+              {
+                "label": "Erase",
+                "value": "1"
+              },
+              {
+                "label": "Insert",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 4, 7, 9. The first key is 4.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[4, 7, 9]"
+              },
+              {
+                "label": "Result",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[2, 5, 8]"
+              },
+              {
+                "label": "Erase",
+                "value": "2"
+              },
+              {
+                "label": "Insert",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[2, 5, 8]"
+              },
+              {
+                "label": "Erase",
+                "value": "2"
+              },
+              {
+                "label": "Insert",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 5, 8, 10. The size is 3.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[5, 8, 10]"
+              },
+              {
+                "label": "Result",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[3, 6, 9]"
+              },
+              {
+                "label": "Erase",
+                "value": "3"
+              },
+              {
+                "label": "Insert",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[3, 6, 9]"
+              },
+              {
+                "label": "Erase",
+                "value": "3"
+              },
+              {
+                "label": "Insert",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 6, 9, 11. The first key is 6.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[6, 9, 11]"
+              },
+              {
+                "label": "Result",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[4, 7, 10]"
+              },
+              {
+                "label": "Erase",
+                "value": "4"
+              },
+              {
+                "label": "Insert",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[4, 7, 10]"
+              },
+              {
+                "label": "Erase",
+                "value": "4"
+              },
+              {
+                "label": "Insert",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 7, 10, 12. The size is 3.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[7, 10, 12]"
+              },
+              {
+                "label": "Result",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[5, 8, 11]"
+              },
+              {
+                "label": "Erase",
+                "value": "5"
+              },
+              {
+                "label": "Insert",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[5, 8, 11]"
+              },
+              {
+                "label": "Erase",
+                "value": "5"
+              },
+              {
+                "label": "Insert",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 8, 11, 13. The first key is 8.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[8, 11, 13]"
+              },
+              {
+                "label": "Result",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[6, 9, 12]"
+              },
+              {
+                "label": "Erase",
+                "value": "6"
+              },
+              {
+                "label": "Insert",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[6, 9, 12]"
+              },
+              {
+                "label": "Erase",
+                "value": "6"
+              },
+              {
+                "label": "Insert",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 9, 12, 14. The size is 3.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[9, 12, 14]"
+              },
+              {
+                "label": "Result",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[7, 10, 13]"
+              },
+              {
+                "label": "Erase",
+                "value": "7"
+              },
+              {
+                "label": "Insert",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[7, 10, 13]"
+              },
+              {
+                "label": "Erase",
+                "value": "7"
+              },
+              {
+                "label": "Insert",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 10, 13, 15. The first key is 10.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[10, 13, 15]"
+              },
+              {
+                "label": "Result",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[8, 11, 14]"
+              },
+              {
+                "label": "Erase",
+                "value": "8"
+              },
+              {
+                "label": "Insert",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[8, 11, 14]"
+              },
+              {
+                "label": "Erase",
+                "value": "8"
+              },
+              {
+                "label": "Insert",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 11, 14, 16. The size is 3.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[11, 14, 16]"
+              },
+              {
+                "label": "Result",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[9, 12, 15]"
+              },
+              {
+                "label": "Erase",
+                "value": "9"
+              },
+              {
+                "label": "Insert",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[9, 12, 15]"
+              },
+              {
+                "label": "Erase",
+                "value": "9"
+              },
+              {
+                "label": "Insert",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 12, 15, 17. The first key is 12.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[12, 15, 17]"
+              },
+              {
+                "label": "Result",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[10, 13, 16]"
+              },
+              {
+                "label": "Erase",
+                "value": "10"
+              },
+              {
+                "label": "Insert",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[10, 13, 16]"
+              },
+              {
+                "label": "Erase",
+                "value": "10"
+              },
+              {
+                "label": "Insert",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 13, 16, 18. The size is 3.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[13, 16, 18]"
+              },
+              {
+                "label": "Result",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[11, 14, 17]"
+              },
+              {
+                "label": "Erase",
+                "value": "11"
+              },
+              {
+                "label": "Insert",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[11, 14, 17]"
+              },
+              {
+                "label": "Erase",
+                "value": "11"
+              },
+              {
+                "label": "Insert",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 14, 17, 19. The first key is 14.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[14, 17, 19]"
+              },
+              {
+                "label": "Result",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[12, 15, 18]"
+              },
+              {
+                "label": "Erase",
+                "value": "12"
+              },
+              {
+                "label": "Insert",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[12, 15, 18]"
+              },
+              {
+                "label": "Erase",
+                "value": "12"
+              },
+              {
+                "label": "Insert",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 15, 18, 20. The size is 3.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[15, 18, 20]"
+              },
+              {
+                "label": "Result",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[13, 16, 19]"
+              },
+              {
+                "label": "Erase",
+                "value": "13"
+              },
+              {
+                "label": "Insert",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[13, 16, 19]"
+              },
+              {
+                "label": "Erase",
+                "value": "13"
+              },
+              {
+                "label": "Insert",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 16, 19, 21. The first key is 16.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[16, 19, 21]"
+              },
+              {
+                "label": "Result",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[14, 17, 20]"
+              },
+              {
+                "label": "Erase",
+                "value": "14"
+              },
+              {
+                "label": "Insert",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[14, 17, 20]"
+              },
+              {
+                "label": "Erase",
+                "value": "14"
+              },
+              {
+                "label": "Insert",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 17, 20, 22. The size is 3.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[17, 20, 22]"
+              },
+              {
+                "label": "Result",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[15, 18, 21]"
+              },
+              {
+                "label": "Erase",
+                "value": "15"
+              },
+              {
+                "label": "Insert",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[15, 18, 21]"
+              },
+              {
+                "label": "Erase",
+                "value": "15"
+              },
+              {
+                "label": "Insert",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 18, 21, 23. The first key is 18.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[18, 21, 23]"
+              },
+              {
+                "label": "Result",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[16, 19, 22]"
+              },
+              {
+                "label": "Erase",
+                "value": "16"
+              },
+              {
+                "label": "Insert",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[16, 19, 22]"
+              },
+              {
+                "label": "Erase",
+                "value": "16"
+              },
+              {
+                "label": "Insert",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 19, 22, 24. The size is 3.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[19, 22, 24]"
+              },
+              {
+                "label": "Result",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[17, 20, 23]"
+              },
+              {
+                "label": "Erase",
+                "value": "17"
+              },
+              {
+                "label": "Insert",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[17, 20, 23]"
+              },
+              {
+                "label": "Erase",
+                "value": "17"
+              },
+              {
+                "label": "Insert",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 20, 23, 25. The first key is 20.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[20, 23, 25]"
+              },
+              {
+                "label": "Result",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[18, 21, 24]"
+              },
+              {
+                "label": "Erase",
+                "value": "18"
+              },
+              {
+                "label": "Insert",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[18, 21, 24]"
+              },
+              {
+                "label": "Erase",
+                "value": "18"
+              },
+              {
+                "label": "Insert",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 21, 24, 26. The size is 3.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[21, 24, 26]"
+              },
+              {
+                "label": "Result",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[19, 22, 25]"
+              },
+              {
+                "label": "Erase",
+                "value": "19"
+              },
+              {
+                "label": "Insert",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[19, 22, 25]"
+              },
+              {
+                "label": "Erase",
+                "value": "19"
+              },
+              {
+                "label": "Insert",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 22, 25, 27. The first key is 22.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[22, 25, 27]"
+              },
+              {
+                "label": "Result",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Ordered set updates",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[20, 23, 26]"
+              },
+              {
+                "label": "Erase",
+                "value": "20"
+              },
+              {
+                "label": "Insert",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[20, 23, 26]"
+              },
+              {
+                "label": "Erase",
+                "value": "20"
+              },
+              {
+                "label": "Insert",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The remaining distinct ordered keys are 23, 26, 28. The size is 3.",
+            "cells": [
+              {
+                "label": "Final keys",
+                "value": "[23, 26, 28]"
+              },
+              {
+                "label": "Result",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

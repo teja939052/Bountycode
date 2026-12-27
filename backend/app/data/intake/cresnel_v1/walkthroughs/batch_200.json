@@ -1,0 +1,1169 @@
+{
+  "schema": 1,
+  "source_blob": "9797970447e258fe04572d65fc3873b0b71cb557",
+  "source_batch": 200,
+  "family": "parametric:sql-correlated-exists-duplicates",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "2, 4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "1, 2, 3, 4"
+              },
+              {
+                "label": "Orders",
+                "value": "2, 2, 4"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "1, 2, 3, 4"
+              },
+              {
+                "label": "Orders",
+                "value": "2, 2, 4"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers with at least one matching order pass. The ordered output is 2, 4.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "2, 4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "2, 4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "2, 3, 4, 5"
+              },
+              {
+                "label": "Orders",
+                "value": "2, 2, 4"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "2, 3, 4, 5"
+              },
+              {
+                "label": "Orders",
+                "value": "2, 2, 4"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers with at least one matching order pass. The ordered output is 2, 4.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "2, 4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "3, 5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "3, 4, 5, 6"
+              },
+              {
+                "label": "Orders",
+                "value": "4, 4, 6"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "3, 4, 5, 6"
+              },
+              {
+                "label": "Orders",
+                "value": "4, 4, 6"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers without a matching order pass. The ordered output is 3, 5.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "3, 5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "5, 7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "4, 5, 6, 7"
+              },
+              {
+                "label": "Orders",
+                "value": "4, 4, 6"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "4, 5, 6, 7"
+              },
+              {
+                "label": "Orders",
+                "value": "4, 4, 6"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers without a matching order pass. The ordered output is 5, 7.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "5, 7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "6, 8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "5, 6, 7, 8"
+              },
+              {
+                "label": "Orders",
+                "value": "6, 6, 8"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "5, 6, 7, 8"
+              },
+              {
+                "label": "Orders",
+                "value": "6, 6, 8"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers with at least one matching order pass. The ordered output is 6, 8.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "6, 8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "6, 8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "6, 7, 8, 9"
+              },
+              {
+                "label": "Orders",
+                "value": "6, 6, 8"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "6, 7, 8, 9"
+              },
+              {
+                "label": "Orders",
+                "value": "6, 6, 8"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers with at least one matching order pass. The ordered output is 6, 8.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "6, 8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "7, 9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "7, 8, 9, 10"
+              },
+              {
+                "label": "Orders",
+                "value": "8, 8, 10"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "7, 8, 9, 10"
+              },
+              {
+                "label": "Orders",
+                "value": "8, 8, 10"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers without a matching order pass. The ordered output is 7, 9.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "7, 9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "9, 11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "8, 9, 10, 11"
+              },
+              {
+                "label": "Orders",
+                "value": "8, 8, 10"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "8, 9, 10, 11"
+              },
+              {
+                "label": "Orders",
+                "value": "8, 8, 10"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers without a matching order pass. The ordered output is 9, 11.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "9, 11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "10, 12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "9, 10, 11, 12"
+              },
+              {
+                "label": "Orders",
+                "value": "10, 10, 12"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "9, 10, 11, 12"
+              },
+              {
+                "label": "Orders",
+                "value": "10, 10, 12"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers with at least one matching order pass. The ordered output is 10, 12.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "10, 12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "10, 12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "10, 11, 12, 13"
+              },
+              {
+                "label": "Orders",
+                "value": "10, 10, 12"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "10, 11, 12, 13"
+              },
+              {
+                "label": "Orders",
+                "value": "10, 10, 12"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers with at least one matching order pass. The ordered output is 10, 12.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "10, 12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "11, 13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "11, 12, 13, 14"
+              },
+              {
+                "label": "Orders",
+                "value": "12, 12, 14"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "11, 12, 13, 14"
+              },
+              {
+                "label": "Orders",
+                "value": "12, 12, 14"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers without a matching order pass. The ordered output is 11, 13.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "11, 13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "13, 15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "12, 13, 14, 15"
+              },
+              {
+                "label": "Orders",
+                "value": "12, 12, 14"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "12, 13, 14, 15"
+              },
+              {
+                "label": "Orders",
+                "value": "12, 12, 14"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers without a matching order pass. The ordered output is 13, 15.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "13, 15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "14, 16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "13, 14, 15, 16"
+              },
+              {
+                "label": "Orders",
+                "value": "14, 14, 16"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "13, 14, 15, 16"
+              },
+              {
+                "label": "Orders",
+                "value": "14, 14, 16"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers with at least one matching order pass. The ordered output is 14, 16.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "14, 16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "14, 16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "14, 15, 16, 17"
+              },
+              {
+                "label": "Orders",
+                "value": "14, 14, 16"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "14, 15, 16, 17"
+              },
+              {
+                "label": "Orders",
+                "value": "14, 14, 16"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers with at least one matching order pass. The ordered output is 14, 16.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "14, 16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "15, 17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "15, 16, 17, 18"
+              },
+              {
+                "label": "Orders",
+                "value": "16, 16, 18"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "15, 16, 17, 18"
+              },
+              {
+                "label": "Orders",
+                "value": "16, 16, 18"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers without a matching order pass. The ordered output is 15, 17.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "15, 17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "17, 19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "16, 17, 18, 19"
+              },
+              {
+                "label": "Orders",
+                "value": "16, 16, 18"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "16, 17, 18, 19"
+              },
+              {
+                "label": "Orders",
+                "value": "16, 16, 18"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers without a matching order pass. The ordered output is 17, 19.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "17, 19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "18, 20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "17, 18, 19, 20"
+              },
+              {
+                "label": "Orders",
+                "value": "18, 18, 20"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "17, 18, 19, 20"
+              },
+              {
+                "label": "Orders",
+                "value": "18, 18, 20"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers with at least one matching order pass. The ordered output is 18, 20.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "18, 20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "18, 20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "18, 19, 20, 21"
+              },
+              {
+                "label": "Orders",
+                "value": "18, 18, 20"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "18, 19, 20, 21"
+              },
+              {
+                "label": "Orders",
+                "value": "18, 18, 20"
+              },
+              {
+                "label": "Predicate",
+                "value": "EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers with at least one matching order pass. The ordered output is 18, 20.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "18, 20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "19, 21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "19, 20, 21, 22"
+              },
+              {
+                "label": "Orders",
+                "value": "20, 20, 22"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "19, 20, 21, 22"
+              },
+              {
+                "label": "Orders",
+                "value": "20, 20, 22"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers without a matching order pass. The ordered output is 19, 21.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "19, 21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-correlated-exists-duplicates-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Correlated EXISTS and NOT EXISTS",
+        "answer": "21, 23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "20, 21, 22, 23"
+              },
+              {
+                "label": "Orders",
+                "value": "20, 20, 22"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test existence for each outer row once; duplicates in orders do not duplicate customers.",
+            "cells": [
+              {
+                "label": "Customers",
+                "value": "20, 21, 22, 23"
+              },
+              {
+                "label": "Orders",
+                "value": "20, 20, 22"
+              },
+              {
+                "label": "Predicate",
+                "value": "NOT EXISTS"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only customers without a matching order pass. The ordered output is 21, 23.",
+            "cells": [
+              {
+                "label": "Returned IDs",
+                "value": "21, 23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

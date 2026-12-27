@@ -1,0 +1,1089 @@
+{
+  "schema": 1,
+  "source_blob": "fff5a9640e31dec406907abd76350ddbea1038ce",
+  "source_batch": 195,
+  "family": "parametric:cpp-value-copy-members",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3, 7"
+              },
+              {
+                "label": "b after copy",
+                "value": "3, 7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3, 7"
+              },
+              {
+                "label": "b after copy",
+                "value": "3, 7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (3, 7); b becomes (5, 9). Reading b.y gives 9.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3, 7"
+              },
+              {
+                "label": "b",
+                "value": "5, 9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4, 8"
+              },
+              {
+                "label": "b after copy",
+                "value": "4, 8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4, 8"
+              },
+              {
+                "label": "b after copy",
+                "value": "4, 8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (4, 8); b becomes (7, 11). Reading a.x gives 4.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4, 8"
+              },
+              {
+                "label": "b",
+                "value": "7, 11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5, 9"
+              },
+              {
+                "label": "b after copy",
+                "value": "5, 9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5, 9"
+              },
+              {
+                "label": "b after copy",
+                "value": "5, 9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (5, 9); b becomes (9, 13). Reading b.y gives 13.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5, 9"
+              },
+              {
+                "label": "b",
+                "value": "9, 13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6, 10"
+              },
+              {
+                "label": "b after copy",
+                "value": "6, 10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6, 10"
+              },
+              {
+                "label": "b after copy",
+                "value": "6, 10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (6, 10); b becomes (11, 15). Reading a.x gives 6.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6, 10"
+              },
+              {
+                "label": "b",
+                "value": "11, 15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7, 11"
+              },
+              {
+                "label": "b after copy",
+                "value": "7, 11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7, 11"
+              },
+              {
+                "label": "b after copy",
+                "value": "7, 11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (7, 11); b becomes (13, 17). Reading b.y gives 17.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7, 11"
+              },
+              {
+                "label": "b",
+                "value": "13, 17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8, 12"
+              },
+              {
+                "label": "b after copy",
+                "value": "8, 12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8, 12"
+              },
+              {
+                "label": "b after copy",
+                "value": "8, 12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (8, 12); b becomes (10, 14). Reading a.x gives 8.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8, 12"
+              },
+              {
+                "label": "b",
+                "value": "10, 14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9, 13"
+              },
+              {
+                "label": "b after copy",
+                "value": "9, 13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9, 13"
+              },
+              {
+                "label": "b after copy",
+                "value": "9, 13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (9, 13); b becomes (12, 16). Reading b.y gives 16.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9, 13"
+              },
+              {
+                "label": "b",
+                "value": "12, 16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10, 14"
+              },
+              {
+                "label": "b after copy",
+                "value": "10, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10, 14"
+              },
+              {
+                "label": "b after copy",
+                "value": "10, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (10, 14); b becomes (14, 18). Reading a.x gives 10.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10, 14"
+              },
+              {
+                "label": "b",
+                "value": "14, 18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11, 15"
+              },
+              {
+                "label": "b after copy",
+                "value": "11, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11, 15"
+              },
+              {
+                "label": "b after copy",
+                "value": "11, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (11, 15); b becomes (16, 20). Reading b.y gives 20.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11, 15"
+              },
+              {
+                "label": "b",
+                "value": "16, 20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12, 16"
+              },
+              {
+                "label": "b after copy",
+                "value": "12, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12, 16"
+              },
+              {
+                "label": "b after copy",
+                "value": "12, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (12, 16); b becomes (18, 22). Reading a.x gives 12.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12, 16"
+              },
+              {
+                "label": "b",
+                "value": "18, 22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13, 17"
+              },
+              {
+                "label": "b after copy",
+                "value": "13, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13, 17"
+              },
+              {
+                "label": "b after copy",
+                "value": "13, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (13, 17); b becomes (15, 19). Reading b.y gives 19.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13, 17"
+              },
+              {
+                "label": "b",
+                "value": "15, 19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14, 18"
+              },
+              {
+                "label": "b after copy",
+                "value": "14, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14, 18"
+              },
+              {
+                "label": "b after copy",
+                "value": "14, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (14, 18); b becomes (17, 21). Reading a.x gives 14.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14, 18"
+              },
+              {
+                "label": "b",
+                "value": "17, 21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15, 19"
+              },
+              {
+                "label": "b after copy",
+                "value": "15, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15, 19"
+              },
+              {
+                "label": "b after copy",
+                "value": "15, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (15, 19); b becomes (19, 23). Reading b.y gives 23.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15, 19"
+              },
+              {
+                "label": "b",
+                "value": "19, 23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16, 20"
+              },
+              {
+                "label": "b after copy",
+                "value": "16, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16, 20"
+              },
+              {
+                "label": "b after copy",
+                "value": "16, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (16, 20); b becomes (21, 25). Reading a.x gives 16.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16, 20"
+              },
+              {
+                "label": "b",
+                "value": "21, 25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17, 21"
+              },
+              {
+                "label": "b after copy",
+                "value": "17, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17, 21"
+              },
+              {
+                "label": "b after copy",
+                "value": "17, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (17, 21); b becomes (23, 27). Reading b.y gives 27.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17, 21"
+              },
+              {
+                "label": "b",
+                "value": "23, 27"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18, 22"
+              },
+              {
+                "label": "b after copy",
+                "value": "18, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18, 22"
+              },
+              {
+                "label": "b after copy",
+                "value": "18, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (18, 22); b becomes (20, 24). Reading a.x gives 18.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18, 22"
+              },
+              {
+                "label": "b",
+                "value": "20, 24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19, 23"
+              },
+              {
+                "label": "b after copy",
+                "value": "19, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19, 23"
+              },
+              {
+                "label": "b after copy",
+                "value": "19, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (19, 23); b becomes (22, 26). Reading b.y gives 26.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19, 23"
+              },
+              {
+                "label": "b",
+                "value": "22, 26"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20, 24"
+              },
+              {
+                "label": "b after copy",
+                "value": "20, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20, 24"
+              },
+              {
+                "label": "b after copy",
+                "value": "20, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (20, 24); b becomes (24, 28). Reading a.x gives 20.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20, 24"
+              },
+              {
+                "label": "b",
+                "value": "24, 28"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21, 25"
+              },
+              {
+                "label": "b after copy",
+                "value": "21, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21, 25"
+              },
+              {
+                "label": "b after copy",
+                "value": "21, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (21, 25); b becomes (26, 30). Reading b.y gives 30.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21, 25"
+              },
+              {
+                "label": "b",
+                "value": "26, 30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-value-copy-members-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Object value member copying",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22, 26"
+              },
+              {
+                "label": "b after copy",
+                "value": "22, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A copied int member belongs to a separate object.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22, 26"
+              },
+              {
+                "label": "b after copy",
+                "value": "22, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "a retains (22, 26); b becomes (28, 32). Reading a.x gives 22.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22, 26"
+              },
+              {
+                "label": "b",
+                "value": "28, 32"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

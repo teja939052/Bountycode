@@ -1,0 +1,1973 @@
+{
+  "schema": 1,
+  "source_blob": "ffad5a09be45e96715aeb1f5876f766064bebb5f",
+  "source_batch": 97,
+  "family": "parametric:array-rotation-index",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-array-rotation-index-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 2, 3, 4, 5, 6, 7"
+              },
+              {
+                "label": "Rotations",
+                "value": "1"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "7, 1, 2, 3, 4, 5, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "7, 1, 2, 3, 4, 5, 6"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 12, 13, 14, 15, 16, 17"
+              },
+              {
+                "label": "Rotations",
+                "value": "2"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "17, 11, 12, 13, 14, 15, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "16, 17, 11, 12, 13, 14, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "16, 17, 11, 12, 13, 14, 15"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "21, 22, 23, 24, 25, 26, 27"
+              },
+              {
+                "label": "Rotations",
+                "value": "3"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "27, 21, 22, 23, 24, 25, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "26, 27, 21, 22, 23, 24, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "25, 26, 27, 21, 22, 23, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "25, 26, 27, 21, 22, 23, 24"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "31, 32, 33, 34, 35, 36, 37"
+              },
+              {
+                "label": "Rotations",
+                "value": "4"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "37, 31, 32, 33, 34, 35, 36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "36, 37, 31, 32, 33, 34, 35"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "35, 36, 37, 31, 32, 33, 34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "4"
+              },
+              {
+                "label": "array",
+                "value": "34, 35, 36, 37, 31, 32, 33"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "34, 35, 36, 37, 31, 32, 33"
+              },
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "47",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "41, 42, 43, 44, 45, 46, 47"
+              },
+              {
+                "label": "Rotations",
+                "value": "5"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "47, 41, 42, 43, 44, 45, 46"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "46, 47, 41, 42, 43, 44, 45"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "45, 46, 47, 41, 42, 43, 44"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "4"
+              },
+              {
+                "label": "array",
+                "value": "44, 45, 46, 47, 41, 42, 43"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "5"
+              },
+              {
+                "label": "array",
+                "value": "43, 44, 45, 46, 47, 41, 42"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "43, 44, 45, 46, 47, 41, 42"
+              },
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "47"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "57",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "51, 52, 53, 54, 55, 56, 57"
+              },
+              {
+                "label": "Rotations",
+                "value": "6"
+              },
+              {
+                "label": "Index",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "57, 51, 52, 53, 54, 55, 56"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "56, 57, 51, 52, 53, 54, 55"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "55, 56, 57, 51, 52, 53, 54"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "4"
+              },
+              {
+                "label": "array",
+                "value": "54, 55, 56, 57, 51, 52, 53"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "5"
+              },
+              {
+                "label": "array",
+                "value": "53, 54, 55, 56, 57, 51, 52"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "6"
+              },
+              {
+                "label": "array",
+                "value": "52, 53, 54, 55, 56, 57, 51"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "52, 53, 54, 55, 56, 57, 51"
+              },
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "57"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "66",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "61, 62, 63, 64, 65, 66, 67"
+              },
+              {
+                "label": "Rotations",
+                "value": "1"
+              },
+              {
+                "label": "Index",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "67, 61, 62, 63, 64, 65, 66"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "67, 61, 62, 63, 64, 65, 66"
+              },
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "66"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "76",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "71, 72, 73, 74, 75, 76, 77"
+              },
+              {
+                "label": "Rotations",
+                "value": "2"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "77, 71, 72, 73, 74, 75, 76"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "76, 77, 71, 72, 73, 74, 75"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "76, 77, 71, 72, 73, 74, 75"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "76"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "86",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "81, 82, 83, 84, 85, 86, 87"
+              },
+              {
+                "label": "Rotations",
+                "value": "3"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "87, 81, 82, 83, 84, 85, 86"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "86, 87, 81, 82, 83, 84, 85"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "85, 86, 87, 81, 82, 83, 84"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "85, 86, 87, 81, 82, 83, 84"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "86"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "96",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "91, 92, 93, 94, 95, 96, 97"
+              },
+              {
+                "label": "Rotations",
+                "value": "4"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "97, 91, 92, 93, 94, 95, 96"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "96, 97, 91, 92, 93, 94, 95"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "95, 96, 97, 91, 92, 93, 94"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "4"
+              },
+              {
+                "label": "array",
+                "value": "94, 95, 96, 97, 91, 92, 93"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "94, 95, 96, 97, 91, 92, 93"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "96"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "106",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "101, 102, 103, 104, 105, 106, 107"
+              },
+              {
+                "label": "Rotations",
+                "value": "5"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "107, 101, 102, 103, 104, 105, 106"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "106, 107, 101, 102, 103, 104, 105"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "105, 106, 107, 101, 102, 103, 104"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "4"
+              },
+              {
+                "label": "array",
+                "value": "104, 105, 106, 107, 101, 102, 103"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "5"
+              },
+              {
+                "label": "array",
+                "value": "103, 104, 105, 106, 107, 101, 102"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "103, 104, 105, 106, 107, 101, 102"
+              },
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "106"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "116",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "111, 112, 113, 114, 115, 116, 117"
+              },
+              {
+                "label": "Rotations",
+                "value": "6"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "117, 111, 112, 113, 114, 115, 116"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "116, 117, 111, 112, 113, 114, 115"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "115, 116, 117, 111, 112, 113, 114"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "4"
+              },
+              {
+                "label": "array",
+                "value": "114, 115, 116, 117, 111, 112, 113"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "5"
+              },
+              {
+                "label": "array",
+                "value": "113, 114, 115, 116, 117, 111, 112"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "6"
+              },
+              {
+                "label": "array",
+                "value": "112, 113, 114, 115, 116, 117, 111"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "112, 113, 114, 115, 116, 117, 111"
+              },
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "116"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "125",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "121, 122, 123, 124, 125, 126, 127"
+              },
+              {
+                "label": "Rotations",
+                "value": "1"
+              },
+              {
+                "label": "Index",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "127, 121, 122, 123, 124, 125, 126"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "127, 121, 122, 123, 124, 125, 126"
+              },
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "125"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "135",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "131, 132, 133, 134, 135, 136, 137"
+              },
+              {
+                "label": "Rotations",
+                "value": "2"
+              },
+              {
+                "label": "Index",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "137, 131, 132, 133, 134, 135, 136"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "136, 137, 131, 132, 133, 134, 135"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "136, 137, 131, 132, 133, 134, 135"
+              },
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "135"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "145",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "141, 142, 143, 144, 145, 146, 147"
+              },
+              {
+                "label": "Rotations",
+                "value": "3"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "147, 141, 142, 143, 144, 145, 146"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "146, 147, 141, 142, 143, 144, 145"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "145, 146, 147, 141, 142, 143, 144"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "145, 146, 147, 141, 142, 143, 144"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "145"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "155",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "151, 152, 153, 154, 155, 156, 157"
+              },
+              {
+                "label": "Rotations",
+                "value": "4"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "157, 151, 152, 153, 154, 155, 156"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "156, 157, 151, 152, 153, 154, 155"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "155, 156, 157, 151, 152, 153, 154"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "4"
+              },
+              {
+                "label": "array",
+                "value": "154, 155, 156, 157, 151, 152, 153"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "154, 155, 156, 157, 151, 152, 153"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "155"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "165",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "161, 162, 163, 164, 165, 166, 167"
+              },
+              {
+                "label": "Rotations",
+                "value": "5"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "167, 161, 162, 163, 164, 165, 166"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "166, 167, 161, 162, 163, 164, 165"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "165, 166, 167, 161, 162, 163, 164"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "4"
+              },
+              {
+                "label": "array",
+                "value": "164, 165, 166, 167, 161, 162, 163"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "5"
+              },
+              {
+                "label": "array",
+                "value": "163, 164, 165, 166, 167, 161, 162"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "163, 164, 165, 166, 167, 161, 162"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "165"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "175",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "171, 172, 173, 174, 175, 176, 177"
+              },
+              {
+                "label": "Rotations",
+                "value": "6"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "177, 171, 172, 173, 174, 175, 176"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "176, 177, 171, 172, 173, 174, 175"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "3"
+              },
+              {
+                "label": "array",
+                "value": "175, 176, 177, 171, 172, 173, 174"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "4"
+              },
+              {
+                "label": "array",
+                "value": "174, 175, 176, 177, 171, 172, 173"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "5"
+              },
+              {
+                "label": "array",
+                "value": "173, 174, 175, 176, 177, 171, 172"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "6"
+              },
+              {
+                "label": "array",
+                "value": "172, 173, 174, 175, 176, 177, 171"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "172, 173, 174, 175, 176, 177, 171"
+              },
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "175"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "184",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "181, 182, 183, 184, 185, 186, 187"
+              },
+              {
+                "label": "Rotations",
+                "value": "1"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "187, 181, 182, 183, 184, 185, 186"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "187, 181, 182, 183, 184, 185, 186"
+              },
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "184"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-rotation-index-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array rotation index",
+        "answer": "194",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "191, 192, 193, 194, 195, 196, 197"
+              },
+              {
+                "label": "Rotations",
+                "value": "2"
+              },
+              {
+                "label": "Index",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "1"
+              },
+              {
+                "label": "array",
+                "value": "197, 191, 192, 193, 194, 195, 196"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Move the last element to the front.",
+            "cells": [
+              {
+                "label": "rotation",
+                "value": "2"
+              },
+              {
+                "label": "array",
+                "value": "196, 197, 191, 192, 193, 194, 195"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested zero-based index.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "196, 197, 191, 192, 193, 194, 195"
+              },
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "194"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n × k)",
+          "space": "O(1)",
+          "assumptions": "Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time."
+        }
+      }
+    }
+  ]
+}

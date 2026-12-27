@@ -52,12 +52,18 @@ def _has_motor_import(source: str) -> bool:
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
-                if alias.name == "motor":
+                if alias.name == "motor" or alias.name.startswith("motor."):
+                    return True
+                if alias.name == "bson" or alias.name.startswith("bson."):
+                    return True
+                if alias.name == "mongomock" or alias.name.startswith("mongomock.") or alias.name == "mongomock_motor":
                     return True
                 if alias.name.startswith("pymongo"):
                     return True
         elif isinstance(node, ast.ImportFrom):
             if node.module:
+                if node.module == "mongomock" or node.module.startswith("mongomock.") or node.module == "mongomock_motor":
+                    return True
                 if node.module == "motor":
                     return True
                 if node.module.startswith("motor."):
@@ -195,8 +201,6 @@ def test_no_mongodb_runtime_imports():
         if not source:
             continue
         if _has_motor_import(source):
-            if _is_migration_script(fp):
-                continue
             findings.append(fp)
     assert not findings, (
         "Motor/pymongo/bson imports found in application files:\n"
@@ -348,3 +352,8 @@ def test_app_imports_without_motor():
     main = importlib.import_module("app.main").app
     assert main is not None
     assert len(main.routes) > 0
+
+
+def test_no_retired_driver_in_test_modules():
+    findings = [fp for fp in _collect_python_files("tests") if _has_motor_import(_read_file_safe(fp))]
+    assert not findings, "Unmigrated test dependencies:\\n" + "\\n".join(findings)

@@ -1,0 +1,1249 @@
+{
+  "schema": 1,
+  "source_blob": "2db4cffec93dfa1d8b4beb3f48d9acaf97da337b",
+  "source_batch": 187,
+  "family": "parametric:java-builder-delete-insert",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "aXcd",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "abcd"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "abcd"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces aXbcd. Removing its index 2 leaves aXcd.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "aXbcd"
+              },
+              {
+                "label": "After delete",
+                "value": "aXcd"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "wxXz",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "wxyz"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "wxyz"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces wxXyz. Removing its index 3 leaves wxXz.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "wxXyz"
+              },
+              {
+                "label": "After delete",
+                "value": "wxXz"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "codX",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "code"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "code"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces codXe. Removing its index 4 leaves codX.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "codXe"
+              },
+              {
+                "label": "After delete",
+                "value": "codX"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "Xoop",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "loop"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "loop"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces lXoop. Removing its index 0 leaves Xoop.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "lXoop"
+              },
+              {
+                "label": "After delete",
+                "value": "Xoop"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "tXee",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "tree"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "tree"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces trXee. Removing its index 1 leaves tXee.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "trXee"
+              },
+              {
+                "label": "After delete",
+                "value": "tXee"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "abYd",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "abcd"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "abcd"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces abcYd. Removing its index 2 leaves abYd.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "abcYd"
+              },
+              {
+                "label": "After delete",
+                "value": "abYd"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "wYxz",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "wxyz"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "wxyz"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces wYxyz. Removing its index 3 leaves wYxz.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "wYxyz"
+              },
+              {
+                "label": "After delete",
+                "value": "wYxz"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "coYd",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "code"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "code"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces coYde. Removing its index 4 leaves coYd.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "coYde"
+              },
+              {
+                "label": "After delete",
+                "value": "coYd"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "ooYp",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "loop"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "loop"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces looYp. Removing its index 0 leaves ooYp.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "looYp"
+              },
+              {
+                "label": "After delete",
+                "value": "ooYp"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "tree",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "tree"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "tree"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces tYree. Removing its index 1 leaves tree.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "tYree"
+              },
+              {
+                "label": "After delete",
+                "value": "tree"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "abcd",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "abcd"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "abcd"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces abZcd. Removing its index 2 leaves abcd.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "abZcd"
+              },
+              {
+                "label": "After delete",
+                "value": "abcd"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "wxyz",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "wxyz"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "wxyz"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces wxyZz. Removing its index 3 leaves wxyz.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "wxyZz"
+              },
+              {
+                "label": "After delete",
+                "value": "wxyz"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "cZod",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "code"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "code"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces cZode. Removing its index 4 leaves cZod.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "cZode"
+              },
+              {
+                "label": "After delete",
+                "value": "cZod"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "oZop",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "loop"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "loop"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces loZop. Removing its index 0 leaves oZop.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "loZop"
+              },
+              {
+                "label": "After delete",
+                "value": "oZop"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "teZe",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "tree"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "tree"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces treZe. Removing its index 1 leaves teZe.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "treZe"
+              },
+              {
+                "label": "After delete",
+                "value": "teZe"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "aQcd",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "abcd"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "abcd"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces aQbcd. Removing its index 2 leaves aQcd.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "aQbcd"
+              },
+              {
+                "label": "After delete",
+                "value": "aQcd"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "wxQz",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "wxyz"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "wxyz"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces wxQyz. Removing its index 3 leaves wxQz.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "wxQyz"
+              },
+              {
+                "label": "After delete",
+                "value": "wxQz"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "codQ",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "code"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "code"
+              },
+              {
+                "label": "Insert at",
+                "value": "3"
+              },
+              {
+                "label": "Delete at",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces codQe. Removing its index 4 leaves codQ.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "codQe"
+              },
+              {
+                "label": "After delete",
+                "value": "codQ"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "Qoop",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "loop"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "loop"
+              },
+              {
+                "label": "Insert at",
+                "value": "1"
+              },
+              {
+                "label": "Delete at",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces lQoop. Removing its index 0 leaves Qoop.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "lQoop"
+              },
+              {
+                "label": "After delete",
+                "value": "Qoop"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-builder-delete-insert-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "StringBuilder insertion and deletion",
+        "answer": "tQee",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "tree"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the character indices after insertion before deleting.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "tree"
+              },
+              {
+                "label": "Insert at",
+                "value": "2"
+              },
+              {
+                "label": "Delete at",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insertion produces trQee. Removing its index 1 leaves tQee.",
+            "cells": [
+              {
+                "label": "After insert",
+                "value": "trQee"
+              },
+              {
+                "label": "After delete",
+                "value": "tQee"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

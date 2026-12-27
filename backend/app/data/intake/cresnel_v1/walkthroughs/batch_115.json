@@ -1,0 +1,5949 @@
+{
+  "schema": 1,
+  "source_blob": "36c09d3f352892ea1a8e6599fd6b051b3e2b30c0",
+  "source_batch": 115,
+  "family": "parametric:graph-topological-indegree",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-graph-topological-indegree-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "5"
+              },
+              {
+                "label": "Destination",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "4"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "4"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "4"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "4"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "6"
+              },
+              {
+                "label": "Destination",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "5"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "5"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "5"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "5"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "5"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "7"
+              },
+              {
+                "label": "Destination",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "6"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "6"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "6"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "6"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "6"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "6"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "8"
+              },
+              {
+                "label": "Destination",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "7"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "7"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "7"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "7"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "7"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "7"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "7"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "9"
+              },
+              {
+                "label": "Destination",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "8"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "8"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "8"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "8"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "8"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "8"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "8"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "8"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "10"
+              },
+              {
+                "label": "Destination",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "9"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "9"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "9"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "9"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "9"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "9"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "9"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "9"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "9"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "11"
+              },
+              {
+                "label": "Destination",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "10"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "10"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "10"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "10"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "10"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "10"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "10"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "10"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "10"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "10"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "12"
+              },
+              {
+                "label": "Destination",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "11"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "11"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "11"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "11"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "11"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "11"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "11"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "11"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "11"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "11"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "11"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "13"
+              },
+              {
+                "label": "Destination",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "12"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "14"
+              },
+              {
+                "label": "Destination",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "12"
+              },
+              {
+                "label": "destination",
+                "value": "13"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "15"
+              },
+              {
+                "label": "Destination",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "12"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "13"
+              },
+              {
+                "label": "destination",
+                "value": "14"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "16"
+              },
+              {
+                "label": "Destination",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "12"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "13"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "14"
+              },
+              {
+                "label": "destination",
+                "value": "15"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "17"
+              },
+              {
+                "label": "Destination",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "12"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "13"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "14"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "15"
+              },
+              {
+                "label": "destination",
+                "value": "16"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "18"
+              },
+              {
+                "label": "Destination",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "12"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "13"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "14"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "15"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "16"
+              },
+              {
+                "label": "destination",
+                "value": "17"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16"
+              },
+              {
+                "label": "count",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "19"
+              },
+              {
+                "label": "Destination",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "12"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "13"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "14"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "15"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "16"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "17"
+              },
+              {
+                "label": "destination",
+                "value": "18"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17"
+              },
+              {
+                "label": "count",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "20"
+              },
+              {
+                "label": "Destination",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "12"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "13"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "14"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "15"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "16"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "17"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "18"
+              },
+              {
+                "label": "destination",
+                "value": "19"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18"
+              },
+              {
+                "label": "count",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "21"
+              },
+              {
+                "label": "Destination",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "12"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "13"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "14"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "15"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "16"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "17"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "18"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "19"
+              },
+              {
+                "label": "destination",
+                "value": "20"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19"
+              },
+              {
+                "label": "count",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "22"
+              },
+              {
+                "label": "Destination",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "12"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "13"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "14"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "15"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "16"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "17"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "18"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "19"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "20"
+              },
+              {
+                "label": "destination",
+                "value": "21"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "23"
+              },
+              {
+                "label": "Destination",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "12"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "13"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "14"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "15"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "16"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "17"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "18"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "19"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "20"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "21"
+              },
+              {
+                "label": "destination",
+                "value": "22"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21"
+              },
+              {
+                "label": "count",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-topological-indegree-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph topological indegree",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "24"
+              },
+              {
+                "label": "Destination",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "0"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "1"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "2"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "3"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "4"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "5"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "6"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "7"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "8"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "9"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "10"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "11"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "12"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "13"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "14"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "15"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "16"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "17"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "18"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "19"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "20"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "21"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add one incoming edge to the destination.",
+            "cells": [
+              {
+                "label": "source",
+                "value": "22"
+              },
+              {
+                "label": "destination",
+                "value": "23"
+              },
+              {
+                "label": "destinationIndegree",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Collect vertices with no incoming edges before any removals.",
+            "cells": [
+              {
+                "label": "vertices",
+                "value": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22"
+              },
+              {
+                "label": "count",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An isolated vertex has indegree zero; a directed cycle can leave no initial zero-indegree vertex.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Initialize indegrees then scan; this is only the initial Kahn queue."
+        }
+      }
+    }
+  ]
+}

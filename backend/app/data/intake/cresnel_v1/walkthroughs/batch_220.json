@@ -1,0 +1,1869 @@
+{
+  "schema": 1,
+  "source_blob": "2a4f758d0b5739cc8cdbec1537e3bc5cdfa0a15c",
+  "source_batch": 220,
+  "family": "parametric:pseudo-off-by-one-stride",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=0, 2, 4. Count = 3.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "0, 2, 4"
+              },
+              {
+                "label": "Count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "7"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "7"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=1, 4. Count = 2.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "1, 4"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "8"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "8"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=2, 6. Count = 2.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "2, 6"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "9"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "9"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=0, 2, 4, 6, 8. Count = 5.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "0, 2, 4, 6, 8"
+              },
+              {
+                "label": "Count",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "10"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "10"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=1, 4, 7. Count = 3.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "1, 4, 7"
+              },
+              {
+                "label": "Count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "11"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "11"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=2, 6, 10. Count = 3.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "2, 6, 10"
+              },
+              {
+                "label": "Count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "12"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "12"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=0, 2, 4, 6, 8, 10. Count = 6.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "0, 2, 4, 6, 8, 10"
+              },
+              {
+                "label": "Count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "13"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "13"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=1, 4, 7, 10. Count = 4.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "1, 4, 7, 10"
+              },
+              {
+                "label": "Count",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "14"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "14"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=2, 6, 10. Count = 3.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "2, 6, 10"
+              },
+              {
+                "label": "Count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "15"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "15"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=0, 2, 4, 6, 8, 10, 12, 14. Count = 8.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "0, 2, 4, 6, 8, 10, 12, 14"
+              },
+              {
+                "label": "Count",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "16"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "16"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=1, 4, 7, 10, 13. Count = 5.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "1, 4, 7, 10, 13"
+              },
+              {
+                "label": "Count",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "17"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "17"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=2, 6, 10, 14. Count = 4.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "2, 6, 10, 14"
+              },
+              {
+                "label": "Count",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "18"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "18"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=0, 2, 4, 6, 8, 10, 12, 14, 16. Count = 9.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "0, 2, 4, 6, 8, 10, 12, 14, 16"
+              },
+              {
+                "label": "Count",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "19"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "19"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=1, 4, 7, 10, 13, 16. Count = 6.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "1, 4, 7, 10, 13, 16"
+              },
+              {
+                "label": "Count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "20"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "20"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=2, 6, 10, 14, 18. Count = 5.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "2, 6, 10, 14, 18"
+              },
+              {
+                "label": "Count",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "21"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "21"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. Count = 11.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20"
+              },
+              {
+                "label": "Count",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "22"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "22"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=1, 4, 7, 10, 13, 16, 19. Count = 7.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "1, 4, 7, 10, 13, 16, 19"
+              },
+              {
+                "label": "Count",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "23"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "23"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=2, 6, 10, 14, 18, 22. Count = 6.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "2, 6, 10, 14, 18, 22"
+              },
+              {
+                "label": "Count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "24"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "24"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22. Count = 12.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22"
+              },
+              {
+                "label": "Count",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "25"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "25"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=1, 4, 7, 10, 13, 16, 19, 22. Count = 8.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "1, 4, 7, 10, 13, 16, 19, 22"
+              },
+              {
+                "label": "Count",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "26"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "26"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=2, 6, 10, 14, 18, 22. Count = 6.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "2, 6, 10, 14, 18, 22"
+              },
+              {
+                "label": "Count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "27"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "27"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26. Count = 14.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26"
+              },
+              {
+                "label": "Count",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "28"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "28"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=1, 4, 7, 10, 13, 16, 19, 22, 25. Count = 9.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "1, 4, 7, 10, 13, 16, 19, 22, 25"
+              },
+              {
+                "label": "Count",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "29"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "29"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=2, 6, 10, 14, 18, 22, 26. Count = 7.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "2, 6, 10, 14, 18, 22, 26"
+              },
+              {
+                "label": "Count",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "30"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "30"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28. Count = 15.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28"
+              },
+              {
+                "label": "Count",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "31"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "31"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=1, 4, 7, 10, 13, 16, 19, 22, 25, 28. Count = 10.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "1, 4, 7, 10, 13, 16, 19, 22, 25, 28"
+              },
+              {
+                "label": "Count",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "32"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "32"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=2, 6, 10, 14, 18, 22, 26, 30. Count = 8.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "2, 6, 10, 14, 18, 22, 26, 30"
+              },
+              {
+                "label": "Count",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "33"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "0"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "33"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32. Count = 17.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32"
+              },
+              {
+                "label": "Count",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "34"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "34"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31. Count = 11.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31"
+              },
+              {
+                "label": "Count",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-off-by-one-stride-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Count a bounded stride loop",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "35"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "List the values of i that satisfy the strict condition before incrementing.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive bound",
+                "value": "35"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The body runs for i=2, 6, 10, 14, 18, 22, 26, 30, 34. Count = 9.",
+            "cells": [
+              {
+                "label": "Visited indices",
+                "value": "2, 6, 10, 14, 18, 22, 26, 30, 34"
+              },
+              {
+                "label": "Count",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

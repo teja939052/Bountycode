@@ -95,11 +95,12 @@ def test_protocol_events_count_saved_steps_before_mission_completion():
     row=SimpleNamespace(state="cognitive_repair_protocol",lesson_id="cognitive-repair:m",
         simulation_states={"skill_id":SKILL},completed=False,
         step_results={"history":[{"role":"diagnostic","item":"a","family":"f","version":"1","encounter":"e",
-            "at":"2026-12-10T00:00:00+00:00","correct":False,"estimated_minutes":4}]})
+            "at":"2026-12-10T00:00:00+00:00","correct":False,"estimated_minutes":4,
+            "discriminator":"stall","operation_id":"op","attempt_id":None}]})
     rows=repair_events(row)
     assert len(rows)==1 and rows[0]["estimated_minutes"]==4
     row.step_results["history"].append(dict(row.step_results["history"][0]))
-    assert len(repair_events(row))==1
+    assert len(repair_events(row))==0
 
 def test_inventory_counts_only_live_reviewed_routes():
     from app.services.cognitive_inventory import audit
@@ -176,3 +177,55 @@ def test_expanded_draft_inventory_matches_canonical_skills_and_does_not_serve():
                 candidate["cognitive_protocol"]["review_status"]="HUMAN_REVIEWED"
                 assert protocol_item(candidate) is not None
                 assert protocol_item(raw) is None
+
+
+def test_overlap_is_allowed_only_when_a_distinct_route_remains():
+    items = [
+        q("a-unsafe", "diagnostic", family="shared"),
+        q("b-safe", "diagnostic", family="d2"),
+        q("c-safe", "diagnostic", family="d3"),
+        q("i", "intervention", family="shared"),
+        q("r1", "retest"), q("r2", "retest"),
+    ]
+    assert select_item(items, [], set(), set())["id"] == "b-safe"
+    h = [event("diagnostic","d2",signal="stall")]
+    assert select_item(items,h,set(),set())["id"] == "c-safe"
+
+
+def test_intervention_does_not_consume_required_retest_family():
+    items = [q("a","intervention",family="r1"), q("b","intervention"),
+             q("r1","retest"),q("r2","retest")]
+    assert select_item(items,diagnosed(),set(),set())["id"]=="b"
+    assert select_item(items[:-1],diagnosed(),set(),set()) is None
+
+
+def test_retest_requires_remaining_completion_route():
+    h=diagnosed()+[event("intervention","i",correct=True)]
+    assert select_item([q("r1","retest")],h,set(),set()) is None
+    h.append(event("retest","r1",correct=True,attempt_id="a"))
+    assert select_item([q("r2","retest")],h,set(),set())["id"]=="r2"
+
+
+def test_replayed_attempt_identity_and_malformed_history_fail_closed():
+    from app.services.cognitive_protocol import validate_history
+    rows=diagnosed()+[event("intervention","i",correct=True),
+        event("retest","r1",correct=True,attempt_id="same"),
+        event("retest","r2",correct=True,attempt_id="same")]
+    for n,h in enumerate(rows):
+        h.update(item=str(n),encounter=str(n),operation_id=str(n),version="1",at="2026-12-10T00:00:00+00:00")
+    assert not validate_history(rows)
+    rows[-1]["attempt_id"]="different"
+    assert validate_history(rows)
+    assert not validate_history([None])
+    assert not validate_history({"history":[]})
+
+
+def test_corrupt_protocol_history_cannot_project_independent_evidence():
+    from types import SimpleNamespace
+    from app.services.cognitive_evidence import repair_events
+    row=SimpleNamespace(state="cognitive_repair_protocol",lesson_id="cognitive-repair:m",
+        simulation_states={"skill_id":SKILL},step_results={"history":[
+            {"role":"retest","item":"r","version":"1","family":"f","encounter":"e",
+             "operation_id":"op","discriminator":"stall","attempt_id":"a",
+             "correct":True,"at":"2026-12-10T00:00:00+00:00"}]})
+    assert repair_events(row)==[]

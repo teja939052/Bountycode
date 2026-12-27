@@ -1,0 +1,3359 @@
+{
+  "schema": 1,
+  "source_blob": "609ceb6822d10b69251318d17cf34778e1454f3b",
+  "source_batch": 91,
+  "family": "parametric:index-comparison-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-index-comparison-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7"
+              },
+              {
+                "label": "Target",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "6"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15"
+              },
+              {
+                "label": "Target",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "target",
+                "value": "38"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "8"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "32"
+              },
+              {
+                "label": "target",
+                "value": "38"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "12"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "36"
+              },
+              {
+                "label": "target",
+                "value": "38"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "14"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "38"
+              },
+              {
+                "label": "target",
+                "value": "38"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23"
+              },
+              {
+                "label": "Target",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "42"
+              },
+              {
+                "label": "target",
+                "value": "64"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "12"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "54"
+              },
+              {
+                "label": "target",
+                "value": "64"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "18"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "60"
+              },
+              {
+                "label": "target",
+                "value": "64"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "21"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "21"
+              },
+              {
+                "label": "value",
+                "value": "62"
+              },
+              {
+                "label": "target",
+                "value": "64"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "22"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "22"
+              },
+              {
+                "label": "value",
+                "value": "64"
+              },
+              {
+                "label": "target",
+                "value": "64"
+              },
+              {
+                "label": "comparisons",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "31"
+              },
+              {
+                "label": "Target",
+                "value": "90"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "60"
+              },
+              {
+                "label": "target",
+                "value": "90"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "16"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "23"
+              },
+              {
+                "label": "value",
+                "value": "76"
+              },
+              {
+                "label": "target",
+                "value": "90"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "24"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "27"
+              },
+              {
+                "label": "value",
+                "value": "84"
+              },
+              {
+                "label": "target",
+                "value": "90"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "28"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "29"
+              },
+              {
+                "label": "value",
+                "value": "88"
+              },
+              {
+                "label": "target",
+                "value": "90"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "30"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "30"
+              },
+              {
+                "label": "value",
+                "value": "90"
+              },
+              {
+                "label": "target",
+                "value": "90"
+              },
+              {
+                "label": "comparisons",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7"
+              },
+              {
+                "label": "Target",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "46"
+              },
+              {
+                "label": "target",
+                "value": "52"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "50"
+              },
+              {
+                "label": "target",
+                "value": "52"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "6"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "52"
+              },
+              {
+                "label": "target",
+                "value": "52"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15"
+              },
+              {
+                "label": "Target",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "64"
+              },
+              {
+                "label": "target",
+                "value": "78"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "8"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "72"
+              },
+              {
+                "label": "target",
+                "value": "78"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "12"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "76"
+              },
+              {
+                "label": "target",
+                "value": "78"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "14"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "78"
+              },
+              {
+                "label": "target",
+                "value": "78"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23"
+              },
+              {
+                "label": "Target",
+                "value": "104"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "82"
+              },
+              {
+                "label": "target",
+                "value": "104"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "12"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "94"
+              },
+              {
+                "label": "target",
+                "value": "104"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "18"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "100"
+              },
+              {
+                "label": "target",
+                "value": "104"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "21"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "21"
+              },
+              {
+                "label": "value",
+                "value": "102"
+              },
+              {
+                "label": "target",
+                "value": "104"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "22"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "22"
+              },
+              {
+                "label": "value",
+                "value": "104"
+              },
+              {
+                "label": "target",
+                "value": "104"
+              },
+              {
+                "label": "comparisons",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "31"
+              },
+              {
+                "label": "Target",
+                "value": "130"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "100"
+              },
+              {
+                "label": "target",
+                "value": "130"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "16"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "23"
+              },
+              {
+                "label": "value",
+                "value": "116"
+              },
+              {
+                "label": "target",
+                "value": "130"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "24"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "27"
+              },
+              {
+                "label": "value",
+                "value": "124"
+              },
+              {
+                "label": "target",
+                "value": "130"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "28"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "29"
+              },
+              {
+                "label": "value",
+                "value": "128"
+              },
+              {
+                "label": "target",
+                "value": "130"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "30"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "30"
+              },
+              {
+                "label": "value",
+                "value": "130"
+              },
+              {
+                "label": "target",
+                "value": "130"
+              },
+              {
+                "label": "comparisons",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7"
+              },
+              {
+                "label": "Target",
+                "value": "92"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "86"
+              },
+              {
+                "label": "target",
+                "value": "92"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "90"
+              },
+              {
+                "label": "target",
+                "value": "92"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "6"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "92"
+              },
+              {
+                "label": "target",
+                "value": "92"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15"
+              },
+              {
+                "label": "Target",
+                "value": "118"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "104"
+              },
+              {
+                "label": "target",
+                "value": "118"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "8"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "112"
+              },
+              {
+                "label": "target",
+                "value": "118"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "12"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "116"
+              },
+              {
+                "label": "target",
+                "value": "118"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "14"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "118"
+              },
+              {
+                "label": "target",
+                "value": "118"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23"
+              },
+              {
+                "label": "Target",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "122"
+              },
+              {
+                "label": "target",
+                "value": "144"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "12"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "134"
+              },
+              {
+                "label": "target",
+                "value": "144"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "18"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "140"
+              },
+              {
+                "label": "target",
+                "value": "144"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "21"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "21"
+              },
+              {
+                "label": "value",
+                "value": "142"
+              },
+              {
+                "label": "target",
+                "value": "144"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "22"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "22"
+              },
+              {
+                "label": "value",
+                "value": "144"
+              },
+              {
+                "label": "target",
+                "value": "144"
+              },
+              {
+                "label": "comparisons",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "31"
+              },
+              {
+                "label": "Target",
+                "value": "170"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "140"
+              },
+              {
+                "label": "target",
+                "value": "170"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "16"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "23"
+              },
+              {
+                "label": "value",
+                "value": "156"
+              },
+              {
+                "label": "target",
+                "value": "170"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "24"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "27"
+              },
+              {
+                "label": "value",
+                "value": "164"
+              },
+              {
+                "label": "target",
+                "value": "170"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "28"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "29"
+              },
+              {
+                "label": "value",
+                "value": "168"
+              },
+              {
+                "label": "target",
+                "value": "170"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "30"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "30"
+              },
+              {
+                "label": "value",
+                "value": "170"
+              },
+              {
+                "label": "target",
+                "value": "170"
+              },
+              {
+                "label": "comparisons",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7"
+              },
+              {
+                "label": "Target",
+                "value": "132"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "126"
+              },
+              {
+                "label": "target",
+                "value": "132"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "130"
+              },
+              {
+                "label": "target",
+                "value": "132"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "6"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "132"
+              },
+              {
+                "label": "target",
+                "value": "132"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15"
+              },
+              {
+                "label": "Target",
+                "value": "158"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "144"
+              },
+              {
+                "label": "target",
+                "value": "158"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "8"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "152"
+              },
+              {
+                "label": "target",
+                "value": "158"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "12"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "156"
+              },
+              {
+                "label": "target",
+                "value": "158"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "14"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "158"
+              },
+              {
+                "label": "target",
+                "value": "158"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23"
+              },
+              {
+                "label": "Target",
+                "value": "184"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "162"
+              },
+              {
+                "label": "target",
+                "value": "184"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "12"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "174"
+              },
+              {
+                "label": "target",
+                "value": "184"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "18"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "180"
+              },
+              {
+                "label": "target",
+                "value": "184"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "21"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "21"
+              },
+              {
+                "label": "value",
+                "value": "182"
+              },
+              {
+                "label": "target",
+                "value": "184"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "22"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "22"
+              },
+              {
+                "label": "value",
+                "value": "184"
+              },
+              {
+                "label": "target",
+                "value": "184"
+              },
+              {
+                "label": "comparisons",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "31"
+              },
+              {
+                "label": "Target",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "180"
+              },
+              {
+                "label": "target",
+                "value": "210"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "16"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "23"
+              },
+              {
+                "label": "value",
+                "value": "196"
+              },
+              {
+                "label": "target",
+                "value": "210"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "24"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "27"
+              },
+              {
+                "label": "value",
+                "value": "204"
+              },
+              {
+                "label": "target",
+                "value": "210"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "28"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "29"
+              },
+              {
+                "label": "value",
+                "value": "208"
+              },
+              {
+                "label": "target",
+                "value": "210"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "30"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "30"
+              },
+              {
+                "label": "value",
+                "value": "210"
+              },
+              {
+                "label": "target",
+                "value": "210"
+              },
+              {
+                "label": "comparisons",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7"
+              },
+              {
+                "label": "Target",
+                "value": "172"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "166"
+              },
+              {
+                "label": "target",
+                "value": "172"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "170"
+              },
+              {
+                "label": "target",
+                "value": "172"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "6"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "172"
+              },
+              {
+                "label": "target",
+                "value": "172"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15"
+              },
+              {
+                "label": "Target",
+                "value": "198"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "184"
+              },
+              {
+                "label": "target",
+                "value": "198"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "8"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "192"
+              },
+              {
+                "label": "target",
+                "value": "198"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "12"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "196"
+              },
+              {
+                "label": "target",
+                "value": "198"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "14"
+              },
+              {
+                "label": "hi",
+                "value": "14"
+              },
+              {
+                "label": "mid",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "198"
+              },
+              {
+                "label": "target",
+                "value": "198"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23"
+              },
+              {
+                "label": "Target",
+                "value": "224"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "202"
+              },
+              {
+                "label": "target",
+                "value": "224"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "12"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "214"
+              },
+              {
+                "label": "target",
+                "value": "224"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "18"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "220"
+              },
+              {
+                "label": "target",
+                "value": "224"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "21"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "21"
+              },
+              {
+                "label": "value",
+                "value": "222"
+              },
+              {
+                "label": "target",
+                "value": "224"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "22"
+              },
+              {
+                "label": "hi",
+                "value": "22"
+              },
+              {
+                "label": "mid",
+                "value": "22"
+              },
+              {
+                "label": "value",
+                "value": "224"
+              },
+              {
+                "label": "target",
+                "value": "224"
+              },
+              {
+                "label": "comparisons",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through index comparison count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "31"
+              },
+              {
+                "label": "Target",
+                "value": "250"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "220"
+              },
+              {
+                "label": "target",
+                "value": "250"
+              },
+              {
+                "label": "comparisons",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "16"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "23"
+              },
+              {
+                "label": "value",
+                "value": "236"
+              },
+              {
+                "label": "target",
+                "value": "250"
+              },
+              {
+                "label": "comparisons",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "24"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "27"
+              },
+              {
+                "label": "value",
+                "value": "244"
+              },
+              {
+                "label": "target",
+                "value": "250"
+              },
+              {
+                "label": "comparisons",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "28"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "29"
+              },
+              {
+                "label": "value",
+                "value": "248"
+              },
+              {
+                "label": "target",
+                "value": "250"
+              },
+              {
+                "label": "comparisons",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the target with the floor midpoint.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "30"
+              },
+              {
+                "label": "hi",
+                "value": "30"
+              },
+              {
+                "label": "mid",
+                "value": "30"
+              },
+              {
+                "label": "value",
+                "value": "250"
+              },
+              {
+                "label": "target",
+                "value": "250"
+              },
+              {
+                "label": "comparisons",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A database may use a B-tree or choose a different query plan; this is only the stated array analogy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Binary search over an implicit sorted array; not an actual SQL execution plan."
+        }
+      }
+    }
+  ]
+}

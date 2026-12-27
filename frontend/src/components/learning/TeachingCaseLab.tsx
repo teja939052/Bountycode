@@ -1,11 +1,17 @@
 import {useState} from "react";
+import ContrastReasoningLab from "./ContrastReasoningLab";
+import {validContrastPair} from "./contrastModel";
 
 export type TeachingCase = {label:string;code:string;illustrative_output:string;reasoning:string};
 export function normalizeTeachingOutput(value:string){
  return value.replace(/\r\n/g,"\n").trim().split(/\n/).map(line=>line.trim()).join("\n");
 }
 /** A bounded authored experiment, not an arbitrary code execution service. */
-export default function TeachingCaseLab({cases}:{cases:TeachingCase[]}){
+export default function TeachingCaseLab({cases,contrast=false}:{cases:TeachingCase[];contrast?:boolean}){
+ if(contrast&&validContrastPair(cases))return <ContrastReasoningLab cases={[cases[0],cases[1]]}/>;
+ return <SingleCaseLab cases={cases}/>;
+}
+function SingleCaseLab({cases}:{cases:TeachingCase[]}){
  const [selected,setSelected]=useState(0),[prediction,setPrediction]=useState(""),[revealed,setRevealed]=useState(false),[explored,setExplored]=useState<string[]>([]);
  const current=cases[selected];
  if(!current)return null;

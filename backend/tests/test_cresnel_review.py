@@ -1,0 +1,37 @@
+from app.content.cresnel_review import git_blob_hash, project_draft, PHASES
+
+
+def fixture():
+    package={"lesson_id":"sample.01","content_version":1,"skill_id":"sample.skill"}
+    draft={"base_lesson_id":"sample.01","base_content_version":1,"base_blob_sha":"sha",
+           "skill_id":"sample.skill","status":"UNVERIFIED","publication_status":"UNPUBLISHED",
+           "review_state":"draft","title":"Example","objective":"Learn",
+           "scenes":[{"phase":p,"narration":"Test"} for p in PHASES],
+           "formative_prediction":{"prompt":"Predict","options":["a","b"],"correct_index":0,
+                                   "hints":["hint"],"explanation":"Because","scored":False},
+           "independent_assessment":{"assessment_ref":"PRIVATE"},"private_tests":["SECRET"]}
+    return draft,package
+
+
+def test_review_projection_and_private_boundary():
+    d,p=fixture()
+    result=project_draft(d,p,"sha")
+    assert result["review_only"] is True
+    assert len(result["scenes"])==7
+    assert "PRIVATE" not in str(result) and "SECRET" not in str(result)
+    assert not result["visual_lab_available"]
+
+
+def test_stale_or_scored_or_invalid_draft_rejected():
+    d,p=fixture()
+    assert project_draft(d,p,"changed") is None
+    assert project_draft(d,{**p,"content_version":2},"sha") is None
+    d["formative_prediction"]["scored"]=True
+    assert project_draft(d,p,"sha") is None
+    d["formative_prediction"]["scored"]=False
+    d["scenes"].reverse()
+    assert project_draft(d,p,"sha") is None
+
+
+def test_git_blob_hash():
+    assert git_blob_hash(b"hello\n")=="ce013625030ba8dba906f756967f9e9ca394464a"

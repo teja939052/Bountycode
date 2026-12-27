@@ -1,0 +1,1518 @@
+{
+  "schema": "cresnel_story_sidecar_draft/1",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "lessons": [
+    {
+      "story_id": "cresnel.aptitude.discounts.01.v1",
+      "base_lesson_id": "aptitude.discounts.01",
+      "base_content_version": 1,
+      "base_blob_sha": "9e8e682bdb41fa7325bdc31d7c61c91b8463defa",
+      "skill_id": "aptitude.marked_price_discounts",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Apply discounts to the current price",
+      "objective": "Calculate successive discounts without adding rates.",
+      "example": {
+        "language": "conceptual",
+        "expected": "₹720",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete aptitude problem. Apply discounts to the current price."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A jacket costs ₹1,000. A 20% discount leaves ₹800; a further 10% applies to ₹800."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Final price?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Multiply 1000 by 0.8 and then by 0.9."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A second discount is based on the discounted amount, not the original amount."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the second discount to 25%."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Calculate successive discounts without adding rates."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Final price?",
+        "options": [
+          "₹700",
+          "₹720",
+          "₹800"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the quantities and their units; write the relationship before calculating."
+        ],
+        "explanation": "Multiply 1000 by 0.8 and then by 0.9.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Change the second discount to 25%.",
+        "expected": "₹600",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.simple_interest.advanced.01.v1",
+      "base_lesson_id": "aptitude.simple_interest.advanced.01",
+      "base_content_version": 1,
+      "base_blob_sha": "d912f4bf811c7006c8a4cb81954681c20297e8ba",
+      "skill_id": "aptitude.simple_interest",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Find the missing interest variable",
+      "objective": "Rearrange simple interest with consistent time units.",
+      "example": {
+        "language": "conceptual",
+        "expected": "6%",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete aptitude problem. Find the missing interest variable."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A ₹6,000 principal earns ₹720 in 2 years at simple interest. Annual interest is constant."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What is the annual percentage rate?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Rate = 720 × 100/(6000 × 2) = 6%."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Do not compound the interest or treat months as years."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Keep the same principal and rate for 9 months."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Rearrange simple interest with consistent time units."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is the annual percentage rate?",
+        "options": [
+          "6%",
+          "12%",
+          "8%"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the quantities and their units; write the relationship before calculating."
+        ],
+        "explanation": "Rate = 720 × 100/(6000 × 2) = 6%.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Keep the same principal and rate for 9 months.",
+        "expected": "₹270",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.pipes_cisterns.01.v1",
+      "base_lesson_id": "aptitude.pipes_cisterns.01",
+      "base_content_version": 1,
+      "base_blob_sha": "37769f4b15b5cb63f2fd283a45e6e244811e986b",
+      "skill_id": "aptitude.pipes_cisterns",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Combine signed filling rates",
+      "objective": "Use net rates for an inlet and an outlet.",
+      "example": {
+        "language": "conceptual",
+        "expected": "12 hours",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete aptitude problem. Combine signed filling rates."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "An inlet fills a tank in 6 hours. An outlet empties it in 12 hours. Both are open from empty."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "How long to fill the tank?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Net rate 1/6 − 1/12 = 1/12 tank per hour."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "An outlet subtracts rate; do not subtract completion times."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Replace the outlet with a second inlet filling in 12 hours."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Use net rates for an inlet and an outlet."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "How long to fill the tank?",
+        "options": [
+          "4 hours",
+          "6 hours",
+          "12 hours"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the quantities and their units; write the relationship before calculating."
+        ],
+        "explanation": "Net rate 1/6 − 1/12 = 1/12 tank per hour.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Replace the outlet with a second inlet filling in 12 hours.",
+        "expected": "4 hours",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.trains_boats.01.v1",
+      "base_lesson_id": "aptitude.trains_boats.01",
+      "base_content_version": 1,
+      "base_blob_sha": "a8c795eb74f52432686cae228daa77214b50245e",
+      "skill_id": "aptitude.trains_boats_streams",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Measure the whole crossing",
+      "objective": "Combine length and speed with consistent units.",
+      "example": {
+        "language": "conceptual",
+        "expected": "20 s",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete aptitude problem. Measure the whole crossing."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A 120 m train crosses an 80 m platform at 36 km/h. The rear must clear the far end."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Crossing time?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "36 km/h = 10 m/s; total distance 200 m, so 20 s."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Train length alone suffices only for crossing a point."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Use a 180 m platform with the same train and speed."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Combine length and speed with consistent units."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Crossing time?",
+        "options": [
+          "12 s",
+          "20 s",
+          "8 s"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the quantities and their units; write the relationship before calculating."
+        ],
+        "explanation": "36 km/h = 10 m/s; total distance 200 m, so 20 s.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Use a 180 m platform with the same train and speed.",
+        "expected": "30 s",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.permutations.01.v1",
+      "base_lesson_id": "aptitude.permutations.01",
+      "base_content_version": 1,
+      "base_blob_sha": "9e3613ef40d90125a550236a6e752555f5740545",
+      "skill_id": "aptitude.permutations_combinations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Count ordered assignments",
+      "objective": "Distinguish permutations from combinations.",
+      "example": {
+        "language": "conceptual",
+        "expected": "20",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete aptitude problem. Count ordered assignments."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Five distinct students compete for president and secretary. Each student may hold at most one role."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "How many assignments?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Choose president in 5 ways and secretary in 4 ways: 20."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Order matters because the roles differ; do not divide by 2."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Add a third distinct role with the same five students."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Distinguish permutations from combinations."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "How many assignments?",
+        "options": [
+          "10",
+          "20",
+          "25"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the quantities and their units; write the relationship before calculating."
+        ],
+        "explanation": "Choose president in 5 ways and secretary in 4 ways: 20.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Add a third distinct role with the same five students.",
+        "expected": "60",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.combinations.01.v1",
+      "base_lesson_id": "aptitude.combinations.01",
+      "base_content_version": 1,
+      "base_blob_sha": "15871a3f28ca6fa86e5a19031c5858e26e7cf702",
+      "skill_id": "aptitude.permutations_combinations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Choose without ordering",
+      "objective": "Remove duplicate orderings from a selection.",
+      "example": {
+        "language": "conceptual",
+        "expected": "15",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete aptitude problem. Choose without ordering."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A team of two must be chosen from six distinct students. There are no assigned roles."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Number of different teams?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "6 × 5 ordered choices count each pair twice, so 15."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Do not use nPr when rearranging members leaves the same team."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Choose three of six students instead."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Remove duplicate orderings from a selection."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Number of different teams?",
+        "options": [
+          "12",
+          "15",
+          "30"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the quantities and their units; write the relationship before calculating."
+        ],
+        "explanation": "6 × 5 ordered choices count each pair twice, so 15.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Choose three of six students instead.",
+        "expected": "20",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.geometry.mensuration.01.v1",
+      "base_lesson_id": "aptitude.geometry.mensuration.01",
+      "base_content_version": 1,
+      "base_blob_sha": "c503001668f2d217fb4209be0ec030ab6168b535",
+      "skill_id": "aptitude.geometry_mensuration",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Separate boundary from area",
+      "objective": "Calculate area after a dimension change.",
+      "example": {
+        "language": "conceptual",
+        "expected": "120 m²",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete aptitude problem. Separate boundary from area."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A 12 m by 8 m rectangle has its length increased by 25%, width unchanged."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "New area?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "New length 15 m; 15 × 8 = 120 m²."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A perimeter change and an area change are different quantities."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Keep length 15 m and halve width."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Calculate area after a dimension change."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "New area?",
+        "options": [
+          "96 m²",
+          "120 m²",
+          "144 m²"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the quantities and their units; write the relationship before calculating."
+        ],
+        "explanation": "New length 15 m; 15 × 8 = 120 m².",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Keep length 15 m and halve width.",
+        "expected": "60 m²",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.data_interpretation.01.v1",
+      "base_lesson_id": "aptitude.data_interpretation.01",
+      "base_content_version": 1,
+      "base_blob_sha": "6db1ac20d0624ebeb37d37a1cb907ea1b25d1fcd",
+      "skill_id": "aptitude.data_interpretation",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Compare rates rather than totals",
+      "objective": "Calculate a weighted success rate.",
+      "example": {
+        "language": "conceptual",
+        "expected": "37.5%",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete aptitude problem. Compare rates rather than totals."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Section A: 30 of 50 pass. Section B: 45 of 150 pass. Combine the sections."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Overall pass percentage?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "75 passes out of 200 = 37.5%."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Do not average percentages when group sizes differ."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "If B has 75 passes instead, recalculate."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Calculate a weighted success rate."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Overall pass percentage?",
+        "options": [
+          "45%",
+          "37.5%",
+          "60%"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the quantities and their units; write the relationship before calculating."
+        ],
+        "explanation": "75 passes out of 200 = 37.5%.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "If B has 75 passes instead, recalculate.",
+        "expected": "52.5%",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.reasoning.seating.linear.02.v1",
+      "base_lesson_id": "reasoning.seating.linear.02",
+      "base_content_version": 1,
+      "base_blob_sha": "21be5ecf22bd5a8fca0fc52861b80e57e2ae3d9e",
+      "skill_id": "reasoning.seating_arrangements",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Build a row from fixed constraints",
+      "objective": "Place people using left-to-right positions.",
+      "example": {
+        "language": "conceptual",
+        "expected": "B",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete reasoning problem. Build a row from fixed constraints."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Four seats numbered 1–4 from left to right. A is at 1, C immediately right of A, D at 4, B in the remaining seat."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Who sits in position 3?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "A=1, C=2, D=4, so B=3."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Immediately right means exactly one seat away."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Swap the names A and D in all clues."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Place people using left-to-right positions."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Who sits in position 3?",
+        "options": [
+          "B",
+          "C",
+          "D"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Track the stated rule and the changing state before selecting an answer."
+        ],
+        "explanation": "A=1, C=2, D=4, so B=3.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Swap the names A and D in all clues.",
+        "expected": "D, C, B, A",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.reasoning.coding_decoding.01.v1",
+      "base_lesson_id": "reasoning.coding_decoding.01",
+      "base_content_version": 1,
+      "base_blob_sha": "81ad465b374f032acf0b7856bdbc76cf719c4d81",
+      "skill_id": "reasoning.coding_decoding",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Apply a letter shift consistently",
+      "objective": "Decode a stated cyclic alphabet transformation.",
+      "example": {
+        "language": "conceptual",
+        "expected": "BAC",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete reasoning problem. Apply a letter shift consistently."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Each letter is replaced by the next alphabet letter; Z wraps to A. Encode AZB."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Code?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "A→B, Z→A, B→C."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Wrap at Z, and apply the same rule to each position."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Decode BAA with the same rule."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Decode a stated cyclic alphabet transformation."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Code?",
+        "options": [
+          "BAC",
+          "BYC",
+          "ZAA"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Track the stated rule and the changing state before selecting an answer."
+        ],
+        "explanation": "A→B, Z→A, B→C.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Decode BAA with the same rule.",
+        "expected": "AZZ",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.reasoning.ordering.01.v1",
+      "base_lesson_id": "reasoning.ordering.01",
+      "base_content_version": 1,
+      "base_blob_sha": "24c99b8dda69fb00b872874fef4e9899e18d131c",
+      "skill_id": "reasoning.ordering_ranking",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Translate ranks into a total",
+      "objective": "Relate positions counted from opposite ends.",
+      "example": {
+        "language": "conceptual",
+        "expected": "19",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete reasoning problem. Translate ranks into a total."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Ravi is 8th from the top and 12th from the bottom in a ranking with no ties."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Number of students?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "8 + 12 − 1 = 19 because Ravi is counted twice."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Do not assume that the rank from the opposite end is the same."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the bottom rank to 15."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Relate positions counted from opposite ends."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Number of students?",
+        "options": [
+          "20",
+          "19",
+          "18"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated rule and the changing state before selecting an answer."
+        ],
+        "explanation": "8 + 12 − 1 = 19 because Ravi is counted twice.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Change the bottom rank to 15.",
+        "expected": "22",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.reasoning.constraint_satisfaction.01.v1",
+      "base_lesson_id": "reasoning.constraint_satisfaction.01",
+      "base_content_version": 1,
+      "base_blob_sha": "e62dc65e1f52b6a8be969648f44cf1e330893c10",
+      "skill_id": "reasoning.constraint_satisfaction",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Eliminate incompatible choices",
+      "objective": "Find a unique assignment using explicit constraints.",
+      "example": {
+        "language": "conceptual",
+        "expected": "Y",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete reasoning problem. Eliminate incompatible choices."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Tasks X,Y,Z use Monday, Tuesday, Wednesday once each. X is before Y; Z is Wednesday."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which task is Tuesday?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Z=Wednesday; X before Y forces X=Monday, Y=Tuesday."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "If multiple assignments survive, the clues do not determine a unique solution."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change Z to Monday, keeping X before Y."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Find a unique assignment using explicit constraints."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Which task is Tuesday?",
+        "options": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated rule and the changing state before selecting an answer."
+        ],
+        "explanation": "Z=Wednesday; X before Y forces X=Monday, Y=Tuesday.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Change Z to Monday, keeping X before Y.",
+        "expected": "Z, X, Y",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.os.page_replacement_fifo.01.v1",
+      "base_lesson_id": "os.page_replacement_fifo.01",
+      "base_content_version": 1,
+      "base_blob_sha": "a9e01b93e1210b81b8eabbd2cec168c8b43b172e",
+      "skill_id": "os.virtual_memory_paging",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Evict the oldest loaded page",
+      "objective": "Trace FIFO faults with a fixed number of frames.",
+      "example": {
+        "language": "conceptual",
+        "expected": "3",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete os problem. Evict the oldest loaded page."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Two initially empty frames receive page references 1,2,1,3. FIFO replaces the earliest loaded resident page."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "How many faults?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "1 and 2 fault, second 1 hits, 3 faults and evicts 1."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A hit does not refresh FIFO insertion order."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Append a reference to 1."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Trace FIFO faults with a fixed number of frames."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "How many faults?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated rule and the changing state before selecting an answer."
+        ],
+        "explanation": "1 and 2 fault, second 1 hits, 3 faults and evicts 1.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Append a reference to 1.",
+        "expected": "4 faults",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.os.page_replacement_lru.01.v1",
+      "base_lesson_id": "os.page_replacement_lru.01",
+      "base_content_version": 1,
+      "base_blob_sha": "452a51b050569928d5a5f4ddc08ef1d6726413bd",
+      "skill_id": "os.virtual_memory_paging",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Evict the least recently used page",
+      "objective": "Update recency on each access, including hits.",
+      "example": {
+        "language": "conceptual",
+        "expected": "2",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete os problem. Evict the least recently used page."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Two empty frames receive 1,2,1,3. LRU evicts the least recently accessed resident page."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which page is evicted for 3?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The second access to 1 refreshes its recency, so 2 is older."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "LRU differs from FIFO because hits affect replacement order."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Append 1 and count faults for the full sequence."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Update recency on each access, including hits."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Which page is evicted for 3?",
+        "options": [
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated rule and the changing state before selecting an answer."
+        ],
+        "explanation": "The second access to 1 refreshes its recency, so 2 is older.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Append 1 and count faults for the full sequence.",
+        "expected": "3 faults",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.networking.load_balancing.01.v1",
+      "base_lesson_id": "networking.load_balancing.01",
+      "base_content_version": 1,
+      "base_blob_sha": "e5d72da3df651481d9c5b2927ff20d599e6b3cc3",
+      "skill_id": "networking.load_balancing",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Distribute requests across healthy servers",
+      "objective": "Trace a stated round-robin policy.",
+      "example": {
+        "language": "conceptual",
+        "expected": "B",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete networking problem. Distribute requests across healthy servers."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Three healthy servers A,B,C receive requests in round-robin order, starting at A. No failures or weights."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which server receives request 8?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "(8−1) mod 3 = 1, corresponding to B."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Equal request counts do not imply equal CPU work or latency."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Add server D and restart from A. Which gets request 8?"
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Trace a stated round-robin policy."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Which server receives request 8?",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated rule and the changing state before selecting an answer."
+        ],
+        "explanation": "(8−1) mod 3 = 1, corresponding to B.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Add server D and restart from A. Which gets request 8?",
+        "expected": "D",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.networking.cdn.01.v1",
+      "base_lesson_id": "networking.cdn.01",
+      "base_content_version": 1,
+      "base_blob_sha": "a99e47c7996d35a193269aba9d55377024cce4f8",
+      "skill_id": "networking.cdn",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Distinguish edge hits and origin misses",
+      "objective": "Calculate cache hit rate without exposing private data.",
+      "example": {
+        "language": "conceptual",
+        "expected": "80%",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete networking problem. Distinguish edge hits and origin misses."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A public versioned asset receives 200 requests. 160 are served from the CDN cache; 40 reach origin."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Hit rate?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "160/200 × 100 = 80%."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Personalized authenticated responses are not shared public cache entries; a CDN does not make grading authoritative."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Increase edge hits to 180 of 200."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Calculate cache hit rate without exposing private data."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Hit rate?",
+        "options": [
+          "20%",
+          "80%",
+          "40%"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated rule and the changing state before selecting an answer."
+        ],
+        "explanation": "160/200 × 100 = 80%.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Increase edge hits to 180 of 200.",
+        "expected": "90%",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.software_engineering.testing_integration.01.v1",
+      "base_lesson_id": "software_engineering.testing_integration.01",
+      "base_content_version": 1,
+      "base_blob_sha": "ad580c3d4cad16e0bf533f362b6161ba93ed9437",
+      "skill_id": "software_engineering.testing_integration",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Test the boundary between components",
+      "objective": "Recognize integration failures that isolated unit tests cannot detect.",
+      "example": {
+        "language": "conceptual",
+        "expected": "Integration test",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete software engineering problem. Test the boundary between components."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A planner unit test passes; a database query unit test passes. In a real test database, a renamed column causes their combined request to fail."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which test directly exposes this mismatch?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "An integration test exercises the actual component contract."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Passing independent units does not prove their interfaces work together."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Replace the database with a fake that always returns expected rows. What risk remains?"
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Recognize integration failures that isolated unit tests cannot detect."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Which test directly exposes this mismatch?",
+        "options": [
+          "UI color snapshot",
+          "Integration test",
+          "Pure arithmetic unit test"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated rule and the changing state before selecting an answer."
+        ],
+        "explanation": "An integration test exercises the actual component contract.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Replace the database with a fake that always returns expected rows. What risk remains?",
+        "expected": "Actual schema mismatch may be missed.",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.software_engineering.tdd.01.v1",
+      "base_lesson_id": "software_engineering.tdd.01",
+      "base_content_version": 1,
+      "base_blob_sha": "26ac3b2ff10073a4a827d8de406358e0106c057b",
+      "skill_id": "software_engineering.test_driven_development",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Make the test fail for the right reason",
+      "objective": "Apply red-green-refactor while preserving behavior.",
+      "example": {
+        "language": "conceptual",
+        "expected": "The test fails for the missing behavior",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Explore a concrete software engineering problem. Make the test fail for the right reason."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A new function should return 0 for an empty list. Write a focused test before implementing the behavior."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What should happen before implementing?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Red demonstrates that the test detects the missing behavior."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A failing test from a syntax or environment error does not demonstrate the intended behavior."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Implement the smallest correct change, then rerun the test."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Remember: Apply red-green-refactor while preserving behavior."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What should happen before implementing?",
+        "options": [
+          "The test fails for the missing behavior",
+          "Delete the test",
+          "Change unrelated code"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Track the stated rule and the changing state before selecting an answer."
+        ],
+        "explanation": "Red demonstrates that the test detects the missing behavior.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Implement the smallest correct change, then rerun the test.",
+        "expected": "The test passes; refactor with tests still green.",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    }
+  ]
+}

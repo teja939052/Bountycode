@@ -1,0 +1,1869 @@
+{
+  "schema": 1,
+  "source_blob": "6e9d4249fba69cc6d2e3357ba41d01e8dc63037c",
+  "source_batch": 215,
+  "family": "parametric:round-robin-request-index",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-round-robin-request-index-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (0+13−1) mod 3 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+16−1) mod 4 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (2+19−1) mod 5 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (3+22−1) mod 6 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+25−1) mod 3 = 1; server B.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "1"
+              },
+              {
+                "label": "Server",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+28−1) mod 4 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+31−1) mod 5 = 1; server B.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "1"
+              },
+              {
+                "label": "Server",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "E",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+34−1) mod 6 = 4; server E.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "4"
+              },
+              {
+                "label": "Server",
+                "value": "E"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (2+37−1) mod 3 = 2; server C.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "2"
+              },
+              {
+                "label": "Server",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+40−1) mod 4 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (0+43−1) mod 5 = 2; server C.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "2"
+              },
+              {
+                "label": "Server",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "F"
+              },
+              {
+                "label": "Request",
+                "value": "46"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "F"
+              },
+              {
+                "label": "Request",
+                "value": "46"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (5+46−1) mod 6 = 2; server C.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "2"
+              },
+              {
+                "label": "Server",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (0+49−1) mod 3 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+52−1) mod 4 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "D",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "E"
+              },
+              {
+                "label": "Request",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "E"
+              },
+              {
+                "label": "Request",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (4+55−1) mod 5 = 3; server D.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "3"
+              },
+              {
+                "label": "Server",
+                "value": "D"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "58"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "58"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (3+58−1) mod 6 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "61"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "61"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+61−1) mod 3 = 1; server B.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "1"
+              },
+              {
+                "label": "Server",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+64−1) mod 4 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "E",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "67"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "67"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (3+67−1) mod 5 = 4; server E.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "4"
+              },
+              {
+                "label": "Server",
+                "value": "E"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "E",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "70"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "70"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+70−1) mod 6 = 4; server E.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "4"
+              },
+              {
+                "label": "Server",
+                "value": "E"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "73"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "73"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (2+73−1) mod 3 = 2; server C.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "2"
+              },
+              {
+                "label": "Server",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "76"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "76"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+76−1) mod 4 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "79"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "C"
+              },
+              {
+                "label": "Request",
+                "value": "79"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (2+79−1) mod 5 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "F"
+              },
+              {
+                "label": "Request",
+                "value": "82"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "F"
+              },
+              {
+                "label": "Request",
+                "value": "82"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (5+82−1) mod 6 = 2; server C.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "2"
+              },
+              {
+                "label": "Server",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "85"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "A"
+              },
+              {
+                "label": "Request",
+                "value": "85"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (0+85−1) mod 3 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "88"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "88"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+88−1) mod 4 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+91−1) mod 5 = 1; server B.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "1"
+              },
+              {
+                "label": "Server",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "94"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D, E, F"
+              },
+              {
+                "label": "First",
+                "value": "D"
+              },
+              {
+                "label": "Request",
+                "value": "94"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (3+94−1) mod 6 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "97"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "97"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+97−1) mod 3 = 1; server B.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "1"
+              },
+              {
+                "label": "Server",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-request-index-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Round-robin request routing",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Use zero-based request offset and wrap around the server count.",
+            "cells": [
+              {
+                "label": "Servers",
+                "value": "A, B, C, D"
+              },
+              {
+                "label": "First",
+                "value": "B"
+              },
+              {
+                "label": "Request",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Index = (1+100−1) mod 4 = 0; server A.",
+            "cells": [
+              {
+                "label": "Zero-based index",
+                "value": "0"
+              },
+              {
+                "label": "Server",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

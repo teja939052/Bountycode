@@ -1,0 +1,1467 @@
+{
+  "schema": "cresnel_quality_enrichment/1",
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "group_id": "dsa-patterns-01",
+  "lessons": {
+    "dsa.arrays.traversal.01": {
+      "base_story_sha256": "a93f0fb6a36ca28a630e0823302de27e50180cba466f57908e6d039ecc3c1ebc",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "Suppose you need the total marks of a class. You cannot know the sum without examining every score in an unsorted list. Traversal is the process of visiting elements systematically; an accumulator records the result of the work so far.",
+          "hints": [
+            "Distinguish visiting an element from storing it.",
+            "Think about what you know after visiting only the first two elements."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "Start total at zero because zero is the additive identity. Python's for value in a visits the list elements in order. At the start of each iteration, total is the sum of all elements already visited. Add the current value to preserve that invariant.",
+          "hints": [
+            "An empty prefix sums to zero.",
+            "Read total += value as total = total + value."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "Predict the final printed sum using the invariant. Do not add the same element twice or use an array index in place of the element value.",
+          "hints": [
+            "Track the prefix totals after each visit.",
+            "The loop iterates values (3, 1, 4), not indices."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Trace each update: start 0; add 3 → 3; add 1 → 4; add 4 → 8. After the final iteration the processed prefix is the entire list, so the accumulator is its total. Each of n elements costs one visit; auxiliary space is constant.",
+          "hints": [
+            "At each state, separate the current value from the running sum.",
+            "Check the last total against a manual sum."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "If total = 0 is mistakenly placed inside the loop, every iteration forgets previous work and the final result is just the last value. With an empty list, a correctly initialized accumulator stays 0; with negative values, addition still works.",
+          "hints": [
+            "Identify which state must survive iterations.",
+            "Try an empty list and a single-element list when testing."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Append 2 to the input; do not change the accumulator rule. Predict the fourth update before replaying it. You now practice a changed input with the same invariant.",
+          "hints": [
+            "Keep the total after the original three visits.",
+            "The additional element is processed exactly once."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Recall: the accumulator summarizes the processed prefix, and traversal grows that prefix one element at a time. If you need the maximum instead of a sum, initialization and update change; the traversal mechanism stays.",
+          "hints": [
+            "Explain the invariant before writing code.",
+            "Say why zero is correct for sum but not a safe default maximum for all-negative data."
+          ]
+        }
+      ],
+      "example_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the algorithm state",
+        "source_sha256": "65f5c4c3d42b00dcd1dcf637f5aeaa76f3e57216d9860b97de56ac0a05ceca10",
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "n input elements; constant-time addition under the usual word-cost model; excludes input storage."
+        },
+        "frames": [
+          {
+            "source_line": 2,
+            "caption": "Initialize the empty-prefix sum.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "a",
+                "value": "[3, 1, 4]"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Visit 3; 0 + 3 = 3.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "current",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Visit 1; 3 + 1 = 4.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "current",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Visit 4; 4 + 4 = 8.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "current",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "All values processed. Print 8.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "total",
+                "value": "8"
+              },
+              {
+                "label": "Console",
+                "value": "8"
+              }
+            ]
+          }
+        ]
+      },
+      "transfer_program": {
+        "language": "python",
+        "code": "a = [3, 1, 4, 2]\ntotal = 0\nfor value in a:\n    total += value\nprint(total)\n",
+        "expected_stdout": "10\n"
+      },
+      "transfer_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the algorithm state",
+        "source_sha256": "068f9b84d7872ef36a4c8f7ec78abb15b3fd40d65188c36a386f32eb3f230d05",
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "n input elements; constant-time addition under the usual word-cost model; excludes input storage."
+        },
+        "frames": [
+          {
+            "source_line": 2,
+            "caption": "Initialize the sum.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "total",
+                "value": "0"
+              },
+              {
+                "label": "a",
+                "value": "[3, 1, 4, 2]"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Add 3.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "current",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Add 1.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "current",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Add 4.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "current",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Add 2.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "current",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "Print 10.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "Console",
+                "value": "10"
+              }
+            ]
+          }
+        ]
+      },
+      "interview": {
+        "prompt": "Explain the loop invariant and why it proves the sum is correct.",
+        "reference": "Before each iteration, total equals the sum of visited elements. Initialization covers the empty prefix, the update adds exactly the next value, and after all n visits the prefix is the entire list."
+      }
+    },
+    "dsa.prefix_sum.01": {
+      "base_story_sha256": "e9e6cb5a94694e77dedccb04b1b3e4d115949a768c5e81412c3053ec8aeb23fe",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "Imagine a dashboard repeatedly asking for the total sales between two days. Scanning the same ranges again wastes work. Precompute cumulative totals once; a range sum can then be recovered by subtracting two boundaries.",
+          "hints": [
+            "Think of totals from the beginning of the array.",
+            "Subtract the part before the desired interval."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "Use p[0] = 0, and p[i] = sum of the first i values. This means p has n+1 entries. For a half-open range [l,r), values a[l] through a[r-1] sum to p[r] - p[l]; inclusive [l,r] instead uses p[r+1] - p[l].",
+          "hints": [
+            "p index counts elements, not the last included index.",
+            "Begin with the empty prefix so l=0 needs no special subtraction."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "The code asks for p[3] - p[1], the half-open interval [1,3). Build the prefix values and predict the result. Check exactly which input elements are included.",
+          "hints": [
+            "p[3] includes three elements, p[1] includes one.",
+            "Cancel the common first element."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Construct p as [0,2,7,6,10]. Subtract 2 from 6, leaving 4 = 5 + (-1). Negative elements do not invalidate the prefix-sum identity. Building costs O(n); a subsequent range query uses two indexed reads and one subtraction.",
+          "hints": [
+            "Check the cumulative total at each appended entry.",
+            "Separate precomputation cost from the cost of a query."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "A common error is using p[r] - p[l] for an inclusive right boundary. Another is dropping the leading zero, which shifts all indices. An empty half-open interval [i,i) returns 0. If values change, precomputed sums may become stale.",
+          "hints": [
+            "Write the interval convention before writing the formula.",
+            "Consider the single-element range [l,l+1)."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Ask for the sum of every element with p[4] - p[0]. The leading zero represents the empty prefix; the final total includes all four values. Predict before opening the changed trace.",
+          "hints": [
+            "p[4] is the sum of four elements.",
+            "p[0] is the empty sum."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Compare O(qn) repeated scanning against O(n+q) prefix construction and q range queries, with O(n) auxiliary storage. This technique serves static range sums; updates need a different strategy such as a Fenwick tree.",
+          "hints": [
+            "Use n for input length and q for number of queries.",
+            "State the assumption that data is unchanged."
+          ]
+        }
+      ],
+      "example_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the algorithm state",
+        "source_sha256": "6bf880c6bab4b04efe3081f73d9e7d95cdddc631302c02cd3d13ef882d812e9c",
+        "complexity": {
+          "time": "O(n) build, O(1) query",
+          "space": "O(n)",
+          "assumptions": "Static array; standard word arithmetic and constant-time indexing; n+1 prefix entries."
+        },
+        "frames": [
+          {
+            "source_line": 2,
+            "caption": "Create the empty prefix.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "p",
+                "value": "[0]"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Append 0 + 2.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "p",
+                "value": "[0, 2]"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Append 2 + 5.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "v",
+                "value": "5"
+              },
+              {
+                "label": "p",
+                "value": "[0, 2, 7]"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Append 7 - 1.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "v",
+                "value": "-1"
+              },
+              {
+                "label": "p",
+                "value": "[0, 2, 7, 6]"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Append 6 + 4.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "v",
+                "value": "4"
+              },
+              {
+                "label": "p",
+                "value": "[0, 2, 7, 6, 10]"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "p[3] - p[1] = 6 - 2.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "p[3]",
+                "value": "6"
+              },
+              {
+                "label": "p[1]",
+                "value": "2"
+              },
+              {
+                "label": "Console",
+                "value": "4"
+              }
+            ]
+          }
+        ]
+      },
+      "transfer_program": {
+        "language": "python",
+        "code": "a = [2, 5, -1, 4]\np = [0]\nfor v in a:\n    p.append(p[-1] + v)\nprint(p[4] - p[0])\n",
+        "expected_stdout": "10\n"
+      },
+      "transfer_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the algorithm state",
+        "source_sha256": "2923f6b35fc09b619d8f83a60297eb5d9ec70db56b1c3ad6d49479e7c5d4d9c4",
+        "complexity": {
+          "time": "O(n) build, O(1) query",
+          "space": "O(n)",
+          "assumptions": "Static array; standard word arithmetic and constant-time indexing; n+1 prefix entries."
+        },
+        "frames": [
+          {
+            "source_line": 2,
+            "caption": "Start with empty prefix.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "p",
+                "value": "[0]"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Add the first element.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "p",
+                "value": "[0, 2]"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Add the second.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "p",
+                "value": "[0, 2, 7]"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Add -1.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "p",
+                "value": "[0, 2, 7, 6]"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Add 4.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "p",
+                "value": "[0, 2, 7, 6, 10]"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "Subtract the empty prefix from the full prefix.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "p[4]",
+                "value": "10"
+              },
+              {
+                "label": "p[0]",
+                "value": "0"
+              },
+              {
+                "label": "Console",
+                "value": "10"
+              }
+            ]
+          }
+        ]
+      },
+      "interview": {
+        "prompt": "How does a leading zero remove an edge case in range-sum queries?",
+        "reference": "p[i] sums the first i elements; p[0]=0 describes the empty prefix. The formula p[r]-p[l] works even for l=0, and inclusive bounds translate to p[r+1]-p[l]."
+      }
+    },
+    "dsa.hashing.frequency.01": {
+      "base_story_sha256": "db4402d5eef7bb3a303d79eec5988f896e4f1cdbf78caa85affc13fefd6ca4e4",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "Given a list of placement scores, how many students received a particular score? Counting separately for every possible score repeats work. A frequency map associates each observed value with the number of times it appears.",
+          "hints": [
+            "Treat the value as a key, not an array position.",
+            "Imagine updating one tally each time you see a value."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "Start with an empty dictionary. freq.get(v,0) returns the current count for v if present, otherwise zero. Add one and store it under the key. After processing k elements, every key's count equals its occurrences in that prefix.",
+          "hints": [
+            "The default zero means not seen yet.",
+            "Update one key per iteration."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "Predict freq[4] after visiting the entire list. Do not count the number of distinct keys or use the value 4 as an index.",
+          "hints": [
+            "Mark only appearances of 4.",
+            "An occurrence of another number updates a different key."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Trace counts: {4:1}; {4:1,1:1}; {4:2,1:1}; {4:2,1:1,2:1}; {4:3,1:1,2:1}. The final count of key 4 is 3. Hash-table operations are typically expected O(1); the full traversal is expected O(n), not guaranteed worst-case linear.",
+          "hints": [
+            "Compare the changed key with untouched keys.",
+            "The number of keys is at most the number of elements."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "If you write freq[v] = 1 every time, you only record presence, losing repetition. If you access freq[v] directly before initializing it, Python can raise KeyError. An empty list has no keys; use get(target,0) when absence should mean zero.",
+          "hints": [
+            "Distinguish presence from multiplicity.",
+            "Check the missing-key behavior before indexing."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Append one more 4 to the array. Predict how the map changes and which keys remain unaffected. The same invariant still holds after the extra visit.",
+          "hints": [
+            "Only the count of key 4 changes.",
+            "Use the previously accumulated count instead of resetting it."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Use hashing for count, membership and complement lookup when exact key lookup is useful. Discuss memory proportional to distinct values, hash behavior and cases where sorted traversal or a bounded counting array may be preferable.",
+          "hints": [
+            "Let u be the number of distinct values.",
+            "Do not promise constant worst-case dictionary time."
+          ]
+        }
+      ],
+      "example_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the algorithm state",
+        "source_sha256": "af8b9fd8c3af8e2b9ea67b821fc624113192c066fb6a27191ff6acb11bb415af",
+        "complexity": {
+          "time": "Expected O(n)",
+          "space": "O(u)",
+          "assumptions": "Expected constant-time hash-table operations for these integer keys; u distinct values; excludes input."
+        },
+        "frames": [
+          {
+            "source_line": 2,
+            "caption": "Start with no observed keys.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "freq",
+                "value": "{}"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "First 4 creates count 1.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "First 1 creates its own count.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "1"
+              },
+              {
+                "label": "1",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Second 4 increments its count.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "2"
+              },
+              {
+                "label": "1",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "First 2 creates a new key.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "2"
+              },
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Third 4 increments to 3.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "3"
+              },
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "Print count for key 4.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "3"
+              },
+              {
+                "label": "Console",
+                "value": "3"
+              }
+            ]
+          }
+        ]
+      },
+      "transfer_program": {
+        "language": "python",
+        "code": "a = [4, 1, 4, 2, 4, 4]\nfreq = {}\nfor v in a:\n    freq[v] = freq.get(v, 0) + 1\nprint(freq[4])\n",
+        "expected_stdout": "4\n"
+      },
+      "transfer_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the algorithm state",
+        "source_sha256": "f28a1a387f8f42f000715dea6a5851246d4d70dc22426b24b7fabf40935e4e41",
+        "complexity": {
+          "time": "Expected O(n)",
+          "space": "O(u)",
+          "assumptions": "Expected constant-time hash-table operations for these integer keys; u distinct values; excludes input."
+        },
+        "frames": [
+          {
+            "source_line": 2,
+            "caption": "No keys yet.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "freq",
+                "value": "{}"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Count 4.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Count 1.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "1"
+              },
+              {
+                "label": "1",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Increment 4.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "2"
+              },
+              {
+                "label": "1",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Count 2.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "2"
+              },
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Increment 4.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "3"
+              },
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Process the appended 4.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "4",
+                "value": "4"
+              },
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "Print 4.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "Console",
+                "value": "4"
+              }
+            ]
+          }
+        ]
+      },
+      "interview": {
+        "prompt": "Why is frequency counting usually linear with a hash map, and when could it require more memory?",
+        "reference": "One traversal performs an expected constant-time lookup/update per element, so expected time is O(n). It stores up to u distinct keys, O(u) space, and worst-case hash behavior can be worse."
+      }
+    },
+    "dsa.sliding_window.max_sum.01": {
+      "base_story_sha256": "55ba8f527bf35a6420cbad617250ce359b38f9491389231a904994316627e95c",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "Find the best two consecutive days of sales. Recalculating the sum of each pair repeats one number. For longer fixed windows this repeats much more work. Reuse the overlapping portion instead of summing it again.",
+          "hints": [
+            "Draw two neighboring windows and identify what overlaps.",
+            "Only one value leaves and one enters when the window advances by one."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "For 1 <= k <= n, initialize s to the sum of the first k elements and best to s. At iteration i, the new window ends at i and starts at i-k+1. The outgoing value is a[i-k], and the incoming value is a[i].",
+          "hints": [
+            "Write the window endpoints before computing the update.",
+            "best describes windows already evaluated, not a default score of zero."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "After [2,5], slide to [5,1]. Predict the next sum by removing the outgoing 2 and adding incoming 1. Keep the previous best separate from the current sum.",
+          "hints": [
+            "The old sum is 7.",
+            "Subtract what leaves, add what enters."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Initialize s=7, best=7; next s=6, best stays 7; next s=8, best becomes 8. Invariant: s is the current valid k-element sum, best is the maximum among evaluated windows. Each slide updates in constant time.",
+          "hints": [
+            "Compare s against best after every slide.",
+            "Every valid window is considered exactly once."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "Do not initialize best to zero: for all-negative data the true maximum can be negative. Validate k; k=0 or k>n is outside this example's contract. The Python slice a[:k] creates a temporary list; use an index-based initialization if constant auxiliary space is required.",
+          "hints": [
+            "Try [-4,-2,-7] when k=2.",
+            "Separate algorithmic space from implementation-specific slicing."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Use [-4,-2,-7], k=2. Compute the first valid sum, slide once, then compare the two negative totals. Predict before running the altered example.",
+          "hints": [
+            "The first window sums to -6.",
+            "A maximum of two negative numbers can still be negative."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Explain the improvement from O(nk) naive re-summing to O(n) incremental updates for a fixed window. The displayed Python implementation allocates O(k) temporary slice space, but an index-based initial sum can avoid this extra allocation.",
+          "hints": [
+            "Name the overlap we reuse.",
+            "Do not apply this fixed-size argument blindly to arbitrary variable-length windows."
+          ]
+        }
+      ],
+      "example_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the algorithm state",
+        "source_sha256": "2088e5dd93ecf44ccc5d71e0b8450bd65925a3c0f1af9ce487ccad9de5899258",
+        "complexity": {
+          "time": "O(n) time",
+          "space": "O(k) shown; O(1) with index-based initial sum",
+          "assumptions": "1 ≤ k ≤ n; normal Python slice creates k references; excludes input storage."
+        },
+        "frames": [
+          {
+            "source_line": 3,
+            "caption": "Initial window [2,5]: s=7, best=7.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "0",
+                "value": "2"
+              },
+              {
+                "label": "1",
+                "value": "5"
+              },
+              {
+                "label": "2",
+                "value": "1"
+              },
+              {
+                "label": "3",
+                "value": "7"
+              },
+              {
+                "label": "window",
+                "value": "0..1"
+              },
+              {
+                "label": "s",
+                "value": "7"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "Slide to [5,1]: 7 - 2 + 1 = 6.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "window",
+                "value": "1..2"
+              },
+              {
+                "label": "out",
+                "value": "2"
+              },
+              {
+                "label": "in",
+                "value": "1"
+              },
+              {
+                "label": "s",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "source_line": 6,
+            "caption": "Compare 6 with the previous best 7.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "s",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "Slide to [1,7]: 6 - 5 + 7 = 8.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "window",
+                "value": "2..3"
+              },
+              {
+                "label": "out",
+                "value": "5"
+              },
+              {
+                "label": "in",
+                "value": "7"
+              },
+              {
+                "label": "s",
+                "value": "8"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "source_line": 6,
+            "caption": "Update best to 8.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "s",
+                "value": "8"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "source_line": 7,
+            "caption": "Print the best valid window sum.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "Console",
+                "value": "8"
+              }
+            ]
+          }
+        ]
+      },
+      "transfer_program": {
+        "language": "python",
+        "code": "a=[-4,-2,-7]\nk=2\ns=sum(a[:k]);best=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    best=max(best,s)\nprint(best)\n",
+        "expected_stdout": "-6\n"
+      },
+      "transfer_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the algorithm state",
+        "source_sha256": "6318237b708e0a6b92dd7e8e8c7b3c3cccb4fc5a3602df3d12ae3c6599695e7b",
+        "complexity": {
+          "time": "O(n) time",
+          "space": "O(k) shown; O(1) with index-based initial sum",
+          "assumptions": "1 ≤ k ≤ n; normal Python slice creates k references; excludes input storage."
+        },
+        "frames": [
+          {
+            "source_line": 3,
+            "caption": "Start from an actual window, -4 + -2 = -6.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "window",
+                "value": "0..1"
+              },
+              {
+                "label": "s",
+                "value": "-6"
+              },
+              {
+                "label": "best",
+                "value": "-6"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "Slide to [-2,-7]: -6 - (-4) + (-7) = -9.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "window",
+                "value": "1..2"
+              },
+              {
+                "label": "out",
+                "value": "-4"
+              },
+              {
+                "label": "in",
+                "value": "-7"
+              },
+              {
+                "label": "s",
+                "value": "-9"
+              },
+              {
+                "label": "best",
+                "value": "-6"
+              }
+            ]
+          },
+          {
+            "source_line": 6,
+            "caption": "-6 is greater than -9; keep best.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "s",
+                "value": "-9"
+              },
+              {
+                "label": "best",
+                "value": "-6"
+              }
+            ]
+          },
+          {
+            "source_line": 7,
+            "caption": "Print -6, not zero.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "Console",
+                "value": "-6"
+              }
+            ]
+          }
+        ]
+      },
+      "interview": {
+        "prompt": "What invariant makes the fixed sliding window correct and what edge case disproves initialization with zero?",
+        "reference": "s equals the sum of the current k elements; remove exactly the leaving element, add exactly the entering one. best is the maximum of valid windows seen. All-negative windows can have a negative maximum, so initialize with the first real window."
+      }
+    },
+    "dsa.binary_search.01": {
+      "base_story_sha256": "973100773598d80f6c3780af98cecca2b9e85fa04438b58b3f33f1b55eadd63a",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "A sorted list lets us reject a whole region with one comparison. Think of looking up a page number: if the middle page is too small, every earlier page is also too small. This property is why binary search needs sorted input.",
+          "hints": [
+            "Identify the monotone ordering property.",
+            "Ask which side is impossible after comparing the middle."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "Maintain an inclusive candidate interval [lo, hi]. If the target exists and has not been found, at least one matching index remains inside that interval. Initially lo=0, hi=len(a)-1; while lo<=hi, compute m=(lo+hi)//2 and compare a[m] with t.",
+          "hints": [
+            "Inclusive endpoints allow a one-element interval.",
+            "Exclude a region only after using the sorted-order rule."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "Here target 31 is larger than a[3]=19. Which indices can still contain 31? The middle value has already been checked; it cannot be the target.",
+          "hints": [
+            "Values up to index 3 are at most 19.",
+            "Move lo to m+1, not m."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Start [0,6], mid=3 and value 19. Move to [4,6], mid=5 and value 31; the equality check prints index 5 and exits. Each nonmatching iteration removes the midpoint and at least one interval portion. If lo>hi, the remaining interval is empty and the while-else prints -1.",
+          "hints": [
+            "Follow the interval boundary after every comparison.",
+            "Check equality before deciding which side remains."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "If lo=m instead of m+1 on a too-small midpoint, a one-element interval can repeat indefinitely. If the list is unsorted, the eliminated side might contain the target. Empty input starts with hi=-1 and returns -1; duplicates require a separate first/last occurrence variant.",
+          "hints": [
+            "Check progress when lo equals hi.",
+            "The current search returns any matching index, not necessarily the first."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Change target to 8 and count midpoint visits. The first midpoint value 19 is too large, leaving indices 0..2. The next comparison matches index 1. This time the result reports index and number of midpoint visits.",
+          "hints": [
+            "The interval shrinks to the left this time.",
+            "Count each evaluated midpoint once, not each Python condition."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Explain sorted-input precondition, candidate-interval invariant and termination. Binary search performs O(log n) midpoint visits and constant auxiliary space on a random-access list; it does not include the cost to sort an unsorted input first.",
+          "hints": [
+            "Distinguish one midpoint visit from multiple equality/ordering checks.",
+            "Explain why updating by ±1 ensures the interval becomes smaller."
+          ]
+        }
+      ],
+      "example_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the algorithm state",
+        "source_sha256": "80fd75591c3435dc77b5b9d1075eb0b462600b9297170611d40621fa7752ec10",
+        "complexity": {
+          "time": "O(log n) midpoint visits",
+          "space": "O(1)",
+          "assumptions": "Sorted random-access list; constant-time comparisons; excludes input and any sorting."
+        },
+        "frames": [
+          {
+            "source_line": 3,
+            "caption": "Start with the full inclusive interval.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "array",
+                "value": "[3,8,12,19,24,31,42]"
+              },
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "target",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "Compute midpoint 3: value 19.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "a[mid]",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "source_line": 8,
+            "caption": "19 < 31, so eliminate indices 0..3.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "target",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "Compute midpoint 5: value 31.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "5"
+              },
+              {
+                "label": "a[mid]",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "source_line": 7,
+            "caption": "Equality holds; print index 5 and break.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "mid",
+                "value": "5"
+              },
+              {
+                "label": "Console",
+                "value": "5"
+              }
+            ]
+          }
+        ]
+      },
+      "transfer_program": {
+        "language": "python",
+        "code": "a=[3,8,12,19,24,31,42]\nt=8\nlo,hi=0,len(a)-1\nvisits=0\nwhile lo<=hi:\n    m=(lo+hi)//2\n    visits+=1\n    if a[m]==t:\n        print(m, visits);break\n    if a[m]<t:lo=m+1\n    else:hi=m-1\nelse:print(-1, visits)\n",
+        "expected_stdout": "1 2\n"
+      },
+      "transfer_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the algorithm state",
+        "source_sha256": "9cc96ba4bf10e5c104308e28740292d622105a2f0d549f471576da7532d5666c",
+        "complexity": {
+          "time": "O(log n) midpoint visits",
+          "space": "O(1)",
+          "assumptions": "Sorted random-access list; constant-time comparisons; excludes input and any sorting."
+        },
+        "frames": [
+          {
+            "source_line": 4,
+            "caption": "Initialize interval and midpoint-visit count.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "visits",
+                "value": "0"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "source_line": 7,
+            "caption": "Midpoint 3 has 19; count one visit.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "a[mid]",
+                "value": "19"
+              },
+              {
+                "label": "visits",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 11,
+            "caption": "19 > 8, eliminate indices 3..6.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "2"
+              },
+              {
+                "label": "visits",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "source_line": 7,
+            "caption": "Midpoint 1 has 8; count second visit.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "2"
+              },
+              {
+                "label": "mid",
+                "value": "1"
+              },
+              {
+                "label": "a[mid]",
+                "value": "8"
+              },
+              {
+                "label": "visits",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "source_line": 9,
+            "caption": "Equality holds; print index and visits.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "Console",
+                "value": "1 2"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "visits",
+                "value": "2"
+              }
+            ]
+          }
+        ]
+      },
+      "interview": {
+        "prompt": "Why must a binary search update lo to mid+1 or hi to mid-1 after a nonmatch?",
+        "reference": "The midpoint cannot be the target after a failed equality test. Removing it and the impossible half preserves the candidate invariant and strictly shrinks the interval, including when only one element remains."
+      }
+    }
+  }
+}

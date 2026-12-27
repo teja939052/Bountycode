@@ -1,0 +1,4389 @@
+{
+  "schema": 1,
+  "source_blob": "ce06fe018ba772b9795215321a17584902e9fdc5",
+  "source_batch": 123,
+  "family": "parametric:pseudo-break-before-add",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "6"
+              },
+              {
+                "label": "Break",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "7"
+              },
+              {
+                "label": "Break",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "8"
+              },
+              {
+                "label": "Break",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "9"
+              },
+              {
+                "label": "Break",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "10"
+              },
+              {
+                "label": "Break",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "11"
+              },
+              {
+                "label": "Break",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "12"
+              },
+              {
+                "label": "Break",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "13"
+              },
+              {
+                "label": "Break",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "55",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "14"
+              },
+              {
+                "label": "Break",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "66",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "15"
+              },
+              {
+                "label": "Break",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "66"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "78",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "16"
+              },
+              {
+                "label": "Break",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "78"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "91",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "17"
+              },
+              {
+                "label": "Break",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "91"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "105",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "18"
+              },
+              {
+                "label": "Break",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "105"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "105"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "120",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "19"
+              },
+              {
+                "label": "Break",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "120"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "120"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "136",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "20"
+              },
+              {
+                "label": "Break",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "total",
+                "value": "136"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "136"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "153",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "21"
+              },
+              {
+                "label": "Break",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "total",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "total",
+                "value": "153"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "153"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "171",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "22"
+              },
+              {
+                "label": "Break",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "total",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "total",
+                "value": "171"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "total",
+                "value": "171"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "171"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "190",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "23"
+              },
+              {
+                "label": "Break",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "total",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "total",
+                "value": "171"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "total",
+                "value": "190"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "20"
+              },
+              {
+                "label": "total",
+                "value": "190"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "190"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "210",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "24"
+              },
+              {
+                "label": "Break",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "total",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "total",
+                "value": "171"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "total",
+                "value": "190"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "20"
+              },
+              {
+                "label": "total",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "21"
+              },
+              {
+                "label": "total",
+                "value": "210"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "210"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-break-before-add-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo break before add",
+        "answer": "231",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "25"
+              },
+              {
+                "label": "Break",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "total",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "total",
+                "value": "171"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "total",
+                "value": "190"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "20"
+              },
+              {
+                "label": "total",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add this value because the break condition is false.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "21"
+              },
+              {
+                "label": "total",
+                "value": "231"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "BREAK exits before adding this value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "22"
+              },
+              {
+                "label": "total",
+                "value": "231"
+              },
+              {
+                "label": "action",
+                "value": "exit"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A break on the first iteration leaves total zero; the break value is never added.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "231"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case",
+          "space": "O(1)",
+          "assumptions": "Stop at the break value if reached."
+        }
+      }
+    }
+  ]
+}

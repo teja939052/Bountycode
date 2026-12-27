@@ -4,7 +4,15 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {validateOracle} from "./java/java-parity-fixtures.mjs";
 import {groups as ccFunctions,functionLabels,loadHarness} from "./cc-function-fixtures.mjs";
-const [app,host]=process.argv.slice(2).map(s=>new URL(s).origin);
+const [appArg,hostArg]=process.argv.slice(2);
+if(!appArg||!hostArg) throw Error("Usage: node smoke.mjs APP_URL RUNTIME_BASE_URL");
+const appUrl=new URL(appArg), hostUrl=new URL(hostArg);
+if(appUrl.username||appUrl.password||appUrl.search||appUrl.hash||hostUrl.username||hostUrl.password||hostUrl.search||hostUrl.hash) throw Error("Application and runtime URLs must not contain credentials, query strings or fragments");
+if(appUrl.protocol!=="https:"||hostUrl.protocol!=="https:") throw Error("Application and runtime URLs must use HTTPS");
+const app=appUrl.origin;
+const host=hostUrl.origin+(hostUrl.pathname==="/"?"":hostUrl.pathname.replace(/\/+$/,""));
+const hostOrigin=hostUrl.origin;
+if(app===hostUrl.origin) throw Error("Application and runtime must use separate origins");
 const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split(",").map(s=>s.trim()).filter(Boolean);
 const repetitions=Number(process.env.BOUNTYFORGE_REPETITIONS||1);
 if(!Number.isInteger(repetitions)||repetitions<1||repetitions>100) throw Error("Repetitions must be 1–100");
@@ -139,7 +147,7 @@ async function run(language,code,stdin) {
   activeWatchdog=state;
   state.arm(nodeDeadlineMs);
   try {
-    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit})=>new Promise((resolve,reject)=>{
+    return await Promise.race([timeout,page.evaluate(({host,hostOrigin,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
     const reuseJava=language==="java"&&splitJava;
     const reuse= reuseJava || (ccWarm&&(language==="c"||language==="cpp"));
@@ -150,7 +158,7 @@ async function run(language,code,stdin) {
     else if(reuse)frame.dataset.ccCertification=language;
     frame.sandbox.add("allow-scripts","allow-same-origin");
     frame.hidden=true;
-    if(!existing)frame.src=host+(language==="java"?"/ristretto/bountyforge/":"/bountyforge/");
+    if(!existing)frame.src=host+(language==="java"?"/ristretto/bountyforge/index.html":"/bountyforge/index.html");
     let sent=false;
     let handshake;
     let helloRetry;
@@ -162,10 +170,10 @@ async function run(language,code,stdin) {
     const started=performance.now();
     const cleanup=(discard=false)=>{clearTimeout(timer);clearTimeout(handshake);clearInterval(helloRetry);removeEventListener("message",receive);if(!reuse||discard)frame.remove();};
     const fail=(error,result)=>{cleanup(true);resolve({error,result,profile,compilerProfile,progress,phases,stages});};
-    const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
+    const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},hostOrigin);
     const receive=e=>{
-      if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
-      if(e.data.type==="ready"&&!sent){if((language==="c"||language==="cpp")&&Boolean(e.data.ccSplitWorkers)!==expectCcSplit){fail("Requested C/C++ split mode not deployed");return;}if(reuseJava&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits||Boolean(e.data.javaStaticCompiler)!==staticJava)){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
+      if(e.source!==frame.contentWindow||e.origin!==hostOrigin||e.data?.protocol!==protocol)return;
+      if(e.data.type==="ready"&&!sent){if((language==="c"||language==="cpp")&&Boolean(e.data.ccSplitWorkers)!==expectCcSplit){fail("Requested C/C++ split mode not deployed");return;}if(reuseJava&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits||Boolean(e.data.javaStaticCompiler)!==staticJava)){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},hostOrigin);}
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
@@ -182,7 +190,7 @@ async function run(language,code,stdin) {
     handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
     helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
-  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit})]);
+  }),{host,hostOrigin,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit})]);
   } catch(error) {
     return {error:String(error),phases:[...state.phases],stages:[...state.stages],lifecycle:[...lifecycle]};
   } finally {

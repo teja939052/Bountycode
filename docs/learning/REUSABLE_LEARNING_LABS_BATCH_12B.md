@@ -1,0 +1,3 @@
+# Batch 12B — final activity-binding tranche
+
+134 distinct locked draft identities: 65 contrast and 69 formative transfer bindings. Domain totals: {"cpp":33,"java":18,"python":18,"c":5,"cn":2,"dbms":1,"git_se":27,"interview":1,"oop":15,"os":3,"quant":5,"reasoning":1,"sql":3,"verbal":2}. Batch 12A + 12B = 200. Locked curriculum identity, skill, version, draft state and contrast pair or transfer-task eligibility checked. Expected cumulative structural coverage 2050/2050, with final regression tests added but not executed. Existing feature flags remain off; no deployment, publication, mastery credit, semantic review or independent assessment certification.

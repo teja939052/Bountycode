@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState } from "react";
+import { missingDependencies, validDecomposition } from "./decompositionOrder";
 import { Card, Button } from "@/components/design-system";
 
 interface DecompositionBuilderProps {
   task: string;
-  onComplete?: (result: any) => void;
+  onComplete?: (result: { task: string; correct: boolean; explanation: string }) => void;
 }
 
 const DECOMP_SCENARIOS: Record<string, {
@@ -77,111 +78,62 @@ const DECOMP_SCENARIOS: Record<string, {
   },
 };
 
-export const DecompositionBuilder: React.FC<DecompositionBuilderProps> = ({
-  task,
-  onComplete,
-}) => {
+function DecompositionExercise({task,onComplete}:DecompositionBuilderProps) {
   const scenario = DECOMP_SCENARIOS[task] || DECOMP_SCENARIOS.split_subtasks;
-  const [completed, setCompleted] = useState<Set<string>>(new Set());
-  const [checked, setChecked] = useState<boolean | null>(null);
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const [order,setOrder] = useState<string[]>([]);
+  const [feedback,setFeedback] = useState("");
+  const [checked,setChecked] = useState(false);
+  function add(id:string) {
+    if(checked || order.includes(id)) return;
+    const missing = missingDependencies(scenario.subtasks,order,id);
+    if(missing.length){
+      const labels=missing.map(dep=>scenario.subtasks.find(t=>t.id===dep)?.label??dep);
+      setFeedback("Not ready yet. First complete: "+labels.join("; "));
+      return;
+    }
+    setOrder(previous=>[...previous,id]);
+    setFeedback("");
+  }
+  function check(){
+    if(checked)return;
+    const correct=validDecomposition(scenario.subtasks,order);
+    const explanation=correct?"Correct. Every task appears after its prerequisites. Independent tasks can be done in either order.":"Complete the remaining tasks in a dependency-respecting order.";
+    setChecked(correct);
+    setFeedback(explanation);
+    onComplete?.({task,correct,explanation});
+  }
+  function reset(){
+    setOrder([]);setChecked(false);setFeedback("");
+    onComplete?.({task,correct:false,explanation:"Experiment reset. Build a new sequence."});
+  }
+  return <Card variant="outlined" padding="lg" className="w-full">
+    <div className="mb-4">
+      <h3 className="text-lg font-bold text-text-primary">{scenario.title}</h3>
+      <p className="mt-2 text-base leading-7 text-text-primary">{scenario.problem}</p>
+      <p className="mt-2 text-sm leading-6 text-text-secondary">A dependency means a task needs another task to finish first. Choose an action to execute it; the system explains why an action is blocked.</p>
+    </div>
+    <div className="space-y-2">
+      {scenario.subtasks.map(t=>{
+        const done=order.includes(t.id), missing=missingDependencies(scenario.subtasks,order,t.id);
+        return <button key={t.id} type="button" onClick={()=>add(t.id)} disabled={checked||done} className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm leading-6 text-slate-900 disabled:opacity-60">
+          <span className="font-semibold">{t.label}</span>
+          <span className="block text-xs text-slate-600">{done?"Completed as step "+(order.indexOf(t.id)+1):missing.length?"Needs "+missing.map(dep=>scenario.subtasks.find(x=>x.id===dep)?.label??dep).join("; "):"Ready to execute"}</span>
+        </button>;
+      })}
+    </div>
+    <div className="mt-4 rounded-lg bg-slate-50 p-3 text-slate-900">
+      <h4 className="text-sm font-semibold">Your execution order ({order.length}/{scenario.subtasks.length})</h4>
+      {order.length?<ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">{order.map(id=><li key={id}>{scenario.subtasks.find(t=>t.id===id)?.label}</li>)}</ol>:<p className="mt-2 text-sm">No tasks executed yet.</p>}
+    </div>
+    <div className="mt-4 flex flex-wrap gap-2">
+      <Button variant="outline" size="sm" onClick={reset}>Reset</Button>
+      <Button variant="outline" size="sm" onClick={()=>{setOrder(old=>old.slice(0,-1));setFeedback("");}} disabled={checked||!order.length}>Undo last</Button>
+      <Button variant="primary" size="sm" onClick={check} disabled={checked||!order.length}>Check decomposition</Button>
+    </div>
+    {feedback&&<p role="status" className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm leading-6 text-slate-900">{feedback}</p>}
+    <p className="mt-3 text-xs text-text-secondary">Formative experiment — not a scored mastery assessment.</p>
+  </Card>;
+}
 
-  const toggle = useCallback((id: string) => {
-    if (checked !== null) return;
-    setCompleted((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }, [checked]);
-
-  const check = useCallback(() => {
-    const allDone = scenario.subtasks.every((s) => completed.has(s.id));
-    const depsRespected = scenario.subtasks.every((s) =>
-      s.dependsOn.every((d) => completed.has(d))
-    );
-    const correct = allDone && depsRespected;
-    setChecked(true);
-    setFeedback(correct
-      ? "Correct — you decomposed the problem into independent, well-ordered sub-tasks."
-      : "Not quite. Make sure every subtask is completed and dependencies are respected.");
-    onComplete?.(correct ? { task, score: 100 } : { task, score: 50 });
-  }, [completed, scenario, checked, onComplete]);
-
-  const reset = useCallback(() => {
-    setCompleted(new Set());
-    setChecked(null);
-    setFeedback(null);
-  }, []);
-
-  return (
-    <Card variant="outlined" padding="lg" className="w-full max-w-md">
-      <div className="mb-4">
-        <h3 className="text-sm font-bold text-text-primary mb-1">
-          Decomposition Builder — {scenario.title}
-        </h3>
-        <p className="text-xs text-text-secondary">
-          {scenario.problem}
-        </p>
-      </div>
-
-      <div className="space-y-2 mb-4">
-        {scenario.subtasks.map((subtask) => {
-          const isDone = completed.has(subtask.id);
-          const depsDone = subtask.dependsOn.every((d) => completed.has(d));
-          const canDo = subtask.dependsOn.length === 0 || depsDone;
-          return (
-            <div key={subtask.id} className="flex items-start gap-2">
-              <input
-                type="checkbox"
-                id={subtask.id}
-                checked={isDone}
-                onChange={() => toggle(subtask.id)}
-                disabled={checked !== null || !canDo}
-                className="mt-1 shrink-0"
-              />
-              <label
-                htmlFor={subtask.id}
-                className={`text-sm text-text-secondary cursor-pointer ${
-                  isDone ? "line-through text-brand-sky" : ""
-                } ${!canDo ? "opacity-40" : ""}`}
-              >
-                {subtask.label}
-                {subtask.dependsOn.length > 0 && (
-                  <span className="ml-1 text-[10px] text-text-muted">
-                    (after: {subtask.dependsOn.join(", ")})
-                  </span>
-                )}
-              </label>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="flex items-center justify-between gap-2">
-        <Button variant="outline" size="sm" onClick={reset} disabled={checked !== null || completed.size === 0}>
-          Reset
-        </Button>
-        <Button
-          variant="primary"
-          size="sm"
-          onClick={check}
-          disabled={checked !== null || completed.size === 0}
-        >
-          Check decomposition
-        </Button>
-      </div>
-
-      {feedback && (
-        <div className={`mt-4 rounded-lg p-3 text-xs ${
-          feedback.startsWith("Correct")
-            ? "border-green-500/30 bg-green-500/10 text-green-200"
-            : "border-red-500/30 bg-red-500/10 text-red-200"
-        }`}>{feedback}</div>
-      )}
-    </Card>
-  );
-};
-
+export const DecompositionBuilder = (props:DecompositionBuilderProps) => <DecompositionExercise key={props.task} {...props}/>;
 export default DecompositionBuilder;

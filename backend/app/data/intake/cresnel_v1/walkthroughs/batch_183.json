@@ -1,0 +1,3347 @@
+{
+  "schema": 1,
+  "source_blob": "29bf8e7a42aa2504d8350453a7024f2add176aa8",
+  "source_batch": 183,
+  "family": "parametric:pseudo-binary-shift-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "7"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "20"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "20"
+              },
+              {
+                "label": "after",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "33"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "33"
+              },
+              {
+                "label": "after",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "after",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "after",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "46"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "46"
+              },
+              {
+                "label": "after",
+                "value": "23"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "23"
+              },
+              {
+                "label": "after",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "59"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "59"
+              },
+              {
+                "label": "after",
+                "value": "29"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "29"
+              },
+              {
+                "label": "after",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "14"
+              },
+              {
+                "label": "after",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "72"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "72"
+              },
+              {
+                "label": "after",
+                "value": "36"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "after",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "18"
+              },
+              {
+                "label": "after",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "9"
+              },
+              {
+                "label": "after",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "85"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "85"
+              },
+              {
+                "label": "after",
+                "value": "42"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "42"
+              },
+              {
+                "label": "after",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "after",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "98"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "98"
+              },
+              {
+                "label": "after",
+                "value": "49"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "49"
+              },
+              {
+                "label": "after",
+                "value": "24"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "24"
+              },
+              {
+                "label": "after",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "111"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "111"
+              },
+              {
+                "label": "after",
+                "value": "55"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "after",
+                "value": "27"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "27"
+              },
+              {
+                "label": "after",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "13"
+              },
+              {
+                "label": "after",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "124"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "124"
+              },
+              {
+                "label": "after",
+                "value": "62"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "62"
+              },
+              {
+                "label": "after",
+                "value": "31"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "31"
+              },
+              {
+                "label": "after",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "after",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "137"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "137"
+              },
+              {
+                "label": "after",
+                "value": "68"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "68"
+              },
+              {
+                "label": "after",
+                "value": "34"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "34"
+              },
+              {
+                "label": "after",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "17"
+              },
+              {
+                "label": "after",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "after",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "150"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "150"
+              },
+              {
+                "label": "after",
+                "value": "75"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "75"
+              },
+              {
+                "label": "after",
+                "value": "37"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "37"
+              },
+              {
+                "label": "after",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "18"
+              },
+              {
+                "label": "after",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "9"
+              },
+              {
+                "label": "after",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "163"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "163"
+              },
+              {
+                "label": "after",
+                "value": "81"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "81"
+              },
+              {
+                "label": "after",
+                "value": "40"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "40"
+              },
+              {
+                "label": "after",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "20"
+              },
+              {
+                "label": "after",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "176"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "176"
+              },
+              {
+                "label": "after",
+                "value": "88"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "88"
+              },
+              {
+                "label": "after",
+                "value": "44"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "44"
+              },
+              {
+                "label": "after",
+                "value": "22"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "22"
+              },
+              {
+                "label": "after",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "189"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "189"
+              },
+              {
+                "label": "after",
+                "value": "94"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "94"
+              },
+              {
+                "label": "after",
+                "value": "47"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "47"
+              },
+              {
+                "label": "after",
+                "value": "23"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "23"
+              },
+              {
+                "label": "after",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "202"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "202"
+              },
+              {
+                "label": "after",
+                "value": "101"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "101"
+              },
+              {
+                "label": "after",
+                "value": "50"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "50"
+              },
+              {
+                "label": "after",
+                "value": "25"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "25"
+              },
+              {
+                "label": "after",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "215"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "215"
+              },
+              {
+                "label": "after",
+                "value": "107"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "107"
+              },
+              {
+                "label": "after",
+                "value": "53"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "53"
+              },
+              {
+                "label": "after",
+                "value": "26"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "26"
+              },
+              {
+                "label": "after",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "13"
+              },
+              {
+                "label": "after",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "228"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "228"
+              },
+              {
+                "label": "after",
+                "value": "114"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "114"
+              },
+              {
+                "label": "after",
+                "value": "57"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "57"
+              },
+              {
+                "label": "after",
+                "value": "28"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "after",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "14"
+              },
+              {
+                "label": "after",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "241"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "241"
+              },
+              {
+                "label": "after",
+                "value": "120"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "120"
+              },
+              {
+                "label": "after",
+                "value": "60"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "60"
+              },
+              {
+                "label": "after",
+                "value": "30"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "30"
+              },
+              {
+                "label": "after",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "after",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo binary shift count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "254"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "254"
+              },
+              {
+                "label": "after",
+                "value": "127"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "127"
+              },
+              {
+                "label": "after",
+                "value": "63"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "63"
+              },
+              {
+                "label": "after",
+                "value": "31"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "31"
+              },
+              {
+                "label": "after",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "after",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Floor-divide by two and count the iteration.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: An initial zero executes no iterations.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive n; bounded integer arithmetic."
+        }
+      }
+    }
+  ]
+}

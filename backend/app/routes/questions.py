@@ -69,6 +69,7 @@ async def hint_released_practice(session_id: UUID, req: PracticeHint, user=Depen
 
 class AssessmentStart(BaseModel):
     skill_id: str = Field(min_length=1, max_length=150)
+    lesson_id: str | None = Field(default=None, min_length=1, max_length=180)
 
 @router.get("/assessment/catalog")
 async def assessment_catalog(user=Depends(get_current_user), session=Depends(get_session)):
@@ -76,7 +77,7 @@ async def assessment_catalog(user=Depends(get_current_user), session=Depends(get
 
 @router.post("/assessment/start")
 async def assessment_start(req: AssessmentStart, user=Depends(get_current_user), session=Depends(get_session)):
-    result = await released_assessment.start(session, UUID(str(user["id"])), req.skill_id)
+    result = await released_assessment.start(session, UUID(str(user["id"])), req.skill_id, **({"lesson_id": req.lesson_id} if req.lesson_id is not None else {}))
     await session.commit()
     return result
 
@@ -116,7 +117,8 @@ async def get_question_filters(user=Depends(get_current_user)):
     return {"companies": sorted({c for q in items for c in q["companies"]}),
             "topics": sorted({q["topic"] for q in items}),
             "difficulties": sorted({q["difficulty"] for q in items}),
-            "types": sorted({q["type"] for q in items})}
+            "types": sorted({q["type"] for q in items}),
+            "skills": sorted({q["skill_id"] for q in items if q.get("format") == "single" and q.get("skill_id")})}
 
 
 @router.get("/{question_id}")

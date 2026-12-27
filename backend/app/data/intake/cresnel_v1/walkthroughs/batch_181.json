@@ -1,0 +1,2049 @@
+{
+  "schema": 1,
+  "source_blob": "8a7e3239aaa716ba7313861ca0e6fe8941d7b683",
+  "source_batch": 181,
+  "family": "parametric:pseudo-sentinel-stop-sum",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "-1, 2, 3, 7, 5, 8"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "3, -1, 4, 8, 6, 9"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "4, 5, -1, 9, 7, 10"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "5, 6, 10, -1, 8, 11"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "6, 3, 11, 9, -1, 12"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "20"
+              },
+              {
+                "label": "sum",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "-1, 7, 4, 12, 10, 13"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "8, -1, 5, 13, 11, 14"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "9, 6, -1, 14, 12, 15"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "10, 3, 15, -1, 13, 16"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "11, 4, 16, 14, -1, 17"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "31"
+              },
+              {
+                "label": "sum",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "-1, 12, 5, 17, 15, 18"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "13, -1, 6, 18, 16, 19"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "14, 3, -1, 19, 17, 20"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "39",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "15, 4, 20, -1, 18, 21"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "before",
+                "value": "19"
+              },
+              {
+                "label": "sum",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "39"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "61",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "16, 5, 21, 19, -1, 22"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "sum",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "sum",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "before",
+                "value": "42"
+              },
+              {
+                "label": "sum",
+                "value": "61"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "61"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "61"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "-1, 17, 6, 22, 20, 23"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "18, -1, 3, 23, 21, 24"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "19, 4, -1, 24, 22, 25"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "19"
+              },
+              {
+                "label": "sum",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "50",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "20, 5, 25, -1, 23, 26"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "20"
+              },
+              {
+                "label": "sum",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "25"
+              },
+              {
+                "label": "before",
+                "value": "25"
+              },
+              {
+                "label": "sum",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "50"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo sentinel stop sum",
+        "answer": "77",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "21, 6, 26, 24, -1, 27"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "sum",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "26"
+              },
+              {
+                "label": "before",
+                "value": "27"
+              },
+              {
+                "label": "sum",
+                "value": "53"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Add the non-sentinel value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "x",
+                "value": "24"
+              },
+              {
+                "label": "before",
+                "value": "53"
+              },
+              {
+                "label": "sum",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The sentinel matches. Break before adding it.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If the first value is the sentinel, the sum remains zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "77"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k inspected values, including a sentinel if encountered."
+        }
+      }
+    }
+  ]
+}

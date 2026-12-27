@@ -1,0 +1,1172 @@
+{
+  "schema": "cresnel_quality_enrichment/1",
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "group_id": "java-foundations-01",
+  "lessons": {
+    "java.jvm.architecture.01": {
+      "base_story_sha256": "472515bf715fb37441fdd6df571a7ce02f59931a88b3c81040e627b0338ba31b",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "Start with a useful goal: display a welcome message to a student. A program describes what should happen. Java source is a human-readable description; a processor does not run this text directly.",
+          "hints": [
+            "Separate the instruction from the person or machine carrying it out.",
+            "The quoted words are data; the print call describes an action."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "Read Main.java from the outside in. The class groups code; the main method is the entry point for this conventional standalone program. System.out.println takes its argument and writes it to the standard output stream, then ends the line. Do not memorize every keyword yet.",
+          "hints": [
+            "Find the method name println.",
+            "The quoted string is the argument passed to that method."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "Before execution, predict the console output. Ignore braces and source-file names: those delimit or identify the program, not the data being printed.",
+          "hints": [
+            "Find the string literal.",
+            "A print instruction displays the contents, not the source punctuation."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Follow the artifacts. javac checks and compiles valid source into Main.class containing JVM bytecode. A compatible JVM loads the class and executes main; a runtime may interpret or compile bytecode to native code. The print operation writes the message.",
+          "hints": [
+            "The compiler's output is a class file, not console text.",
+            "The runtime executes the bytecode; the console displays program output."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "Suppose the closing quotation mark is missing. The source is not valid Java, so compilation cannot produce a new successful result. A compatible class file already on disk would be a different artifact; don't mistake stale output for a successful new run.",
+          "hints": [
+            "Check syntax before reasoning about runtime output.",
+            "A failed compilation is not a successful execution of the changed source."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Change only the string argument to Welcome, Java!. Trace the same pipeline and predict the new output; the class and entry point stay unchanged. This is a controlled experiment: one changed input, one changed observation.",
+          "hints": [
+            "Which part of the program changed?",
+            "The compilation and execution roles remain the same."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Recall the sequence without looking: source → compiler → bytecode → compatible JVM → output. Portability comes from a compatible runtime, not from the assumption that every OS executes the same source directly.",
+          "hints": [
+            "Name the input and output of the compiler.",
+            "Then name the component that executes bytecode."
+          ]
+        }
+      ],
+      "example_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the worked example",
+        "source_sha256": "bbb91887991c7195fb405aaa67ea6ad3e5a42da3b345c3955f1054b6045b90a3",
+        "complexity": null,
+        "frames": [
+          {
+            "source_line": 1,
+            "caption": "Source: Main.java is readable Java text, not a running process.",
+            "layout": "flow",
+            "cells": [
+              {
+                "label": "Artifact",
+                "value": "Main.java"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "Compilation produces Main.class if valid. This is an illustrative artifact transition, not a compiler log.",
+            "layout": "flow",
+            "cells": [
+              {
+                "label": "Artifact",
+                "value": "Main.class"
+              },
+              {
+                "label": "Compiler",
+                "value": "javac"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 2,
+            "caption": "A compatible JVM invokes main in this conventional program.",
+            "layout": "flow",
+            "cells": [
+              {
+                "label": "Runtime",
+                "value": "JVM"
+              },
+              {
+                "label": "Current method",
+                "value": "main"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 3,
+            "caption": "println writes the string and a newline.",
+            "layout": "flow",
+            "cells": [
+              {
+                "label": "Current method",
+                "value": "main"
+              },
+              {
+                "label": "Console",
+                "value": "Hello, Java!"
+              }
+            ]
+          }
+        ]
+      },
+      "transfer_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Trace the changed example",
+        "source_sha256": "28682901aa91d2b751198e3c8a12607a9db73bfce6b9176aad9c433314329ed6",
+        "complexity": null,
+        "frames": [
+          {
+            "source_line": 1,
+            "caption": "The changed source contains the new string.",
+            "layout": "flow",
+            "cells": [
+              {
+                "label": "Artifact",
+                "value": "Main.java"
+              },
+              {
+                "label": "Message",
+                "value": "Welcome, Java!"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "Compile the changed source; the resulting class contains the new literal.",
+            "layout": "flow",
+            "cells": [
+              {
+                "label": "Artifact",
+                "value": "Main.class"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "Execute main and write the new message.",
+            "layout": "flow",
+            "cells": [
+              {
+                "label": "Runtime",
+                "value": "JVM"
+              },
+              {
+                "label": "Console",
+                "value": "Welcome, Java!"
+              }
+            ]
+          }
+        ]
+      },
+      "interview": {
+        "prompt": "Explain why a compatible Java class file can run on multiple operating systems. What must each system provide?",
+        "reference": "javac emits bytecode. A compatible JVM/runtime on each system understands it and implements runtime behavior. Portability is conditional on runtime compatibility and dependencies, not direct execution of source."
+      }
+    },
+    "coding.variables.intro.01": {
+      "base_story_sha256": "461e2fa5a4405900d58d7000f805b8562fabd5b06bc5453ecd06abe6e8b53011",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "A student has a score of 70, then a corrected score of 82. If we repeat 70 throughout the program, we would have to edit every use. Give the score a name instead; later operations can read the current value.",
+          "hints": [
+            "Think of marks as one named storage location in a conceptual model.",
+            "Distinguish the name of the value from the value itself."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "In int marks = 70;, int is the declared type, marks is the local variable name, and 70 initializes it. Java checks that the initializer is compatible with int. This box represents the variable conceptually, not a physical RAM address.",
+          "hints": [
+            "Read the declaration as type, name, initializer.",
+            "The first assignment happens during initialization."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "When marks = 82; runs, predict which value the variable holds. Reading the left side is not required here; the right-hand literal supplies the replacement.",
+          "hints": [
+            "The assignment operator is =, not ==.",
+            "There is no addition unless an addition expression appears."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Execute the declaration, then the assignment, then the read. The previous value is replaced; the variable name and declared type are unchanged. println reads the current value and writes it to the console without modifying marks.",
+          "hints": [
+            "Compare the two snapshots of marks.",
+            "The print instruction reads the stored value, rather than the first literal in the code."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "Try replacing 82 with the string \"eighty-two\". That assignment is incompatible with int and fails compilation. No valid execution of that changed program occurs. Repair it with an integer or deliberately use a suitable text variable when text is what you mean.",
+          "hints": [
+            "Quotes create text, not an integer literal.",
+            "Repair the type mismatch instead of reporting a fake runtime result."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Now assign 91 instead. Predict first, then open the changed dry run. In marks = marks + 1;, by contrast, Java reads the old value to compute the new one before writing it.",
+          "hints": [
+            "The right-hand side is evaluated before assignment.",
+            "Only the variable named on the left is updated."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Explain declaration, initialization, assignment and reading with the marks example. Assignment replaces; comparison checks a relation; neither requires changing a variable's name.",
+          "hints": [
+            "Use one sentence for each action.",
+            "Explain why printing the variable twice without assignment repeats the same value."
+          ]
+        }
+      ],
+      "example_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the worked example",
+        "source_sha256": "e1caaff11e137f266bcf162efeef10ad12d3bb03050b38faf94622b7bc11a701",
+        "complexity": null,
+        "frames": [
+          {
+            "source_line": 2,
+            "caption": "Entry to main; marks has not yet been declared.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "marks",
+                "value": "not declared"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 3,
+            "caption": "Declare marks with its initial value 70.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "marks",
+                "value": "70"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Store 82 in the same named variable; the previous value is replaced.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "marks",
+                "value": "82"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "Read marks and print 82. Reading does not change marks.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "marks",
+                "value": "82"
+              },
+              {
+                "label": "Console",
+                "value": "82"
+              }
+            ]
+          }
+        ]
+      },
+      "transfer_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Trace the changed example",
+        "source_sha256": "b40543a089d445862f74e9e216b9aef7a43cb1aa53d127f121eeffe46b509367",
+        "complexity": null,
+        "frames": [
+          {
+            "source_line": 1,
+            "caption": "Initialize marks to 70.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "marks",
+                "value": "70"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "Assign the new value 91.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "marks",
+                "value": "91"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "Print the current value 91.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "marks",
+                "value": "91"
+              },
+              {
+                "label": "Console",
+                "value": "91"
+              }
+            ]
+          }
+        ]
+      },
+      "interview": {
+        "prompt": "What is the difference between initialization and assignment? Why does marks = marks + 1 not create a second variable?",
+        "reference": "Initialization gives a newly declared variable its first value. Assignment updates an existing variable after evaluating the RHS. marks + 1 reads the existing value and stores the incremented value in the same variable."
+      }
+    },
+    "java.types_objects.01": {
+      "base_story_sha256": "087abdfcef17750d073fe903d6bc378dbf4ac15a74ee9fca063d1d453cc61ecb",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "Imagine copying a score onto a separate slip versus copying a library book's catalogue reference. The difference matters because changing a copied number and mutating an object reached through a copied reference are not the same operation.",
+          "hints": [
+            "Ask what exactly is copied.",
+            "Separate a value from the identity of an object it may refer to."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "Java has eight primitive types: byte, short, int, long, float, double, char and boolean. String is a reference type. Here a and b hold int values; s and t hold references to a String object. Java assignment copies the value of the right-hand expression, including a reference value when the expression is a reference.",
+          "hints": [
+            "An int value is not an object reference.",
+            "A String variable is not itself the String object's contents."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "Track int a = 7; int b = a; b = 9;. Which variable is assigned in the third statement? Think about a and b as independent named values.",
+          "hints": [
+            "b receives the value that a currently holds.",
+            "The next assignment targets b only."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Now trace the String references as symbolic arrows, not addresses. String s = \"hi\"; and String t = s; produce two reference values pointing to the same String object. println(a) reads 7; println(t) uses the String contents hi.",
+          "hints": [
+            "Copying a reference does not construct a new object.",
+            "Printing a reference to a String displays the string contents."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "Strings are immutable: reassigning t to a different String would not mutate the original object or reassign s. Mutable arrays are different: if int[] p = {4}; int[] q = p; q[0] = 8;, then p[0] reads 8 because both refer to the same array.",
+          "hints": [
+            "Separate rebinding a reference from mutation through it.",
+            "The int array example mutates an element, not the reference variable p."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Change b to 12. Before opening the trace, predict both output lines. The change affects b only; re-evaluate each print from its own variable.",
+          "hints": [
+            "Which variable is printed on the first line?",
+            "Which reference is read on the second line?"
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Explain the Java rule precisely: assignment copies a value. For primitive variables that is a primitive value; for references it is a reference value. Object mutation and variable reassignment are separate operations.",
+          "hints": [
+            "Do not describe Java object assignment as copying the whole object.",
+            "Use a primitive pair and a mutable array alias as contrasting examples."
+          ]
+        }
+      ],
+      "example_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the worked example",
+        "source_sha256": "d09cd9d13579319595a35e1954be0d8adc7269ec6bbf6e30d8cec55660fd4a36",
+        "complexity": null,
+        "frames": [
+          {
+            "source_line": 3,
+            "caption": "a receives primitive int value 7.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "not declared"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "b receives a copy of 7.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "source_line": 5,
+            "caption": "b changes to 9; a remains 7.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "source_line": 6,
+            "caption": "s holds a reference to symbolic object S, containing hi.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              },
+              {
+                "label": "s",
+                "value": "→ S"
+              },
+              {
+                "label": "Object S",
+                "value": "hi"
+              }
+            ]
+          },
+          {
+            "source_line": 7,
+            "caption": "t receives the same reference value.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              },
+              {
+                "label": "s",
+                "value": "→ S"
+              },
+              {
+                "label": "t",
+                "value": "→ S"
+              },
+              {
+                "label": "Object S",
+                "value": "hi"
+              }
+            ]
+          },
+          {
+            "source_line": 8,
+            "caption": "Print a, not b.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              },
+              {
+                "label": "Console",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "source_line": 9,
+            "caption": "Print the contents of the String referred to by t.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "t",
+                "value": "→ S"
+              },
+              {
+                "label": "Object S",
+                "value": "hi"
+              },
+              {
+                "label": "Console",
+                "value": "7\\nhi"
+              }
+            ]
+          }
+        ]
+      },
+      "transfer_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Trace the changed example",
+        "source_sha256": "821b7b0a2856d4371affd9924b458fc970c05c184aaead315d105bb5acb9c671",
+        "complexity": null,
+        "frames": [
+          {
+            "source_line": 1,
+            "caption": "Initialize and copy the primitive.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "Reassign b only.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "s and t hold references to the same String.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              },
+              {
+                "label": "s",
+                "value": "→ S"
+              },
+              {
+                "label": "t",
+                "value": "→ S"
+              },
+              {
+                "label": "Object S",
+                "value": "hi"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "The two reads print a and the String contents.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "t",
+                "value": "→ S"
+              },
+              {
+                "label": "Object S",
+                "value": "hi"
+              },
+              {
+                "label": "Console",
+                "value": "7\\nhi"
+              }
+            ]
+          }
+        ]
+      },
+      "interview": {
+        "prompt": "Java passes arguments by value. Why can a method mutate an array passed to it but cannot reassign the caller's variable?",
+        "reference": "The method parameter receives a copy of the reference value. Both references can reach the same mutable array, so element mutation is observable. Reassigning the parameter changes only the parameter's copied reference."
+      }
+    },
+    "java.arrays.declaration.01": {
+      "base_story_sha256": "e4fffdf7e79f0a54bd5cbcd0b38379724cbe2bbac8abe4bf0843b8d6f68bcef2",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "Three student scores belong together. Naming score1, score2 and score3 works for three students, but not for a thousand. Use an ordered array so one variable can refer to a collection of elements indexed by position.",
+          "hints": [
+            "Think of each slot as a position in an ordered row.",
+            "How would you choose a particular position?"
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "int[] scores = {12, 18, 25}; creates a three-element int array and initializes scores with its reference. All elements have type int; array length is fixed once the array is created. Indices start at zero.",
+          "hints": [
+            "The braces supply elements from left to right.",
+            "The first position is index 0, not index 1."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "Which element does scores[1] select? Count positions from zero rather than counting the student's ordinal number.",
+          "hints": [
+            "The first value 12 is at index 0.",
+            "One position to its right is the requested slot."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Follow the array selection: evaluate the reference, evaluate index 1, check that 0 <= 1 < scores.length, then read the element. println writes 18. An element read does not remove or shift the element.",
+          "hints": [
+            "Separate the index from the element value.",
+            "The valid-index check comes before access."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "Try scores[3]. The index equals length, so a runtime ArrayIndexOutOfBoundsException occurs before a value can be printed. For an empty array, there is no valid index at all. A loop visiting every element uses i < scores.length.",
+          "hints": [
+            "An array of length three has three positions.",
+            "length is a count, not the last valid index."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Change the selected index from 1 to 2 and predict the output. Then think of a new array length: the valid last index remains length - 1 only when length is positive.",
+          "hints": [
+            "Count two positions away from index 0.",
+            "Compare index 2 with length 3 before reading."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Recall the relationship between an array's reference, length, index and element. Direct indexing is constant time in the usual RAM model; traversing all n elements takes linear time. An empty array must be handled explicitly for last-element access.",
+          "hints": [
+            "Use length to derive the access boundary.",
+            "Distinguish reading one slot from visiting all slots."
+          ]
+        }
+      ],
+      "example_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the worked example",
+        "source_sha256": "f3d23a0578ec8546c771b0e2ac5786c592d8f831051ea7270013d3c60be4e0cf",
+        "complexity": null,
+        "frames": [
+          {
+            "source_line": 3,
+            "caption": "Initialize an array of three integer elements.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "0",
+                "value": "12"
+              },
+              {
+                "label": "1",
+                "value": "18"
+              },
+              {
+                "label": "2",
+                "value": "25"
+              },
+              {
+                "label": "length",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Evaluate index 1 and check that it is in bounds.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "0",
+                "value": "12"
+              },
+              {
+                "label": "1",
+                "value": "18"
+              },
+              {
+                "label": "2",
+                "value": "25"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "bounds",
+                "value": "0 ≤ 1 < 3"
+              }
+            ]
+          },
+          {
+            "source_line": 4,
+            "caption": "Read the second element, then write it to the console.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "0",
+                "value": "12"
+              },
+              {
+                "label": "1",
+                "value": "18"
+              },
+              {
+                "label": "2",
+                "value": "25"
+              },
+              {
+                "label": "Console",
+                "value": "18"
+              }
+            ]
+          }
+        ]
+      },
+      "transfer_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Trace the changed example",
+        "source_sha256": "d3c4c158301047227b555face74a8013e25e8092b7784d11405f613f1a8ada8d",
+        "complexity": null,
+        "frames": [
+          {
+            "source_line": 1,
+            "caption": "Initialize the same array.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "0",
+                "value": "12"
+              },
+              {
+                "label": "1",
+                "value": "18"
+              },
+              {
+                "label": "2",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "Check index 2: it is smaller than length 3.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "0",
+                "value": "12"
+              },
+              {
+                "label": "1",
+                "value": "18"
+              },
+              {
+                "label": "2",
+                "value": "25"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "Access the third element and print 25.",
+            "layout": "array",
+            "cells": [
+              {
+                "label": "0",
+                "value": "12"
+              },
+              {
+                "label": "1",
+                "value": "18"
+              },
+              {
+                "label": "2",
+                "value": "25"
+              },
+              {
+                "label": "Console",
+                "value": "25"
+              }
+            ]
+          }
+        ]
+      },
+      "interview": {
+        "prompt": "How would you access the last element safely, and what changes when an array is empty?",
+        "reference": "Check scores.length > 0 first. Then use scores[scores.length - 1]. Java arrays are zero indexed; for an empty array no index is valid."
+      }
+    },
+    "java.methods.01": {
+      "base_story_sha256": "201cb09fb5f7ca404a3e1e1655a3ffe3e45ba0cfd6b1233bce4358a487b84903",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "Suppose several parts of an application need to double a quantity. Rather than copy arithmetic each time, give the calculation a name with an input and output contract. A method packages behavior so callers can reuse it.",
+          "hints": [
+            "Identify the repeated calculation.",
+            "Name the input it needs and the output it returns."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "static int twice(int n) declares a class-level method returning int, named twice, with one int parameter n. Because this is a static method, main can call it directly in the same class. The expression n * 2 computes the return value; it does not print anything.",
+          "hints": [
+            "Read return type, name and parameter separately.",
+            "Find which line computes the method result."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "The caller invokes twice(4). The argument expression evaluates to 4, and the parameter n receives its own value for that invocation. Predict the return value before tracing the caller again.",
+          "hints": [
+            "Binding n to 4 is the first step.",
+            "Follow the arithmetic in the return expression."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Trace the call stack conceptually. main is suspended while twice runs with n = 4. Return evaluates n * 2 to 8, ends the invocation, and carries 8 back to the call expression. Initialization of result then stores 8; only println writes it.",
+          "hints": [
+            "Separate the callee's local parameter from the caller's result.",
+            "Return sends a value back; println has the visible output effect."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "A common mistake is replacing return n * 2; with System.out.println(n * 2); in a method declared to return int. The print statement does not satisfy the return contract, so the changed method has a missing return error. Repair with a value-returning statement.",
+          "hints": [
+            "Check the declared return type.",
+            "Printing and returning have different jobs."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Call twice(6) instead. Predict the returned value and the eventual console output using one new invocation. Consider how twice(0) behaves; an input of zero does not change the method contract.",
+          "hints": [
+            "Bind the new argument to n.",
+            "Evaluate the return expression and store it in result."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Explain argument, parameter, method invocation and return. Each invocation has its own local parameters. A well-named method with a small contract supports decomposition, testing and reuse.",
+          "hints": [
+            "Describe what occurs when the caller reaches the call expression.",
+            "Describe what happens to the invocation's local parameter when it returns."
+          ]
+        }
+      ],
+      "example_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Follow the worked example",
+        "source_sha256": "f640f84c6db956382177dab5270bcbb5f8b99b1dc4c5c3637aa9fa903e1f900c",
+        "complexity": null,
+        "frames": [
+          {
+            "source_line": 6,
+            "caption": "main starts; result is not yet initialized.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "Stack",
+                "value": "main"
+              },
+              {
+                "label": "result",
+                "value": "not declared"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 7,
+            "caption": "Evaluate twice(4) and suspend main at the initializer.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "Stack",
+                "value": "main → twice"
+              },
+              {
+                "label": "argument",
+                "value": "4"
+              },
+              {
+                "label": "result",
+                "value": "awaiting return"
+              }
+            ]
+          },
+          {
+            "source_line": 2,
+            "caption": "The invocation has its own parameter n = 4.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "Stack",
+                "value": "main → twice"
+              },
+              {
+                "label": "n",
+                "value": "4"
+              },
+              {
+                "label": "result",
+                "value": "awaiting return"
+              }
+            ]
+          },
+          {
+            "source_line": 3,
+            "caption": "Evaluate n * 2 and return 8.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "Stack",
+                "value": "main → twice"
+              },
+              {
+                "label": "n",
+                "value": "4"
+              },
+              {
+                "label": "return value",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "source_line": 7,
+            "caption": "The invocation ends and main initializes result to 8.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "Stack",
+                "value": "main"
+              },
+              {
+                "label": "result",
+                "value": "8"
+              },
+              {
+                "label": "Console",
+                "value": "empty"
+              }
+            ]
+          },
+          {
+            "source_line": 8,
+            "caption": "println reads result and prints 8.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "Stack",
+                "value": "main"
+              },
+              {
+                "label": "result",
+                "value": "8"
+              },
+              {
+                "label": "Console",
+                "value": "8"
+              }
+            ]
+          }
+        ]
+      },
+      "transfer_trace": {
+        "version": "practice-walkthrough-v1",
+        "provenance": "authored_model",
+        "execution_verified": false,
+        "title": "Trace the changed example",
+        "source_sha256": "0dd4ca6952edabbf9e57661ec3296921dd2054b82001859a45875e37de4f0c32",
+        "complexity": null,
+        "frames": [
+          {
+            "source_line": 1,
+            "caption": "main calls twice with argument 6.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "Stack",
+                "value": "main → twice"
+              },
+              {
+                "label": "n",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "Return 6 * 2, which is 12.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "Stack",
+                "value": "main → twice"
+              },
+              {
+                "label": "n",
+                "value": "6"
+              },
+              {
+                "label": "return value",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "source_line": 1,
+            "caption": "main stores 12 and prints it.",
+            "layout": "relation",
+            "cells": [
+              {
+                "label": "Stack",
+                "value": "main"
+              },
+              {
+                "label": "result",
+                "value": "12"
+              },
+              {
+                "label": "Console",
+                "value": "12"
+              }
+            ]
+          }
+        ]
+      },
+      "interview": {
+        "prompt": "Explain the difference between an argument, a parameter and a return value using twice(4).",
+        "reference": "4 is the argument supplied by the caller; n is the callee's local parameter initialized to 4. The method returns 8, which becomes the value of the call expression and is stored in result. Printing is a distinct operation."
+      }
+    }
+  }
+}

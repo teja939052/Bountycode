@@ -11,7 +11,7 @@ from uuid import UUID
 from app.database import get_session
 from app.content.curriculum.registry import get_lesson_dict
 from app.content.lesson_access import lesson_available
-from app.services.lesson_learning_context import read_context
+from app.services.lesson_learning_context import read_context, read_five_module_checkpoint
 from app.middleware.auth import get_current_user
 from app.content.curriculum_quarantine import is_servable
 from app.services.lesson_service import (
@@ -122,14 +122,18 @@ async def get_next_lesson(user=Depends(get_current_user)):
 
 
 @router.get("/{lesson_id}/learning-context")
-async def lesson_learning_context(lesson_id: str, user=Depends(get_current_user), session=Depends(get_session)):
+async def lesson_learning_context(lesson_id: str, include_checkpoint: bool = False, user=Depends(get_current_user), session=Depends(get_session)):
     """Actual learner state and currently eligible independent checks; no writes."""
     lesson = await get_public_lesson(lesson_id) if is_servable(lesson_id) else None
     if not lesson:
         raise HTTPException(404, "Lesson not available")
     raw = get_lesson_dict(lesson_id)
-    return await read_context(session, UUID(str(user["id"])), lesson.get("skill_id"),
-                              released=lesson_available(raw, lesson_id, preview=False))
+    uid = UUID(str(user["id"]))
+    context = await read_context(session, uid, lesson.get("skill_id"),
+                                 released=lesson_available(raw, lesson_id, preview=False), lesson_id=lesson_id)
+    if include_checkpoint:
+        context["checkpoint"] = await read_five_module_checkpoint(session, uid, lesson_id)
+    return context
 
 
 @router.get("/{lesson_id}")
@@ -144,6 +148,8 @@ async def get_lesson_route(lesson_id: str, user=Depends(get_current_user)):
 class FormativeCheck(BaseModel):
     lesson_id: str = Field(min_length=1, max_length=255)
     answers: Dict[str, StrictInt]
+    mission_id: Optional[UUID] = None
+    mission_version: Optional[str] = Field(default=None,max_length=100)
 
 
 @router.post("/formative-check")
@@ -180,9 +186,23 @@ async def formative_check(req: FormativeCheck, user=Depends(get_current_user), s
     passed = score >= threshold
     saved = False
     raw = get_lesson_dict(req.lesson_id)
+    uid = UUID(str(user["id"]))
+    if req.mission_id is not None:
+        from app.services.daily_reservations import lock_user, owned, steps
+        await lock_user(session, uid)
+        row = await owned(session, uid, req.mission_id, lock=True)
+        meta = row.simulation_states or {}
+        if meta.get("content_id") != req.lesson_id or row.content_version != req.mission_version or meta.get("status") not in {"in_progress","completed"}:
+            raise HTTPException(409,"Mission or lesson version changed")
+        steps(row)
     if passed and lesson_available(raw, req.lesson_id, preview=False):
         from app.services.formative_progress import record_pass
-        saved = await record_pass(session, UUID(str(user["id"])), req.lesson_id, raw)
+        from app.services.daily_reservations import lock_user, finish_matching
+        uid = UUID(str(user["id"]))
+        await lock_user(session, uid)
+        saved = await record_pass(session, uid, req.lesson_id, raw)
+        if saved:
+            await finish_matching(session, uid, req.lesson_id, str(raw.get("content_version", raw.get("version"))))
     return {"score": round(score, 2), "passed": passed,
             "mastery_threshold": threshold, "results": results,
             "formative_progress_saved": saved,

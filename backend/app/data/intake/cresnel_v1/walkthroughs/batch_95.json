@@ -1,0 +1,2489 @@
+{
+  "schema": 1,
+  "source_blob": "c06c89b3df9f4888e045c9dab1d41f06e3b8fc28",
+  "source_batch": 95,
+  "family": "parametric:sjf-nonpreemptive-wait",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "8, 2, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "2"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "2"
+              },
+              {
+                "label": "burst",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "7"
+              },
+              {
+                "label": "waiting",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "7"
+              },
+              {
+                "label": "burst",
+                "value": "8"
+              },
+              {
+                "label": "finish",
+                "value": "15"
+              },
+              {
+                "label": "waiting",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "9, 3, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "3"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "3"
+              },
+              {
+                "label": "burst",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "9"
+              },
+              {
+                "label": "waiting",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "9"
+              },
+              {
+                "label": "burst",
+                "value": "9"
+              },
+              {
+                "label": "finish",
+                "value": "18"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "10, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "4"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "4"
+              },
+              {
+                "label": "burst",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "9"
+              },
+              {
+                "label": "waiting",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "9"
+              },
+              {
+                "label": "burst",
+                "value": "10"
+              },
+              {
+                "label": "finish",
+                "value": "19"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "11, 2, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "2"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "2"
+              },
+              {
+                "label": "burst",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "8"
+              },
+              {
+                "label": "waiting",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "8"
+              },
+              {
+                "label": "burst",
+                "value": "11"
+              },
+              {
+                "label": "finish",
+                "value": "19"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "12, 3, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "3"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "3"
+              },
+              {
+                "label": "burst",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "8"
+              },
+              {
+                "label": "waiting",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "8"
+              },
+              {
+                "label": "burst",
+                "value": "12"
+              },
+              {
+                "label": "finish",
+                "value": "20"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "13, 4, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "4"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "4"
+              },
+              {
+                "label": "burst",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "10"
+              },
+              {
+                "label": "waiting",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "10"
+              },
+              {
+                "label": "burst",
+                "value": "13"
+              },
+              {
+                "label": "finish",
+                "value": "23"
+              },
+              {
+                "label": "waiting",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "14, 2, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "2"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "2"
+              },
+              {
+                "label": "burst",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "7"
+              },
+              {
+                "label": "waiting",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "7"
+              },
+              {
+                "label": "burst",
+                "value": "14"
+              },
+              {
+                "label": "finish",
+                "value": "21"
+              },
+              {
+                "label": "waiting",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "15, 3, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "3"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "3"
+              },
+              {
+                "label": "burst",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "9"
+              },
+              {
+                "label": "waiting",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "9"
+              },
+              {
+                "label": "burst",
+                "value": "15"
+              },
+              {
+                "label": "finish",
+                "value": "24"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "16, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "4"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "4"
+              },
+              {
+                "label": "burst",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "9"
+              },
+              {
+                "label": "waiting",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "9"
+              },
+              {
+                "label": "burst",
+                "value": "16"
+              },
+              {
+                "label": "finish",
+                "value": "25"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "17, 2, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "2"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "2"
+              },
+              {
+                "label": "burst",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "8"
+              },
+              {
+                "label": "waiting",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "8"
+              },
+              {
+                "label": "burst",
+                "value": "17"
+              },
+              {
+                "label": "finish",
+                "value": "25"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "18, 3, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "3"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "3"
+              },
+              {
+                "label": "burst",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "8"
+              },
+              {
+                "label": "waiting",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "8"
+              },
+              {
+                "label": "burst",
+                "value": "18"
+              },
+              {
+                "label": "finish",
+                "value": "26"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "19, 4, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "4"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "4"
+              },
+              {
+                "label": "burst",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "10"
+              },
+              {
+                "label": "waiting",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "10"
+              },
+              {
+                "label": "burst",
+                "value": "19"
+              },
+              {
+                "label": "finish",
+                "value": "29"
+              },
+              {
+                "label": "waiting",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "20, 2, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "2"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "2"
+              },
+              {
+                "label": "burst",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "7"
+              },
+              {
+                "label": "waiting",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "7"
+              },
+              {
+                "label": "burst",
+                "value": "20"
+              },
+              {
+                "label": "finish",
+                "value": "27"
+              },
+              {
+                "label": "waiting",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "21, 3, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "3"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "3"
+              },
+              {
+                "label": "burst",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "9"
+              },
+              {
+                "label": "waiting",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "9"
+              },
+              {
+                "label": "burst",
+                "value": "21"
+              },
+              {
+                "label": "finish",
+                "value": "30"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "22, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "4"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "4"
+              },
+              {
+                "label": "burst",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "9"
+              },
+              {
+                "label": "waiting",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "9"
+              },
+              {
+                "label": "burst",
+                "value": "22"
+              },
+              {
+                "label": "finish",
+                "value": "31"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "23, 2, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "2"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "2"
+              },
+              {
+                "label": "burst",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "8"
+              },
+              {
+                "label": "waiting",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "8"
+              },
+              {
+                "label": "burst",
+                "value": "23"
+              },
+              {
+                "label": "finish",
+                "value": "31"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "24, 3, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "3"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "3"
+              },
+              {
+                "label": "burst",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "8"
+              },
+              {
+                "label": "waiting",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "8"
+              },
+              {
+                "label": "burst",
+                "value": "24"
+              },
+              {
+                "label": "finish",
+                "value": "32"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "25, 4, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "4"
+              },
+              {
+                "label": "finish",
+                "value": "4"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "4"
+              },
+              {
+                "label": "burst",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "10"
+              },
+              {
+                "label": "waiting",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "10"
+              },
+              {
+                "label": "burst",
+                "value": "25"
+              },
+              {
+                "label": "finish",
+                "value": "35"
+              },
+              {
+                "label": "waiting",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "26, 2, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "2"
+              },
+              {
+                "label": "finish",
+                "value": "2"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "2"
+              },
+              {
+                "label": "burst",
+                "value": "5"
+              },
+              {
+                "label": "finish",
+                "value": "7"
+              },
+              {
+                "label": "waiting",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "7"
+              },
+              {
+                "label": "burst",
+                "value": "26"
+              },
+              {
+                "label": "finish",
+                "value": "33"
+              },
+              {
+                "label": "waiting",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sjf-nonpreemptive-wait-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sjf nonpreemptive wait",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bursts A,B,C",
+                "value": "27, 3, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "B"
+              },
+              {
+                "label": "start",
+                "value": "0"
+              },
+              {
+                "label": "burst",
+                "value": "3"
+              },
+              {
+                "label": "finish",
+                "value": "3"
+              },
+              {
+                "label": "waiting",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "C"
+              },
+              {
+                "label": "start",
+                "value": "3"
+              },
+              {
+                "label": "burst",
+                "value": "6"
+              },
+              {
+                "label": "finish",
+                "value": "9"
+              },
+              {
+                "label": "waiting",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run the next selected job to completion without preemption.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "start",
+                "value": "9"
+              },
+              {
+                "label": "burst",
+                "value": "27"
+              },
+              {
+                "label": "finish",
+                "value": "36"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read the requested process's waiting time; all arrival times are zero.",
+            "cells": [
+              {
+                "label": "process",
+                "value": "A"
+              },
+              {
+                "label": "waiting",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: With later arrival times, waiting equals start minus arrival, not simply start time.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

@@ -28,7 +28,6 @@ const DIFFICULTY_COLORS = {
 
 const LANGUAGES = [
   { value: "python", label: "Python" },
-  { value: "javascript", label: "JavaScript" },
   { value: "java", label: "Java" },
   { value: "cpp", label: "C++" },
   { value: "c", label: "C" },
@@ -63,8 +62,9 @@ export default function ProblemOfTheDay() {
     try {
       const data = await requestWithRetry<{ problem: any; config: any; xp_reward: number; streak_bonus: number; already_completed: boolean }>("/api/v1/daily-problem/today");
       setChallenge(data);
-    } catch {
-      setError("Failed to load today's challenge.");
+      if(data.problem?.language)setSelectedLanguage(data.problem.language);
+    } catch(e) {
+      setError(e instanceof Error?e.message:"Failed to load today’s challenge.");
     } finally {
       setLoading(false);
     }
@@ -77,7 +77,7 @@ export default function ProblemOfTheDay() {
     try {
       const data = await requestWithRetry<{ all_passed: boolean; passed_count: number; total_cases: number; xp_gained: number; streak_bonus: number; time_taken: number }>("/api/v1/daily-problem/submit", {
         method: "POST",
-        body: JSON.stringify({ problem_id: challenge.problem.id, code: userCode, language: selectedLanguage }),
+        body: JSON.stringify({ problem_id: challenge.problem.id, version:challenge.problem.version, code: userCode, language: selectedLanguage }),
       });
       setResult(data);
       if (data.all_passed) {
@@ -133,10 +133,10 @@ export default function ProblemOfTheDay() {
       </div>
     );
   }
-  if (!challenge) {
+  if (!challenge?.problem) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-brand-muted">No challenge available today.</p>
+        <div className="text-center"><p className="text-slate-700">No released coding practice is available today.</p><Link className="mt-4 inline-block rounded-lg bg-emerald-800 px-4 py-3 text-white" to="/prepare?area=companies">Explore the question library</Link></div>
       </div>
     );
   }
@@ -147,7 +147,7 @@ export default function ProblemOfTheDay() {
 
   return (
     <div className="min-h-screen py-4 px-3 sm:py-6 sm:px-4 max-w-7xl mx-auto">
-      <CelebrationOverlay show={showCelebration} type="perfect" message="Daily Challenge Solved!" onClose={() => setShowCelebration(false)} />
+      <CelebrationOverlay show={showCelebration} type="perfect" message="Formative test cases passed" onClose={() => setShowCelebration(false)} />
 
       {/* Header */}
       <motion.div
@@ -190,13 +190,13 @@ export default function ProblemOfTheDay() {
               <div className="flex-1">
                 <div className="font-bold text-orange-700 text-sm uppercase tracking-wide">{league.name} League</div>
                 <div className="text-xs text-brand-muted">
-                  {challenge.already_completed ? "Completed today!" : `+${challenge.streak_bonus || 50} Diamonds bonus for daily streak`}
+                  Formative coding practice · no verified mastery or rewards
                 </div>
               </div>
               {!challenge.already_completed && (
                 <div className="hidden sm:flex items-center gap-1 rounded-lg bg-orange-50 px-3 py-1.5">
                   <Zap size={14} className="text-orange-500" />
-                  <span className="text-xs font-bold text-orange-700">+{challenge.xp_reward || 50} Diamonds</span>
+                  <span className="text-xs font-bold text-orange-700">{challenge.xp_reward || 0} Diamonds</span>
                 </div>
               )}
             </div>
@@ -501,7 +501,7 @@ export default function ProblemOfTheDay() {
                   <Trophy size={28} className="text-primary-600" />
                 </div>
                 <h3 className="font-bold text-text-primary mb-1">Daily Bonus</h3>
-                <p className="text-xs text-brand-muted mb-4">Solve today for +{challenge.streak_bonus || 50} bonus Diamonds</p>
+                <p className="text-xs text-brand-muted mb-4">Competitive rewards are not available for this formative check.</p>
                 <button
                   onClick={() => setActiveTab("code")}
                   className="w-full py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold rounded-xl transition-colors shadow-sm"

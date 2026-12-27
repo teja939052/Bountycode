@@ -1,0 +1,2608 @@
+{
+  "schema_version": 1,
+  "batch": 72,
+  "family": "parametric:register-width",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-register-width-001",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 4-bit register?",
+      "title": "register width",
+      "options": [
+        "15",
+        "16",
+        "7",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "15",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 4-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 4-bit register?",
+                  "options": [
+                    "15",
+                    "16",
+                    "7",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 5-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 5-bit register?",
+                  "options": [
+                    "32",
+                    "15",
+                    "5",
+                    "31"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "31"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-002",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 5-bit register?",
+      "title": "register width",
+      "options": [
+        "32",
+        "15",
+        "5",
+        "31"
+      ],
+      "correct_index": 3,
+      "correct_answer": "31",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 5-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 5-bit register?",
+                  "options": [
+                    "32",
+                    "15",
+                    "5",
+                    "31"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "31"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 6-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 6-bit register?",
+                  "options": [
+                    "31",
+                    "6",
+                    "63",
+                    "64"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "63"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-003",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 6-bit register?",
+      "title": "register width",
+      "options": [
+        "31",
+        "6",
+        "63",
+        "64"
+      ],
+      "correct_index": 2,
+      "correct_answer": "63",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 6-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 6-bit register?",
+                  "options": [
+                    "31",
+                    "6",
+                    "63",
+                    "64"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "63"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 7-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 7-bit register?",
+                  "options": [
+                    "7",
+                    "127",
+                    "128",
+                    "63"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "127"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-004",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 7-bit register?",
+      "title": "register width",
+      "options": [
+        "7",
+        "127",
+        "128",
+        "63"
+      ],
+      "correct_index": 1,
+      "correct_answer": "127",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 7-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 7-bit register?",
+                  "options": [
+                    "7",
+                    "127",
+                    "128",
+                    "63"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "127"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 8-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 8-bit register?",
+                  "options": [
+                    "255",
+                    "256",
+                    "127",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "255"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-005",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 8-bit register?",
+      "title": "register width",
+      "options": [
+        "255",
+        "256",
+        "127",
+        "8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "255",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 8-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 8-bit register?",
+                  "options": [
+                    "255",
+                    "256",
+                    "127",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "255"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 9-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 9-bit register?",
+                  "options": [
+                    "512",
+                    "255",
+                    "9",
+                    "511"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "511"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-006",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 9-bit register?",
+      "title": "register width",
+      "options": [
+        "512",
+        "255",
+        "9",
+        "511"
+      ],
+      "correct_index": 3,
+      "correct_answer": "511",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 9-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 9-bit register?",
+                  "options": [
+                    "512",
+                    "255",
+                    "9",
+                    "511"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "511"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 10-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 10-bit register?",
+                  "options": [
+                    "511",
+                    "10",
+                    "1023",
+                    "1024"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "1023"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-007",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 10-bit register?",
+      "title": "register width",
+      "options": [
+        "511",
+        "10",
+        "1023",
+        "1024"
+      ],
+      "correct_index": 2,
+      "correct_answer": "1023",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 10-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 10-bit register?",
+                  "options": [
+                    "511",
+                    "10",
+                    "1023",
+                    "1024"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "1023"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 11-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 11-bit register?",
+                  "options": [
+                    "11",
+                    "2047",
+                    "2048",
+                    "1023"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "2047"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-008",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 11-bit register?",
+      "title": "register width",
+      "options": [
+        "11",
+        "2047",
+        "2048",
+        "1023"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2047",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 11-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 11-bit register?",
+                  "options": [
+                    "11",
+                    "2047",
+                    "2048",
+                    "1023"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "2047"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 12-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 12-bit register?",
+                  "options": [
+                    "4095",
+                    "4096",
+                    "2047",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "4095"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-009",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 12-bit register?",
+      "title": "register width",
+      "options": [
+        "4095",
+        "4096",
+        "2047",
+        "12"
+      ],
+      "correct_index": 0,
+      "correct_answer": "4095",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 12-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 12-bit register?",
+                  "options": [
+                    "4095",
+                    "4096",
+                    "2047",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "4095"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 13-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 13-bit register?",
+                  "options": [
+                    "8192",
+                    "4095",
+                    "13",
+                    "8191"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "8191"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-010",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 13-bit register?",
+      "title": "register width",
+      "options": [
+        "8192",
+        "4095",
+        "13",
+        "8191"
+      ],
+      "correct_index": 3,
+      "correct_answer": "8191",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 13-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 13-bit register?",
+                  "options": [
+                    "8192",
+                    "4095",
+                    "13",
+                    "8191"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "8191"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 14-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 14-bit register?",
+                  "options": [
+                    "8191",
+                    "14",
+                    "16383",
+                    "16384"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "16383"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-011",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 14-bit register?",
+      "title": "register width",
+      "options": [
+        "8191",
+        "14",
+        "16383",
+        "16384"
+      ],
+      "correct_index": 2,
+      "correct_answer": "16383",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 14-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 14-bit register?",
+                  "options": [
+                    "8191",
+                    "14",
+                    "16383",
+                    "16384"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "16383"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 15-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 15-bit register?",
+                  "options": [
+                    "15",
+                    "32767",
+                    "32768",
+                    "16383"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "32767"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-012",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 15-bit register?",
+      "title": "register width",
+      "options": [
+        "15",
+        "32767",
+        "32768",
+        "16383"
+      ],
+      "correct_index": 1,
+      "correct_answer": "32767",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 15-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 15-bit register?",
+                  "options": [
+                    "15",
+                    "32767",
+                    "32768",
+                    "16383"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "32767"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 16-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 16-bit register?",
+                  "options": [
+                    "65535",
+                    "65536",
+                    "32767",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "65535"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-013",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 16-bit register?",
+      "title": "register width",
+      "options": [
+        "65535",
+        "65536",
+        "32767",
+        "16"
+      ],
+      "correct_index": 0,
+      "correct_answer": "65535",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 16-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 16-bit register?",
+                  "options": [
+                    "65535",
+                    "65536",
+                    "32767",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "65535"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 17-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 17-bit register?",
+                  "options": [
+                    "131072",
+                    "65535",
+                    "17",
+                    "131071"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "131071"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-014",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 17-bit register?",
+      "title": "register width",
+      "options": [
+        "131072",
+        "65535",
+        "17",
+        "131071"
+      ],
+      "correct_index": 3,
+      "correct_answer": "131071",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 17-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 17-bit register?",
+                  "options": [
+                    "131072",
+                    "65535",
+                    "17",
+                    "131071"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "131071"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 18-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 18-bit register?",
+                  "options": [
+                    "131071",
+                    "18",
+                    "262143",
+                    "262144"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "262143"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-015",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 18-bit register?",
+      "title": "register width",
+      "options": [
+        "131071",
+        "18",
+        "262143",
+        "262144"
+      ],
+      "correct_index": 2,
+      "correct_answer": "262143",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 18-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 18-bit register?",
+                  "options": [
+                    "131071",
+                    "18",
+                    "262143",
+                    "262144"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "262143"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 19-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 19-bit register?",
+                  "options": [
+                    "19",
+                    "524287",
+                    "524288",
+                    "262143"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "524287"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-016",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 19-bit register?",
+      "title": "register width",
+      "options": [
+        "19",
+        "524287",
+        "524288",
+        "262143"
+      ],
+      "correct_index": 1,
+      "correct_answer": "524287",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 19-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 19-bit register?",
+                  "options": [
+                    "19",
+                    "524287",
+                    "524288",
+                    "262143"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "524287"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 20-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 20-bit register?",
+                  "options": [
+                    "1048575",
+                    "1048576",
+                    "524287",
+                    "20"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "1048575"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-017",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 20-bit register?",
+      "title": "register width",
+      "options": [
+        "1048575",
+        "1048576",
+        "524287",
+        "20"
+      ],
+      "correct_index": 0,
+      "correct_answer": "1048575",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 20-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 20-bit register?",
+                  "options": [
+                    "1048575",
+                    "1048576",
+                    "524287",
+                    "20"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "1048575"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 21-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 21-bit register?",
+                  "options": [
+                    "2097152",
+                    "1048575",
+                    "21",
+                    "2097151"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "2097151"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-018",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 21-bit register?",
+      "title": "register width",
+      "options": [
+        "2097152",
+        "1048575",
+        "21",
+        "2097151"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2097151",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 21-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 21-bit register?",
+                  "options": [
+                    "2097152",
+                    "1048575",
+                    "21",
+                    "2097151"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "2097151"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 22-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 22-bit register?",
+                  "options": [
+                    "2097151",
+                    "22",
+                    "4194303",
+                    "4194304"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "4194303"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-019",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 22-bit register?",
+      "title": "register width",
+      "options": [
+        "2097151",
+        "22",
+        "4194303",
+        "4194304"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4194303",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 22-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 22-bit register?",
+                  "options": [
+                    "2097151",
+                    "22",
+                    "4194303",
+                    "4194304"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "4194303"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 23-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 23-bit register?",
+                  "options": [
+                    "23",
+                    "8388607",
+                    "8388608",
+                    "4194303"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "8388607"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-020",
+      "type": "mcq",
+      "topic": "architecture",
+      "sub_topic": "registers",
+      "difficulty": "easy",
+      "question": "Maximum unsigned integer representable in a 23-bit register?",
+      "title": "register width",
+      "options": [
+        "23",
+        "8388607",
+        "8388608",
+        "4194303"
+      ],
+      "correct_index": 1,
+      "correct_answer": "8388607",
+      "explanation": "Sum powers of two from 0 through bits-1.",
+      "hints": [
+        "Set every bit to 1."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "architecture.registers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:register-width",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "architecture.registers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Bits",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Set every bit to 1.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore register width",
+          "goal": "Sum powers of two from 0 through bits-1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Maximum unsigned integer representable in a 23-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 23-bit register?",
+                  "options": [
+                    "23",
+                    "8388607",
+                    "8388608",
+                    "4194303"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "8388607"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Maximum unsigned integer representable in a 4-bit register?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Bits",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Maximum unsigned integer representable in a 4-bit register?",
+                  "options": [
+                    "15",
+                    "16",
+                    "7",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum powers of two from 0 through bits-1.",
+                  "next_state": [
+                    {
+                      "label": "Max unsigned",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

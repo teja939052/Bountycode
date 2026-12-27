@@ -8,7 +8,7 @@ export function normalizeRuntimePhase(value){
 export function runtimeProfile(message,language){
  if(!message||message.language!==language||!languages.has(language)||!message.phases||typeof message.phases!=="object"||Array.isArray(message.phases))return null;
  const pairs=Object.entries(message.phases);
- if(pairs.length>32||pairs.some(([k,v])=>!/^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(k)||typeof v!=="number"||!Number.isFinite(v)||v<0||v>3600000))return null;
+ if(pairs.length>32||pairs.some(([k,v])=>!/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(k)||typeof v!=="number"||!Number.isFinite(v)||v<0||v>(k==="pchBytes"?64*1024*1024:3600000)))return null;
  return {language,phases:Object.fromEntries(pairs)};
 }
 export function runIdentity(language,code,stdin,cases=null){

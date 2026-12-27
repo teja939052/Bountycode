@@ -1,0 +1,2557 @@
+{
+  "schema_version": 1,
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "note": "Independent content review required. Transfer items are candidates only and not yet allocatable.",
+  "questions": [
+    {
+      "id": "prog.scalar_copy.v1.1",
+      "type": "mcq",
+      "topic": "programming",
+      "sub_topic": "prog.scalar_copy",
+      "difficulty": "easy",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "x=4; y=x; x=9. What is y?",
+      "options": [
+        "9",
+        "0",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "Scalar assignment copies the current numeric value.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "prog.scalar_copy",
+      "repair_activity": "Trace the two scalar variables."
+    },
+    {
+      "id": "prog.scalar_copy.v1.2",
+      "type": "mcq",
+      "topic": "programming",
+      "sub_topic": "prog.scalar_copy",
+      "difficulty": "easy",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "a=2; b=a; a=7. What is b?",
+      "options": [
+        "0",
+        "2",
+        "7"
+      ],
+      "correct_index": 1,
+      "explanation": "Scalar assignment copies the current numeric value.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "prog.scalar_copy",
+      "repair_activity": "Trace the two scalar variables."
+    },
+    {
+      "id": "prog.scalar_copy.v1.3",
+      "type": "mcq",
+      "topic": "programming",
+      "sub_topic": "prog.scalar_copy",
+      "difficulty": "easy",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "A numeric snapshot copies 8 before the score rises to 12. Snapshot?",
+      "options": [
+        "8",
+        "12",
+        "20"
+      ],
+      "correct_index": 0,
+      "explanation": "Scalar assignment copies the current numeric value.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "prog.scalar_copy",
+      "repair_activity": "Trace the two scalar variables."
+    },
+    {
+      "id": "c.pointer_value_probe.v1.1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "c.pointer_value_probe",
+      "difficulty": "easy",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int x=4; int *p=&x; *p=9; What is x?",
+      "options": [
+        "9",
+        "4",
+        "An address"
+      ],
+      "correct_index": 0,
+      "explanation": "Dereferencing a valid pointer accesses its object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "c.pointer_value_probe",
+      "repair_activity": "Draw address and value boxes."
+    },
+    {
+      "id": "c.pointer_value_probe.v1.2",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "c.pointer_value_probe",
+      "difficulty": "easy",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int a=3; int *q=&a; a=8; What is *q?",
+      "options": [
+        "3",
+        "An address",
+        "8"
+      ],
+      "correct_index": 2,
+      "explanation": "Dereferencing a valid pointer accesses its object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "c.pointer_value_probe",
+      "repair_activity": "Draw address and value boxes."
+    },
+    {
+      "id": "c.pointer_value_probe.v1.3",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "c.pointer_value_probe",
+      "difficulty": "easy",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int n=1; int *r=&n; *r+=4; What is n?",
+      "options": [
+        "4",
+        "5",
+        "1"
+      ],
+      "correct_index": 1,
+      "explanation": "Dereferencing a valid pointer accesses its object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "c.pointer_value_probe",
+      "repair_activity": "Draw address and value boxes."
+    },
+    {
+      "id": "cpp.reference_alias_probe.v1.1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "cpp.reference_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "cpp.object_lifetime",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.object_lifetime",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int a=2; int& b=a; b=5; What is a?",
+      "options": [
+        "2",
+        "0",
+        "5"
+      ],
+      "correct_index": 2,
+      "explanation": "An lvalue reference aliases its object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "cpp.reference_alias_probe",
+      "repair_activity": "Trace an int and its reference."
+    },
+    {
+      "id": "cpp.reference_alias_probe.v1.2",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "cpp.reference_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "cpp.object_lifetime",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.object_lifetime",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int x=7; int& y=x; x=3; What is y?",
+      "options": [
+        "0",
+        "3",
+        "7"
+      ],
+      "correct_index": 1,
+      "explanation": "An lvalue reference aliases its object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "cpp.reference_alias_probe",
+      "repair_activity": "Trace an int and its reference."
+    },
+    {
+      "id": "cpp.reference_alias_probe.v1.3",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "cpp.reference_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "cpp.object_lifetime",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.object_lifetime",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int count=6; int& alias=count; alias--; What is count?",
+      "options": [
+        "5",
+        "6",
+        "7"
+      ],
+      "correct_index": 0,
+      "explanation": "An lvalue reference aliases its object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "cpp.reference_alias_probe",
+      "repair_activity": "Trace an int and its reference."
+    },
+    {
+      "id": "python.list_alias_probe.v1.1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "python.list_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "a=[1]; b=a; b.append(2); What is a?",
+      "options": [
+        "[2]",
+        "[1, 2]",
+        "[1]"
+      ],
+      "correct_index": 1,
+      "explanation": "List assignment binds names to the same object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "python.list_alias_probe",
+      "repair_activity": "Compare assignment with list.copy()."
+    },
+    {
+      "id": "python.list_alias_probe.v1.2",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "python.list_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "x=[4,5]; y=x; y[0]=8; What is x?",
+      "options": [
+        "[8, 5]",
+        "[4, 5]",
+        "[8]"
+      ],
+      "correct_index": 0,
+      "explanation": "List assignment binds names to the same object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "python.list_alias_probe",
+      "repair_activity": "Compare assignment with list.copy()."
+    },
+    {
+      "id": "python.list_alias_probe.v1.3",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "python.list_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "scores=[3]; backup=scores; scores.clear(); What is backup?",
+      "options": [
+        "[3]",
+        "None",
+        "[]"
+      ],
+      "correct_index": 2,
+      "explanation": "List assignment binds names to the same object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "python.list_alias_probe",
+      "repair_activity": "Compare assignment with list.copy()."
+    },
+    {
+      "id": "java.array_alias_probe.v1.1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "java.array_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "java.arrays",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.arrays",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int[] a={1}; int[] b=a; b[0]=7; What is a[0]?",
+      "options": [
+        "1",
+        "0",
+        "7"
+      ],
+      "correct_index": 2,
+      "explanation": "Array assignment copies a reference, not elements.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "java.array_alias_probe",
+      "repair_activity": "Draw two references to one array."
+    },
+    {
+      "id": "java.array_alias_probe.v1.2",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "java.array_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "java.arrays",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.arrays",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int[] x={2}; int[] y=x; x[0]=4; What is y[0]?",
+      "options": [
+        "0",
+        "4",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "Array assignment copies a reference, not elements.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "java.array_alias_probe",
+      "repair_activity": "Draw two references to one array."
+    },
+    {
+      "id": "java.array_alias_probe.v1.3",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "java.array_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "java.arrays",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.arrays",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int[] marks={8}; int[] snapshot=marks; marks[0]++; What is snapshot[0]?",
+      "options": [
+        "9",
+        "8",
+        "0"
+      ],
+      "correct_index": 0,
+      "explanation": "Array assignment copies a reference, not elements.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "java.array_alias_probe",
+      "repair_activity": "Draw two references to one array."
+    },
+    {
+      "id": "dsa.closed_binary_search_probe.v1.1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dsa.closed_binary_search_probe",
+      "difficulty": "easy",
+      "skill_id": "dsa.binary_search",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.binary_search",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Inclusive ascending binary search: a[mid]<target. New low?",
+      "options": [
+        "mid+1",
+        "mid",
+        "mid-1"
+      ],
+      "correct_index": 0,
+      "explanation": "With inclusive bounds, exclude a ruled-out midpoint.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "dsa.closed_binary_search_probe",
+      "repair_activity": "Trace a shrinking closed interval."
+    },
+    {
+      "id": "dsa.closed_binary_search_probe.v1.2",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dsa.closed_binary_search_probe",
+      "difficulty": "easy",
+      "skill_id": "dsa.binary_search",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.binary_search",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Inclusive bounds: low=3, high=4, mid=3 and a[3]<target. New low?",
+      "options": [
+        "3",
+        "2",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "With inclusive bounds, exclude a ruled-out midpoint.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "dsa.closed_binary_search_probe",
+      "repair_activity": "Trace a shrinking closed interval."
+    },
+    {
+      "id": "dsa.closed_binary_search_probe.v1.3",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dsa.closed_binary_search_probe",
+      "difficulty": "easy",
+      "skill_id": "dsa.binary_search",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.binary_search",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Search [2,5,8,11] for 9 with inclusive bounds. At mid=2, value=8. New low?",
+      "options": [
+        "1",
+        "3",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "With inclusive bounds, exclude a ruled-out midpoint.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "dsa.closed_binary_search_probe",
+      "repair_activity": "Trace a shrinking closed interval."
+    },
+    {
+      "id": "ct.accumulator_probe.v1.1",
+      "type": "mcq",
+      "topic": "computational_thinking",
+      "sub_topic": "ct.accumulator_probe",
+      "difficulty": "easy",
+      "skill_id": "computational_thinking.counters_accumulators",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "computational_thinking.counters_accumulators",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "s=0; for v in [2,3]: s=s+v. Final s?",
+      "options": [
+        "2",
+        "5",
+        "3"
+      ],
+      "correct_index": 1,
+      "explanation": "An accumulator retains prior contributions.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "ct.accumulator_probe",
+      "repair_activity": "Trace a running total."
+    },
+    {
+      "id": "ct.accumulator_probe.v1.2",
+      "type": "mcq",
+      "topic": "computational_thinking",
+      "sub_topic": "ct.accumulator_probe",
+      "difficulty": "easy",
+      "skill_id": "computational_thinking.counters_accumulators",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "computational_thinking.counters_accumulators",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "t=0; for v in [4,1,2]: t=t+v. Final t?",
+      "options": [
+        "7",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "An accumulator retains prior contributions.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "ct.accumulator_probe",
+      "repair_activity": "Trace a running total."
+    },
+    {
+      "id": "ct.accumulator_probe.v1.3",
+      "type": "mcq",
+      "topic": "computational_thinking",
+      "sub_topic": "ct.accumulator_probe",
+      "difficulty": "easy",
+      "skill_id": "computational_thinking.counters_accumulators",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "computational_thinking.counters_accumulators",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "A bill starts at zero and adds 6 then 9. Total?",
+      "options": [
+        "9",
+        "6",
+        "15"
+      ],
+      "correct_index": 2,
+      "explanation": "An accumulator retains prior contributions.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "ct.accumulator_probe",
+      "repair_activity": "Trace a running total."
+    },
+    {
+      "id": "pseudocode.exclusive_bound_probe.v1.1",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "pseudocode.exclusive_bound_probe",
+      "difficulty": "easy",
+      "skill_id": "pseudocode.iteration",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "pseudocode.iteration",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "i=0; while i<4 increment by 1. Iterations?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "Starting at zero, incrementing by one while i<n visits n indices.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "pseudocode.exclusive_bound_probe",
+      "repair_activity": "List indices before tracing."
+    },
+    {
+      "id": "pseudocode.exclusive_bound_probe.v1.2",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "pseudocode.exclusive_bound_probe",
+      "difficulty": "easy",
+      "skill_id": "pseudocode.iteration",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "pseudocode.iteration",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "i=0; while i<7 increment by 1. Iterations?",
+      "options": [
+        "7",
+        "8",
+        "6"
+      ],
+      "correct_index": 0,
+      "explanation": "Starting at zero, incrementing by one while i<n visits n indices.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "pseudocode.exclusive_bound_probe",
+      "repair_activity": "List indices before tracing."
+    },
+    {
+      "id": "pseudocode.exclusive_bound_probe.v1.3",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "pseudocode.exclusive_bound_probe",
+      "difficulty": "easy",
+      "skill_id": "pseudocode.iteration",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "pseudocode.iteration",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Array has 3 cells; i starts at 0, repeats while i<3, increments by 1. Visits?",
+      "options": [
+        "4",
+        "2",
+        "3"
+      ],
+      "correct_index": 2,
+      "explanation": "Starting at zero, incrementing by one while i<n visits n indices.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "pseudocode.exclusive_bound_probe",
+      "repair_activity": "List indices before tracing."
+    },
+    {
+      "id": "aptitude.weighted_average_probe.v1.1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "aptitude.weighted_average_probe",
+      "difficulty": "easy",
+      "skill_id": "aptitude.averages",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.averages",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "2 people average 10, 6 average 30. Overall mean?",
+      "options": [
+        "20",
+        "40",
+        "25"
+      ],
+      "correct_index": 2,
+      "explanation": "Overall mean is total sum divided by total count.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "aptitude.weighted_average_probe",
+      "repair_activity": "Convert group means to totals."
+    },
+    {
+      "id": "aptitude.weighted_average_probe.v1.2",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "aptitude.weighted_average_probe",
+      "difficulty": "easy",
+      "skill_id": "aptitude.averages",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.averages",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "3 people average 20, 1 averages 40. Overall mean?",
+      "options": [
+        "60",
+        "25",
+        "30"
+      ],
+      "correct_index": 1,
+      "explanation": "Overall mean is total sum divided by total count.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "aptitude.weighted_average_probe",
+      "repair_activity": "Convert group means to totals."
+    },
+    {
+      "id": "aptitude.weighted_average_probe.v1.3",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "aptitude.weighted_average_probe",
+      "difficulty": "easy",
+      "skill_id": "aptitude.averages",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.averages",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "10 students average 60, 30 average 80. Overall mean?",
+      "options": [
+        "75",
+        "70",
+        "140"
+      ],
+      "correct_index": 0,
+      "explanation": "Overall mean is total sum divided by total count.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "aptitude.weighted_average_probe",
+      "repair_activity": "Convert group means to totals."
+    },
+    {
+      "id": "reasoning.converse_probe.v1.1",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "reasoning.converse_probe",
+      "difficulty": "easy",
+      "skill_id": "reasoning.syllogisms",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "reasoning.syllogisms",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "All cats are mammals. Must all mammals be cats?",
+      "options": [
+        "No",
+        "Yes",
+        "Only if cats exist"
+      ],
+      "correct_index": 0,
+      "explanation": "All A are B does not imply all B are A.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "reasoning.converse_probe",
+      "repair_activity": "Draw A inside B."
+    },
+    {
+      "id": "reasoning.converse_probe.v1.2",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "reasoning.converse_probe",
+      "difficulty": "easy",
+      "skill_id": "reasoning.syllogisms",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "reasoning.syllogisms",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "All squares are rectangles. Must all rectangles be squares?",
+      "options": [
+        "Yes",
+        "Only if squares exist",
+        "No"
+      ],
+      "correct_index": 2,
+      "explanation": "All A are B does not imply all B are A.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "reasoning.converse_probe",
+      "repair_activity": "Draw A inside B."
+    },
+    {
+      "id": "reasoning.converse_probe.v1.3",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "reasoning.converse_probe",
+      "difficulty": "easy",
+      "skill_id": "reasoning.syllogisms",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "reasoning.syllogisms",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "All team A members have badges. Jo has a badge. Must Jo be in team A?",
+      "options": [
+        "Only if team A exists",
+        "No",
+        "Yes"
+      ],
+      "correct_index": 1,
+      "explanation": "All A are B does not imply all B are A.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "reasoning.converse_probe",
+      "repair_activity": "Draw A inside B."
+    },
+    {
+      "id": "verbal.agreement_probe.v1.1",
+      "type": "mcq",
+      "topic": "verbal",
+      "sub_topic": "verbal.agreement_probe",
+      "difficulty": "easy",
+      "skill_id": "verbal.grammar",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "verbal.grammar",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "The box of pencils ___ on the desk. Present tense.",
+      "options": [
+        "are",
+        "were",
+        "is"
+      ],
+      "correct_index": 2,
+      "explanation": "The head noun governs agreement in these sentences.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "verbal.agreement_probe",
+      "repair_activity": "Underline the head noun."
+    },
+    {
+      "id": "verbal.agreement_probe.v1.2",
+      "type": "mcq",
+      "topic": "verbal",
+      "sub_topic": "verbal.agreement_probe",
+      "difficulty": "easy",
+      "skill_id": "verbal.grammar",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "verbal.grammar",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "The list of names ___ ready. Present tense.",
+      "options": [
+        "were",
+        "is",
+        "are"
+      ],
+      "correct_index": 1,
+      "explanation": "The head noun governs agreement in these sentences.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "verbal.agreement_probe",
+      "repair_activity": "Underline the head noun."
+    },
+    {
+      "id": "verbal.agreement_probe.v1.3",
+      "type": "mcq",
+      "topic": "verbal",
+      "sub_topic": "verbal.agreement_probe",
+      "difficulty": "easy",
+      "skill_id": "verbal.grammar",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "verbal.grammar",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "The key to the cabinets ___ missing. Present tense.",
+      "options": [
+        "is",
+        "are",
+        "were"
+      ],
+      "correct_index": 0,
+      "explanation": "The head noun governs agreement in these sentences.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "verbal.agreement_probe",
+      "repair_activity": "Underline the head noun."
+    },
+    {
+      "id": "sql.null_predicate_probe.v1.1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "sql.null_predicate_probe",
+      "difficulty": "easy",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Which predicate selects NULL values in col?",
+      "options": [
+        "col IS NULL",
+        "col = NULL",
+        "col <> NULL"
+      ],
+      "correct_index": 0,
+      "explanation": "Use IS NULL to test for SQL nullness.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "sql.null_predicate_probe",
+      "repair_activity": "Compare equality and null predicates."
+    },
+    {
+      "id": "sql.null_predicate_probe.v1.2",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "sql.null_predicate_probe",
+      "difficulty": "easy",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Select rows with NULL manager_id.",
+      "options": [
+        "manager_id = NULL",
+        "manager_id <> NULL",
+        "manager_id IS NULL"
+      ],
+      "correct_index": 2,
+      "explanation": "Use IS NULL to test for SQL nullness.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "sql.null_predicate_probe",
+      "repair_activity": "Compare equality and null predicates."
+    },
+    {
+      "id": "sql.null_predicate_probe.v1.3",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "sql.null_predicate_probe",
+      "difficulty": "easy",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Select orders with NULL shipped_at.",
+      "options": [
+        "shipped_at <> NULL",
+        "shipped_at IS NULL",
+        "shipped_at = NULL"
+      ],
+      "correct_index": 1,
+      "explanation": "Use IS NULL to test for SQL nullness.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "sql.null_predicate_probe",
+      "repair_activity": "Compare equality and null predicates."
+    },
+    {
+      "id": "dbms.primary_key_probe.v1.1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "dbms.primary_key_probe",
+      "difficulty": "easy",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Can two rows share a single-column primary key?",
+      "options": [
+        "Yes",
+        "Only in small tables",
+        "No"
+      ],
+      "correct_index": 2,
+      "explanation": "Primary keys enforce uniqueness.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "dbms.primary_key_probe",
+      "repair_activity": "Mark duplicate keys in a sample table."
+    },
+    {
+      "id": "dbms.primary_key_probe.v1.2",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "dbms.primary_key_probe",
+      "difficulty": "easy",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Can duplicate values occur in a single-column primary key if other columns differ?",
+      "options": [
+        "Only in small tables",
+        "No",
+        "Yes"
+      ],
+      "correct_index": 1,
+      "explanation": "Primary keys enforce uniqueness.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "dbms.primary_key_probe",
+      "repair_activity": "Mark duplicate keys in a sample table."
+    },
+    {
+      "id": "dbms.primary_key_probe.v1.3",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "dbms.primary_key_probe",
+      "difficulty": "easy",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Two students have the same name. Can that name column alone be the primary key?",
+      "options": [
+        "No",
+        "Yes",
+        "Only if ages differ"
+      ],
+      "correct_index": 0,
+      "explanation": "Primary keys enforce uniqueness.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "dbms.primary_key_probe",
+      "repair_activity": "Mark duplicate keys in a sample table."
+    },
+    {
+      "id": "os.fragmentation_probe.v1.1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "os.fragmentation_probe",
+      "difficulty": "easy",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "4 KiB block holds 3 KiB. Name the waste inside it.",
+      "options": [
+        "External fragmentation",
+        "Page fault",
+        "Internal fragmentation"
+      ],
+      "correct_index": 2,
+      "explanation": "Waste inside allocated memory is internal fragmentation.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "os.fragmentation_probe",
+      "repair_activity": "Shade unused space inside allocated blocks."
+    },
+    {
+      "id": "os.fragmentation_probe.v1.2",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "os.fragmentation_probe",
+      "difficulty": "easy",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "16-byte allocation holds 13 bytes. Name the waste inside it.",
+      "options": [
+        "Deadlock",
+        "Internal fragmentation",
+        "External fragmentation"
+      ],
+      "correct_index": 1,
+      "explanation": "Waste inside allocated memory is internal fragmentation.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "os.fragmentation_probe",
+      "repair_activity": "Shade unused space inside allocated blocks."
+    },
+    {
+      "id": "os.fragmentation_probe.v1.3",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "os.fragmentation_probe",
+      "difficulty": "easy",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "A 4 KiB allocated page holds only 1000 bytes. Name the unused space inside it.",
+      "options": [
+        "Internal fragmentation",
+        "External fragmentation",
+        "Context switch"
+      ],
+      "correct_index": 0,
+      "explanation": "Waste inside allocated memory is internal fragmentation.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "os.fragmentation_probe",
+      "repair_activity": "Shade unused space inside allocated blocks."
+    },
+    {
+      "id": "cn.tcp_boundary_probe.v1.1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "cn.tcp_boundary_probe",
+      "difficulty": "easy",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Can two TCP writes arrive in one application read?",
+      "options": [
+        "Yes",
+        "No",
+        "Only with UDP"
+      ],
+      "correct_index": 0,
+      "explanation": "TCP preserves ordered bytes, not application send boundaries.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "cn.tcp_boundary_probe",
+      "repair_activity": "Draw writes arriving in a single read."
+    },
+    {
+      "id": "cn.tcp_boundary_probe.v1.2",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "cn.tcp_boundary_probe",
+      "difficulty": "easy",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Can one TCP write require multiple reads?",
+      "options": [
+        "No",
+        "Only with UDP",
+        "Yes"
+      ],
+      "correct_index": 2,
+      "explanation": "TCP preserves ordered bytes, not application send boundaries.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "cn.tcp_boundary_probe",
+      "repair_activity": "Draw writes arriving in a single read."
+    },
+    {
+      "id": "cn.tcp_boundary_probe.v1.3",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "cn.tcp_boundary_probe",
+      "difficulty": "easy",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Can one TCP read return only part of an application message?",
+      "options": [
+        "Only with UDP",
+        "Yes",
+        "No"
+      ],
+      "correct_index": 1,
+      "explanation": "TCP preserves ordered bytes, not application send boundaries.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "cn.tcp_boundary_probe",
+      "repair_activity": "Draw writes arriving in a single read."
+    },
+    {
+      "id": "oop.dispatch_probe.v1.1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "oop.dispatch_probe",
+      "difficulty": "easy",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Java: Animal a=new Dog(); Dog overrides speak(). Which speak runs?",
+      "options": [
+        "Dog",
+        "Animal",
+        "Neither"
+      ],
+      "correct_index": 0,
+      "explanation": "Java overridden instance methods use runtime receiver type.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "oop.dispatch_probe",
+      "repair_activity": "Trace declared and actual types."
+    },
+    {
+      "id": "oop.dispatch_probe.v1.2",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "oop.dispatch_probe",
+      "difficulty": "easy",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Java: Shape s=new Circle(); Circle overrides draw(). Which draw runs?",
+      "options": [
+        "Shape",
+        "Neither",
+        "Circle"
+      ],
+      "correct_index": 2,
+      "explanation": "Java overridden instance methods use runtime receiver type.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "oop.dispatch_probe",
+      "repair_activity": "Trace declared and actual types."
+    },
+    {
+      "id": "oop.dispatch_probe.v1.3",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "oop.dispatch_probe",
+      "difficulty": "easy",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Java: Vehicle v=new Car(); Car overrides start(). Which start runs?",
+      "options": [
+        "Neither",
+        "Car",
+        "Vehicle"
+      ],
+      "correct_index": 1,
+      "explanation": "Java overridden instance methods use runtime receiver type.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "oop.dispatch_probe",
+      "repair_activity": "Trace declared and actual types."
+    },
+    {
+      "id": "interview.nested_count_probe.v1.1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "interview.nested_count_probe",
+      "difficulty": "easy",
+      "skill_id": "technical_interview.complexity_explanation",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "technical_interview.complexity_explanation",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Two nested loops each run n times. Body count?",
+      "options": [
+        "2n",
+        "n",
+        "n squared"
+      ],
+      "correct_index": 2,
+      "explanation": "Two full independent n-iteration loops multiply counts.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "interview.nested_count_probe",
+      "repair_activity": "Count iterations for n=2 and n=3."
+    },
+    {
+      "id": "interview.nested_count_probe.v1.2",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "interview.nested_count_probe",
+      "difficulty": "easy",
+      "skill_id": "technical_interview.complexity_explanation",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "technical_interview.complexity_explanation",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "For n=5, two full nested n-loops. Body count?",
+      "options": [
+        "5",
+        "25",
+        "10"
+      ],
+      "correct_index": 1,
+      "explanation": "Two full independent n-iteration loops multiply counts.",
+      "assessment_only": true,
+      "diagnostic_purpose": "diagnostic",
+      "misconception_id": "interview.nested_count_probe",
+      "repair_activity": "Count iterations for n=2 and n=3."
+    },
+    {
+      "id": "interview.nested_count_probe.v1.3",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "interview.nested_count_probe",
+      "difficulty": "easy",
+      "skill_id": "technical_interview.complexity_explanation",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "technical_interview.complexity_explanation",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Compare every ordered pair from n elements, constant work per pair. Complexity?",
+      "options": [
+        "O(n^2)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "correct_index": 0,
+      "explanation": "Two full independent n-iteration loops multiply counts.",
+      "assessment_only": true,
+      "diagnostic_purpose": "transfer",
+      "misconception_id": "interview.nested_count_probe",
+      "repair_activity": "Count iterations for n=2 and n=3."
+    },
+    {
+      "id": "prog.scalar_copy.v1.repair",
+      "type": "mcq",
+      "topic": "programming",
+      "sub_topic": "prog.scalar_copy",
+      "difficulty": "easy",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "x=6; y=x; x=2. Which statement is true?",
+      "options": [
+        "y becomes 2",
+        "y retains 6",
+        "x remains 6"
+      ],
+      "correct_index": 1,
+      "explanation": "Scalar assignment copies the current numeric value.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "prog.scalar_copy",
+      "repair_activity": "Trace the two scalar variables."
+    },
+    {
+      "id": "c.pointer_value_probe.v1.repair",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "c.pointer_value_probe",
+      "difficulty": "easy",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int x=5; int *p=&x; *p=8; Which object changes?",
+      "options": [
+        "Only p changes",
+        "x changes to 8",
+        "Neither changes"
+      ],
+      "correct_index": 1,
+      "explanation": "Dereferencing a valid pointer accesses its object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "c.pointer_value_probe",
+      "repair_activity": "Draw address and value boxes."
+    },
+    {
+      "id": "cpp.reference_alias_probe.v1.repair",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "cpp.reference_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "cpp.object_lifetime",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.object_lifetime",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int a=3; int& r=a; r=10; What is a?",
+      "options": [
+        "3",
+        "10",
+        "0"
+      ],
+      "correct_index": 1,
+      "explanation": "An lvalue reference aliases its object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "cpp.reference_alias_probe",
+      "repair_activity": "Trace an int and its reference."
+    },
+    {
+      "id": "python.list_alias_probe.v1.repair",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "python.list_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "a=[2]; b=a; a.append(4). What is b?",
+      "options": [
+        "[2]",
+        "[2, 4]",
+        "[4]"
+      ],
+      "correct_index": 1,
+      "explanation": "List assignment binds names to the same object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "python.list_alias_probe",
+      "repair_activity": "Compare assignment with list.copy()."
+    },
+    {
+      "id": "java.array_alias_probe.v1.repair",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "java.array_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "java.arrays",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.arrays",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int[] x={5}; int[] y=x; y[0]=3; What is x[0]?",
+      "options": [
+        "5",
+        "3",
+        "0"
+      ],
+      "correct_index": 1,
+      "explanation": "Array assignment copies a reference, not elements.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "java.array_alias_probe",
+      "repair_activity": "Draw two references to one array."
+    },
+    {
+      "id": "dsa.closed_binary_search_probe.v1.repair",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dsa.closed_binary_search_probe",
+      "difficulty": "easy",
+      "skill_id": "dsa.binary_search",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.binary_search",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Inclusive ascending search: mid=5, a[5]<target. Which index is the first remaining candidate?",
+      "options": [
+        "5",
+        "6",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "With inclusive bounds, exclude a ruled-out midpoint.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "dsa.closed_binary_search_probe",
+      "repair_activity": "Trace a shrinking closed interval."
+    },
+    {
+      "id": "ct.accumulator_probe.v1.repair",
+      "type": "mcq",
+      "topic": "computational_thinking",
+      "sub_topic": "ct.accumulator_probe",
+      "difficulty": "easy",
+      "skill_id": "computational_thinking.counters_accumulators",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "computational_thinking.counters_accumulators",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "total=0; add 3, then 8, then 1. What is total?",
+      "options": [
+        "1",
+        "12",
+        "3"
+      ],
+      "correct_index": 1,
+      "explanation": "An accumulator retains prior contributions.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "ct.accumulator_probe",
+      "repair_activity": "Trace a running total."
+    },
+    {
+      "id": "pseudocode.exclusive_bound_probe.v1.repair",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "pseudocode.exclusive_bound_probe",
+      "difficulty": "easy",
+      "skill_id": "pseudocode.iteration",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "pseudocode.iteration",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "i starts at 0; while i<6, increment by 1. Last visited i before increment?",
+      "options": [
+        "6",
+        "5",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Starting at zero, incrementing by one while i<n visits n indices.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "pseudocode.exclusive_bound_probe",
+      "repair_activity": "List indices before tracing."
+    },
+    {
+      "id": "aptitude.weighted_average_probe.v1.repair",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "aptitude.weighted_average_probe",
+      "difficulty": "easy",
+      "skill_id": "aptitude.averages",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.averages",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "One person averages 20 and three average 40. Combined average?",
+      "options": [
+        "30",
+        "35",
+        "60"
+      ],
+      "correct_index": 1,
+      "explanation": "Overall mean is total sum divided by total count.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "aptitude.weighted_average_probe",
+      "repair_activity": "Convert group means to totals."
+    },
+    {
+      "id": "reasoning.converse_probe.v1.repair",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "reasoning.converse_probe",
+      "difficulty": "easy",
+      "skill_id": "reasoning.syllogisms",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "reasoning.syllogisms",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "All roses are plants. A tree is a plant. Must it be a rose?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if roses exist"
+      ],
+      "correct_index": 1,
+      "explanation": "All A are B does not imply all B are A.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "reasoning.converse_probe",
+      "repair_activity": "Draw A inside B."
+    },
+    {
+      "id": "verbal.agreement_probe.v1.repair",
+      "type": "mcq",
+      "topic": "verbal",
+      "sub_topic": "verbal.agreement_probe",
+      "difficulty": "easy",
+      "skill_id": "verbal.grammar",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "verbal.grammar",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "The basket of apples ___ heavy. Present tense.",
+      "options": [
+        "are",
+        "is",
+        "were"
+      ],
+      "correct_index": 1,
+      "explanation": "The head noun governs agreement in these sentences.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "verbal.agreement_probe",
+      "repair_activity": "Underline the head noun."
+    },
+    {
+      "id": "sql.null_predicate_probe.v1.repair",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "sql.null_predicate_probe",
+      "difficulty": "easy",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Choose the WHERE condition for a NULL email.",
+      "options": [
+        "email = NULL",
+        "email IS NULL",
+        "email <> NULL"
+      ],
+      "correct_index": 1,
+      "explanation": "Use IS NULL to test for SQL nullness.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "sql.null_predicate_probe",
+      "repair_activity": "Compare equality and null predicates."
+    },
+    {
+      "id": "dbms.primary_key_probe.v1.repair",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "dbms.primary_key_probe",
+      "difficulty": "easy",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "A table already contains primary key 7. May another row use 7 as that primary key?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if other fields differ"
+      ],
+      "correct_index": 1,
+      "explanation": "Primary keys enforce uniqueness.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "dbms.primary_key_probe",
+      "repair_activity": "Mark duplicate keys in a sample table."
+    },
+    {
+      "id": "os.fragmentation_probe.v1.repair",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "os.fragmentation_probe",
+      "difficulty": "easy",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "A fixed 64-byte allocation stores 60 bytes. What is the four-byte unused space within it?",
+      "options": [
+        "External fragmentation",
+        "Internal fragmentation",
+        "Deadlock"
+      ],
+      "correct_index": 1,
+      "explanation": "Waste inside allocated memory is internal fragmentation.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "os.fragmentation_probe",
+      "repair_activity": "Shade unused space inside allocated blocks."
+    },
+    {
+      "id": "cn.tcp_boundary_probe.v1.repair",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "cn.tcp_boundary_probe",
+      "difficulty": "easy",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "A sender writes two messages to a TCP socket. Can the receiver get both in a single read?",
+      "options": [
+        "No",
+        "Yes",
+        "Only with UDP"
+      ],
+      "correct_index": 1,
+      "explanation": "TCP preserves ordered bytes, not application send boundaries.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "cn.tcp_boundary_probe",
+      "repair_activity": "Draw writes arriving in a single read."
+    },
+    {
+      "id": "oop.dispatch_probe.v1.repair",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "oop.dispatch_probe",
+      "difficulty": "easy",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Java: Parent p=new Child(); Child overrides run(). Which run executes?",
+      "options": [
+        "Parent",
+        "Child",
+        "Neither"
+      ],
+      "correct_index": 1,
+      "explanation": "Java overridden instance methods use runtime receiver type.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "oop.dispatch_probe",
+      "repair_activity": "Trace declared and actual types."
+    },
+    {
+      "id": "interview.nested_count_probe.v1.repair",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "interview.nested_count_probe",
+      "difficulty": "easy",
+      "skill_id": "technical_interview.complexity_explanation",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "technical_interview.complexity_explanation",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Two nested loops each execute four times per outer iteration (outer runs four times). Total body executions?",
+      "options": [
+        "8",
+        "16",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Two full independent n-iteration loops multiply counts.",
+      "assessment_only": true,
+      "diagnostic_purpose": "repair",
+      "misconception_id": "interview.nested_count_probe",
+      "repair_activity": "Count iterations for n=2 and n=3."
+    },
+    {
+      "id": "prog.scalar_copy.v1.retention",
+      "type": "mcq",
+      "topic": "programming",
+      "sub_topic": "prog.scalar_copy",
+      "difficulty": "easy",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "An integer variable holds 15. You assign its value to saved, then set the original to 21. What is saved?",
+      "options": [
+        "36",
+        "21",
+        "15"
+      ],
+      "correct_index": 2,
+      "explanation": "Scalar assignment copies the current numeric value.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "prog.scalar_copy",
+      "repair_activity": "Trace the two scalar variables."
+    },
+    {
+      "id": "c.pointer_value_probe.v1.retention",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "c.pointer_value_probe",
+      "difficulty": "easy",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int a=2; int *p=&a; *p=*p+3; What is a?",
+      "options": [
+        "3",
+        "2",
+        "5"
+      ],
+      "correct_index": 2,
+      "explanation": "Dereferencing a valid pointer accesses its object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "c.pointer_value_probe",
+      "repair_activity": "Draw address and value boxes."
+    },
+    {
+      "id": "cpp.reference_alias_probe.v1.retention",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "cpp.reference_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "cpp.object_lifetime",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.object_lifetime",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int x=11; int& ref=x; x=6; What is ref?",
+      "options": [
+        "0",
+        "11",
+        "6"
+      ],
+      "correct_index": 2,
+      "explanation": "An lvalue reference aliases its object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "cpp.reference_alias_probe",
+      "repair_activity": "Trace an int and its reference."
+    },
+    {
+      "id": "python.list_alias_probe.v1.retention",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "python.list_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "first=[1,2]; second=first; second.pop(); What is first?",
+      "options": [
+        "[2]",
+        "[1, 2]",
+        "[1]"
+      ],
+      "correct_index": 2,
+      "explanation": "List assignment binds names to the same object.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "python.list_alias_probe",
+      "repair_activity": "Compare assignment with list.copy()."
+    },
+    {
+      "id": "java.array_alias_probe.v1.retention",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "java.array_alias_probe",
+      "difficulty": "easy",
+      "skill_id": "java.arrays",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.arrays",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "int[] a={4,5}; int[] b=a; a[1]=9; What is b[1]?",
+      "options": [
+        "4",
+        "5",
+        "9"
+      ],
+      "correct_index": 2,
+      "explanation": "Array assignment copies a reference, not elements.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "java.array_alias_probe",
+      "repair_activity": "Draw two references to one array."
+    },
+    {
+      "id": "dsa.closed_binary_search_probe.v1.retention",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dsa.closed_binary_search_probe",
+      "difficulty": "easy",
+      "skill_id": "dsa.binary_search",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.binary_search",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "In inclusive binary search, low=8, high=9, mid=8, a[8]<target. Which new low guarantees progress?",
+      "options": [
+        "7",
+        "8",
+        "9"
+      ],
+      "correct_index": 2,
+      "explanation": "With inclusive bounds, exclude a ruled-out midpoint.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "dsa.closed_binary_search_probe",
+      "repair_activity": "Trace a shrinking closed interval."
+    },
+    {
+      "id": "ct.accumulator_probe.v1.retention",
+      "type": "mcq",
+      "topic": "computational_thinking",
+      "sub_topic": "ct.accumulator_probe",
+      "difficulty": "easy",
+      "skill_id": "computational_thinking.counters_accumulators",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "computational_thinking.counters_accumulators",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "A counter of points starts at 2, then adds 4 and 7. What total should it hold?",
+      "options": [
+        "2",
+        "7",
+        "13"
+      ],
+      "correct_index": 2,
+      "explanation": "An accumulator retains prior contributions.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "ct.accumulator_probe",
+      "repair_activity": "Trace a running total."
+    },
+    {
+      "id": "pseudocode.exclusive_bound_probe.v1.retention",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "pseudocode.exclusive_bound_probe",
+      "difficulty": "easy",
+      "skill_id": "pseudocode.iteration",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "pseudocode.iteration",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "A loop starts with i=0 and increments by one while i<9. How many times is its body run?",
+      "options": [
+        "8",
+        "10",
+        "9"
+      ],
+      "correct_index": 2,
+      "explanation": "Starting at zero, incrementing by one while i<n visits n indices.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "pseudocode.exclusive_bound_probe",
+      "repair_activity": "List indices before tracing."
+    },
+    {
+      "id": "aptitude.weighted_average_probe.v1.retention",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "aptitude.weighted_average_probe",
+      "difficulty": "easy",
+      "skill_id": "aptitude.averages",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.averages",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "A group of 4 has average 15, a group of 6 has average 25. Combined average?",
+      "options": [
+        "40",
+        "20",
+        "21"
+      ],
+      "correct_index": 2,
+      "explanation": "Overall mean is total sum divided by total count.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "aptitude.weighted_average_probe",
+      "repair_activity": "Convert group means to totals."
+    },
+    {
+      "id": "reasoning.converse_probe.v1.retention",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "reasoning.converse_probe",
+      "difficulty": "easy",
+      "skill_id": "reasoning.syllogisms",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "reasoning.syllogisms",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "All violinists are musicians. Sam is a musician. Must Sam be a violinist?",
+      "options": [
+        "Only if violinists exist",
+        "Yes",
+        "No"
+      ],
+      "correct_index": 2,
+      "explanation": "All A are B does not imply all B are A.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "reasoning.converse_probe",
+      "repair_activity": "Draw A inside B."
+    },
+    {
+      "id": "verbal.agreement_probe.v1.retention",
+      "type": "mcq",
+      "topic": "verbal",
+      "sub_topic": "verbal.agreement_probe",
+      "difficulty": "easy",
+      "skill_id": "verbal.grammar",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "verbal.grammar",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "The cover of these books ___ blue. Present tense.",
+      "options": [
+        "were",
+        "are",
+        "is"
+      ],
+      "correct_index": 2,
+      "explanation": "The head noun governs agreement in these sentences.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "verbal.agreement_probe",
+      "repair_activity": "Underline the head noun."
+    },
+    {
+      "id": "sql.null_predicate_probe.v1.retention",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "sql.null_predicate_probe",
+      "difficulty": "easy",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Find rows where the optional phone field is NULL. Which predicate?",
+      "options": [
+        "phone <> NULL",
+        "phone = NULL",
+        "phone IS NULL"
+      ],
+      "correct_index": 2,
+      "explanation": "Use IS NULL to test for SQL nullness.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "sql.null_predicate_probe",
+      "repair_activity": "Compare equality and null predicates."
+    },
+    {
+      "id": "dbms.primary_key_probe.v1.retention",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "dbms.primary_key_probe",
+      "difficulty": "easy",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "The primary key of a product table is product_id. Two rows have product_id 12 but different prices. Is this allowed?",
+      "options": [
+        "Only if prices differ",
+        "Yes",
+        "No"
+      ],
+      "correct_index": 2,
+      "explanation": "Primary keys enforce uniqueness.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "dbms.primary_key_probe",
+      "repair_activity": "Mark duplicate keys in a sample table."
+    },
+    {
+      "id": "os.fragmentation_probe.v1.retention",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "os.fragmentation_probe",
+      "difficulty": "easy",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "A fixed 8 KiB block contains 6 KiB of data. Name the wasted space inside the block.",
+      "options": [
+        "Page fault",
+        "External fragmentation",
+        "Internal fragmentation"
+      ],
+      "correct_index": 2,
+      "explanation": "Waste inside allocated memory is internal fragmentation.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "os.fragmentation_probe",
+      "repair_activity": "Shade unused space inside allocated blocks."
+    },
+    {
+      "id": "cn.tcp_boundary_probe.v1.retention",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "cn.tcp_boundary_probe",
+      "difficulty": "easy",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "TCP sends a continuous stream. Does each socket read necessarily correspond to exactly one send?",
+      "options": [
+        "Only for small messages",
+        "Yes",
+        "No"
+      ],
+      "correct_index": 2,
+      "explanation": "TCP preserves ordered bytes, not application send boundaries.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "cn.tcp_boundary_probe",
+      "repair_activity": "Draw writes arriving in a single read."
+    },
+    {
+      "id": "oop.dispatch_probe.v1.retention",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "oop.dispatch_probe",
+      "difficulty": "easy",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "Java: Account a=new SavingsAccount(); SavingsAccount overrides fee(). Which fee runs?",
+      "options": [
+        "Neither",
+        "Account",
+        "SavingsAccount"
+      ],
+      "correct_index": 2,
+      "explanation": "Java overridden instance methods use runtime receiver type.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "oop.dispatch_probe",
+      "repair_activity": "Trace declared and actual types."
+    },
+    {
+      "id": "interview.nested_count_probe.v1.retention",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "interview.nested_count_probe",
+      "difficulty": "easy",
+      "skill_id": "technical_interview.complexity_explanation",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode draft; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "technical_interview.complexity_explanation",
+        "version": "1",
+        "estimated_minutes": 2
+      },
+      "question": "For an array of n elements, an algorithm performs a constant operation for every pair of indices i,j independently. Complexity?",
+      "options": [
+        "O(log n)",
+        "O(n)",
+        "O(n^2)"
+      ],
+      "correct_index": 2,
+      "explanation": "Two full independent n-iteration loops multiply counts.",
+      "assessment_only": true,
+      "diagnostic_purpose": "retention",
+      "misconception_id": "interview.nested_count_probe",
+      "repair_activity": "Count iterations for n=2 and n=3."
+    }
+  ]
+}

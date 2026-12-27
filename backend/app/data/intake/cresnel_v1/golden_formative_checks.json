@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "java.jvm.architecture.01": {
+      "prompt": "Which artifact does a compatible JVM execute?",
+      "options": [
+        "Java source text",
+        "Java bytecode",
+        "A screenshot of the source"
+      ],
+      "correct_index": 1,
+      "explanation": "Bytecode is the compiler's output and the JVM's input.",
+      "kind": "formative_only"
+    },
+    "coding.variables.intro.01": {
+      "prompt": "int count = 5; count = 3; What is stored in count?",
+      "options": [
+        "8",
+        "3",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "Assignment replaces the value; it does not add.",
+      "kind": "formative_only"
+    },
+    "java.types_objects.01": {
+      "prompt": "int x = 4; int y = x; y = 6; What is x?",
+      "options": [
+        "6",
+        "0",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "The primitive value was copied into a distinct variable.",
+      "kind": "formative_only"
+    },
+    "java.arrays.declaration.01": {
+      "prompt": "For int[] a = {6,9,15,20}, which index selects 20?",
+      "options": [
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "Four elements have indices 0 through 3.",
+      "kind": "formative_only"
+    },
+    "java.methods.01": {
+      "prompt": "A Java method triple(int n) returns n * 3. What is triple(5)?",
+      "options": [
+        "8",
+        "15",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "The parameter receives 5 and the returned product is 15.",
+      "kind": "formative_only"
+    },
+    "c.pointers.dereference.01": {
+      "prompt": "int x=2; int *p=&x; *p=8; What is x?",
+      "options": [
+        "2",
+        "8",
+        "An address"
+      ],
+      "correct_index": 1,
+      "explanation": "Dereferencing p accesses the int x.",
+      "kind": "formative_only"
+    },
+    "c.loops.for.01": {
+      "prompt": "How many times does the body of for(int i=1;i<4;i++) run?",
+      "options": [
+        "4",
+        "2",
+        "3"
+      ],
+      "correct_index": 2,
+      "explanation": "The body runs at 1, 2 and 3.",
+      "kind": "formative_only"
+    },
+    "cpp.references.intro.01": {
+      "prompt": "int x=8; int y=x; y=2; What is x?",
+      "options": [
+        "8",
+        "2",
+        "10"
+      ],
+      "correct_index": 0,
+      "explanation": "This declaration creates a copy, unlike int& y=x.",
+      "kind": "formative_only"
+    },
+    "cpp.stl.vector.01": {
+      "prompt": "A vector with four elements receives one push_back. What is its last valid index?",
+      "options": [
+        "5",
+        "4",
+        "3"
+      ],
+      "correct_index": 1,
+      "explanation": "The size is now five, so the final index is four.",
+      "kind": "formative_only"
+    },
+    "python.aliasing.mutation.01": {
+      "prompt": "a=[2,4]; b=a.copy(); b[1]=9; What is a[1]?",
+      "options": [
+        "9",
+        "4",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "The shallow copy creates a separate flat list.",
+      "kind": "formative_only"
+    },
+    "python.loops.for_range.01": {
+      "prompt": "Which values does range(3,10,3) produce?",
+      "options": [
+        "3,6,9",
+        "3,6,9,10",
+        "3,4,5,6,7,8,9"
+      ],
+      "correct_index": 0,
+      "explanation": "The step is three and ten is excluded.",
+      "kind": "formative_only"
+    },
+    "dsa.binary_search.01": {
+      "prompt": "Sorted [2,4,6,8,10], target 2. After comparing middle index 2, which inclusive interval remains?",
+      "options": [
+        "2..4",
+        "0..1",
+        "0..2"
+      ],
+      "correct_index": 1,
+      "explanation": "The middle value 6 is too large, so exclude it and everything to its right.",
+      "kind": "formative_only"
+    },
+    "dsa.sliding_window.max_sum.01": {
+      "prompt": "For [4,1,6,2] and k=2, what is the maximum consecutive window sum?",
+      "options": [
+        "7",
+        "8",
+        "11"
+      ],
+      "correct_index": 1,
+      "explanation": "The window sums are 5, 7 and 8; the maximum is 8.",
+      "kind": "formative_only"
+    },
+    "sql.join.inner.01": {
+      "prompt": "Table A has IDs 1 and 2. Table B contains three rows with ID 2 only. How many rows does an inner join on ID return?",
+      "options": [
+        "2",
+        "3",
+        "1"
+      ],
+      "correct_index": 1,
+      "explanation": "Each matching pair contributes a row, and ID 2 has three matches.",
+      "kind": "formative_only"
+    },
+    "os.cpu_scheduling_round_robin.01": {
+      "prompt": "All jobs arrive at zero in queue A(4), B(1), C(2); quantum 2, no overhead. Which finishes first?",
+      "options": [
+        "A",
+        "C",
+        "B"
+      ],
+      "correct_index": 2,
+      "explanation": "A runs for two units, then B finishes in one unit.",
+      "kind": "formative_only"
+    },
+    "networking.dns.01": {
+      "prompt": "Which task belongs to DNS rather than HTTP?",
+      "options": [
+        "Rendering HTML",
+        "Finding address records for a hostname",
+        "Downloading the page body"
+      ],
+      "correct_index": 1,
+      "explanation": "DNS resolves name records; HTTP transfers application resources.",
+      "kind": "formative_only"
+    },
+    "aptitude.percentage.successive.01": {
+      "prompt": "A price of 500 rises by 10% and falls by 10%. What is the final price?",
+      "options": [
+        "500",
+        "495",
+        "490"
+      ],
+      "correct_index": 1,
+      "explanation": "500 × 1.1 × 0.9 = 495.",
+      "kind": "formative_only"
+    },
+    "aptitude.ratios.01": {
+      "prompt": "Split 360 in ratio 1:3. What is the smaller share?",
+      "options": [
+        "120",
+        "90",
+        "270"
+      ],
+      "correct_index": 1,
+      "explanation": "There are four shares of 90; the smaller part is one share.",
+      "kind": "formative_only"
+    },
+    "reasoning.syllogisms.01": {
+      "prompt": "All A are B. No B is C. Can any A be C under these premises?",
+      "options": [
+        "Yes, always",
+        "No",
+        "Cannot determine"
+      ],
+      "correct_index": 1,
+      "explanation": "Because A is a subset of B and B is disjoint from C, A is also disjoint from C.",
+      "kind": "formative_only"
+    },
+    "verbal.vocabulary_context.01": {
+      "prompt": "The room was immaculate; every surface was spotless. What does immaculate mean here?",
+      "options": [
+        "Crowded",
+        "Noisy",
+        "Very clean"
+      ],
+      "correct_index": 2,
+      "explanation": "Spotless supports the meaning very clean.",
+      "kind": "formative_only"
+    }
+  }
+}

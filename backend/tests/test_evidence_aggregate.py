@@ -47,3 +47,26 @@ def test_level_5_requires_transfer_and_retention():
 def test_competence_requires_weighted_evidence():
     assert independent_summary([attempt(str(i),difficulty="easy") for i in range(6)])["level"]==2
     assert independent_summary([attempt(str(i)) for i in range(6)])["level"]==3
+
+
+def test_reviewed_family_variants_do_not_multiply_mastery():
+    mapping={"family":"same-family","mapping_version":"1","components":["dsa.arrays.max"]}
+    rows=[attempt("a",False,cognitive_mapping_snapshot=mapping),
+          attempt("b",True,cognitive_mapping_snapshot={**mapping,"mapping_version":"2"}),
+          attempt("c",True,cognitive_mapping_snapshot={**mapping,"family":"different"}),
+          attempt("legacy",True)]
+    summary=independent_summary(rows)
+    assert summary["distinct_question_ids"]==4
+    assert summary["distinct_questions"]==3
+    assert summary["mapped_families"]==2
+    assert summary["unmapped_evidence"]==1
+    assert summary["correct"]==2
+    assert [x["question_id"] for x in summary["observations"]]==["a","c","legacy"]
+
+
+def test_assisted_attempt_does_not_consume_family():
+    mapping={"family":"f","mapping_version":"1"}
+    rows=[attempt("a",True,evidence_type="assisted",cognitive_mapping_snapshot=mapping),
+          attempt("b",True,cognitive_mapping_snapshot=mapping)]
+    assert independent_summary(rows)["mapped_families"]==1
+    assert independent_summary(rows)["distinct_questions"]==1

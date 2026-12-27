@@ -1,0 +1,48 @@
+{
+  "schema": "bountycode_visual_architecture/1",
+  "status": "PROPOSED_PLAN_ONLY",
+  "baseline": "ab63a01ba742f52db2b69df72d70234cc23e87e2",
+  "architecture": "modular_monolith",
+  "modules": [
+    "content",
+    "practice",
+    "assessment",
+    "execution",
+    "cognition",
+    "progress",
+    "planning",
+    "placement",
+    "identity",
+    "billing"
+  ],
+  "shared_frontend": [
+    "primitive_registry",
+    "scene_player",
+    "semantic_anchors",
+    "motion",
+    "design_tokens",
+    "accessibility"
+  ],
+  "surfaces": [
+    "lesson",
+    "problem_neutral",
+    "hint",
+    "solution",
+    "repair",
+    "revision"
+  ],
+  "hint_stages": [
+    "attention",
+    "observation",
+    "strategy",
+    "partial_trace"
+  ],
+  "solution_reveal_separate": true,
+  "authority": {
+    "official_grade": "trusted_server",
+    "progress": "existing_canonical_writer",
+    "assessment_visuals": "reviewed_neutral_only",
+    "practice_hint_access": "owned_encounter"
+  },
+  "compatibility": "versioned data, registered primitives, reverse dependency index, regression gates and rollback"
+}

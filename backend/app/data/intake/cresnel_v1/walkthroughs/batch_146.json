@@ -1,0 +1,4949 @@
+{
+  "schema": 1,
+  "source_blob": "726c5e3f553d3032ebad5dfb18d26841c2c8b47a",
+  "source_batch": 146,
+  "family": "parametric:string-overlapping-occurrences",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "19"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-overlapping-occurrences-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string overlapping occurrences",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Text",
+                "value": "aaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "label": "Pattern",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "19"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Match: count it and advance by one.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "20"
+              },
+              {
+                "label": "part",
+                "value": "aa"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Advancing by pattern length would skip overlaps.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(nm)",
+          "space": "O(m)",
+          "assumptions": "Direct substring comparisons, pattern length m."
+        }
+      }
+    }
+  ]
+}

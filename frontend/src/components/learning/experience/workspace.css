@@ -74,3 +74,19 @@
   .bc-workspace .bc-choice,
   .bc-workspace .bc-question-card { transition: none; }
 }
+
+/* Shared signed-in experience. Do not animate active lesson controls or editor surfaces. */
+.bc-workspace{--pp-canvas:#f8f8f3;--pp-border:#dce3d9;--bg-base:#f8f8f3;background:#f8f8f3}
+.bc-workspace>div>aside{background:#fffefa;border-color:#dce3d9}
+.bc-workspace>div>div>header{background:#fffefa;border-color:#dce3d9}
+.bc-workspace-brand{display:grid;gap:9px;margin:0 0 34px;padding:0 4px}
+.bc-workspace-brand>span{font-size:9px;font-weight:750;letter-spacing:.17em;color:#53665b}
+.bc-workspace nav button[aria-current=page]{position:relative;background:#e5eee5;color:#174d3b}
+.bc-workspace-current{margin-left:auto;width:5px;height:19px;border-radius:3px;background:#174d3b;transform-origin:center}
+.bc-workspace-route{display:flex;align-items:center;gap:12px;min-width:0}
+.bc-workspace-route-label{font-size:13px;font-weight:700;color:#34493e}
+.bc-workspace main:not(.bc-workspace-focus main)>header[data-workspace-intro] h1{font-family:Manrope,Inter,sans-serif;letter-spacing:-.045em}
+.bc-workspace:not(.bc-workspace-focus) main>header[data-workspace-intro]{padding:4px 0 12px;border-bottom:1px solid #dce3d9}
+.bc-workspace:not(.bc-workspace-focus) .bc-choice,.bc-workspace:not(.bc-workspace-focus) .bc-question-card{box-shadow:0 3px 10px #23342f07}
+.bc-workspace-focus{background:#fff}
+@media(max-width:480px){.bc-workspace-route{gap:7px}.bc-workspace-route-label{font-size:11px}.bc-workspace-route .bci-brand{font-size:16px}.bc-workspace-route .bci-brand img{width:25px}}

@@ -473,7 +473,7 @@ async def onboarding_status(
 ):
     auth_service = PostgresAuthService(session)
     db_user = await auth_service.get_user_by_id(UUID(user["id"]))
-    onboarding = db_user.onboarding if db_user else {}
+    onboarding = (db_user.onboarding or {}) if db_user else {}
     return {
         "completed": onboarding.get("completed", False),
         "class": onboarding.get("class"),
@@ -499,6 +499,8 @@ async def onboarding_complete(
         "completed_at": datetime.now(timezone.utc).isoformat(),
     }
     await auth_service.update_onboarding(UUID(user["id"]), onboarding)
+    # Confirm completion only after the merged profile is durably committed.
+    await session.commit()
 
     # Beta funnel: track onboarding completion
     try:
@@ -570,10 +572,13 @@ async def establish_supabase_session(
 ):
     """Idempotent app profile bootstrap; verified JWT + confirmed email required."""
     from app.services.supabase_identity import establish_app_user
-    from app.middleware.auth import _finalize_user
+    from app.middleware.auth import _finalize_supabase_user
 
-    user = await establish_app_user(session, _supabase_bearer(request))
-    return {"user": _finalize_user(user)}
+    token = _supabase_bearer(request)
+    user = await establish_app_user(session, token)
+    # Use this transaction's profile during bootstrap; a newly linked account
+    # receives its founder role on the next authenticated /me request.
+    return {"user": await _finalize_supabase_user(user, token)}
 
 
 @router.post("/supabase/claim")
@@ -584,7 +589,8 @@ async def claim_supabase_legacy_account(
 ):
     """Bind an existing app account only after proving its old password."""
     from app.services.supabase_identity import claim_legacy_user
-    from app.middleware.auth import _finalize_user
+    from app.middleware.auth import _finalize_supabase_user
 
-    user = await claim_legacy_user(session, _supabase_bearer(request), data.password)
-    return {"user": _finalize_user(user)}
+    token = _supabase_bearer(request)
+    user = await claim_legacy_user(session, token, data.password)
+    return {"user": await _finalize_supabase_user(user, token)}

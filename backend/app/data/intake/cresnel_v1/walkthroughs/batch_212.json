@@ -1,0 +1,1749 @@
+{
+  "schema": 1,
+  "source_blob": "35731b5d5cf77fdd1c68630db4d90def0fb6198b",
+  "source_batch": 212,
+  "family": "parametric:constraint-four-task-order",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-constraint-four-task-order-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → B → C → D. Slot 1 contains A.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → B → C → D"
+              },
+              {
+                "label": "Requested slot",
+                "value": "1"
+              },
+              {
+                "label": "Task",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → B → D → C. Slot 2 contains B.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → B → D → C"
+              },
+              {
+                "label": "Requested slot",
+                "value": "2"
+              },
+              {
+                "label": "Task",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → C → B → D. Slot 3 contains B.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → C → B → D"
+              },
+              {
+                "label": "Requested slot",
+                "value": "3"
+              },
+              {
+                "label": "Task",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → C → D → B. Slot 4 contains B.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → C → D → B"
+              },
+              {
+                "label": "Requested slot",
+                "value": "4"
+              },
+              {
+                "label": "Task",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → D → B → C. Slot 1 contains A.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → D → B → C"
+              },
+              {
+                "label": "Requested slot",
+                "value": "1"
+              },
+              {
+                "label": "Task",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "D",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "A → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → D → C → B. Slot 2 contains D.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → D → C → B"
+              },
+              {
+                "label": "Requested slot",
+                "value": "2"
+              },
+              {
+                "label": "Task",
+                "value": "D"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force B → A → C → D. Slot 3 contains C.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "B → A → C → D"
+              },
+              {
+                "label": "Requested slot",
+                "value": "3"
+              },
+              {
+                "label": "Task",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force B → A → D → C. Slot 4 contains C.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "B → A → D → C"
+              },
+              {
+                "label": "Requested slot",
+                "value": "4"
+              },
+              {
+                "label": "Task",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force B → C → A → D. Slot 1 contains B.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "B → C → A → D"
+              },
+              {
+                "label": "Requested slot",
+                "value": "1"
+              },
+              {
+                "label": "Task",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force B → C → D → A. Slot 2 contains C.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "B → C → D → A"
+              },
+              {
+                "label": "Requested slot",
+                "value": "2"
+              },
+              {
+                "label": "Task",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force B → D → A → C. Slot 3 contains A.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "B → D → A → C"
+              },
+              {
+                "label": "Requested slot",
+                "value": "3"
+              },
+              {
+                "label": "Task",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force B → D → C → A. Slot 4 contains A.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "B → D → C → A"
+              },
+              {
+                "label": "Requested slot",
+                "value": "4"
+              },
+              {
+                "label": "Task",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force C → A → B → D. Slot 1 contains C.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "C → A → B → D"
+              },
+              {
+                "label": "Requested slot",
+                "value": "1"
+              },
+              {
+                "label": "Task",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force C → A → D → B. Slot 2 contains A.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "C → A → D → B"
+              },
+              {
+                "label": "Requested slot",
+                "value": "2"
+              },
+              {
+                "label": "Task",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force C → B → A → D. Slot 3 contains A.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "C → B → A → D"
+              },
+              {
+                "label": "Requested slot",
+                "value": "3"
+              },
+              {
+                "label": "Task",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "D → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force C → B → D → A. Slot 4 contains A.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "C → B → D → A"
+              },
+              {
+                "label": "Requested slot",
+                "value": "4"
+              },
+              {
+                "label": "Task",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force C → D → A → B. Slot 1 contains C.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "C → D → A → B"
+              },
+              {
+                "label": "Requested slot",
+                "value": "1"
+              },
+              {
+                "label": "Task",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "D",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force C → D → B → A. Slot 2 contains D.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "C → D → B → A"
+              },
+              {
+                "label": "Requested slot",
+                "value": "2"
+              },
+              {
+                "label": "Task",
+                "value": "D"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force D → A → B → C. Slot 3 contains B.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "D → A → B → C"
+              },
+              {
+                "label": "Requested slot",
+                "value": "3"
+              },
+              {
+                "label": "Task",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → A"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force D → A → C → B. Slot 4 contains B.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "D → A → C → B"
+              },
+              {
+                "label": "Requested slot",
+                "value": "4"
+              },
+              {
+                "label": "Task",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "D",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force D → B → A → C. Slot 1 contains D.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "D → B → A → C"
+              },
+              {
+                "label": "Requested slot",
+                "value": "1"
+              },
+              {
+                "label": "Task",
+                "value": "D"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "C → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force D → B → C → A. Slot 2 contains B.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "D → B → C → A"
+              },
+              {
+                "label": "Requested slot",
+                "value": "2"
+              },
+              {
+                "label": "Task",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force D → C → A → B. Slot 3 contains A.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "D → C → A → B"
+              },
+              {
+                "label": "Requested slot",
+                "value": "3"
+              },
+              {
+                "label": "Task",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "B → A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force D → C → B → A. Slot 4 contains A.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "D → C → B → A"
+              },
+              {
+                "label": "Requested slot",
+                "value": "4"
+              },
+              {
+                "label": "Task",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → B → C → D. Slot 1 contains A.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → B → C → D"
+              },
+              {
+                "label": "Requested slot",
+                "value": "1"
+              },
+              {
+                "label": "Task",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → B → D → C. Slot 2 contains B.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → B → D → C"
+              },
+              {
+                "label": "Requested slot",
+                "value": "2"
+              },
+              {
+                "label": "Task",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → D"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → C → B → D. Slot 3 contains B.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → C → B → D"
+              },
+              {
+                "label": "Requested slot",
+                "value": "3"
+              },
+              {
+                "label": "Task",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "D → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → C → D → B. Slot 4 contains B.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → C → D → B"
+              },
+              {
+                "label": "Requested slot",
+                "value": "4"
+              },
+              {
+                "label": "Task",
+                "value": "B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "B → C"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → D → B → C. Slot 1 contains A.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → D → B → C"
+              },
+              {
+                "label": "Requested slot",
+                "value": "1"
+              },
+              {
+                "label": "Task",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-constraint-four-task-order-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Find a unique task order",
+        "answer": "D",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Place the fixed adjacent pair, then order the two remaining tasks.",
+            "cells": [
+              {
+                "label": "Fixed pair",
+                "value": "C → B"
+              },
+              {
+                "label": "Other pair",
+                "value": "A → D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The constraints force A → D → C → B. Slot 2 contains D.",
+            "cells": [
+              {
+                "label": "Order",
+                "value": "A → D → C → B"
+              },
+              {
+                "label": "Requested slot",
+                "value": "2"
+              },
+              {
+                "label": "Task",
+                "value": "D"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

@@ -21,7 +21,6 @@ from sqlalchemy import select
 from app.database import get_session_factory
 from app.models.identity import User
 from app.repositories.identity import UserProfileRepository
-from app.data.company_blueprints import company_blueprints
 
 from app.middleware.auth import get_current_user
 from app.services.daily_planner import get_daily_plan, get_weekly_plan
@@ -142,12 +141,11 @@ STUDY_LANGUAGES = ("c", "cpp", "python", "java")
 
 
 def _company_options():
-    options = []
-    for key, bp in company_blueprints.get("company_blueprints", {}).items():
-        roles = bp.get("hiring_tracks") or [bp.get("role") or "general"]
-        options.append({"id": key, "name": bp.get("name", key),
-                        "roles": [{"id": str(role), "name": str(role)} for role in roles]})
-    return options
+    from app.services.company_lens import directory
+    return [{"id": row["id"], "name": row["name"], "blueprint_status": row["status"],
+             "roles": [{"id": role, "name": role} for role in row["roles"]] or
+                      [{"id": "general", "name": "Shared preparation (no verified role blueprint)"}]}
+            for row in directory()]
 
 
 class StudyTarget(BaseModel):

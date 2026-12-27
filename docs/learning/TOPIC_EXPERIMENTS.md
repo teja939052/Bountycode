@@ -1,0 +1,5 @@
+# Topic-specific ordinary lesson experiments
+
+Four explicitly mapped examples reuse the ordinary lesson player: inclusive loop bounds, LEFT JOIN multiplicity, cost-based profit/loss, and single-instance wait-for graph cycles. All four bindings were checked against the authored intake records. The visual treatments differ by mechanism and are local, lightweight, keyboard-accessible, and reduced-motion aware. The existing general skill experiments remain the fallback; these four suppress the generic foundation lab to avoid duplicate experiences.
+
+The simulations are formative and do not publish the corresponding draft lessons or grant mastery, rewards or badges. Independent assessment and canonical reward ownership remain unchanged. No compiler or external AI dependency was added. The 16 model assertions were executed in the connector scripting environment against the same pure functions exported by conceptModels.mjs; the committed Vitest suite, TypeScript build, mobile/browser rendering and end-to-end evidence/reward integration still require execution in a repository checkout.

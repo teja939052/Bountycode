@@ -106,7 +106,7 @@ export function missionFromJourneyNext(next: Record<string, unknown> | null | un
     to = `/lesson/${encodeURIComponent(level)}`;
     toLabel = "Open lesson";
   } else if (kind === "repair" && skillId) {
-    to = `/mission/retest:${encodeURIComponent(skillId)}`;
+    to = `/prepare/repair/${encodeURIComponent(skillId)}`;
     toLabel = "Start repair retest";
   } else if (kind === "review") {
     to = "/skills";
@@ -148,7 +148,7 @@ export function missionFromRepairMission(m: Record<string, unknown>): Mission {
     description: str(m["description"], "Targeted repair, then a verified retest to prove it."),
     skill_id: skill || undefined,
     estimated_minutes: 20,
-    to: skill ? `/mission/retest:${encodeURIComponent(skill)}` : "/skills",
+    to: skill ? `/prepare/repair/${encodeURIComponent(skill)}` : "/skills",
     to_label: "Start repair retest",
     status: "available",
   };

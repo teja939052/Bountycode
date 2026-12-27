@@ -19,6 +19,7 @@ from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.curriculum_quarantine import is_servable
 from app.content.lesson_public import public_lesson_content
 from app.content.lesson_access import lesson_available, preview_enabled
+from app.content.cresnel_review import load_review
 from pathlib import Path
 
 # Convert representative examples to dicts for JSON serialization
@@ -307,3 +308,17 @@ async def list_lesson_content(user=Depends(get_current_user)):
             for lid, ldict in LESSON_CONTENT_CACHE.items() if lesson_available(ldict, lid, preview=preview_enabled())
         ]
     }
+
+
+@router.get("/cresnel-review/{slug}")
+async def get_cresnel_review(slug: str = FastAPIPath(..., min_length=1, max_length=255), user=Depends(get_current_user)):
+    """Authenticated, explicit non-production review; never grades or publishes."""
+    if not preview_enabled():
+        raise HTTPException(404, "Review unavailable")
+    if not lesson_available(LESSON_CONTENT_CACHE.get(slug), slug, preview=True):
+        raise HTTPException(404, "Review unavailable")
+    story = load_review(slug)
+    if story is None:
+        raise HTTPException(404, "Review unavailable")
+    from fastapi.responses import JSONResponse
+    return JSONResponse(story, headers={"Cache-Control": "no-store"})

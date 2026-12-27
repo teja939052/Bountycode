@@ -90,7 +90,17 @@ def normalized_choice(raw):
         if raw.get(name) is not None:
             val=raw[name]
             # Some banks explicitly store the letter in answer and text in answer_text.
-            match=[i for i,v in enumerate(labels) if v==val] if name=="answer" and val in labels else [i for i,v in enumerate(values) if v==val]
+            text_matches=[i for i,v in enumerate(values) if v==val]
+            label_matches=[i for i,v in enumerate(labels) if v==val] if name=="answer" else []
+            if label_matches and text_matches and label_matches!=text_matches:
+                # A literal letter can also be an option label. Only an explicit,
+                # consistent answer_key can disambiguate the literal answer text.
+                if (raw.get("answer_key") is None or len(text_matches)!=1
+                        or not keys or any(k!=text_matches[0] for k in keys)):
+                    raise ValueError("ambiguous answer label and text")
+                match=text_matches
+            else:
+                match=label_matches or text_matches
             if len(match)!=1:raise ValueError("ambiguous or unmatched answer")
             keys.extend(match)
     keys.extend(i for i,v in enumerate(options) if isinstance(v,dict) and v.get("is_correct") is True)

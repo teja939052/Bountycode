@@ -1,0 +1,5 @@
+# Batch 11 — reusable learning activity expansion
+
+300 additional distinct locked identities relative to Batches 6–10: 145 DSA contrast activities (valid paired authored examples in all four language lenses), 4 C++ transfer activities, and 151 transfer activities across DBMS (42), OS (28), networking (21), SQL (31) and quantitative aptitude (29). Exact curriculum identity and draft state checked. Earlier pre-Batch-6 foundation/pattern labs may already exist for some of these concepts; the added activity is not necessarily the first interactivity for a lesson. No new answer keys or simulators. Reused the existing contrast and transfer components; default-off flags remain. Contrast now checks exact lesson version and skill in learn phase. Added a cross-manifest duplicate-count regression test. Batch 11 manifests are spread into the existing exported maps. No test execution, browser verification, independent semantic review, deployment or publication in this connector session.
+
+Cumulative 1850 distinct locked concept identities across Batches 6–11; 200 remaining. Structural activity-binding coverage only, not released curriculum coverage.

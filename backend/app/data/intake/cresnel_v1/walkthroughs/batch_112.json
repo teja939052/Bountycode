@@ -1,0 +1,3061 @@
+{
+  "schema": 1,
+  "source_blob": "cff967817496fa6cc63fa63c10e154c9e75b2732",
+  "source_batch": 112,
+  "family": "parametric:trie-prefix-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-trie-prefix-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "ab, q0, r0, z0, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "q0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "r0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aab, aac, aad1, z1, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aac"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aad1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aac"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aad1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaab, q2, aaad2, z2, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "q2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaad2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaad2"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaab, aaaac, r3, z3, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaac"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "r3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaac"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "ab, q4, ad4, z4, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "q4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ad4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ad4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aab, aac, aad5, z5, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aac"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aad5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aac"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aad5"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaab, q6, r6, z6, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "q6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "r6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaab, aaaac, aaaad7, z7, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaac"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaad7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaac"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaad7"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "ab, q8, ad8, z8, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "q8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ad8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ad8"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aab, aac, r9, z9, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aac"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "r9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aac"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaab, q10, aaad10, z10, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "q10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaad10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaad10"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaab, aaaac, aaaad11, z11, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaac"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaad11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaac"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaad11"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "ab, q12, r12, z12, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "q12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "r12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aab, aac, aad13, z13, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aac"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aad13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aac"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aad13"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaab, q14, aaad14, z14, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "q14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaad14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaad14"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaab, aaaac, r15, z15, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaac"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "r15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaac"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "ab, q16, ad16, z16, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "q16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ad16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ad16"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aab, aac, aad17, z17, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aac"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aad17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aac"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aad17"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaab, q18, r18, z18, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "q18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "r18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-trie-prefix-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through trie prefix count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaab, aaaac, aaaad19, z19, ab"
+              },
+              {
+                "label": "Prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaac"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaad19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "z19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Insert one distinct word, marking its final node.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "ab"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "a"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the requested prefix edge.",
+            "cells": [
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              },
+              {
+                "label": "exists",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaab"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaac"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count a distinct terminal word under the prefix.",
+            "cells": [
+              {
+                "label": "word",
+                "value": "aaaad19"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Inserting a duplicate word does not add a terminal; a missing prefix gives zero.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(L + S) query",
+          "space": "O(h) query stack",
+          "assumptions": "Prefix length L and nodes S in matching subtree; trie storage/build excluded."
+        }
+      }
+    }
+  ]
+}

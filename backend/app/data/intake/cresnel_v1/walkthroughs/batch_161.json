@@ -1,0 +1,1369 @@
+{
+  "schema": 1,
+  "source_blob": "c3c4b55fb55faf4a018fcfd6f5895f59b4e7e606",
+  "source_batch": 161,
+  "family": "parametric:dp-coin-combinations-two-denoms",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp coin combinations two denoms",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Complete this denomination before moving to the next.",
+            "cells": [
+              {
+                "label": "coin",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Coin-first iteration counts combinations rather than orderings.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(AC)",
+          "space": "O(A)",
+          "assumptions": "A amount and C coin types."
+        }
+      }
+    }
+  ]
+}

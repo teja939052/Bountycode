@@ -1,0 +1,60 @@
+{
+  "schema": "bountycode_experience_architecture/1",
+  "status": "PROPOSED_PLAN_ONLY",
+  "baseline": "069cb039883aec22d57f35bff71c7f363b11c970",
+  "scopes": [
+    "platform",
+    "area",
+    "area_subject",
+    "content_exception"
+  ],
+  "areas": [
+    "landing",
+    "auth",
+    "navigation",
+    "dashboard",
+    "curriculum",
+    "learning",
+    "practice",
+    "hints",
+    "solutions",
+    "compiler",
+    "assessment",
+    "progress",
+    "planner",
+    "placement",
+    "settings",
+    "faculty",
+    "admin"
+  ],
+  "editable": [
+    "semantic_tokens",
+    "registered_component_variant",
+    "layout_recipe",
+    "motion_recipe",
+    "subject_palette"
+  ],
+  "non_overridable": [
+    "authorization",
+    "grading",
+    "evidence",
+    "release_governance",
+    "reduced_motion",
+    "accessibility_minimums"
+  ],
+  "precedence": [
+    "platform",
+    "area",
+    "area_subject",
+    "content_exception"
+  ],
+  "same_scope": "component_specific_over_general_reject_equal_conflicts",
+  "release": {
+    "preview_only_until_validated": true,
+    "approval_required": true,
+    "immutable_version": true,
+    "rollback": true,
+    "assessment_pin": true
+  },
+  "implementation": "not_started"
+}

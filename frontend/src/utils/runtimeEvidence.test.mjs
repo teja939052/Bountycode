@@ -14,6 +14,11 @@ test("bounds output and strips untrusted verdicts",()=>{
 test("sanitizes phase/profile and exact run identity",()=>{
  assert.equal(normalizeRuntimePhase("running"),"executing");assert.equal(normalizeRuntimePhase("fake"),null);
  assert.deepEqual(runtimeProfile({language:"c",phases:{compileMs:9}},"c"),{language:"c",phases:{compileMs:9}});
+ assert.deepEqual(runtimeProfile({language:"cpp",phases:{pchBytes:20000000,pchCacheHit:1}},"cpp"),{language:"cpp",phases:{pchBytes:20000000,pchCacheHit:1}});
+ assert.equal(runtimeProfile({language:"cpp",phases:{pchBytes:64*1024*1024+1}},"cpp"),null);
+ assert.equal(runtimeProfile({language:"cpp",phases:{compileMs:3600001}},"cpp"),null);
+ assert.deepEqual(runtimeProfile({language:"java",phases:{"executionStage_pristine-vm-claimed":12}},"java"),{language:"java",phases:{"executionStage_pristine-vm-claimed":12}});
+ assert.equal(runtimeProfile({language:"java",phases:{"invalid key":12}},"java"),null);
  for(const message of [{language:"java",phases:{}},{language:"c",phases:{ms:-1}},{language:"c",phases:{ms:Infinity}},{language:"c",phases:[]}])assert.equal(runtimeProfile(message,"c"),null);
  assert.notEqual(runIdentity("c","x",""),runIdentity("c","x"," "));
  assert.notEqual(runIdentity("c","x","",[{expected:"1"}]),runIdentity("c","x","",[{expected:"2"}]));

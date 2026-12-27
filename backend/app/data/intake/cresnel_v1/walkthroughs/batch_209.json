@@ -1,0 +1,1869 @@
+{
+  "schema": 1,
+  "source_blob": "d5f25d706ece5748973d987f4672dd52d5fd75a7",
+  "source_batch": 209,
+  "family": "parametric:linear-row-adjacency",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-linear-row-adjacency-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "A",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "B right of A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "A",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "B right of A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A occupies 1, B occupies 2, and C occupies 5. Thus seat 1 contains A; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:A, 2:B, 5:C"
+              },
+              {
+                "label": "Requested",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "B",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "C left of B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "B",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "C left of B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "B occupies 6, C occupies 5, and D occupies 1. Thus seat 5 contains C; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "6:B, 5:C, 1:D"
+              },
+              {
+                "label": "Requested",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "E",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "C",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "D right of C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "C",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "D right of C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "C occupies 1, D occupies 2, and E occupies 7. Thus seat 7 contains E; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:C, 2:D, 7:E"
+              },
+              {
+                "label": "Requested",
+                "value": "E"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "D",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "D",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "E left of D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "D",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "E left of D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "D occupies 8, E occupies 7, and F occupies 1. Thus seat 8 contains D; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "8:D, 7:E, 1:F"
+              },
+              {
+                "label": "Requested",
+                "value": "D"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "F",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "E",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "F right of E"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "E",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "F right of E"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "E occupies 1, F occupies 2, and G occupies 5. Thus seat 2 contains F; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:E, 2:F, 5:G"
+              },
+              {
+                "label": "Requested",
+                "value": "F"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "H",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "F",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "G left of F"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "F",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "G left of F"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "F occupies 6, G occupies 5, and H occupies 1. Thus seat 1 contains H; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "6:F, 5:G, 1:H"
+              },
+              {
+                "label": "Requested",
+                "value": "H"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "G",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "G",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "H right of G"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "G",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "H right of G"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "G occupies 1, H occupies 2, and I occupies 7. Thus seat 1 contains G; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:G, 2:H, 7:I"
+              },
+              {
+                "label": "Requested",
+                "value": "G"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "I",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "H",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "I left of H"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "H",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "I left of H"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "H occupies 8, I occupies 7, and J occupies 1. Thus seat 7 contains I; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "8:H, 7:I, 1:J"
+              },
+              {
+                "label": "Requested",
+                "value": "I"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "K",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "I",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "J right of I"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "I",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "J right of I"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "I occupies 1, J occupies 2, and K occupies 5. Thus seat 5 contains K; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:I, 2:J, 5:K"
+              },
+              {
+                "label": "Requested",
+                "value": "K"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "J",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "J",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "K left of J"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "J",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "K left of J"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "J occupies 6, K occupies 5, and L occupies 1. Thus seat 6 contains J; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "6:J, 5:K, 1:L"
+              },
+              {
+                "label": "Requested",
+                "value": "J"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "L",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "K",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "L right of K"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "K",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "L right of K"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "K occupies 1, L occupies 2, and M occupies 7. Thus seat 2 contains L; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:K, 2:L, 7:M"
+              },
+              {
+                "label": "Requested",
+                "value": "L"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "N",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "L",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "M left of L"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "L",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "M left of L"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "L occupies 8, M occupies 7, and N occupies 1. Thus seat 1 contains N; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "8:L, 7:M, 1:N"
+              },
+              {
+                "label": "Requested",
+                "value": "N"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "M",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "M",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "N right of M"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "M",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "N right of M"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "M occupies 1, N occupies 2, and O occupies 5. Thus seat 1 contains M; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:M, 2:N, 5:O"
+              },
+              {
+                "label": "Requested",
+                "value": "M"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "O",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "N",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "O left of N"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "N",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "O left of N"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "N occupies 6, O occupies 5, and P occupies 1. Thus seat 5 contains O; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "6:N, 5:O, 1:P"
+              },
+              {
+                "label": "Requested",
+                "value": "O"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "Q",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "O",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "P right of O"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "O",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "P right of O"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "O occupies 1, P occupies 2, and Q occupies 7. Thus seat 7 contains Q; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:O, 2:P, 7:Q"
+              },
+              {
+                "label": "Requested",
+                "value": "Q"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "A",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "B left of A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "A",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "B left of A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A occupies 8, B occupies 7, and C occupies 1. Thus seat 8 contains A; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "8:A, 7:B, 1:C"
+              },
+              {
+                "label": "Requested",
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "B",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "C right of B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "B",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "C right of B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "B occupies 1, C occupies 2, and D occupies 5. Thus seat 2 contains C; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:B, 2:C, 5:D"
+              },
+              {
+                "label": "Requested",
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "E",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "C",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "D left of C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "C",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "D left of C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "C occupies 6, D occupies 5, and E occupies 1. Thus seat 1 contains E; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "6:C, 5:D, 1:E"
+              },
+              {
+                "label": "Requested",
+                "value": "E"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "D",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "D",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "E right of D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "D",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "E right of D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "D occupies 1, E occupies 2, and F occupies 7. Thus seat 1 contains D; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:D, 2:E, 7:F"
+              },
+              {
+                "label": "Requested",
+                "value": "D"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "F",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "E",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "F left of E"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "E",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "F left of E"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "E occupies 8, F occupies 7, and G occupies 1. Thus seat 7 contains F; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "8:E, 7:F, 1:G"
+              },
+              {
+                "label": "Requested",
+                "value": "F"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "H",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "F",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "G right of F"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "F",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "G right of F"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "F occupies 1, G occupies 2, and H occupies 5. Thus seat 5 contains H; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:F, 2:G, 5:H"
+              },
+              {
+                "label": "Requested",
+                "value": "H"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "G",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "G",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "H left of G"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "G",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "H left of G"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "G occupies 6, H occupies 5, and I occupies 1. Thus seat 6 contains G; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "6:G, 5:H, 1:I"
+              },
+              {
+                "label": "Requested",
+                "value": "G"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "I",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "H",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "I right of H"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "H",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "I right of H"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "H occupies 1, I occupies 2, and J occupies 7. Thus seat 2 contains I; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:H, 2:I, 7:J"
+              },
+              {
+                "label": "Requested",
+                "value": "I"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "K",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "I",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "J left of I"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "I",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "J left of I"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "I occupies 8, J occupies 7, and K occupies 1. Thus seat 1 contains K; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "8:I, 7:J, 1:K"
+              },
+              {
+                "label": "Requested",
+                "value": "K"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "J",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "J",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "K right of J"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "J",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "K right of J"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "J occupies 1, K occupies 2, and L occupies 5. Thus seat 1 contains J; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:J, 2:K, 5:L"
+              },
+              {
+                "label": "Requested",
+                "value": "J"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "L",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "K",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "L left of K"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "K",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "L left of K"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "K occupies 6, L occupies 5, and M occupies 1. Thus seat 5 contains L; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "6:K, 5:L, 1:M"
+              },
+              {
+                "label": "Requested",
+                "value": "L"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "N",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "L",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "M right of L"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "L",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "M right of L"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "L occupies 1, M occupies 2, and N occupies 7. Thus seat 7 contains N; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:L, 2:M, 7:N"
+              },
+              {
+                "label": "Requested",
+                "value": "N"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "M",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "M",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "N left of M"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "M",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "N left of M"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "M occupies 8, N occupies 7, and O occupies 1. Thus seat 8 contains M; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "8:M, 7:N, 1:O"
+              },
+              {
+                "label": "Requested",
+                "value": "M"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "O",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "N",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "O right of N"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "N",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "O right of N"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "N occupies 1, O occupies 2, and P occupies 5. Thus seat 2 contains O; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "1:N, 2:O, 5:P"
+              },
+              {
+                "label": "Requested",
+                "value": "O"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Linear seating with fixed constraints",
+        "answer": "Q",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "O",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "P left of O"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "O",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "P left of O"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "O occupies 6, P occupies 5, and Q occupies 1. Thus seat 1 contains Q; the other seats need not be uniquely determined.",
+            "cells": [
+              {
+                "label": "Fixed seats",
+                "value": "6:O, 5:P, 1:Q"
+              },
+              {
+                "label": "Requested",
+                "value": "Q"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

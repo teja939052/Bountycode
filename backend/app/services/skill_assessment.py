@@ -168,10 +168,14 @@ async def get_readiness_score(user_id: str) -> dict:
             "distinct_skills": 0,
         }
 
-    probs = [s["mastery_probability"] for s in skills]
-    overall = sum(probs) / len(probs) if probs else 0
+    # Unknown skills are not positive readiness evidence. This is a
+    # conservative index over tracked skills, not employer certification.
+    eligible = [s for s in skills if s["status"] != "insufficient_evidence"]
+    overall = sum(s["mastery_probability"] for s in eligible) / len(skills)
 
-    if overall >= 0.80:
+    if not eligible:
+        level = "not_assessed"
+    elif overall >= 0.80:
         level = "ready"
     elif overall >= 0.60:
         level = "developing"
@@ -180,7 +184,7 @@ async def get_readiness_score(user_id: str) -> dict:
     else:
         level = "not_assessed"
 
-    assessed = sum(1 for s in skills if s["status"] != "insufficient_evidence")
+    assessed = len(eligible)
 
     return {
         "user_id": user_id,
@@ -188,11 +192,13 @@ async def get_readiness_score(user_id: str) -> dict:
         "readiness_level": level,
         "distinct_skills": len(skills),
         "assessed_skills": assessed,
+        "assessment_coverage": round(assessed / len(skills), 4),
+        "readiness_scope": "tracked_skills_not_company_certification",
         "skills": [
             {
                 "skill_id": s["skill_id"],
                 "name": s["name"],
-                "score": round(s["mastery_probability"] * 100, 1),
+                "score": round(s["mastery_probability"] * 100, 1) if s["status"] != "insufficient_evidence" else 0,
                 "mastery_level": s["mastery_level"],
                 "status": s["status"],
             }
@@ -209,8 +215,8 @@ async def get_skill_graph(user_id: str) -> dict:
         "skills": skills,
         "prerequisites": SKILL_PREREQUISITES,
         "total_skills": len(skills),
-        "mastered": sum(1 for s in skills if s["mastery_probability"] >= 0.80),
-        "developing": sum(1 for s in skills if 0.30 <= s["mastery_probability"] < 0.80),
+        "mastered": sum(1 for s in skills if s["status"] != "insufficient_evidence" and s["mastery_probability"] >= 0.80),
+        "developing": sum(1 for s in skills if s["status"] != "insufficient_evidence" and 0.30 <= s["mastery_probability"] < 0.80),
         "not_assessed": sum(1 for s in skills if s["status"] == "insufficient_evidence"),
     }
     return graph

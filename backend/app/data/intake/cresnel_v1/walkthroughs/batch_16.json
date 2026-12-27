@@ -1,0 +1,1449 @@
+{
+  "schema": 1,
+  "source_blob": "4ffcbeb99256c3efcff7f75fa89fa1d3d5d8f80f",
+  "source_batch": 16,
+  "family": "parametric:page-offset",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-page-offset-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "256"
+              },
+              {
+                "label": "Address",
+                "value": "519"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "519"
+              },
+              {
+                "label": "size",
+                "value": "256"
+              },
+              {
+                "label": "page",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "2"
+              },
+              {
+                "label": "pageStart",
+                "value": "512"
+              },
+              {
+                "label": "offset",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "512"
+              },
+              {
+                "label": "Address",
+                "value": "1546"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "1546"
+              },
+              {
+                "label": "size",
+                "value": "512"
+              },
+              {
+                "label": "page",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "3"
+              },
+              {
+                "label": "pageStart",
+                "value": "1536"
+              },
+              {
+                "label": "offset",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "1024"
+              },
+              {
+                "label": "Address",
+                "value": "4109"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "4109"
+              },
+              {
+                "label": "size",
+                "value": "1024"
+              },
+              {
+                "label": "page",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "4"
+              },
+              {
+                "label": "pageStart",
+                "value": "4096"
+              },
+              {
+                "label": "offset",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "2048"
+              },
+              {
+                "label": "Address",
+                "value": "10256"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "10256"
+              },
+              {
+                "label": "size",
+                "value": "2048"
+              },
+              {
+                "label": "page",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "5"
+              },
+              {
+                "label": "pageStart",
+                "value": "10240"
+              },
+              {
+                "label": "offset",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "4096"
+              },
+              {
+                "label": "Address",
+                "value": "24595"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "24595"
+              },
+              {
+                "label": "size",
+                "value": "4096"
+              },
+              {
+                "label": "page",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "6"
+              },
+              {
+                "label": "pageStart",
+                "value": "24576"
+              },
+              {
+                "label": "offset",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "256"
+              },
+              {
+                "label": "Address",
+                "value": "1814"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "1814"
+              },
+              {
+                "label": "size",
+                "value": "256"
+              },
+              {
+                "label": "page",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "7"
+              },
+              {
+                "label": "pageStart",
+                "value": "1792"
+              },
+              {
+                "label": "offset",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "512"
+              },
+              {
+                "label": "Address",
+                "value": "4121"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "4121"
+              },
+              {
+                "label": "size",
+                "value": "512"
+              },
+              {
+                "label": "page",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "8"
+              },
+              {
+                "label": "pageStart",
+                "value": "4096"
+              },
+              {
+                "label": "offset",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "1024"
+              },
+              {
+                "label": "Address",
+                "value": "9244"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "9244"
+              },
+              {
+                "label": "size",
+                "value": "1024"
+              },
+              {
+                "label": "page",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "9"
+              },
+              {
+                "label": "pageStart",
+                "value": "9216"
+              },
+              {
+                "label": "offset",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "31",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "2048"
+              },
+              {
+                "label": "Address",
+                "value": "20511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "20511"
+              },
+              {
+                "label": "size",
+                "value": "2048"
+              },
+              {
+                "label": "page",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "10"
+              },
+              {
+                "label": "pageStart",
+                "value": "20480"
+              },
+              {
+                "label": "offset",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "34",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "4096"
+              },
+              {
+                "label": "Address",
+                "value": "45090"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "45090"
+              },
+              {
+                "label": "size",
+                "value": "4096"
+              },
+              {
+                "label": "page",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "11"
+              },
+              {
+                "label": "pageStart",
+                "value": "45056"
+              },
+              {
+                "label": "offset",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "256"
+              },
+              {
+                "label": "Address",
+                "value": "3109"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "3109"
+              },
+              {
+                "label": "size",
+                "value": "256"
+              },
+              {
+                "label": "page",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "12"
+              },
+              {
+                "label": "pageStart",
+                "value": "3072"
+              },
+              {
+                "label": "offset",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "40",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "512"
+              },
+              {
+                "label": "Address",
+                "value": "6696"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "6696"
+              },
+              {
+                "label": "size",
+                "value": "512"
+              },
+              {
+                "label": "page",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "13"
+              },
+              {
+                "label": "pageStart",
+                "value": "6656"
+              },
+              {
+                "label": "offset",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "40"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "43",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "1024"
+              },
+              {
+                "label": "Address",
+                "value": "14379"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "14379"
+              },
+              {
+                "label": "size",
+                "value": "1024"
+              },
+              {
+                "label": "page",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "14"
+              },
+              {
+                "label": "pageStart",
+                "value": "14336"
+              },
+              {
+                "label": "offset",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "43"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "46",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "2048"
+              },
+              {
+                "label": "Address",
+                "value": "30766"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "30766"
+              },
+              {
+                "label": "size",
+                "value": "2048"
+              },
+              {
+                "label": "page",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "15"
+              },
+              {
+                "label": "pageStart",
+                "value": "30720"
+              },
+              {
+                "label": "offset",
+                "value": "46"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "46"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "49",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "4096"
+              },
+              {
+                "label": "Address",
+                "value": "65585"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "65585"
+              },
+              {
+                "label": "size",
+                "value": "4096"
+              },
+              {
+                "label": "page",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "16"
+              },
+              {
+                "label": "pageStart",
+                "value": "65536"
+              },
+              {
+                "label": "offset",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "49"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "52",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "256"
+              },
+              {
+                "label": "Address",
+                "value": "4404"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "4404"
+              },
+              {
+                "label": "size",
+                "value": "256"
+              },
+              {
+                "label": "page",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "17"
+              },
+              {
+                "label": "pageStart",
+                "value": "4352"
+              },
+              {
+                "label": "offset",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "52"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "55",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "512"
+              },
+              {
+                "label": "Address",
+                "value": "9271"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "9271"
+              },
+              {
+                "label": "size",
+                "value": "512"
+              },
+              {
+                "label": "page",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "18"
+              },
+              {
+                "label": "pageStart",
+                "value": "9216"
+              },
+              {
+                "label": "offset",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "58",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "1024"
+              },
+              {
+                "label": "Address",
+                "value": "19514"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "19514"
+              },
+              {
+                "label": "size",
+                "value": "1024"
+              },
+              {
+                "label": "page",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "19"
+              },
+              {
+                "label": "pageStart",
+                "value": "19456"
+              },
+              {
+                "label": "offset",
+                "value": "58"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "58"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "61",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "2048"
+              },
+              {
+                "label": "Address",
+                "value": "41021"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "41021"
+              },
+              {
+                "label": "size",
+                "value": "2048"
+              },
+              {
+                "label": "page",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "20"
+              },
+              {
+                "label": "pageStart",
+                "value": "40960"
+              },
+              {
+                "label": "offset",
+                "value": "61"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "61"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page offset",
+        "answer": "64",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "4096"
+              },
+              {
+                "label": "Address",
+                "value": "86080"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "86080"
+              },
+              {
+                "label": "size",
+                "value": "4096"
+              },
+              {
+                "label": "page",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "21"
+              },
+              {
+                "label": "pageStart",
+                "value": "86016"
+              },
+              {
+                "label": "offset",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "64"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

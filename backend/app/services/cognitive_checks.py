@@ -121,7 +121,7 @@ def reservation(q, history, seen_families, now):
     return {**basis,"anchors":key,"anchor_at":anchors[-1]["at"].isoformat()}
 
 
-def revalidate(q, basis, history, other_families):
+def revalidate(q, basis, history, other_families, *, now=None):
     if not isinstance(basis, dict):
         return None
     try:
@@ -133,6 +133,14 @@ def revalidate(q, basis, history, other_families):
     expected = reservation(q, history, other_families, stamp)
     if expected is None or expected != basis:
         return None
+    # A later failed check, changed acquisition anchors, or completed milestone
+    # invalidates an older reservation. Never upgrade a stale basis at grading.
+    if now is not None:
+        if now.utcoffset() is None or now < stamp:
+            return None
+        latest = reservation(q, history, other_families, now)
+        if latest is None or {k:v for k,v in latest.items() if k != "reserved_at"} != {k:v for k,v in expected.items() if k != "reserved_at"}:
+            return None
     return {**expected["mapping"], "anchors":expected["anchors"],
             "reserved_at":expected["reserved_at"], "anchor_at":expected.get("anchor_at")}
 

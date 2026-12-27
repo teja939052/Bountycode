@@ -1,0 +1,4869 @@
+{
+  "schema": 1,
+  "source_blob": "b473983df310f99e8cabcdd75311b99dc4700c3c",
+  "source_batch": 73,
+  "family": "parametric:ideal-pipeline-cycles",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "3"
+              },
+              {
+                "label": "Instructions",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "4"
+              },
+              {
+                "label": "Instructions",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "5"
+              },
+              {
+                "label": "Instructions",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "6"
+              },
+              {
+                "label": "Instructions",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "3"
+              },
+              {
+                "label": "Instructions",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "4"
+              },
+              {
+                "label": "Instructions",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "5"
+              },
+              {
+                "label": "Instructions",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "6"
+              },
+              {
+                "label": "Instructions",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "3"
+              },
+              {
+                "label": "Instructions",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "4"
+              },
+              {
+                "label": "Instructions",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "11"
+              },
+              {
+                "label": "entryCycle",
+                "value": "11"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "5"
+              },
+              {
+                "label": "Instructions",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "11"
+              },
+              {
+                "label": "entryCycle",
+                "value": "11"
+              },
+              {
+                "label": "completionCycle",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "12"
+              },
+              {
+                "label": "entryCycle",
+                "value": "12"
+              },
+              {
+                "label": "completionCycle",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "6"
+              },
+              {
+                "label": "Instructions",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "11"
+              },
+              {
+                "label": "entryCycle",
+                "value": "11"
+              },
+              {
+                "label": "completionCycle",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "12"
+              },
+              {
+                "label": "entryCycle",
+                "value": "12"
+              },
+              {
+                "label": "completionCycle",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "13"
+              },
+              {
+                "label": "entryCycle",
+                "value": "13"
+              },
+              {
+                "label": "completionCycle",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "3"
+              },
+              {
+                "label": "Instructions",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "11"
+              },
+              {
+                "label": "entryCycle",
+                "value": "11"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "12"
+              },
+              {
+                "label": "entryCycle",
+                "value": "12"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "13"
+              },
+              {
+                "label": "entryCycle",
+                "value": "13"
+              },
+              {
+                "label": "completionCycle",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "14"
+              },
+              {
+                "label": "entryCycle",
+                "value": "14"
+              },
+              {
+                "label": "completionCycle",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "4"
+              },
+              {
+                "label": "Instructions",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "11"
+              },
+              {
+                "label": "entryCycle",
+                "value": "11"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "12"
+              },
+              {
+                "label": "entryCycle",
+                "value": "12"
+              },
+              {
+                "label": "completionCycle",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "13"
+              },
+              {
+                "label": "entryCycle",
+                "value": "13"
+              },
+              {
+                "label": "completionCycle",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "14"
+              },
+              {
+                "label": "entryCycle",
+                "value": "14"
+              },
+              {
+                "label": "completionCycle",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "15"
+              },
+              {
+                "label": "entryCycle",
+                "value": "15"
+              },
+              {
+                "label": "completionCycle",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "5"
+              },
+              {
+                "label": "Instructions",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "11"
+              },
+              {
+                "label": "entryCycle",
+                "value": "11"
+              },
+              {
+                "label": "completionCycle",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "12"
+              },
+              {
+                "label": "entryCycle",
+                "value": "12"
+              },
+              {
+                "label": "completionCycle",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "13"
+              },
+              {
+                "label": "entryCycle",
+                "value": "13"
+              },
+              {
+                "label": "completionCycle",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "14"
+              },
+              {
+                "label": "entryCycle",
+                "value": "14"
+              },
+              {
+                "label": "completionCycle",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "15"
+              },
+              {
+                "label": "entryCycle",
+                "value": "15"
+              },
+              {
+                "label": "completionCycle",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "16"
+              },
+              {
+                "label": "entryCycle",
+                "value": "16"
+              },
+              {
+                "label": "completionCycle",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "6"
+              },
+              {
+                "label": "Instructions",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "11"
+              },
+              {
+                "label": "entryCycle",
+                "value": "11"
+              },
+              {
+                "label": "completionCycle",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "12"
+              },
+              {
+                "label": "entryCycle",
+                "value": "12"
+              },
+              {
+                "label": "completionCycle",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "13"
+              },
+              {
+                "label": "entryCycle",
+                "value": "13"
+              },
+              {
+                "label": "completionCycle",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "14"
+              },
+              {
+                "label": "entryCycle",
+                "value": "14"
+              },
+              {
+                "label": "completionCycle",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "15"
+              },
+              {
+                "label": "entryCycle",
+                "value": "15"
+              },
+              {
+                "label": "completionCycle",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "16"
+              },
+              {
+                "label": "entryCycle",
+                "value": "16"
+              },
+              {
+                "label": "completionCycle",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "17"
+              },
+              {
+                "label": "entryCycle",
+                "value": "17"
+              },
+              {
+                "label": "completionCycle",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "3"
+              },
+              {
+                "label": "Instructions",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "11"
+              },
+              {
+                "label": "entryCycle",
+                "value": "11"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "12"
+              },
+              {
+                "label": "entryCycle",
+                "value": "12"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "13"
+              },
+              {
+                "label": "entryCycle",
+                "value": "13"
+              },
+              {
+                "label": "completionCycle",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "14"
+              },
+              {
+                "label": "entryCycle",
+                "value": "14"
+              },
+              {
+                "label": "completionCycle",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "15"
+              },
+              {
+                "label": "entryCycle",
+                "value": "15"
+              },
+              {
+                "label": "completionCycle",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "16"
+              },
+              {
+                "label": "entryCycle",
+                "value": "16"
+              },
+              {
+                "label": "completionCycle",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "17"
+              },
+              {
+                "label": "entryCycle",
+                "value": "17"
+              },
+              {
+                "label": "completionCycle",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "18"
+              },
+              {
+                "label": "entryCycle",
+                "value": "18"
+              },
+              {
+                "label": "completionCycle",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "4"
+              },
+              {
+                "label": "Instructions",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "11"
+              },
+              {
+                "label": "entryCycle",
+                "value": "11"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "12"
+              },
+              {
+                "label": "entryCycle",
+                "value": "12"
+              },
+              {
+                "label": "completionCycle",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "13"
+              },
+              {
+                "label": "entryCycle",
+                "value": "13"
+              },
+              {
+                "label": "completionCycle",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "14"
+              },
+              {
+                "label": "entryCycle",
+                "value": "14"
+              },
+              {
+                "label": "completionCycle",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "15"
+              },
+              {
+                "label": "entryCycle",
+                "value": "15"
+              },
+              {
+                "label": "completionCycle",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "16"
+              },
+              {
+                "label": "entryCycle",
+                "value": "16"
+              },
+              {
+                "label": "completionCycle",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "17"
+              },
+              {
+                "label": "entryCycle",
+                "value": "17"
+              },
+              {
+                "label": "completionCycle",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "18"
+              },
+              {
+                "label": "entryCycle",
+                "value": "18"
+              },
+              {
+                "label": "completionCycle",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "19"
+              },
+              {
+                "label": "entryCycle",
+                "value": "19"
+              },
+              {
+                "label": "completionCycle",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "5"
+              },
+              {
+                "label": "Instructions",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "11"
+              },
+              {
+                "label": "entryCycle",
+                "value": "11"
+              },
+              {
+                "label": "completionCycle",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "12"
+              },
+              {
+                "label": "entryCycle",
+                "value": "12"
+              },
+              {
+                "label": "completionCycle",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "13"
+              },
+              {
+                "label": "entryCycle",
+                "value": "13"
+              },
+              {
+                "label": "completionCycle",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "14"
+              },
+              {
+                "label": "entryCycle",
+                "value": "14"
+              },
+              {
+                "label": "completionCycle",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "15"
+              },
+              {
+                "label": "entryCycle",
+                "value": "15"
+              },
+              {
+                "label": "completionCycle",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "16"
+              },
+              {
+                "label": "entryCycle",
+                "value": "16"
+              },
+              {
+                "label": "completionCycle",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "17"
+              },
+              {
+                "label": "entryCycle",
+                "value": "17"
+              },
+              {
+                "label": "completionCycle",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "18"
+              },
+              {
+                "label": "entryCycle",
+                "value": "18"
+              },
+              {
+                "label": "completionCycle",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "19"
+              },
+              {
+                "label": "entryCycle",
+                "value": "19"
+              },
+              {
+                "label": "completionCycle",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "20"
+              },
+              {
+                "label": "entryCycle",
+                "value": "20"
+              },
+              {
+                "label": "completionCycle",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-ideal-pipeline-cycles-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through ideal pipeline cycles",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Stages",
+                "value": "6"
+              },
+              {
+                "label": "Instructions",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "1"
+              },
+              {
+                "label": "entryCycle",
+                "value": "1"
+              },
+              {
+                "label": "completionCycle",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "2"
+              },
+              {
+                "label": "entryCycle",
+                "value": "2"
+              },
+              {
+                "label": "completionCycle",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "3"
+              },
+              {
+                "label": "entryCycle",
+                "value": "3"
+              },
+              {
+                "label": "completionCycle",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "4"
+              },
+              {
+                "label": "entryCycle",
+                "value": "4"
+              },
+              {
+                "label": "completionCycle",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "5"
+              },
+              {
+                "label": "entryCycle",
+                "value": "5"
+              },
+              {
+                "label": "completionCycle",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "6"
+              },
+              {
+                "label": "entryCycle",
+                "value": "6"
+              },
+              {
+                "label": "completionCycle",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "7"
+              },
+              {
+                "label": "entryCycle",
+                "value": "7"
+              },
+              {
+                "label": "completionCycle",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "8"
+              },
+              {
+                "label": "entryCycle",
+                "value": "8"
+              },
+              {
+                "label": "completionCycle",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "9"
+              },
+              {
+                "label": "entryCycle",
+                "value": "9"
+              },
+              {
+                "label": "completionCycle",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "10"
+              },
+              {
+                "label": "entryCycle",
+                "value": "10"
+              },
+              {
+                "label": "completionCycle",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "11"
+              },
+              {
+                "label": "entryCycle",
+                "value": "11"
+              },
+              {
+                "label": "completionCycle",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "12"
+              },
+              {
+                "label": "entryCycle",
+                "value": "12"
+              },
+              {
+                "label": "completionCycle",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "13"
+              },
+              {
+                "label": "entryCycle",
+                "value": "13"
+              },
+              {
+                "label": "completionCycle",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "14"
+              },
+              {
+                "label": "entryCycle",
+                "value": "14"
+              },
+              {
+                "label": "completionCycle",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "15"
+              },
+              {
+                "label": "entryCycle",
+                "value": "15"
+              },
+              {
+                "label": "completionCycle",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "16"
+              },
+              {
+                "label": "entryCycle",
+                "value": "16"
+              },
+              {
+                "label": "completionCycle",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "17"
+              },
+              {
+                "label": "entryCycle",
+                "value": "17"
+              },
+              {
+                "label": "completionCycle",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "18"
+              },
+              {
+                "label": "entryCycle",
+                "value": "18"
+              },
+              {
+                "label": "completionCycle",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "19"
+              },
+              {
+                "label": "entryCycle",
+                "value": "19"
+              },
+              {
+                "label": "completionCycle",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "20"
+              },
+              {
+                "label": "entryCycle",
+                "value": "20"
+              },
+              {
+                "label": "completionCycle",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Instruction completes after passing every stage.",
+            "cells": [
+              {
+                "label": "instruction",
+                "value": "21"
+              },
+              {
+                "label": "entryCycle",
+                "value": "21"
+              },
+              {
+                "label": "completionCycle",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Stalls and hazards break the ideal one-completion-per-cycle assumption.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

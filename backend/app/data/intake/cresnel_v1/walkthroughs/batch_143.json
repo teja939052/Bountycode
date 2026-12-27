@@ -1,0 +1,5251 @@
+{
+  "schema": 1,
+  "source_blob": "b9794ad451ca8ad5b318b33b75383e30630a2872",
+  "source_batch": 143,
+  "family": "parametric:array-minimum-swaps-group-ones",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0"
+              },
+              {
+                "label": "Ones",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              },
+              {
+                "label": "zeros",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "ones",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              },
+              {
+                "label": "zeros",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "ones",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              },
+              {
+                "label": "zeros",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1"
+              },
+              {
+                "label": "Ones",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "ones",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0"
+              },
+              {
+                "label": "Ones",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "ones",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "ones",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0"
+              },
+              {
+                "label": "Ones",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "ones",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "ones",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "ones",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1"
+              },
+              {
+                "label": "Ones",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "5"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "ones",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0"
+              },
+              {
+                "label": "Ones",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "5"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "ones",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1"
+              },
+              {
+                "label": "Ones",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "6"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1"
+              },
+              {
+                "label": "Ones",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "7"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0"
+              },
+              {
+                "label": "Ones",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "7"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0"
+              },
+              {
+                "label": "Ones",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "7"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1"
+              },
+              {
+                "label": "Ones",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "8"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1"
+              },
+              {
+                "label": "Ones",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "9"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0"
+              },
+              {
+                "label": "Ones",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "9"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1"
+              },
+              {
+                "label": "Ones",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0"
+              },
+              {
+                "label": "Ones",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0"
+              },
+              {
+                "label": "Ones",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1"
+              },
+              {
+                "label": "Ones",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "21"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0"
+              },
+              {
+                "label": "Ones",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "21"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "22"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0"
+              },
+              {
+                "label": "Ones",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "21"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "22"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "23"
+              },
+              {
+                "label": "ones",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-minimum-swaps-group-ones-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array minimum swaps group ones",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1"
+              },
+              {
+                "label": "Ones",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start with the first window of length k.",
+            "cells": [
+              {
+                "label": "k",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "21"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "22"
+              },
+              {
+                "label": "ones",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "23"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Slide one position and count ones inside.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "24"
+              },
+              {
+                "label": "ones",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "zeros",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Each zero inside the chosen block needs one swap.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Noncircular array and arbitrary swaps."
+        }
+      }
+    }
+  ]
+}

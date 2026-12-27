@@ -4,6 +4,8 @@ describe('expedition chapters',()=>{
  it('maps subject aliases consistently',()=>{
   expect(chapterFor('Computational Thinking').id).toBe('foundations');
   expect(chapterFor('dsa').id).toBe('algorithms');
+  for(const d of ['ct','pseudo','shared_programming','absolute_beginner','architecture'])expect(chapterFor(d).id).toBe('foundations');
+  expect(chapterFor('git_se').id).toBe('systems');
   expect(chapterFor('computer networks').id).toBe('systems');
   expect(chapterFor('logical-reasoning').id).toBe('placement');
  });

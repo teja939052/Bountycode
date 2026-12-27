@@ -3,6 +3,9 @@ import { useNavigate, useParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "../services/api";
 import ProblemDetail from "../components/ProblemDetail";
+import PracticeVisualSequence from "../components/learning/PracticeVisualSequence";
+import type {PracticeFrame} from "../services/api/releasedPractice";
+import {publicContent} from "../utils/publicContent.mjs";
 import LeetCodeEditorPanel from "../components/leetcode/LeetCodeEditorPanel";
 import useReducedMotion from "../hooks/useReducedMotion";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -28,6 +31,8 @@ export default function SolveProblem() {
 
   const [problem, setProblem] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [preview, setPreview] = useState<{id:string;title:string;prompt:string;neutral?:PracticeFrame;neutralSequence?:PracticeFrame[]}|null>(null);
+  const [loadedId, setLoadedId] = useState<string|undefined>(undefined);
 
   usePageMeta(
     problem?.question_title || problem?.title || "Solve Problem",
@@ -44,18 +49,22 @@ export default function SolveProblem() {
   const pausedRemainingRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const load = async () => {
-      setLoading(true);
-      try {
-        const data = await api.getQuestionFull(id);
-        setProblem(data);
-      } catch {
-        setProblem(null);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
+    let current = true;
+    setLoading(true);
+    setProblem(null);
+    setPreview(null);
+    setLoadedId(undefined);
+    if (!id) { setLoading(false); return; }
+    // Public CDN content is an informational statement, not a judge input.
+    // Keep the editor locked until the live API authorizes this exact route.
+    void publicContent.get("question",id).then(payload=>{
+      if(current&&payload?.format==="code")setPreview({id,title:payload.title,prompt:payload.prompt,neutral:payload.neutral,neutralSequence:payload.neutral_sequence});
+    }).catch(()=>{});
+    api.questions.getFull(id).then(data=>{
+      if(current&&data?.id===id){setProblem(data);setLoadedId(id);}
+    }).catch(()=>{if(current)setProblem(null)})
+      .finally(()=>{if(current)setLoading(false)});
+    return ()=>{current=false};
   }, [id]);
 
   useEffect(() => {
@@ -115,7 +124,18 @@ export default function SolveProblem() {
     pausedRemainingRef.current = null;
   }, [timerInitial]);
 
-  if (loading) {
+  if (loading || (problem && loadedId !== id)) {
+    if (preview?.id === id && preview) {
+      return <main className="mx-auto max-w-3xl space-y-4 p-5 text-slate-900">
+        <p role="status" className="text-sm text-slate-600">Opening coding workspace · read-only public statement</p>
+        <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+          <h1 className="text-xl font-semibold">{preview.title}</h1>
+          <p className="whitespace-pre-wrap break-words">{preview.prompt}</p>
+          {preview.neutral&&<PracticeVisualSequence neutral={preview.neutral} neutralSequence={preview.neutralSequence}/>}
+          <p className="text-sm text-slate-600">The editor and submission unlock when the server confirms this question.</p>
+        </section>
+      </main>;
+    }
     return (
       <div className="min-h-[calc(100vh-64px)] flex items-center justify-center bg-brand-bg">
         <div className="h-10 w-10 animate-spin rounded-full border-2 border-brand-primary/20 border-t-brand-primary" />

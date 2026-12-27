@@ -7,14 +7,13 @@
  */
 
 import type * as SentryTypes from "@sentry/react";
+import {diagnosticCategory,safeLocation} from "../utils/diagnosticPrivacy.mjs";
 let sdk:typeof import("@sentry/react")|undefined;
 let initializing=false;
 
 const dsn = import.meta.env.VITE_SENTRY_DSN;
 const environment = import.meta.env.VITE_SENTRY_ENVIRONMENT || "development";
-const tracesSampleRate = parseFloat(
-  import.meta.env.VITE_SENTRY_TRACES_SAMPLE_RATE || "0.05"
-);
+
 
 let installed = false;
 
@@ -69,100 +68,26 @@ export async function initSentry() {
     Sentry.init({
       dsn,
       environment,
-      tracesSampleRate,
-      integrations: [Sentry.browserTracingIntegration()],
+      tracesSampleRate:0,
+      integrations: [],
       // Never send PII or sensitive data
       sendDefaultPii: false,
       // Scrub sensitive data before transmission
       beforeSend(event) {
-        // Scrub request data
-        if (event.request) {
-          event.request.headers = event.request.headers || {};
-          const sensitiveHeaders = [
-            "authorization",
-            "cookie",
-            "set-cookie",
-            "x-api-key",
-          ];
-          for (const h of sensitiveHeaders) {
-            if (event.request.headers[h]) {
-              event.request.headers[h] = "[REDACTED]";
-            }
-          }
-          // Remove request bodies that may contain passwords/tokens
-          if (event.request.data) {
-            event.request.data = "[REDACTED]";
-          }
-          // Scrub URL query params that may contain tokens
-          if (event.request.url) {
-            try {
-              const url = new URL(event.request.url);
-              for (const [key] of url.searchParams.entries()) {
-                if (isSensitiveKey(key)) {
-                  url.searchParams.set(key, "[REDACTED]");
-                }
-              }
-              event.request.url = url.toString();
-            } catch {}
-          }
-        }
-        // Scrub extra/context recursively
-        if (event.extra) {
-          event.extra = scrubValue(event.extra) as Record<string, unknown>;
-        }
-        // Scrub exception values
-        if (event.exception) {
-          const values = event.exception.values;
-          if (Array.isArray(values)) {
-            for (const frame of values) {
-              if (frame.value && typeof frame.value === "string") {
-                // Truncate and scrub exception message
-                frame.value = frame.value.slice(0, 500);
-              }
-              if (frame.stacktrace) {
-                const frames = frame.stacktrace.frames;
-                if (Array.isArray(frames)) {
-                  for (const f of frames) {
-                    if (f.vars) {
-                      f.vars = scrubValue(f.vars) as Record<string, unknown>;
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-        // Scrub breadcrumbs
-        if (event.breadcrumbs) {
-          const crumbs = event.breadcrumbs.values;
-          if (Array.isArray(crumbs)) {
-            for (const crumb of crumbs) {
-              if (crumb.data) {
-                crumb.data = scrubValue(crumb.data) as Record<string, unknown>;
-              }
-            }
+        delete event.request;delete event.user;delete event.extra;delete event.breadcrumbs;
+        delete event.contexts;delete event.tags;delete event.transaction;
+        if(event.message)event.message=diagnosticCategory(event.message);
+        for(const value of event.exception?.values??[]){
+          value.value=diagnosticCategory(value.value);
+          for(const frame of value.stacktrace?.frames??[]){
+            delete frame.vars;delete frame.context_line;delete frame.pre_context;delete frame.post_context;
+            if(frame.filename)frame.filename=safeLocation(frame.filename);
+            if(frame.abs_path)frame.abs_path=safeLocation(frame.abs_path);
           }
         }
         return event;
       },
-      // Don't capture expected 4xx errors as errors
-      beforeBreadcrumb(breadcrumb) {
-        if (breadcrumb.category === "xhr" || breadcrumb.category === "fetch") {
-          const data = breadcrumb.data as Record<string, unknown> | undefined;
-          if (data && data.statusCode !== undefined) {
-            const status = Number(data.statusCode);
-            if (status >= 400 && status < 500) {
-              // Downgrade expected client errors to info breadcrumbs
-              breadcrumb.level = "info";
-            }
-          }
-          // Scrub URL in breadcrumbs
-          if (breadcrumb.data && typeof breadcrumb.data === "object") {
-            breadcrumb.data = scrubValue(breadcrumb.data) as Record<string, unknown>;
-          }
-        }
-        return breadcrumb;
-      },
+      beforeBreadcrumb(){return null;},
     });
     installed=true;
   } catch {

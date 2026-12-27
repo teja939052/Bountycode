@@ -1,0 +1,2229 @@
+{
+  "schema": 1,
+  "source_blob": "c9bd877078a0f498db7f5f66a7cb69591c641453",
+  "source_batch": 211,
+  "family": "parametric:rank-insertion-ahead",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "30"
+              },
+              {
+                "label": "Top rank",
+                "value": "6"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "30"
+              },
+              {
+                "label": "Top rank",
+                "value": "6"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 31; new top rank 7. Bottom rank = 31−7+1=25.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "31"
+              },
+              {
+                "label": "New top rank",
+                "value": "7"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "31"
+              },
+              {
+                "label": "Top rank",
+                "value": "7"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "31"
+              },
+              {
+                "label": "Top rank",
+                "value": "7"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 32; new top rank 9. Bottom rank = 32−9+1=24.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "32"
+              },
+              {
+                "label": "New top rank",
+                "value": "9"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "32"
+              },
+              {
+                "label": "Top rank",
+                "value": "8"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "32"
+              },
+              {
+                "label": "Top rank",
+                "value": "8"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 33; new top rank 11. Bottom rank = 33−11+1=23.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "33"
+              },
+              {
+                "label": "New top rank",
+                "value": "11"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "33"
+              },
+              {
+                "label": "Top rank",
+                "value": "9"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "33"
+              },
+              {
+                "label": "Top rank",
+                "value": "9"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 37; new top rank 13. Bottom rank = 37−13+1=25.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "37"
+              },
+              {
+                "label": "New top rank",
+                "value": "13"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "34"
+              },
+              {
+                "label": "Top rank",
+                "value": "10"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "34"
+              },
+              {
+                "label": "Top rank",
+                "value": "10"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 38; new top rank 15. Bottom rank = 38−15+1=24.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "38"
+              },
+              {
+                "label": "New top rank",
+                "value": "15"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "35"
+              },
+              {
+                "label": "Top rank",
+                "value": "11"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "35"
+              },
+              {
+                "label": "Top rank",
+                "value": "11"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 34; new top rank 12. Bottom rank = 34−12+1=23.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "34"
+              },
+              {
+                "label": "New top rank",
+                "value": "12"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "36"
+              },
+              {
+                "label": "Top rank",
+                "value": "12"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "36"
+              },
+              {
+                "label": "Top rank",
+                "value": "12"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 38; new top rank 14. Bottom rank = 38−14+1=25.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "38"
+              },
+              {
+                "label": "New top rank",
+                "value": "14"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "37"
+              },
+              {
+                "label": "Top rank",
+                "value": "13"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "37"
+              },
+              {
+                "label": "Top rank",
+                "value": "13"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 39; new top rank 16. Bottom rank = 39−16+1=24.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "39"
+              },
+              {
+                "label": "New top rank",
+                "value": "16"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "38"
+              },
+              {
+                "label": "Top rank",
+                "value": "14"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "38"
+              },
+              {
+                "label": "Top rank",
+                "value": "14"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 40; new top rank 18. Bottom rank = 40−18+1=23.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "40"
+              },
+              {
+                "label": "New top rank",
+                "value": "18"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "39"
+              },
+              {
+                "label": "Top rank",
+                "value": "15"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "39"
+              },
+              {
+                "label": "Top rank",
+                "value": "15"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 44; new top rank 20. Bottom rank = 44−20+1=25.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "44"
+              },
+              {
+                "label": "New top rank",
+                "value": "20"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "40"
+              },
+              {
+                "label": "Top rank",
+                "value": "16"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "40"
+              },
+              {
+                "label": "Top rank",
+                "value": "16"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 40; new top rank 17. Bottom rank = 40−17+1=24.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "40"
+              },
+              {
+                "label": "New top rank",
+                "value": "17"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "41"
+              },
+              {
+                "label": "Top rank",
+                "value": "17"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "41"
+              },
+              {
+                "label": "Top rank",
+                "value": "17"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 41; new top rank 19. Bottom rank = 41−19+1=23.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "41"
+              },
+              {
+                "label": "New top rank",
+                "value": "19"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "42"
+              },
+              {
+                "label": "Top rank",
+                "value": "6"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "42"
+              },
+              {
+                "label": "Top rank",
+                "value": "6"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 45; new top rank 9. Bottom rank = 45−9+1=37.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "45"
+              },
+              {
+                "label": "New top rank",
+                "value": "9"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "43"
+              },
+              {
+                "label": "Top rank",
+                "value": "7"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "43"
+              },
+              {
+                "label": "Top rank",
+                "value": "7"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 46; new top rank 11. Bottom rank = 46−11+1=36.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "46"
+              },
+              {
+                "label": "New top rank",
+                "value": "11"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "35",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "44"
+              },
+              {
+                "label": "Top rank",
+                "value": "8"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "44"
+              },
+              {
+                "label": "Top rank",
+                "value": "8"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 47; new top rank 13. Bottom rank = 47−13+1=35.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "47"
+              },
+              {
+                "label": "New top rank",
+                "value": "13"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "45"
+              },
+              {
+                "label": "Top rank",
+                "value": "9"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "45"
+              },
+              {
+                "label": "Top rank",
+                "value": "9"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 46; new top rank 10. Bottom rank = 46−10+1=37.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "46"
+              },
+              {
+                "label": "New top rank",
+                "value": "10"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "46"
+              },
+              {
+                "label": "Top rank",
+                "value": "10"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "46"
+              },
+              {
+                "label": "Top rank",
+                "value": "10"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 47; new top rank 12. Bottom rank = 47−12+1=36.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "47"
+              },
+              {
+                "label": "New top rank",
+                "value": "12"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "35",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "47"
+              },
+              {
+                "label": "Top rank",
+                "value": "11"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "47"
+              },
+              {
+                "label": "Top rank",
+                "value": "11"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 48; new top rank 14. Bottom rank = 48−14+1=35.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "48"
+              },
+              {
+                "label": "New top rank",
+                "value": "14"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "48"
+              },
+              {
+                "label": "Top rank",
+                "value": "12"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "48"
+              },
+              {
+                "label": "Top rank",
+                "value": "12"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 52; new top rank 16. Bottom rank = 52−16+1=37.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "52"
+              },
+              {
+                "label": "New top rank",
+                "value": "16"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "49"
+              },
+              {
+                "label": "Top rank",
+                "value": "13"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "49"
+              },
+              {
+                "label": "Top rank",
+                "value": "13"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 53; new top rank 18. Bottom rank = 53−18+1=36.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "53"
+              },
+              {
+                "label": "New top rank",
+                "value": "18"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "35",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "50"
+              },
+              {
+                "label": "Top rank",
+                "value": "14"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "50"
+              },
+              {
+                "label": "Top rank",
+                "value": "14"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 49; new top rank 15. Bottom rank = 49−15+1=35.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "49"
+              },
+              {
+                "label": "New top rank",
+                "value": "15"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "51"
+              },
+              {
+                "label": "Top rank",
+                "value": "15"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "51"
+              },
+              {
+                "label": "Top rank",
+                "value": "15"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 53; new top rank 17. Bottom rank = 53−17+1=37.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "53"
+              },
+              {
+                "label": "New top rank",
+                "value": "17"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "52"
+              },
+              {
+                "label": "Top rank",
+                "value": "16"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "52"
+              },
+              {
+                "label": "Top rank",
+                "value": "16"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 54; new top rank 19. Bottom rank = 54−19+1=36.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "54"
+              },
+              {
+                "label": "New top rank",
+                "value": "19"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "35",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "53"
+              },
+              {
+                "label": "Top rank",
+                "value": "17"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "53"
+              },
+              {
+                "label": "Top rank",
+                "value": "17"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 55; new top rank 21. Bottom rank = 55−21+1=35.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "55"
+              },
+              {
+                "label": "New top rank",
+                "value": "21"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "49",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "54"
+              },
+              {
+                "label": "Top rank",
+                "value": "6"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "54"
+              },
+              {
+                "label": "Top rank",
+                "value": "6"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 59; new top rank 11. Bottom rank = 59−11+1=49.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "59"
+              },
+              {
+                "label": "New top rank",
+                "value": "11"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "49"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "48",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "55"
+              },
+              {
+                "label": "Top rank",
+                "value": "7"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "55"
+              },
+              {
+                "label": "Top rank",
+                "value": "7"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 55; new top rank 8. Bottom rank = 55−8+1=48.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "55"
+              },
+              {
+                "label": "New top rank",
+                "value": "8"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "48"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "47",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "56"
+              },
+              {
+                "label": "Top rank",
+                "value": "8"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "56"
+              },
+              {
+                "label": "Top rank",
+                "value": "8"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 56; new top rank 10. Bottom rank = 56−10+1=47.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "56"
+              },
+              {
+                "label": "New top rank",
+                "value": "10"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "47"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "49",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "57"
+              },
+              {
+                "label": "Top rank",
+                "value": "9"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "57"
+              },
+              {
+                "label": "Top rank",
+                "value": "9"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 60; new top rank 12. Bottom rank = 60−12+1=49.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "60"
+              },
+              {
+                "label": "New top rank",
+                "value": "12"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "49"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "48",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "58"
+              },
+              {
+                "label": "Top rank",
+                "value": "10"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "58"
+              },
+              {
+                "label": "Top rank",
+                "value": "10"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 61; new top rank 14. Bottom rank = 61−14+1=48.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "61"
+              },
+              {
+                "label": "New top rank",
+                "value": "14"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "48"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Track rank after new arrivals",
+        "answer": "47",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "59"
+              },
+              {
+                "label": "Top rank",
+                "value": "11"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "59"
+              },
+              {
+                "label": "Top rank",
+                "value": "11"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "New total 62; new top rank 16. Bottom rank = 62−16+1=47.",
+            "cells": [
+              {
+                "label": "New total",
+                "value": "62"
+              },
+              {
+                "label": "New top rank",
+                "value": "16"
+              },
+              {
+                "label": "Bottom rank",
+                "value": "47"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

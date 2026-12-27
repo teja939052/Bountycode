@@ -1,0 +1,1609 @@
+{
+  "schema": 1,
+  "source_blob": "1ee220c6651016557054588475c31913648327dc",
+  "source_batch": 30,
+  "family": "parametric:palindrome-mismatch",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-palindrome-mismatch-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "aba"
+              },
+              {
+                "label": "Left",
+                "value": "a"
+              },
+              {
+                "label": "Right",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Matching ends; move inward.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "a"
+              },
+              {
+                "label": "right char",
+                "value": "a"
+              },
+              {
+                "label": "match",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Not a palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "bcd"
+              },
+              {
+                "label": "Left",
+                "value": "b"
+              },
+              {
+                "label": "Right",
+                "value": "d"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Different ends; stop.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "b"
+              },
+              {
+                "label": "right char",
+                "value": "d"
+              },
+              {
+                "label": "match",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Not a palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Not a palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "cdc"
+              },
+              {
+                "label": "Left",
+                "value": "c"
+              },
+              {
+                "label": "Right",
+                "value": "c"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Matching ends; move inward.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "c"
+              },
+              {
+                "label": "right char",
+                "value": "c"
+              },
+              {
+                "label": "match",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Not a palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "def"
+              },
+              {
+                "label": "Left",
+                "value": "d"
+              },
+              {
+                "label": "Right",
+                "value": "f"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Different ends; stop.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "d"
+              },
+              {
+                "label": "right char",
+                "value": "f"
+              },
+              {
+                "label": "match",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Not a palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Not a palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "efe"
+              },
+              {
+                "label": "Left",
+                "value": "e"
+              },
+              {
+                "label": "Right",
+                "value": "e"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Matching ends; move inward.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "e"
+              },
+              {
+                "label": "right char",
+                "value": "e"
+              },
+              {
+                "label": "match",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Not a palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "fgh"
+              },
+              {
+                "label": "Left",
+                "value": "f"
+              },
+              {
+                "label": "Right",
+                "value": "h"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Different ends; stop.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "f"
+              },
+              {
+                "label": "right char",
+                "value": "h"
+              },
+              {
+                "label": "match",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Not a palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Not a palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ghg"
+              },
+              {
+                "label": "Left",
+                "value": "g"
+              },
+              {
+                "label": "Right",
+                "value": "g"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Matching ends; move inward.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "g"
+              },
+              {
+                "label": "right char",
+                "value": "g"
+              },
+              {
+                "label": "match",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Not a palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "hij"
+              },
+              {
+                "label": "Left",
+                "value": "h"
+              },
+              {
+                "label": "Right",
+                "value": "j"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Different ends; stop.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "h"
+              },
+              {
+                "label": "right char",
+                "value": "j"
+              },
+              {
+                "label": "match",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Not a palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Not a palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "iji"
+              },
+              {
+                "label": "Left",
+                "value": "i"
+              },
+              {
+                "label": "Right",
+                "value": "i"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Matching ends; move inward.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "i"
+              },
+              {
+                "label": "right char",
+                "value": "i"
+              },
+              {
+                "label": "match",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Not a palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "jkl"
+              },
+              {
+                "label": "Left",
+                "value": "j"
+              },
+              {
+                "label": "Right",
+                "value": "l"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Different ends; stop.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "j"
+              },
+              {
+                "label": "right char",
+                "value": "l"
+              },
+              {
+                "label": "match",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Not a palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Not a palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "klk"
+              },
+              {
+                "label": "Left",
+                "value": "k"
+              },
+              {
+                "label": "Right",
+                "value": "k"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Matching ends; move inward.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "k"
+              },
+              {
+                "label": "right char",
+                "value": "k"
+              },
+              {
+                "label": "match",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Not a palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "lmn"
+              },
+              {
+                "label": "Left",
+                "value": "l"
+              },
+              {
+                "label": "Right",
+                "value": "n"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Different ends; stop.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "l"
+              },
+              {
+                "label": "right char",
+                "value": "n"
+              },
+              {
+                "label": "match",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Not a palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Not a palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "mnm"
+              },
+              {
+                "label": "Left",
+                "value": "m"
+              },
+              {
+                "label": "Right",
+                "value": "m"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Matching ends; move inward.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "m"
+              },
+              {
+                "label": "right char",
+                "value": "m"
+              },
+              {
+                "label": "match",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Not a palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "nop"
+              },
+              {
+                "label": "Left",
+                "value": "n"
+              },
+              {
+                "label": "Right",
+                "value": "p"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Different ends; stop.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "n"
+              },
+              {
+                "label": "right char",
+                "value": "p"
+              },
+              {
+                "label": "match",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Not a palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Not a palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "opo"
+              },
+              {
+                "label": "Left",
+                "value": "o"
+              },
+              {
+                "label": "Right",
+                "value": "o"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Matching ends; move inward.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "o"
+              },
+              {
+                "label": "right char",
+                "value": "o"
+              },
+              {
+                "label": "match",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Not a palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "pqr"
+              },
+              {
+                "label": "Left",
+                "value": "p"
+              },
+              {
+                "label": "Right",
+                "value": "r"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Different ends; stop.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "p"
+              },
+              {
+                "label": "right char",
+                "value": "r"
+              },
+              {
+                "label": "match",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Not a palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Not a palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "qrq"
+              },
+              {
+                "label": "Left",
+                "value": "q"
+              },
+              {
+                "label": "Right",
+                "value": "q"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Matching ends; move inward.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "q"
+              },
+              {
+                "label": "right char",
+                "value": "q"
+              },
+              {
+                "label": "match",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Not a palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "rst"
+              },
+              {
+                "label": "Left",
+                "value": "r"
+              },
+              {
+                "label": "Right",
+                "value": "t"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Different ends; stop.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "r"
+              },
+              {
+                "label": "right char",
+                "value": "t"
+              },
+              {
+                "label": "match",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Not a palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Not a palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "sts"
+              },
+              {
+                "label": "Left",
+                "value": "s"
+              },
+              {
+                "label": "Right",
+                "value": "s"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Matching ends; move inward.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "s"
+              },
+              {
+                "label": "right char",
+                "value": "s"
+              },
+              {
+                "label": "match",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through palindrome mismatch",
+        "answer": "Not a palindrome",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "tuv"
+              },
+              {
+                "label": "Left",
+                "value": "t"
+              },
+              {
+                "label": "Right",
+                "value": "v"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Different ends; stop.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "left char",
+                "value": "t"
+              },
+              {
+                "label": "right char",
+                "value": "v"
+              },
+              {
+                "label": "match",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Return the comparison result.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Not a palindrome"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A single character or empty string is a palindrome; case is not normalized.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Not a palindrome"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Case-sensitive characters in the supplied ASCII strings."
+        }
+      }
+    }
+  ]
+}

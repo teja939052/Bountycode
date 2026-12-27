@@ -1,0 +1,2169 @@
+{
+  "schema": 1,
+  "source_blob": "9055cf50f87aa0948a1edc01edc066b4bc24e671",
+  "source_batch": 70,
+  "family": "parametric:route-longest-prefix",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-route-longest-prefix-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.1.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.1.130"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.1.0/24, 10.0.1.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.1.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.1.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.1.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.1.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.1.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.1.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.2.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.2.131"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.2.0/24, 10.0.2.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.2.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.2.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.2.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.2.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.2.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.2.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.3.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.3.132"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.3.0/24, 10.0.3.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.3.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.3.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.3.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.3.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.3.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.3.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.4.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.4.133"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.4.0/24, 10.0.4.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.4.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.4.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.4.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.4.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.4.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.4.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.5.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.5.134"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.5.0/24, 10.0.5.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.5.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.5.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.5.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.5.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.5.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.5.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.6.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.6.135"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.6.0/24, 10.0.6.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.6.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.6.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.6.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.6.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.6.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.6.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.7.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.7.136"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.7.0/24, 10.0.7.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.7.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.7.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.7.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.7.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.7.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.7.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.8.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.8.137"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.8.0/24, 10.0.8.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.8.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.8.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.8.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.8.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.8.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.8.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.9.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.9.138"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.9.0/24, 10.0.9.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.9.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.9.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.9.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.9.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.9.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.9.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.10.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.10.139"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.10.0/24, 10.0.10.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.10.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.10.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.10.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.10.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.10.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.10.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.11.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.11.140"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.11.0/24, 10.0.11.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.11.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.11.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.11.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.11.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.11.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.11.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.12.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.12.141"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.12.0/24, 10.0.12.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.12.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.12.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.12.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.12.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.12.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.12.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.13.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.13.142"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.13.0/24, 10.0.13.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.13.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.13.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.13.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.13.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.13.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.13.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.14.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.14.143"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.14.0/24, 10.0.14.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.14.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.14.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.14.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.14.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.14.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.14.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.15.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.15.144"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.15.0/24, 10.0.15.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.15.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.15.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.15.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.15.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.15.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.15.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.16.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.16.145"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.16.0/24, 10.0.16.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.16.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.16.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.16.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.16.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.16.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.16.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.17.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.17.146"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.17.0/24, 10.0.17.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.17.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.17.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.17.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.17.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.17.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.17.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.18.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.18.147"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.18.0/24, 10.0.18.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.18.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.18.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.18.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.18.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.18.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.18.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.19.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.19.148"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.19.0/24, 10.0.19.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.19.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.19.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.19.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.19.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.19.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.19.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-route-longest-prefix-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through route longest prefix",
+        "answer": "10.0.20.128/25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Destination",
+                "value": "10.0.20.149"
+              },
+              {
+                "label": "Matches",
+                "value": "10.0.0.0/16, 10.0.20.0/24, 10.0.20.128/25, 0.0.0.0/0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.0.0/16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "10.0.0.0/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.20.0/24"
+              },
+              {
+                "label": "prefix",
+                "value": "24"
+              },
+              {
+                "label": "best",
+                "value": "10.0.20.0/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "10.0.20.128/25"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "best",
+                "value": "10.0.20.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare prefix lengths among the entries already stated to match.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "0.0.0.0/0"
+              },
+              {
+                "label": "prefix",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "10.0.20.128/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The default /0 matches every IPv4 destination but loses to a more specific matching prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10.0.20.128/25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

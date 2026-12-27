@@ -124,7 +124,14 @@ def repair_events(row):
         return []
     result=[]
     seen=set()
-    for step in (row.step_results or {}).get("history",[]):
+    # Never project partially valid evidence from a corrupt protocol history.
+    # Import lazily because cognitive_protocol imports mapping_snapshot above.
+    from .cognitive_protocol import validate_history
+    raw = row.step_results
+    history = raw.get("history", []) if isinstance(raw, dict) else None
+    if not validate_history(history):
+        return []
+    for step in history:
         if not isinstance(step,dict) or step.get("role") not in {"diagnostic","intervention","retest"} or type(step.get("correct")) is not bool:
             continue
         if not all(isinstance(step.get(k),str) and step[k] for k in ("item","version","family","encounter","at")):

@@ -1,0 +1,1809 @@
+{
+  "schema": 1,
+  "source_blob": "4c81653f8846e741e56c0846b3ae8bdcb4e7fc54",
+  "source_batch": 174,
+  "family": "parametric:pseudo-scope-shadow-local",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "2"
+              },
+              {
+                "label": "Local",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "2"
+              },
+              {
+                "label": "local",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "2"
+              },
+              {
+                "label": "local",
+                "value": "10"
+              },
+              {
+                "label": "returned",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "10"
+              },
+              {
+                "label": "result",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "3"
+              },
+              {
+                "label": "Local",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "3"
+              },
+              {
+                "label": "local",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "3"
+              },
+              {
+                "label": "local",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "11"
+              },
+              {
+                "label": "result",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "4"
+              },
+              {
+                "label": "Local",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "4"
+              },
+              {
+                "label": "local",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "4"
+              },
+              {
+                "label": "local",
+                "value": "12"
+              },
+              {
+                "label": "returned",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "12"
+              },
+              {
+                "label": "result",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "5"
+              },
+              {
+                "label": "Local",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "5"
+              },
+              {
+                "label": "local",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "5"
+              },
+              {
+                "label": "local",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "13"
+              },
+              {
+                "label": "result",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "6"
+              },
+              {
+                "label": "Local",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "6"
+              },
+              {
+                "label": "local",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "6"
+              },
+              {
+                "label": "local",
+                "value": "14"
+              },
+              {
+                "label": "returned",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "6"
+              },
+              {
+                "label": "returned",
+                "value": "14"
+              },
+              {
+                "label": "result",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "7"
+              },
+              {
+                "label": "Local",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "7"
+              },
+              {
+                "label": "local",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "7"
+              },
+              {
+                "label": "local",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "15"
+              },
+              {
+                "label": "result",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "8"
+              },
+              {
+                "label": "Local",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "8"
+              },
+              {
+                "label": "local",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "8"
+              },
+              {
+                "label": "local",
+                "value": "16"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "8"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              },
+              {
+                "label": "result",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "9"
+              },
+              {
+                "label": "Local",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "9"
+              },
+              {
+                "label": "local",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "9"
+              },
+              {
+                "label": "local",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "17"
+              },
+              {
+                "label": "result",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "10"
+              },
+              {
+                "label": "Local",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "10"
+              },
+              {
+                "label": "local",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "10"
+              },
+              {
+                "label": "local",
+                "value": "18"
+              },
+              {
+                "label": "returned",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "10"
+              },
+              {
+                "label": "returned",
+                "value": "18"
+              },
+              {
+                "label": "result",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "11"
+              },
+              {
+                "label": "Local",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "11"
+              },
+              {
+                "label": "local",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "11"
+              },
+              {
+                "label": "local",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "19"
+              },
+              {
+                "label": "result",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "32",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "12"
+              },
+              {
+                "label": "Local",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "12"
+              },
+              {
+                "label": "local",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "12"
+              },
+              {
+                "label": "local",
+                "value": "20"
+              },
+              {
+                "label": "returned",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "12"
+              },
+              {
+                "label": "returned",
+                "value": "20"
+              },
+              {
+                "label": "result",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "34",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "13"
+              },
+              {
+                "label": "Local",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "13"
+              },
+              {
+                "label": "local",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "13"
+              },
+              {
+                "label": "local",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "21"
+              },
+              {
+                "label": "result",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "14"
+              },
+              {
+                "label": "Local",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "14"
+              },
+              {
+                "label": "local",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "14"
+              },
+              {
+                "label": "local",
+                "value": "22"
+              },
+              {
+                "label": "returned",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "14"
+              },
+              {
+                "label": "returned",
+                "value": "22"
+              },
+              {
+                "label": "result",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "38",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "15"
+              },
+              {
+                "label": "Local",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "15"
+              },
+              {
+                "label": "local",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "15"
+              },
+              {
+                "label": "local",
+                "value": "23"
+              },
+              {
+                "label": "returned",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "23"
+              },
+              {
+                "label": "result",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "38"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "40",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "16"
+              },
+              {
+                "label": "Local",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "16"
+              },
+              {
+                "label": "local",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "16"
+              },
+              {
+                "label": "local",
+                "value": "24"
+              },
+              {
+                "label": "returned",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "16"
+              },
+              {
+                "label": "returned",
+                "value": "24"
+              },
+              {
+                "label": "result",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "40"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "42",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "17"
+              },
+              {
+                "label": "Local",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "17"
+              },
+              {
+                "label": "local",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "17"
+              },
+              {
+                "label": "local",
+                "value": "25"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              },
+              {
+                "label": "result",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "42"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "44",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "18"
+              },
+              {
+                "label": "Local",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "18"
+              },
+              {
+                "label": "local",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "18"
+              },
+              {
+                "label": "local",
+                "value": "26"
+              },
+              {
+                "label": "returned",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "18"
+              },
+              {
+                "label": "returned",
+                "value": "26"
+              },
+              {
+                "label": "result",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "44"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "46",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "19"
+              },
+              {
+                "label": "Local",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "19"
+              },
+              {
+                "label": "local",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "19"
+              },
+              {
+                "label": "local",
+                "value": "27"
+              },
+              {
+                "label": "returned",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "27"
+              },
+              {
+                "label": "result",
+                "value": "46"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "46"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "48",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "20"
+              },
+              {
+                "label": "Local",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "20"
+              },
+              {
+                "label": "local",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "20"
+              },
+              {
+                "label": "local",
+                "value": "28"
+              },
+              {
+                "label": "returned",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "20"
+              },
+              {
+                "label": "returned",
+                "value": "28"
+              },
+              {
+                "label": "result",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "48"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo scope shadow local",
+        "answer": "50",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "21"
+              },
+              {
+                "label": "Local",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Create a separate local x inside F.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "21"
+              },
+              {
+                "label": "local",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Modify only the local variable and return it.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "21"
+              },
+              {
+                "label": "local",
+                "value": "29"
+              },
+              {
+                "label": "returned",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add the returned value to the unchanged global.",
+            "cells": [
+              {
+                "label": "global",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "29"
+              },
+              {
+                "label": "result",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A local declaration shadows rather than overwrites the global.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "50"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "One function invocation."
+        }
+      }
+    }
+  ]
+}

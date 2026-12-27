@@ -1,0 +1,1714 @@
+{
+  "scope": "Local Chromium with all package hashes verified; no external browser requests. Service call to output DOM latency, not production UI or CDN/device validation. First lead and warm edit intervals are excluded from click-to-output measurement. One cold observation per language; not a cold p95. Tests are small programs and not a generalized correctness certification.",
+  "decision": "Keep preparation scheduling and edit-safe frame retention. C++ PCH/linker-only candidate is explicit preview, NOT a replacement for default/published runtime: first initialization got worse in the 10-second lead run. The semantic edit run used a 15-second lead and passed the ten-repeat 500ms gate. Cross-browser/function parity and physical devices remain unverified.",
+  "research": [
+    "https://v8.dev/docs/wasm-compilation-pipeline",
+    "https://v8.dev/blog/wasm-code-caching",
+    "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static"
+  ],
+  "runs": {
+    "baseline_edit": {
+      "config": {
+        "version": "a48c881dd96ef1719653a09170f754b68936eee9bab12b079138a80a2db68e6e",
+        "browser": "158.0.8127.0",
+        "draft": true,
+        "edited": false,
+        "pause": 1200,
+        "warmCount": 1,
+        "firstLead": 10000,
+        "firstEdit": 1500,
+        "revision": "b27b8178"
+      },
+      "results": [
+        {
+          "language": "c",
+          "firstMs": 69,
+          "warmMs": [
+            2.8999999999068677
+          ],
+          "p95Ms": 2.8999999999068677,
+          "blocked": []
+        },
+        {
+          "language": "cpp",
+          "firstMs": 68.20000000018626,
+          "warmMs": [
+            2094.7000000001863
+          ],
+          "p95Ms": 2094.7000000001863,
+          "blocked": []
+        },
+        {
+          "language": "python",
+          "firstMs": 39,
+          "warmMs": [
+            241.80000000004657
+          ],
+          "p95Ms": 241.80000000004657,
+          "blocked": []
+        },
+        {
+          "language": "java",
+          "firstMs": 222.19999999995343,
+          "warmMs": [
+            228.19999999995343
+          ],
+          "p95Ms": 228.19999999995343,
+          "blocked": []
+        }
+      ],
+      "samples": [
+        {
+          "language": "c",
+          "index": 0,
+          "ms": 69,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.06470000000018626,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 4547.699999999953
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 1651.1000000000931
+          }
+        },
+        {
+          "language": "c",
+          "index": 1,
+          "ms": 2.8999999999068677,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0013999999999068677,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 400.69999999995343
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 1651.1000000000931
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 0,
+          "ms": 68.20000000018626,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.06530000000004657,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 7022.199999999953
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 1531.1000000000931
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 1,
+          "ms": 2094.7000000001863,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.014699999999953434,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 3315.600000000093
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 1531.1000000000931
+          }
+        },
+        {
+          "language": "python",
+          "index": 0,
+          "ms": 39,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.026700000000186266,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 0,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 4339
+          },
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 1,
+          "ms": 241.80000000004657,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.037100000000093135,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 1410.8999999999069
+          },
+          "oldPreparation": null
+        },
+        {
+          "language": "java",
+          "index": 0,
+          "ms": 222.19999999995343,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.1299000000001397,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "assetsMs": 0,
+            "immutableModuleCount": 6,
+            "classCacheHit": 1,
+            "classCacheBytes": 1008,
+            "compilerReused": 0,
+            "loadingMs": 0,
+            "readyBeforeClaim": 3,
+            "executorPrepared": 1,
+            "executionJdkImageHit": 0,
+            "executionStage_execution-vm-init": 18,
+            "executionStage_pristine-vm-claimed": 18,
+            "executionStage_execution-vm-ready": 18,
+            "executionLoadingMs": 18,
+            "executionGuestPolls": 11,
+            "executionGuestYields": 4,
+            "executionGuestPollMs": 127,
+            "executionGuestYieldMs": 0,
+            "executionStage_execution-complete": 130,
+            "runningMs": 112
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 5908.5
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 2436.1999999999534
+          }
+        },
+        {
+          "language": "java",
+          "index": 1,
+          "ms": 228.19999999995343,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.1225,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "assetsMs": 0,
+            "immutableModuleCount": 6,
+            "classCacheHit": 1,
+            "classCacheBytes": 1008,
+            "compilerReused": 0,
+            "loadingMs": 0,
+            "readyBeforeClaim": 2,
+            "executorPrepared": 1,
+            "executionJdkImageHit": 1,
+            "executionModuleHits": 6,
+            "executionModuleMisses": 0,
+            "executionStage_execution-vm-init": 4,
+            "executionStage_pristine-vm-claimed": 4,
+            "executionStage_execution-vm-ready": 4,
+            "executionLoadingMs": 4,
+            "executionGuestPolls": 13,
+            "executionGuestYields": 5,
+            "executionGuestPollMs": 119,
+            "executionGuestYieldMs": 0,
+            "executionStage_execution-complete": 122,
+            "runningMs": 118
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 184.30000000004657
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 2436.1999999999534
+          }
+        }
+      ]
+    },
+    "preserved_edit": {
+      "config": {
+        "version": "a48c881dd96ef1719653a09170f754b68936eee9bab12b079138a80a2db68e6e",
+        "browser": "158.0.8127.0",
+        "draft": true,
+        "edited": true,
+        "pause": 1200,
+        "warmCount": 3,
+        "firstLead": 10000,
+        "firstEdit": 1500,
+        "revision": "working-tree"
+      },
+      "results": [
+        {
+          "language": "c",
+          "firstMs": 92,
+          "warmMs": [
+            2,
+            13.299999999813735,
+            2.8999999999068677
+          ],
+          "p95Ms": 13.299999999813735,
+          "blocked": []
+        },
+        {
+          "language": "cpp",
+          "firstMs": 2004.4000000003725,
+          "warmMs": [
+            2570.9000000003725,
+            3843.600000000093,
+            3442.5999999996275
+          ],
+          "p95Ms": 3843.600000000093,
+          "blocked": []
+        },
+        {
+          "language": "python",
+          "firstMs": 48.89999999990687,
+          "warmMs": [
+            382,
+            298.40000000037253,
+            275.6999999997206
+          ],
+          "p95Ms": 382,
+          "blocked": []
+        },
+        {
+          "language": "java",
+          "firstMs": 293.39999999990687,
+          "warmMs": [
+            225.10000000009313,
+            266.5,
+            461.60000000009313
+          ],
+          "p95Ms": 461.60000000009313,
+          "blocked": []
+        }
+      ],
+      "samples": [
+        {
+          "language": "c",
+          "index": 0,
+          "ms": 92,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.08910000000009313,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 2258.899999999907
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 3226.5
+          }
+        },
+        {
+          "language": "c",
+          "index": 1,
+          "ms": 2,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0013000000002793967,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 520.3000000002794
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 3226.5
+          }
+        },
+        {
+          "language": "c",
+          "index": 2,
+          "ms": 13.299999999813735,
+          "result": {
+            "success": true,
+            "stdout": "44/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0077999999998137354,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 353.1999999997206
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 3226.5
+          }
+        },
+        {
+          "language": "c",
+          "index": 3,
+          "ms": 2.8999999999068677,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0015,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 358.60000000009313
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 3226.5
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 0,
+          "ms": 2004.4000000003725,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.08359999999962747,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 10429.30000000028
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 8170.399999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 1,
+          "ms": 2570.9000000003725,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.014799999999813735,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 3757.7999999998137
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 8170.399999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 2,
+          "ms": 3843.600000000093,
+          "result": {
+            "success": true,
+            "stdout": "44/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.024200000000186263,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 5023.399999999907
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 8170.399999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 3,
+          "ms": 3442.5999999996275,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.016700000000186264,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 4640.299999999814
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 8170.399999999907
+          }
+        },
+        {
+          "language": "python",
+          "index": 0,
+          "ms": 48.89999999990687,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.03360000000009313,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 0,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 6361.799999999814
+          },
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 1,
+          "ms": 382,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.024700000000186264,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 1574
+          },
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 2,
+          "ms": 298.40000000037253,
+          "result": {
+            "success": true,
+            "stdout": "44/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.030399999999906866,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 1710.5
+          },
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 3,
+          "ms": 275.6999999997206,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.02740000000037253,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 1700.8000000002794
+          },
+          "oldPreparation": null
+        },
+        {
+          "language": "java",
+          "index": 0,
+          "ms": 293.39999999990687,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.1928000000002794,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "assetsMs": 0,
+            "immutableModuleCount": 6,
+            "classCacheHit": 1,
+            "classCacheBytes": 1008,
+            "compilerReused": 0,
+            "loadingMs": 2,
+            "readyBeforeClaim": 3,
+            "executorPrepared": 1,
+            "executionJdkImageHit": 0,
+            "executionStage_execution-vm-init": 18,
+            "executionStage_pristine-vm-claimed": 18,
+            "executionStage_execution-vm-ready": 18,
+            "executionLoadingMs": 16,
+            "executionGuestPolls": 14,
+            "executionGuestYields": 6,
+            "executionGuestPollMs": 188,
+            "executionGuestYieldMs": 1,
+            "executionStage_execution-complete": 193,
+            "runningMs": 174
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 4633.399999999907
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 7042.0999999996275
+          }
+        },
+        {
+          "language": "java",
+          "index": 1,
+          "ms": 225.10000000009313,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.13489999999990687,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "assetsMs": 0,
+            "immutableModuleCount": 6,
+            "classCacheHit": 1,
+            "classCacheBytes": 1008,
+            "compilerReused": 0,
+            "loadingMs": 1,
+            "readyBeforeClaim": 2,
+            "executorPrepared": 1,
+            "executionJdkImageHit": 1,
+            "executionModuleHits": 6,
+            "executionModuleMisses": 0,
+            "executionStage_execution-vm-init": 7,
+            "executionStage_pristine-vm-claimed": 7,
+            "executionStage_execution-vm-ready": 7,
+            "executionLoadingMs": 7,
+            "executionGuestPolls": 14,
+            "executionGuestYields": 5,
+            "executionGuestPollMs": 132,
+            "executionGuestYieldMs": 0,
+            "executionStage_execution-complete": 135,
+            "runningMs": 128
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 196.09999999962747
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 7042.0999999996275
+          }
+        },
+        {
+          "language": "java",
+          "index": 2,
+          "ms": 266.5,
+          "result": {
+            "success": true,
+            "stdout": "44/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.1586999999997206,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "assetsMs": 0,
+            "immutableModuleCount": 6,
+            "classCacheHit": 1,
+            "classCacheBytes": 1008,
+            "compilerReused": 0,
+            "loadingMs": 0,
+            "readyBeforeClaim": 1,
+            "executorPrepared": 1,
+            "executionJdkImageHit": 1,
+            "executionModuleHits": 6,
+            "executionModuleMisses": 0,
+            "executionStage_execution-vm-init": 10,
+            "executionStage_pristine-vm-claimed": 10,
+            "executionStage_execution-vm-ready": 10,
+            "executionLoadingMs": 10,
+            "executionGuestPolls": 15,
+            "executionGuestYields": 6,
+            "executionGuestPollMs": 156,
+            "executionGuestYieldMs": 1,
+            "executionStage_execution-complete": 158,
+            "runningMs": 148
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 137.6999999997206
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 7042.0999999996275
+          }
+        },
+        {
+          "language": "java",
+          "index": 3,
+          "ms": 461.60000000009313,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.38829999999981374,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "assetsMs": 0,
+            "immutableModuleCount": 6,
+            "classCacheHit": 1,
+            "classCacheBytes": 1008,
+            "compilerReused": 0,
+            "loadingMs": 0,
+            "readyBeforeClaim": 0,
+            "executorPrepared": 0,
+            "executionJdkImageHit": 1,
+            "executionModuleHits": 6,
+            "executionModuleMisses": 0,
+            "executionStage_execution-vm-init": 273,
+            "executionStage_pristine-vm-claimed": 273,
+            "executionStage_execution-vm-ready": 273,
+            "executionLoadingMs": 273,
+            "executionGuestPolls": 13,
+            "executionGuestYields": 5,
+            "executionGuestPollMs": 119,
+            "executionGuestYieldMs": 0,
+            "executionStage_execution-complete": 388,
+            "runningMs": 115
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 194.20000000018626
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 7042.0999999996275
+          }
+        }
+      ]
+    },
+    "native_preview": {
+      "config": {
+        "version": "93c6b978ba932b09f0e4466141be9896b5eb17c0b9c15790764ca0a94743ecb6",
+        "browser": "158.0.8127.0",
+        "draft": true,
+        "edited": true,
+        "pause": 1200,
+        "warmCount": 5,
+        "firstLead": 10000,
+        "firstEdit": 1500,
+        "revision": "working-tree"
+      },
+      "results": [
+        {
+          "language": "cpp",
+          "firstMs": 2881.2000000001863,
+          "warmMs": [
+            11.899999999906868,
+            18.700000000186265,
+            9.600000000093132,
+            9.600000000093132,
+            22.800000000279397
+          ],
+          "p95Ms": 22.800000000279397,
+          "blocked": []
+        }
+      ],
+      "samples": [
+        {
+          "language": "cpp",
+          "index": 0,
+          "ms": 2881.2000000001863,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.2783999999999069,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 11111
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11565.19999999972
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 1,
+          "ms": 11.899999999906868,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.010800000000279397,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 997.1999999997206
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11565.19999999972
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 2,
+          "ms": 18.700000000186265,
+          "result": {
+            "success": true,
+            "stdout": "44/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.01789999999990687,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 1098.2999999998137
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11565.19999999972
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 3,
+          "ms": 9.600000000093132,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.008600000000093132,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 728.2999999998137
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11565.19999999972
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 4,
+          "ms": 9.600000000093132,
+          "result": {
+            "success": true,
+            "stdout": "46/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.008300000000279396,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 1075.8999999999069
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11565.19999999972
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 5,
+          "ms": 22.800000000279397,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0205,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 698.6999999997206
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11565.19999999972
+          }
+        }
+      ]
+    },
+    "native_preview_semantic": {
+      "config": {
+        "version": "93c6b978ba932b09f0e4466141be9896b5eb17c0b9c15790764ca0a94743ecb6",
+        "browser": "158.0.8127.0",
+        "draft": true,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 1200,
+        "warmCount": 10,
+        "firstLead": 15000,
+        "firstEdit": 1500,
+        "revision": "working-tree"
+      },
+      "results": [
+        {
+          "language": "cpp",
+          "firstMs": 84.8000000002794,
+          "warmMs": [
+            34.5,
+            279.79999999981374,
+            15.199999999720603,
+            17.40000000037253,
+            31.700000000186265,
+            21.5,
+            14,
+            29.100000000093132,
+            18.199999999720603,
+            20
+          ],
+          "p95Ms": 279.79999999981374,
+          "blocked": []
+        }
+      ],
+      "samples": [
+        {
+          "language": "cpp",
+          "index": 0,
+          "ms": 84.8000000002794,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.08310000000009313,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 10715.5
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11586.899999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 1,
+          "ms": 34.5,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.03370000000018626,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 1130.5
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11586.899999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 2,
+          "ms": 279.79999999981374,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.016200000000186263,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 1493.5
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11586.899999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 3,
+          "ms": 15.199999999720603,
+          "result": {
+            "success": true,
+            "stdout": "49/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.014399999999906868,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 761.6999999997206
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11586.899999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 4,
+          "ms": 17.40000000037253,
+          "result": {
+            "success": true,
+            "stdout": "51/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.016700000000186264,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 708.6999999997206
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11586.899999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 5,
+          "ms": 31.700000000186265,
+          "result": {
+            "success": true,
+            "stdout": "53/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.030899999999906867,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 732
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11586.899999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 6,
+          "ms": 21.5,
+          "result": {
+            "success": true,
+            "stdout": "55/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0205,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 719.8000000002794
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11586.899999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 7,
+          "ms": 14,
+          "result": {
+            "success": true,
+            "stdout": "57/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.013200000000186264,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 923.1000000000931
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11586.899999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 8,
+          "ms": 29.100000000093132,
+          "result": {
+            "success": true,
+            "stdout": "59/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.02440000000037253,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 774
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11586.899999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 9,
+          "ms": 18.199999999720603,
+          "result": {
+            "success": true,
+            "stdout": "61/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.01740000000037253,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 717
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11586.899999999907
+          }
+        },
+        {
+          "language": "cpp",
+          "index": 10,
+          "ms": 20,
+          "result": {
+            "success": true,
+            "stdout": "63/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.018899999999906866,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": {
+            "completed": true,
+            "ms": 732.3999999999069
+          },
+          "oldPreparation": {
+            "completed": false,
+            "error": "Error: Run cancelled.",
+            "ms": 11586.899999999907
+          }
+        }
+      ]
+    },
+    "zero_preparation": {
+      "config": {
+        "version": "a48c881dd96ef1719653a09170f754b68936eee9bab12b079138a80a2db68e6e",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": false,
+        "semanticEdits": false,
+        "pause": 0,
+        "warmCount": 1,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "results": [
+        {
+          "language": "c",
+          "firstMs": 4127.5,
+          "warmMs": [
+            2
+          ],
+          "p95Ms": 2,
+          "blocked": []
+        },
+        {
+          "language": "cpp",
+          "firstMs": 7402.5,
+          "warmMs": [
+            9.399999999906868
+          ],
+          "p95Ms": 9.399999999906868,
+          "blocked": []
+        },
+        {
+          "language": "python",
+          "firstMs": 3021.7999999998137,
+          "warmMs": [
+            858.5
+          ],
+          "p95Ms": 858.5,
+          "blocked": []
+        },
+        {
+          "language": "java",
+          "firstMs": 9636.600000000093,
+          "warmMs": [
+            499.40000000037253
+          ],
+          "p95Ms": 499.40000000037253,
+          "blocked": []
+        }
+      ],
+      "samples": [
+        {
+          "language": "c",
+          "index": 0,
+          "ms": 4127.5,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 4.054799999999814,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 7,
+            "moduleInitializationMs": 65,
+            "browserccCompileAndLinkMs": 3894,
+            "runtimePreparationMs": 2339,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "driverCacheHit": 0,
+            "driverMs": 218,
+            "clangSysrootMs": 113,
+            "clangCompileMs": 686,
+            "lldSysrootMs": 362,
+            "lldLinkMs": 154,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "c",
+          "index": 1,
+          "ms": 2,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0013000000002793967,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 0,
+          "ms": 7402.5,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 7.350799999999814,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 13,
+            "moduleInitializationMs": 54,
+            "browserccCompileAndLinkMs": 7143,
+            "runtimePreparationMs": 1898,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "driverCacheHit": 0,
+            "driverMs": 322,
+            "clangSysrootMs": 122,
+            "clangCompileMs": 4405,
+            "lldSysrootMs": 149,
+            "lldLinkMs": 204,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 1,
+          "ms": 9.399999999906868,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.008399999999906867,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 0,
+          "ms": 3021.7999999998137,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.008599999999627472,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 0,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 1,
+          "ms": 858.5,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.015699999999720604,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "java",
+          "index": 0,
+          "ms": 9636.600000000093,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 9.53019999999972,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "classCacheHit": 0,
+            "compilerReused": 0,
+            "loadingMs": 1,
+            "staticStage_load-compiler": 20,
+            "staticStage_load-sdk": 1005,
+            "assetsMs": 1958,
+            "immutableModuleCount": 0,
+            "staticStage_sdk-ready": 4075,
+            "staticStage_compile": 4086,
+            "compilerLoadingMs": 4085,
+            "staticStage_collect-class-files": 5124,
+            "staticStage_clear-compiled-request": 5125,
+            "staticCompileMs": 5107,
+            "staticSessionReused": 0,
+            "compilingMs": 1045,
+            "readyBeforeClaim": 0,
+            "executorPrepared": 0,
+            "executionJdkImageHit": 0,
+            "executionStage_execution-vm-init": 9349,
+            "executionStage_pristine-vm-claimed": 9349,
+            "executionStage_execution-vm-ready": 9349,
+            "executionLoadingMs": 4218,
+            "executionGuestPolls": 15,
+            "executionGuestYields": 5,
+            "executionGuestPollMs": 199,
+            "executionGuestYieldMs": 1,
+            "executionStage_execution-complete": 9530,
+            "runningMs": 181
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "java",
+          "index": 1,
+          "ms": 499.40000000037253,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.37929999999981373,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "assetsMs": 0,
+            "immutableModuleCount": 6,
+            "classCacheHit": 1,
+            "classCacheBytes": 1008,
+            "compilerReused": 0,
+            "loadingMs": 0,
+            "readyBeforeClaim": 2,
+            "executorPrepared": 1,
+            "executionJdkImageHit": 1,
+            "executionModuleHits": 6,
+            "executionModuleMisses": 0,
+            "executionStage_execution-vm-init": 14,
+            "executionStage_pristine-vm-claimed": 14,
+            "executionStage_execution-vm-ready": 14,
+            "executionLoadingMs": 14,
+            "executionGuestPolls": 15,
+            "executionGuestYields": 5,
+            "executionGuestPollMs": 374,
+            "executionGuestYieldMs": 1,
+            "executionStage_execution-complete": 379,
+            "runningMs": 365
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2529 @@
+{
+  "schema": 1,
+  "source_blob": "016eac82b0de18145c0c5d6caca06e6585e6fac7",
+  "source_batch": 36,
+  "family": "parametric:greedy-intervals",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-greedy-intervals-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "0–4, 0–2, 2–3, 3–5, 1–5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[0,2)"
+              },
+              {
+                "label": "selected",
+                "value": "[0,2)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[2,3)"
+              },
+              {
+                "label": "selected",
+                "value": "[0,2), [2,3)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[0,4)"
+              },
+              {
+                "label": "selected",
+                "value": "[0,2), [2,3)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[1,5)"
+              },
+              {
+                "label": "selected",
+                "value": "[0,2), [2,3)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[3,5)"
+              },
+              {
+                "label": "selected",
+                "value": "[0,2), [2,3), [3,5)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "1–5, 1–3, 3–4, 4–6, 2–6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[1,3)"
+              },
+              {
+                "label": "selected",
+                "value": "[1,3)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[3,4)"
+              },
+              {
+                "label": "selected",
+                "value": "[1,3), [3,4)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[1,5)"
+              },
+              {
+                "label": "selected",
+                "value": "[1,3), [3,4)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[2,6)"
+              },
+              {
+                "label": "selected",
+                "value": "[1,3), [3,4)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[4,6)"
+              },
+              {
+                "label": "selected",
+                "value": "[1,3), [3,4), [4,6)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "2–6, 2–4, 4–5, 5–7, 3–7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[2,4)"
+              },
+              {
+                "label": "selected",
+                "value": "[2,4)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[4,5)"
+              },
+              {
+                "label": "selected",
+                "value": "[2,4), [4,5)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[2,6)"
+              },
+              {
+                "label": "selected",
+                "value": "[2,4), [4,5)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[3,7)"
+              },
+              {
+                "label": "selected",
+                "value": "[2,4), [4,5)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[5,7)"
+              },
+              {
+                "label": "selected",
+                "value": "[2,4), [4,5), [5,7)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "3–7, 3–5, 5–6, 6–8, 4–8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[3,5)"
+              },
+              {
+                "label": "selected",
+                "value": "[3,5)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[5,6)"
+              },
+              {
+                "label": "selected",
+                "value": "[3,5), [5,6)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[3,7)"
+              },
+              {
+                "label": "selected",
+                "value": "[3,5), [5,6)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[4,8)"
+              },
+              {
+                "label": "selected",
+                "value": "[3,5), [5,6)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[6,8)"
+              },
+              {
+                "label": "selected",
+                "value": "[3,5), [5,6), [6,8)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "4–8, 4–6, 6–7, 7–9, 5–9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[4,6)"
+              },
+              {
+                "label": "selected",
+                "value": "[4,6)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[6,7)"
+              },
+              {
+                "label": "selected",
+                "value": "[4,6), [6,7)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[4,8)"
+              },
+              {
+                "label": "selected",
+                "value": "[4,6), [6,7)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[5,9)"
+              },
+              {
+                "label": "selected",
+                "value": "[4,6), [6,7)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[7,9)"
+              },
+              {
+                "label": "selected",
+                "value": "[4,6), [6,7), [7,9)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "5–9, 5–7, 7–8, 8–10, 6–10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[5,7)"
+              },
+              {
+                "label": "selected",
+                "value": "[5,7)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[7,8)"
+              },
+              {
+                "label": "selected",
+                "value": "[5,7), [7,8)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[5,9)"
+              },
+              {
+                "label": "selected",
+                "value": "[5,7), [7,8)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[6,10)"
+              },
+              {
+                "label": "selected",
+                "value": "[5,7), [7,8)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[8,10)"
+              },
+              {
+                "label": "selected",
+                "value": "[5,7), [7,8), [8,10)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "6–10, 6–8, 8–9, 9–11, 7–11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[6,8)"
+              },
+              {
+                "label": "selected",
+                "value": "[6,8)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[8,9)"
+              },
+              {
+                "label": "selected",
+                "value": "[6,8), [8,9)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[6,10)"
+              },
+              {
+                "label": "selected",
+                "value": "[6,8), [8,9)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[7,11)"
+              },
+              {
+                "label": "selected",
+                "value": "[6,8), [8,9)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[9,11)"
+              },
+              {
+                "label": "selected",
+                "value": "[6,8), [8,9), [9,11)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "7–11, 7–9, 9–10, 10–12, 8–12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[7,9)"
+              },
+              {
+                "label": "selected",
+                "value": "[7,9)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[9,10)"
+              },
+              {
+                "label": "selected",
+                "value": "[7,9), [9,10)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[7,11)"
+              },
+              {
+                "label": "selected",
+                "value": "[7,9), [9,10)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[8,12)"
+              },
+              {
+                "label": "selected",
+                "value": "[7,9), [9,10)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[10,12)"
+              },
+              {
+                "label": "selected",
+                "value": "[7,9), [9,10), [10,12)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "8–12, 8–10, 10–11, 11–13, 9–13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[8,10)"
+              },
+              {
+                "label": "selected",
+                "value": "[8,10)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[10,11)"
+              },
+              {
+                "label": "selected",
+                "value": "[8,10), [10,11)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[8,12)"
+              },
+              {
+                "label": "selected",
+                "value": "[8,10), [10,11)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[9,13)"
+              },
+              {
+                "label": "selected",
+                "value": "[8,10), [10,11)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[11,13)"
+              },
+              {
+                "label": "selected",
+                "value": "[8,10), [10,11), [11,13)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "9–13, 9–11, 11–12, 12–14, 10–14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[9,11)"
+              },
+              {
+                "label": "selected",
+                "value": "[9,11)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[11,12)"
+              },
+              {
+                "label": "selected",
+                "value": "[9,11), [11,12)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[9,13)"
+              },
+              {
+                "label": "selected",
+                "value": "[9,11), [11,12)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[10,14)"
+              },
+              {
+                "label": "selected",
+                "value": "[9,11), [11,12)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[12,14)"
+              },
+              {
+                "label": "selected",
+                "value": "[9,11), [11,12), [12,14)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "10–14, 10–12, 12–13, 13–15, 11–15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[10,12)"
+              },
+              {
+                "label": "selected",
+                "value": "[10,12)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[12,13)"
+              },
+              {
+                "label": "selected",
+                "value": "[10,12), [12,13)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[10,14)"
+              },
+              {
+                "label": "selected",
+                "value": "[10,12), [12,13)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[11,15)"
+              },
+              {
+                "label": "selected",
+                "value": "[10,12), [12,13)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[13,15)"
+              },
+              {
+                "label": "selected",
+                "value": "[10,12), [12,13), [13,15)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "11–15, 11–13, 13–14, 14–16, 12–16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[11,13)"
+              },
+              {
+                "label": "selected",
+                "value": "[11,13)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[13,14)"
+              },
+              {
+                "label": "selected",
+                "value": "[11,13), [13,14)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[11,15)"
+              },
+              {
+                "label": "selected",
+                "value": "[11,13), [13,14)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[12,16)"
+              },
+              {
+                "label": "selected",
+                "value": "[11,13), [13,14)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[14,16)"
+              },
+              {
+                "label": "selected",
+                "value": "[11,13), [13,14), [14,16)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "12–16, 12–14, 14–15, 15–17, 13–17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[12,14)"
+              },
+              {
+                "label": "selected",
+                "value": "[12,14)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[14,15)"
+              },
+              {
+                "label": "selected",
+                "value": "[12,14), [14,15)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[12,16)"
+              },
+              {
+                "label": "selected",
+                "value": "[12,14), [14,15)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[13,17)"
+              },
+              {
+                "label": "selected",
+                "value": "[12,14), [14,15)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[15,17)"
+              },
+              {
+                "label": "selected",
+                "value": "[12,14), [14,15), [15,17)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "13–17, 13–15, 15–16, 16–18, 14–18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[13,15)"
+              },
+              {
+                "label": "selected",
+                "value": "[13,15)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[15,16)"
+              },
+              {
+                "label": "selected",
+                "value": "[13,15), [15,16)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[13,17)"
+              },
+              {
+                "label": "selected",
+                "value": "[13,15), [15,16)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[14,18)"
+              },
+              {
+                "label": "selected",
+                "value": "[13,15), [15,16)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[16,18)"
+              },
+              {
+                "label": "selected",
+                "value": "[13,15), [15,16), [16,18)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "14–18, 14–16, 16–17, 17–19, 15–19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[14,16)"
+              },
+              {
+                "label": "selected",
+                "value": "[14,16)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[16,17)"
+              },
+              {
+                "label": "selected",
+                "value": "[14,16), [16,17)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[14,18)"
+              },
+              {
+                "label": "selected",
+                "value": "[14,16), [16,17)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[15,19)"
+              },
+              {
+                "label": "selected",
+                "value": "[14,16), [16,17)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[17,19)"
+              },
+              {
+                "label": "selected",
+                "value": "[14,16), [16,17), [17,19)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "15–19, 15–17, 17–18, 18–20, 16–20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[15,17)"
+              },
+              {
+                "label": "selected",
+                "value": "[15,17)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[17,18)"
+              },
+              {
+                "label": "selected",
+                "value": "[15,17), [17,18)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[15,19)"
+              },
+              {
+                "label": "selected",
+                "value": "[15,17), [17,18)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[16,20)"
+              },
+              {
+                "label": "selected",
+                "value": "[15,17), [17,18)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[18,20)"
+              },
+              {
+                "label": "selected",
+                "value": "[15,17), [17,18), [18,20)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "16–20, 16–18, 18–19, 19–21, 17–21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[16,18)"
+              },
+              {
+                "label": "selected",
+                "value": "[16,18)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[18,19)"
+              },
+              {
+                "label": "selected",
+                "value": "[16,18), [18,19)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[16,20)"
+              },
+              {
+                "label": "selected",
+                "value": "[16,18), [18,19)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[17,21)"
+              },
+              {
+                "label": "selected",
+                "value": "[16,18), [18,19)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[19,21)"
+              },
+              {
+                "label": "selected",
+                "value": "[16,18), [18,19), [19,21)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "17–21, 17–19, 19–20, 20–22, 18–22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[17,19)"
+              },
+              {
+                "label": "selected",
+                "value": "[17,19)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[19,20)"
+              },
+              {
+                "label": "selected",
+                "value": "[17,19), [19,20)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[17,21)"
+              },
+              {
+                "label": "selected",
+                "value": "[17,19), [19,20)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[18,22)"
+              },
+              {
+                "label": "selected",
+                "value": "[17,19), [19,20)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[20,22)"
+              },
+              {
+                "label": "selected",
+                "value": "[17,19), [19,20), [20,22)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "18–22, 18–20, 20–21, 21–23, 19–23"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[18,20)"
+              },
+              {
+                "label": "selected",
+                "value": "[18,20)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[20,21)"
+              },
+              {
+                "label": "selected",
+                "value": "[18,20), [20,21)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[18,22)"
+              },
+              {
+                "label": "selected",
+                "value": "[18,20), [20,21)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[19,23)"
+              },
+              {
+                "label": "selected",
+                "value": "[18,20), [20,21)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[21,23)"
+              },
+              {
+                "label": "selected",
+                "value": "[18,20), [20,21), [21,23)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-intervals-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy intervals",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Intervals",
+                "value": "19–23, 19–21, 21–22, 22–24, 20–24"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[19,21)"
+              },
+              {
+                "label": "selected",
+                "value": "[19,21)"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[21,22)"
+              },
+              {
+                "label": "selected",
+                "value": "[19,21), [21,22)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[19,23)"
+              },
+              {
+                "label": "selected",
+                "value": "[19,21), [21,22)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Reject overlap with the last accepted interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[20,24)"
+              },
+              {
+                "label": "selected",
+                "value": "[19,21), [21,22)"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Accept the earliest finishing compatible interval.",
+            "cells": [
+              {
+                "label": "candidate",
+                "value": "[22,24)"
+              },
+              {
+                "label": "selected",
+                "value": "[19,21), [21,22), [22,24)"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Touching endpoints are compatible for half-open intervals; weighted scheduling is a different problem.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sorting dominates; displayed selected list uses linear space."
+        }
+      }
+    }
+  ]
+}

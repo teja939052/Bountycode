@@ -1,0 +1,6389 @@
+{
+  "schema": 1,
+  "source_blob": "9724619a68b591992a2b6f89965df70708d07139",
+  "source_batch": 109,
+  "family": "parametric:list-cycle-entry-distance",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "5"
+              },
+              {
+                "label": "Last link",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "1"
+              },
+              {
+                "label": "firstStep",
+                "value": "1"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "6"
+              },
+              {
+                "label": "Last link",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "2"
+              },
+              {
+                "label": "firstStep",
+                "value": "2"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "7"
+              },
+              {
+                "label": "Last link",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "3"
+              },
+              {
+                "label": "firstStep",
+                "value": "3"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "8"
+              },
+              {
+                "label": "Last link",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "4"
+              },
+              {
+                "label": "firstStep",
+                "value": "4"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "9"
+              },
+              {
+                "label": "Last link",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "1"
+              },
+              {
+                "label": "firstStep",
+                "value": "1"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "10"
+              },
+              {
+                "label": "Last link",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "2"
+              },
+              {
+                "label": "firstStep",
+                "value": "2"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "11"
+              },
+              {
+                "label": "Last link",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "3"
+              },
+              {
+                "label": "firstStep",
+                "value": "3"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "12"
+              },
+              {
+                "label": "Last link",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "4"
+              },
+              {
+                "label": "firstStep",
+                "value": "4"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "13"
+              },
+              {
+                "label": "Last link",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "1"
+              },
+              {
+                "label": "firstStep",
+                "value": "1"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "14"
+              },
+              {
+                "label": "Last link",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "step",
+                "value": "13"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "2"
+              },
+              {
+                "label": "firstStep",
+                "value": "2"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "15"
+              },
+              {
+                "label": "Last link",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "step",
+                "value": "13"
+              },
+              {
+                "label": "next",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "step",
+                "value": "14"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "3"
+              },
+              {
+                "label": "firstStep",
+                "value": "3"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "16"
+              },
+              {
+                "label": "Last link",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "step",
+                "value": "13"
+              },
+              {
+                "label": "next",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "step",
+                "value": "14"
+              },
+              {
+                "label": "next",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "step",
+                "value": "15"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "4"
+              },
+              {
+                "label": "firstStep",
+                "value": "4"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "17"
+              },
+              {
+                "label": "Last link",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "step",
+                "value": "13"
+              },
+              {
+                "label": "next",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "step",
+                "value": "14"
+              },
+              {
+                "label": "next",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "step",
+                "value": "15"
+              },
+              {
+                "label": "next",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "step",
+                "value": "16"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "1"
+              },
+              {
+                "label": "firstStep",
+                "value": "1"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "18"
+              },
+              {
+                "label": "Last link",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "step",
+                "value": "13"
+              },
+              {
+                "label": "next",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "step",
+                "value": "14"
+              },
+              {
+                "label": "next",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "step",
+                "value": "15"
+              },
+              {
+                "label": "next",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "step",
+                "value": "16"
+              },
+              {
+                "label": "next",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "step",
+                "value": "17"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "2"
+              },
+              {
+                "label": "firstStep",
+                "value": "2"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "19"
+              },
+              {
+                "label": "Last link",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "step",
+                "value": "13"
+              },
+              {
+                "label": "next",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "step",
+                "value": "14"
+              },
+              {
+                "label": "next",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "step",
+                "value": "15"
+              },
+              {
+                "label": "next",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "step",
+                "value": "16"
+              },
+              {
+                "label": "next",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "step",
+                "value": "17"
+              },
+              {
+                "label": "next",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "step",
+                "value": "18"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "3"
+              },
+              {
+                "label": "firstStep",
+                "value": "3"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "20"
+              },
+              {
+                "label": "Last link",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "step",
+                "value": "13"
+              },
+              {
+                "label": "next",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "step",
+                "value": "14"
+              },
+              {
+                "label": "next",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "step",
+                "value": "15"
+              },
+              {
+                "label": "next",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "step",
+                "value": "16"
+              },
+              {
+                "label": "next",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "step",
+                "value": "17"
+              },
+              {
+                "label": "next",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "step",
+                "value": "18"
+              },
+              {
+                "label": "next",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "step",
+                "value": "19"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "4"
+              },
+              {
+                "label": "firstStep",
+                "value": "4"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "21"
+              },
+              {
+                "label": "Last link",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "step",
+                "value": "13"
+              },
+              {
+                "label": "next",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "step",
+                "value": "14"
+              },
+              {
+                "label": "next",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "step",
+                "value": "15"
+              },
+              {
+                "label": "next",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "step",
+                "value": "16"
+              },
+              {
+                "label": "next",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "step",
+                "value": "17"
+              },
+              {
+                "label": "next",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "step",
+                "value": "18"
+              },
+              {
+                "label": "next",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "step",
+                "value": "19"
+              },
+              {
+                "label": "next",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "step",
+                "value": "20"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "1"
+              },
+              {
+                "label": "firstStep",
+                "value": "1"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "22"
+              },
+              {
+                "label": "Last link",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "step",
+                "value": "13"
+              },
+              {
+                "label": "next",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "step",
+                "value": "14"
+              },
+              {
+                "label": "next",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "step",
+                "value": "15"
+              },
+              {
+                "label": "next",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "step",
+                "value": "16"
+              },
+              {
+                "label": "next",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "step",
+                "value": "17"
+              },
+              {
+                "label": "next",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "step",
+                "value": "18"
+              },
+              {
+                "label": "next",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "step",
+                "value": "19"
+              },
+              {
+                "label": "next",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "step",
+                "value": "20"
+              },
+              {
+                "label": "next",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "21"
+              },
+              {
+                "label": "step",
+                "value": "21"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "2"
+              },
+              {
+                "label": "firstStep",
+                "value": "2"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "23"
+              },
+              {
+                "label": "Last link",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "step",
+                "value": "13"
+              },
+              {
+                "label": "next",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "step",
+                "value": "14"
+              },
+              {
+                "label": "next",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "step",
+                "value": "15"
+              },
+              {
+                "label": "next",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "step",
+                "value": "16"
+              },
+              {
+                "label": "next",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "step",
+                "value": "17"
+              },
+              {
+                "label": "next",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "step",
+                "value": "18"
+              },
+              {
+                "label": "next",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "step",
+                "value": "19"
+              },
+              {
+                "label": "next",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "step",
+                "value": "20"
+              },
+              {
+                "label": "next",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "21"
+              },
+              {
+                "label": "step",
+                "value": "21"
+              },
+              {
+                "label": "next",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "22"
+              },
+              {
+                "label": "step",
+                "value": "22"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "3"
+              },
+              {
+                "label": "firstStep",
+                "value": "3"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-list-cycle-entry-distance-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through list cycle entry distance",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "24"
+              },
+              {
+                "label": "Last link",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "0"
+              },
+              {
+                "label": "step",
+                "value": "0"
+              },
+              {
+                "label": "next",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "1"
+              },
+              {
+                "label": "step",
+                "value": "1"
+              },
+              {
+                "label": "next",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "step",
+                "value": "2"
+              },
+              {
+                "label": "next",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "step",
+                "value": "3"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "step",
+                "value": "4"
+              },
+              {
+                "label": "next",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "step",
+                "value": "5"
+              },
+              {
+                "label": "next",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "step",
+                "value": "6"
+              },
+              {
+                "label": "next",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "step",
+                "value": "7"
+              },
+              {
+                "label": "next",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "step",
+                "value": "8"
+              },
+              {
+                "label": "next",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "step",
+                "value": "9"
+              },
+              {
+                "label": "next",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "step",
+                "value": "10"
+              },
+              {
+                "label": "next",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "step",
+                "value": "11"
+              },
+              {
+                "label": "next",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "step",
+                "value": "12"
+              },
+              {
+                "label": "next",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "step",
+                "value": "13"
+              },
+              {
+                "label": "next",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "step",
+                "value": "14"
+              },
+              {
+                "label": "next",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "step",
+                "value": "15"
+              },
+              {
+                "label": "next",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "step",
+                "value": "16"
+              },
+              {
+                "label": "next",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "step",
+                "value": "17"
+              },
+              {
+                "label": "next",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "step",
+                "value": "18"
+              },
+              {
+                "label": "next",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "step",
+                "value": "19"
+              },
+              {
+                "label": "next",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "step",
+                "value": "20"
+              },
+              {
+                "label": "next",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "21"
+              },
+              {
+                "label": "step",
+                "value": "21"
+              },
+              {
+                "label": "next",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "22"
+              },
+              {
+                "label": "step",
+                "value": "22"
+              },
+              {
+                "label": "next",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Record the first step at this node, then follow its link.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "23"
+              },
+              {
+                "label": "step",
+                "value": "23"
+              },
+              {
+                "label": "next",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The first repeated node is the cycle entry; read its original step.",
+            "cells": [
+              {
+                "label": "entry",
+                "value": "4"
+              },
+              {
+                "label": "firstStep",
+                "value": "4"
+              },
+              {
+                "label": "repeatedAt",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: If the cycle starts at the head, distance is zero; without a cycle, stop at null.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Visited-node map; Floyd's method can use constant extra space."
+        }
+      }
+    }
+  ]
+}

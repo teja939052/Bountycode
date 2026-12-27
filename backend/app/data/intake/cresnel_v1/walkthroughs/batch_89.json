@@ -1,0 +1,2929 @@
+{
+  "schema": 1,
+  "source_blob": "109e2d1103f191a133308e21d25a1748975ea231",
+  "source_batch": 89,
+  "family": "parametric:sql-null-three-valued",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-sql-null-three-valued-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "3, 4, NULL, 5, 6"
+              },
+              {
+                "label": "Target",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "4, 5, NULL, NULL, 4"
+              },
+              {
+                "label": "Target",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "5, 6, NULL, 7, 5"
+              },
+              {
+                "label": "Target",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "6, 7, NULL, NULL, 9"
+              },
+              {
+                "label": "Target",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "7, 8, NULL, 9, 7"
+              },
+              {
+                "label": "Target",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "8, 9, NULL, NULL, 8"
+              },
+              {
+                "label": "Target",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "9, 10, NULL, 11, 12"
+              },
+              {
+                "label": "Target",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "10, 11, NULL, NULL, 10"
+              },
+              {
+                "label": "Target",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "11, 12, NULL, 13, 11"
+              },
+              {
+                "label": "Target",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "12, 13, NULL, NULL, 15"
+              },
+              {
+                "label": "Target",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "13, 14, NULL, 15, 13"
+              },
+              {
+                "label": "Target",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "14, 15, NULL, NULL, 14"
+              },
+              {
+                "label": "Target",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "15, 16, NULL, 17, 18"
+              },
+              {
+                "label": "Target",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "16, 17, NULL, NULL, 16"
+              },
+              {
+                "label": "Target",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "17, 18, NULL, 19, 17"
+              },
+              {
+                "label": "Target",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "18, 19, NULL, NULL, 21"
+              },
+              {
+                "label": "Target",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "19, 20, NULL, 21, 19"
+              },
+              {
+                "label": "Target",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "20, 21, NULL, NULL, 20"
+              },
+              {
+                "label": "Target",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "21, 22, NULL, 23, 24"
+              },
+              {
+                "label": "Target",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-three-valued-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null three valued",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "22, 23, NULL, NULL, 22"
+              },
+              {
+                "label": "Target",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "target",
+                "value": "22"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "target",
+                "value": "22"
+              },
+              {
+                "label": "comparison",
+                "value": "TRUE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "22"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "target",
+                "value": "22"
+              },
+              {
+                "label": "comparison",
+                "value": "UNKNOWN"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "WHERE keeps only TRUE, not FALSE or UNKNOWN.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "target",
+                "value": "22"
+              },
+              {
+                "label": "comparison",
+                "value": "FALSE"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: NULL <> a value is UNKNOWN; test NULL explicitly using IS NULL.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

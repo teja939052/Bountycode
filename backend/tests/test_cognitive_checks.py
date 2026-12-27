@@ -133,3 +133,45 @@ def test_acquisition_reserve_is_not_consumed_while_basis_valid():
     q=item("reserve")
     assert reservation(q,basis(),set(),NOW) is None
     assert reservation(q,basis()+[event("wrong",1,False,"transfer","other",anchors=["a","b"])],set(),NOW) is not None
+
+
+def test_newer_failed_check_invalidates_open_transfer_reservation():
+    q=item("t","transfer","other")
+    h=basis()
+    saved=reservation(q,h,set(),NOW)
+    later=NOW+timedelta(minutes=5)
+    failure=event("failed",0,False,"transfer","another",anchors=["a","b"])
+    failure["at"]=later
+    assert revalidate(q,saved,h+[failure],set(),now=later) is None
+    assert revalidate(q,saved,h,set(),now=later)["anchors"]==["a","b"]
+
+
+def test_open_acquisition_cannot_consume_extra_reserve():
+    q=item("new")
+    h=[event("a",5)]
+    saved=reservation(q,h,set(),NOW)
+    later=NOW+timedelta(minutes=5)
+    second=event("b",0)
+    second["at"]=later
+    assert revalidate(q,saved,h+[second],set(),now=later) is None
+
+
+def test_open_retention_cannot_replay_completed_milestone():
+    q=item("r7","retention","source",7)
+    h=basis()
+    saved=reservation(q,h,set(),NOW)
+    later=NOW+timedelta(minutes=5)
+    prior=event("another-r7",0,True,"retention","source",7,["a","b"])
+    prior["at"]=later
+    assert revalidate(q,saved,h+[prior],set(),now=later) is None
+
+
+def test_unrelated_context_does_not_invalidate_basis_and_clock_cannot_go_back():
+    q=item("t","transfer","other")
+    h=basis()
+    saved=reservation(q,h,set(),NOW)
+    later=NOW+timedelta(minutes=5)
+    other=event("unrelated",0,False,context="unrelated")
+    other["at"]=later
+    assert revalidate(q,saved,h+[other],set(),now=later) is not None
+    assert revalidate(q,saved,h,set(),now=NOW-timedelta(seconds=1)) is None

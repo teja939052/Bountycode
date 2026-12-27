@@ -1,0 +1,2110 @@
+{
+  "schema": "bountycode/golden-authoring-draft/v1",
+  "batch": 1,
+  "source_branch": "main",
+  "notice": "Authoring-only. Not a lesson package, canonical skill registry, released question bank, or runtime asset. Do not serve this file or send answer keys to students. All IDs are authoring IDs pending canonical binding. Previous-in-spine is presentation order, not a hard prerequisite edge.",
+  "cards": [
+    {
+      "authoring_id": "GL-001-001",
+      "ordinal": 1,
+      "module": "Computational thinking",
+      "title": "Decomposition",
+      "previous_in_spine": null,
+      "canonical_skill_id": null,
+      "motivation": "A canteen order mixes payment, preparation and pickup; split it into three tasks.",
+      "animation": "Animate one order branching into payment, kitchen and pickup; reorder dependencies.",
+      "interview_definition": "A decomposition breaks a complex problem into smaller manageable problems.",
+      "experiment": "Change order contents; observe which subtasks change.",
+      "independent_check": {
+        "prompt": "Split a library checkout into three tasks.",
+        "answer_author_only": "Identify book, verify borrower, record loan (with equivalent valid steps)."
+      },
+      "misconception": "Splitting is not executing; preserve necessary dependencies.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-002",
+      "ordinal": 2,
+      "module": "Computational thinking",
+      "title": "Pattern recognition",
+      "previous_in_spine": "GL-001-001",
+      "canonical_skill_id": null,
+      "motivation": "Several bills charge quantity times unit price; discover the repeated relationship.",
+      "animation": "Overlay receipts, align quantities and prices, reveal matching terms.",
+      "interview_definition": "Pattern recognition identifies recurring structures that support reusable solutions.",
+      "experiment": "Change quantities and prices independently.",
+      "independent_check": {
+        "prompt": "What rule explains 2×7=14 and 4×7=28?",
+        "answer_author_only": "Multiply quantity by 7."
+      },
+      "misconception": "A few examples suggest a rule but do not prove uniqueness.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-003",
+      "ordinal": 3,
+      "module": "Computational thinking",
+      "title": "Abstraction",
+      "previous_in_spine": "GL-001-002",
+      "canonical_skill_id": null,
+      "motivation": "A map ignores the paint color of buildings when finding a route.",
+      "animation": "Fade irrelevant details as a route is traced.",
+      "interview_definition": "Abstraction retains relevant properties while hiding unnecessary implementation detail.",
+      "experiment": "Switch between route and building inspection goals.",
+      "independent_check": {
+        "prompt": "For calculating delivery cost by distance, which matters: distance or package color?",
+        "answer_author_only": "Distance under the stated pricing rule."
+      },
+      "misconception": "Relevance depends on the goal.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-004",
+      "ordinal": 4,
+      "module": "Computational thinking",
+      "title": "Algorithm",
+      "previous_in_spine": "GL-001-003",
+      "canonical_skill_id": null,
+      "motivation": "A recipe must list actions in an executable order.",
+      "animation": "Animate ingredients moving through preparation, cooking and serving.",
+      "interview_definition": "An algorithm is a finite sequence of well-defined steps for solving a problem.",
+      "experiment": "Reorder steps; observe consequences.",
+      "independent_check": {
+        "prompt": "Order read two numbers, add, display sum.",
+        "answer_author_only": "Read, add, display."
+      },
+      "misconception": "Instructions must have defined inputs and terminate for intended cases.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-005",
+      "ordinal": 5,
+      "module": "Computational thinking",
+      "title": "Input and output",
+      "previous_in_spine": "GL-001-004",
+      "canonical_skill_id": null,
+      "motivation": "A ticket machine consumes an amount and prints change.",
+      "animation": "Move input coins through a machine to a result tray.",
+      "interview_definition": "Input is information supplied to a computation; output is the result it produces.",
+      "experiment": "Change inserted money and ticket cost.",
+      "independent_check": {
+        "prompt": "Input 50, cost 32; what output is change?",
+        "answer_author_only": "18."
+      },
+      "misconception": "Do not confuse the initial input with the derived result.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-006",
+      "ordinal": 6,
+      "module": "Computational thinking",
+      "title": "State",
+      "previous_in_spine": "GL-001-005",
+      "canonical_skill_id": null,
+      "motivation": "A game starts at zero coins and gains five.",
+      "animation": "Animate a counter changing after an event, keeping the old value visible briefly.",
+      "interview_definition": "State is information retained at a particular moment of a computation.",
+      "experiment": "Choose collect or spend events.",
+      "independent_check": {
+        "prompt": "Start 8, spend 3, gain 2. Final state?",
+        "answer_author_only": "7."
+      },
+      "misconception": "Each action starts with the previous updated state.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-007",
+      "ordinal": 7,
+      "module": "Computational thinking",
+      "title": "Sequence",
+      "previous_in_spine": "GL-001-006",
+      "canonical_skill_id": null,
+      "motivation": "An elevator moves from floor 1 to 4 then down 2.",
+      "animation": "Animate a lift along a vertical path, highlight each command.",
+      "interview_definition": "Sequence executes instructions in their specified order.",
+      "experiment": "Swap commands or change movement.",
+      "independent_check": {
+        "prompt": "Start 1; add 3 then multiply by 2.",
+        "answer_author_only": "8."
+      },
+      "misconception": "Order can affect results.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-008",
+      "ordinal": 8,
+      "module": "Computational thinking",
+      "title": "Condition",
+      "previous_in_spine": "GL-001-007",
+      "canonical_skill_id": null,
+      "motivation": "A gate admits students with valid tickets.",
+      "animation": "Show a scanner deciding between open and closed paths.",
+      "interview_definition": "A condition is an expression whose truth determines a decision.",
+      "experiment": "Toggle ticket validity.",
+      "independent_check": {
+        "prompt": "If valid=false, should gate open under the given rule?",
+        "answer_author_only": "No."
+      },
+      "misconception": "A false condition does not perform the true branch.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-009",
+      "ordinal": 9,
+      "module": "Computational thinking",
+      "title": "Repetition",
+      "previous_in_spine": "GL-001-008",
+      "canonical_skill_id": null,
+      "motivation": "A gardener waters every plant.",
+      "animation": "Animate a character walking to each plant, one action per iteration.",
+      "interview_definition": "Repetition performs an action multiple times according to a rule.",
+      "experiment": "Change plant count including zero.",
+      "independent_check": {
+        "prompt": "How many watering actions for 7 plants if each is watered once?",
+        "answer_author_only": "7."
+      },
+      "misconception": "Zero inputs can require zero repetitions.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-010",
+      "ordinal": 10,
+      "module": "Computational thinking",
+      "title": "Tracing and debugging",
+      "previous_in_spine": "GL-001-009",
+      "canonical_skill_id": null,
+      "motivation": "A robot must reach a destination but turns too early.",
+      "animation": "Play an incorrect route and replay from the first divergence.",
+      "interview_definition": "Tracing follows state changes; debugging identifies and corrects defects.",
+      "experiment": "Edit a movement and predict the endpoint.",
+      "independent_check": {
+        "prompt": "Start (0,0), move east twice then north once. Endpoint?",
+        "answer_author_only": "(2,1)."
+      },
+      "misconception": "Fix the first incorrect decision, not only the final output.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-011",
+      "ordinal": 11,
+      "module": "Programming foundations",
+      "title": "Source and execution",
+      "previous_in_spine": "GL-001-010",
+      "canonical_skill_id": null,
+      "motivation": "A written instruction is not yet a running program.",
+      "animation": "Show source moving through a translator or interpreter to observable output.",
+      "interview_definition": "Source code expresses a program; an execution environment carries out its semantics.",
+      "experiment": "Switch between valid and invalid instructions.",
+      "independent_check": {
+        "prompt": "Does saving source alone execute it?",
+        "answer_author_only": "No."
+      },
+      "misconception": "Compilation and execution are distinct; language runtimes differ.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-012",
+      "ordinal": 12,
+      "module": "Programming foundations",
+      "title": "Syntax versus logic errors",
+      "previous_in_spine": "GL-001-011",
+      "canonical_skill_id": null,
+      "motivation": "A recipe may be malformed or valid but produce the wrong meal.",
+      "animation": "Show parser stopping versus a valid calculation yielding wrong output.",
+      "interview_definition": "A syntax error violates grammar; a logic error produces unintended behavior despite valid execution.",
+      "experiment": "Toggle a missing token or wrong arithmetic operator.",
+      "independent_check": {
+        "prompt": "A valid program subtracts when asked to add. Error type?",
+        "answer_author_only": "Logic error."
+      },
+      "misconception": "Passing syntax checks does not establish correctness.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-013",
+      "ordinal": 13,
+      "module": "Programming foundations",
+      "title": "Variables",
+      "previous_in_spine": "GL-001-012",
+      "canonical_skill_id": null,
+      "motivation": "A game score needs a name and changing value.",
+      "animation": "Move a value token into a named cell without addresses.",
+      "interview_definition": "A variable denotes a storage location or binding whose value can be accessed according to language rules.",
+      "experiment": "Change score with assignment.",
+      "independent_check": {
+        "prompt": "x=4; x=x+3. Final x?",
+        "answer_author_only": "7."
+      },
+      "misconception": "Assignment is not a permanent mathematical equality.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-014",
+      "ordinal": 14,
+      "module": "Programming foundations",
+      "title": "Constants",
+      "previous_in_spine": "GL-001-013",
+      "canonical_skill_id": null,
+      "motivation": "A fixed conversion factor is reused.",
+      "animation": "Show a locked labeled value and a change attempt.",
+      "interview_definition": "A constant is a value or binding intended not to change under the applicable language rules.",
+      "experiment": "Compare a fixed factor and mutable score.",
+      "independent_check": {
+        "prompt": "Which should change during play: current score or fixed points-per-coin rule?",
+        "answer_author_only": "Current score."
+      },
+      "misconception": "Python naming conventions are not enforced immutability.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-015",
+      "ordinal": 15,
+      "module": "Programming foundations",
+      "title": "Integer values",
+      "previous_in_spine": "GL-001-014",
+      "canonical_skill_id": null,
+      "motivation": "Count whole tickets, not fractional people.",
+      "animation": "Animate discrete objects and a counter.",
+      "interview_definition": "An integer represents a whole number; fixed-width types have finite ranges.",
+      "experiment": "Change count to zero or a negative balance where meaningful.",
+      "independent_check": {
+        "prompt": "Is -4 an integer?",
+        "answer_author_only": "Yes."
+      },
+      "misconception": "Integers need not be positive.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-016",
+      "ordinal": 16,
+      "module": "Programming foundations",
+      "title": "Floating-point values",
+      "previous_in_spine": "GL-001-015",
+      "canonical_skill_id": null,
+      "motivation": "A measurement can include a fractional part.",
+      "animation": "Slide a marker along a scale; compare displayed rounded and stored approximations.",
+      "interview_definition": "Floating-point types represent a finite set of numbers using significand and exponent.",
+      "experiment": "Enter 0.1 and 0.2; compare formatting and approximate sum.",
+      "independent_check": {
+        "prompt": "Why can exact equality of computed decimal fractions fail?",
+        "answer_author_only": "Binary floating-point rounding."
+      },
+      "misconception": "Do not claim every decimal is stored exactly.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-017",
+      "ordinal": 17,
+      "module": "Programming foundations",
+      "title": "Characters and strings",
+      "previous_in_spine": "GL-001-016",
+      "canonical_skill_id": null,
+      "motivation": "One letter versus a complete name.",
+      "animation": "Animate characters forming a sequence; show language-specific representation on demand.",
+      "interview_definition": "A string is a sequence of text units; character representation depends on language and encoding.",
+      "experiment": "Change letter, empty string and Unicode example.",
+      "independent_check": {
+        "prompt": "How many ASCII characters in CAT?",
+        "answer_author_only": "3."
+      },
+      "misconception": "Character, byte and code point are not universally equivalent.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-018",
+      "ordinal": 18,
+      "module": "Programming foundations",
+      "title": "Boolean values",
+      "previous_in_spine": "GL-001-017",
+      "canonical_skill_id": null,
+      "motivation": "A light can be enabled or disabled.",
+      "animation": "Switch true/false and trace the controlled outcome.",
+      "interview_definition": "A Boolean represents a truth value, true or false.",
+      "experiment": "Toggle two independent switches.",
+      "independent_check": {
+        "prompt": "Is the comparison 8 > 3 true?",
+        "answer_author_only": "True."
+      },
+      "misconception": "A Boolean is not a textual string containing true.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-019",
+      "ordinal": 19,
+      "module": "Programming foundations",
+      "title": "Assignment and update",
+      "previous_in_spine": "GL-001-018",
+      "canonical_skill_id": null,
+      "motivation": "A balance changes after spending.",
+      "animation": "Animate new value replacing old one only after evaluation.",
+      "interview_definition": "Assignment binds or stores a value; an update can use the old value.",
+      "experiment": "Set balance and withdrawal amount.",
+      "independent_check": {
+        "prompt": "x=10; x=x-4; x=x+2. Result?",
+        "answer_author_only": "8."
+      },
+      "misconception": "Use the newest state at each instruction.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-020",
+      "ordinal": 20,
+      "module": "Programming foundations",
+      "title": "Type conversion",
+      "previous_in_spine": "GL-001-019",
+      "canonical_skill_id": null,
+      "motivation": "A ticket count cannot retain a fractional ticket.",
+      "animation": "Animate explicit conversion of 3.9 to 3, separately from representation width.",
+      "interview_definition": "Type conversion changes a value's representation or type according to language rules.",
+      "experiment": "Compare truncation toward zero for positive and negative values.",
+      "independent_check": {
+        "prompt": "Java (int)-3.9 evaluates to what?",
+        "answer_author_only": "-3."
+      },
+      "misconception": "Truncation is a conversion rule, not a consequence of four-byte storage.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-021",
+      "ordinal": 21,
+      "module": "Expressions and decisions",
+      "title": "Addition and subtraction",
+      "previous_in_spine": "GL-001-020",
+      "canonical_skill_id": null,
+      "motivation": "Track money entering and leaving an account.",
+      "animation": "Animate signed movement along a number line.",
+      "interview_definition": "Addition and subtraction combine or find differences between numerical values.",
+      "experiment": "Change starting balance and transaction.",
+      "independent_check": {
+        "prompt": "Start -2 and add 7.",
+        "answer_author_only": "5."
+      },
+      "misconception": "Negative values have direction, not just magnitude.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-022",
+      "ordinal": 22,
+      "module": "Expressions and decisions",
+      "title": "Multiplication",
+      "previous_in_spine": "GL-001-021",
+      "canonical_skill_id": null,
+      "motivation": "Arrange chairs in equal rows.",
+      "animation": "Animate repeated equal groups into an array.",
+      "interview_definition": "Multiplication combines factors; for nonnegative integers it can model repeated addition.",
+      "experiment": "Change rows and columns.",
+      "independent_check": {
+        "prompt": "6 rows of 4 chairs?",
+        "answer_author_only": "24."
+      },
+      "misconception": "A factor of zero gives zero.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-023",
+      "ordinal": 23,
+      "module": "Expressions and decisions",
+      "title": "Division",
+      "previous_in_spine": "GL-001-022",
+      "canonical_skill_id": null,
+      "motivation": "Share 17 tokens among 5 people.",
+      "animation": "Distribute tokens evenly, reveal quotient and remaining tokens.",
+      "interview_definition": "Division yields a quotient; integer division semantics depend on language and operand types.",
+      "experiment": "Change positive token and group counts.",
+      "independent_check": {
+        "prompt": "For positive integer division 17 / 5 in Java, result?",
+        "answer_author_only": "3."
+      },
+      "misconception": "Integer division is not decimal division.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-024",
+      "ordinal": 24,
+      "module": "Expressions and decisions",
+      "title": "Remainder",
+      "previous_in_spine": "GL-001-023",
+      "canonical_skill_id": null,
+      "motivation": "Pack tokens into groups of five.",
+      "animation": "Animate complete groups sliding aside and leftover tokens remaining.",
+      "interview_definition": "For nonnegative integers, a % b gives the remainder after division by positive b.",
+      "experiment": "Change token count and group size.",
+      "independent_check": {
+        "prompt": "38 % 5?",
+        "answer_author_only": "3."
+      },
+      "misconception": "The remainder is not the number of complete groups.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-025",
+      "ordinal": 25,
+      "module": "Expressions and decisions",
+      "title": "Operator precedence",
+      "previous_in_spine": "GL-001-024",
+      "canonical_skill_id": null,
+      "motivation": "An expression combines addition and multiplication.",
+      "animation": "Highlight grouping and evaluate the inner operation first.",
+      "interview_definition": "Precedence and associativity determine expression grouping.",
+      "experiment": "Insert parentheses and compare results.",
+      "independent_check": {
+        "prompt": "2 + 3 * 4?",
+        "answer_author_only": "14."
+      },
+      "misconception": "Do not evaluate everything left to right indiscriminately.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-026",
+      "ordinal": 26,
+      "module": "Expressions and decisions",
+      "title": "Comparison operators",
+      "previous_in_spine": "GL-001-025",
+      "canonical_skill_id": null,
+      "motivation": "Compare a score to a threshold.",
+      "animation": "Animate two markers on a number line and show truth.",
+      "interview_definition": "A comparison tests a relationship and produces a truth value.",
+      "experiment": "Change score and threshold including equality.",
+      "independent_check": {
+        "prompt": "Is 60 >= 60 true?",
+        "answer_author_only": "True."
+      },
+      "misconception": "Greater than and greater than or equal differ at the boundary.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-027",
+      "ordinal": 27,
+      "module": "Expressions and decisions",
+      "title": "AND",
+      "previous_in_spine": "GL-001-026",
+      "canonical_skill_id": null,
+      "motivation": "Admission requires ID and ticket.",
+      "animation": "Two checkpoints illuminate independently; gate opens only if both pass.",
+      "interview_definition": "Logical AND is true only when both operands are true.",
+      "experiment": "Toggle requirements independently.",
+      "independent_check": {
+        "prompt": "true AND false?",
+        "answer_author_only": "False."
+      },
+      "misconception": "One satisfied condition is insufficient.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-028",
+      "ordinal": 28,
+      "module": "Expressions and decisions",
+      "title": "OR",
+      "previous_in_spine": "GL-001-027",
+      "canonical_skill_id": null,
+      "motivation": "Either cash or card can pay.",
+      "animation": "Two parallel payment routes converge at a successful checkout.",
+      "interview_definition": "Logical OR is true when at least one operand is true.",
+      "experiment": "Toggle both and neither.",
+      "independent_check": {
+        "prompt": "true OR true?",
+        "answer_author_only": "True."
+      },
+      "misconception": "Ordinary OR includes the case where both are true.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-029",
+      "ordinal": 29,
+      "module": "Expressions and decisions",
+      "title": "NOT",
+      "previous_in_spine": "GL-001-028",
+      "canonical_skill_id": null,
+      "motivation": "An alarm activates when a door is not locked.",
+      "animation": "Flip one Boolean signal and highlight the resulting state.",
+      "interview_definition": "Logical NOT negates a truth value.",
+      "experiment": "Toggle lock state.",
+      "independent_check": {
+        "prompt": "NOT false?",
+        "answer_author_only": "True."
+      },
+      "misconception": "Negation reverses truth, not the text or variable identity.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-030",
+      "ordinal": 30,
+      "module": "Expressions and decisions",
+      "title": "If and else",
+      "previous_in_spine": "GL-001-029",
+      "canonical_skill_id": null,
+      "motivation": "A score determines pass or fail.",
+      "animation": "Follow exactly one branch of a two-way path.",
+      "interview_definition": "An if/else chooses between alternatives based on a condition.",
+      "experiment": "Change score including 40 boundary.",
+      "independent_check": {
+        "prompt": "If score >= 40 passes, score 39 gives what?",
+        "answer_author_only": "Fail."
+      },
+      "misconception": "Do not execute both mutually exclusive branches.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-031",
+      "ordinal": 31,
+      "module": "Control flow and loops",
+      "title": "Else-if chains",
+      "previous_in_spine": "GL-001-030",
+      "canonical_skill_id": null,
+      "motivation": "Grade bands require ordered tests.",
+      "animation": "Animate a score through successive checks, stop at first match.",
+      "interview_definition": "An else-if chain selects the first satisfied branch.",
+      "experiment": "Reorder thresholds and observe shadowed branches.",
+      "independent_check": {
+        "prompt": "If >=90 A, else if >=75 B, score 90?",
+        "answer_author_only": "A."
+      },
+      "misconception": "Overlapping thresholds need appropriate order.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-032",
+      "ordinal": 32,
+      "module": "Control flow and loops",
+      "title": "Nested decisions",
+      "previous_in_spine": "GL-001-031",
+      "canonical_skill_id": null,
+      "motivation": "A ticket discount depends on age and membership.",
+      "animation": "Animate a decision tree with a second test inside one branch.",
+      "interview_definition": "A nested conditional performs a decision within another branch.",
+      "experiment": "Change age and membership.",
+      "independent_check": {
+        "prompt": "Adult member: adult branch gives discount only if member. Discount?",
+        "answer_author_only": "Yes."
+      },
+      "misconception": "The inner check is reached only when its outer branch is selected.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-033",
+      "ordinal": 33,
+      "module": "Control flow and loops",
+      "title": "While loop",
+      "previous_in_spine": "GL-001-032",
+      "canonical_skill_id": null,
+      "motivation": "Fill a tank until capacity.",
+      "animation": "Animate one fill action per successful condition check.",
+      "interview_definition": "A while loop checks its condition before each iteration.",
+      "experiment": "Change start, capacity and increment.",
+      "independent_check": {
+        "prompt": "x=0; while x<3 increment x. Iterations?",
+        "answer_author_only": "3."
+      },
+      "misconception": "The body may run zero times.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-034",
+      "ordinal": 34,
+      "module": "Control flow and loops",
+      "title": "For loop",
+      "previous_in_spine": "GL-001-033",
+      "canonical_skill_id": null,
+      "motivation": "Inspect numbered lockers.",
+      "animation": "Move a cursor through a defined range and sync code lines.",
+      "interview_definition": "A for loop expresses iteration over a sequence or controlled range.",
+      "experiment": "Change start and exclusive bound.",
+      "independent_check": {
+        "prompt": "Java for(int i=2;i<6;i++): how many iterations?",
+        "answer_author_only": "4."
+      },
+      "misconception": "The exclusive upper bound is not visited.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-035",
+      "ordinal": 35,
+      "module": "Control flow and loops",
+      "title": "Loop counter",
+      "previous_in_spine": "GL-001-034",
+      "canonical_skill_id": null,
+      "motivation": "Count completed tasks separately from item data.",
+      "animation": "Animate counter increment after each completed action.",
+      "interview_definition": "A loop counter tracks iteration or progress.",
+      "experiment": "Change initial counter and update amount.",
+      "independent_check": {
+        "prompt": "Counter starts 0, increment once per 4 items. Final?",
+        "answer_author_only": "4."
+      },
+      "misconception": "Counter is not necessarily the item value.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-036",
+      "ordinal": 36,
+      "module": "Control flow and loops",
+      "title": "Accumulator",
+      "previous_in_spine": "GL-001-035",
+      "canonical_skill_id": null,
+      "motivation": "Calculate total bill across prices.",
+      "animation": "Fly each price into a running total.",
+      "interview_definition": "An accumulator combines successive values into a retained result.",
+      "experiment": "Change prices, including an empty list.",
+      "independent_check": {
+        "prompt": "Sum [4, -1, 3] starting at 0.",
+        "answer_author_only": "6."
+      },
+      "misconception": "Initialize for the operation, not arbitrarily.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-037",
+      "ordinal": 37,
+      "module": "Control flow and loops",
+      "title": "Off-by-one errors",
+      "previous_in_spine": "GL-001-036",
+      "canonical_skill_id": null,
+      "motivation": "The last seat is missed by an incorrect stopping rule.",
+      "animation": "Show index cursor hitting or missing the final valid position.",
+      "interview_definition": "An off-by-one error incorrectly includes or excludes a boundary element.",
+      "experiment": "Compare i<n and i<n-1.",
+      "independent_check": {
+        "prompt": "For n=5, i=0..3 visits how many of 5 positions?",
+        "answer_author_only": "4."
+      },
+      "misconception": "Test zero, one and final position.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-038",
+      "ordinal": 38,
+      "module": "Control flow and loops",
+      "title": "Break",
+      "previous_in_spine": "GL-001-037",
+      "canonical_skill_id": null,
+      "motivation": "Stop scanning when a matching ID is found.",
+      "animation": "Animate scan terminating at the first match.",
+      "interview_definition": "Break exits the nearest applicable loop or switch construct under language rules.",
+      "experiment": "Change target position and absence.",
+      "independent_check": {
+        "prompt": "In [9,4,7], break upon 4; number inspected?",
+        "answer_author_only": "2."
+      },
+      "misconception": "Break exits, not merely skips an iteration.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-039",
+      "ordinal": 39,
+      "module": "Control flow and loops",
+      "title": "Continue",
+      "previous_in_spine": "GL-001-038",
+      "canonical_skill_id": null,
+      "motivation": "Ignore damaged items but process the remaining items.",
+      "animation": "Animate a rejected object diverting while the next one advances.",
+      "interview_definition": "Continue skips the remainder of the current loop iteration.",
+      "experiment": "Toggle damaged items.",
+      "independent_check": {
+        "prompt": "Process [1,2,3], continue when x=2. Values processed?",
+        "answer_author_only": "1 and 3."
+      },
+      "misconception": "Continue does not terminate the whole loop.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-040",
+      "ordinal": 40,
+      "module": "Control flow and loops",
+      "title": "Nested loops",
+      "previous_in_spine": "GL-001-039",
+      "canonical_skill_id": null,
+      "motivation": "Create a seat at every row-column intersection.",
+      "animation": "Animate outer row selection then inner traversal with reset.",
+      "interview_definition": "Nested loops execute an inner iteration structure within an outer one.",
+      "experiment": "Change rows and columns including zero.",
+      "independent_check": {
+        "prompt": "3 outer and 4 inner iterations each. Body executions?",
+        "answer_author_only": "12."
+      },
+      "misconception": "Counts multiply only for independent fixed inner lengths.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-041",
+      "ordinal": 41,
+      "module": "Functions and program structure",
+      "title": "Function purpose",
+      "previous_in_spine": "GL-001-040",
+      "canonical_skill_id": null,
+      "motivation": "A calculator repeatedly performs the same task.",
+      "animation": "Move inputs into one reusable operation and results out.",
+      "interview_definition": "A function is a callable unit of behavior, optionally taking inputs and returning a result.",
+      "experiment": "Call the same operation with different inputs.",
+      "independent_check": {
+        "prompt": "f(x)=2*x. f(6)?",
+        "answer_author_only": "12."
+      },
+      "misconception": "Defining a function is not calling it.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-042",
+      "ordinal": 42,
+      "module": "Functions and program structure",
+      "title": "Parameters and arguments",
+      "previous_in_spine": "GL-001-041",
+      "canonical_skill_id": null,
+      "motivation": "A receipt printer accepts a price.",
+      "animation": "Animate actual argument entering the named parameter.",
+      "interview_definition": "Parameters are declared inputs; arguments are values or expressions supplied in a call.",
+      "experiment": "Change argument while keeping the parameter name.",
+      "independent_check": {
+        "prompt": "In f(amount) called as f(30), what is the argument?",
+        "answer_author_only": "30."
+      },
+      "misconception": "Parameter name is not the caller's variable identity.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-043",
+      "ordinal": 43,
+      "module": "Functions and program structure",
+      "title": "Return values",
+      "previous_in_spine": "GL-001-042",
+      "canonical_skill_id": null,
+      "motivation": "A calculation needs to send its result back.",
+      "animation": "Fly a computed token to the caller's assignment target.",
+      "interview_definition": "Return ends a function call and optionally supplies a result under language rules.",
+      "experiment": "Compare returning and printing a value.",
+      "independent_check": {
+        "prompt": "f returns 8; x=f(). What is x?",
+        "answer_author_only": "8."
+      },
+      "misconception": "Printing is not the same as returning.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-044",
+      "ordinal": 44,
+      "module": "Functions and program structure",
+      "title": "Local scope",
+      "previous_in_spine": "GL-001-043",
+      "canonical_skill_id": null,
+      "motivation": "Two people use separate notebooks labeled total.",
+      "animation": "Show function-local workspace beside caller workspace.",
+      "interview_definition": "Scope determines where a name is accessible.",
+      "experiment": "Change a local variable and inspect caller.",
+      "independent_check": {
+        "prompt": "A function-local x=3 is distinct from caller x=9. Caller x after local update?",
+        "answer_author_only": "9."
+      },
+      "misconception": "Equal names do not imply shared storage.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-045",
+      "ordinal": 45,
+      "module": "Functions and program structure",
+      "title": "Function calls and frames",
+      "previous_in_spine": "GL-001-044",
+      "canonical_skill_id": null,
+      "motivation": "A cashier requests help and resumes afterward.",
+      "animation": "Animate caller pause, conceptual frame creation and return to next line.",
+      "interview_definition": "A call frame models information associated with a function invocation.",
+      "experiment": "Change call inputs and depth.",
+      "independent_check": {
+        "prompt": "After helper returns, where does normal execution resume?",
+        "answer_author_only": "Caller continuation after the call."
+      },
+      "misconception": "A diagram is conceptual; actual runtime layout may vary.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-046",
+      "ordinal": 46,
+      "module": "Functions and program structure",
+      "title": "Pass by value",
+      "previous_in_spine": "GL-001-045",
+      "canonical_skill_id": null,
+      "motivation": "A helper receives a copy of a number.",
+      "animation": "Fly a copy token into a second named cell.",
+      "interview_definition": "Pass by value supplies the value of an argument, not its caller variable itself.",
+      "experiment": "Change copied primitive in helper.",
+      "independent_check": {
+        "prompt": "Java int x=5, helper changes its int parameter to 8. Caller x?",
+        "answer_author_only": "5."
+      },
+      "misconception": "Java object references are also passed by value.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-047",
+      "ordinal": 47,
+      "module": "Functions and program structure",
+      "title": "References and aliasing",
+      "previous_in_spine": "GL-001-046",
+      "canonical_skill_id": null,
+      "motivation": "Two labels point to the same shared notebook.",
+      "animation": "Draw two curved reference paths to one object; mutate its contents.",
+      "interview_definition": "Aliasing occurs when multiple references designate the same object or storage.",
+      "experiment": "Compare mutation with rebinding one reference.",
+      "independent_check": {
+        "prompt": "Two Java references to same array; set a[0]=7. What is b[0]?",
+        "answer_author_only": "7."
+      },
+      "misconception": "Reassigning one reference is different from mutating a shared object.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-048",
+      "ordinal": 48,
+      "module": "Functions and program structure",
+      "title": "Pure functions and effects",
+      "previous_in_spine": "GL-001-047",
+      "canonical_skill_id": null,
+      "motivation": "A calculation versus a calculation that also changes a ledger.",
+      "animation": "Compare an unchanged external state with one updated by a call.",
+      "interview_definition": "A pure function has no observable side effects and yields the same result for the same inputs.",
+      "experiment": "Toggle a ledger write.",
+      "independent_check": {
+        "prompt": "A function reads and increments a global counter. Pure?",
+        "answer_author_only": "No."
+      },
+      "misconception": "Returning a value does not imply purity.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-049",
+      "ordinal": 49,
+      "module": "Functions and program structure",
+      "title": "Recursion base case",
+      "previous_in_spine": "GL-001-048",
+      "canonical_skill_id": null,
+      "motivation": "Nested packages must eventually reach a final package.",
+      "animation": "Animate calls shrinking input until a stopping case.",
+      "interview_definition": "A base case solves an instance without another recursive call.",
+      "experiment": "Change start and stopping rule.",
+      "independent_check": {
+        "prompt": "Countdown n decreases until n=0. Which case stops?",
+        "answer_author_only": "n=0."
+      },
+      "misconception": "A base case must be reachable.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-050",
+      "ordinal": 50,
+      "module": "Functions and program structure",
+      "title": "Recursion return flow",
+      "previous_in_spine": "GL-001-049",
+      "canonical_skill_id": null,
+      "motivation": "Each helper waits for a smaller calculation.",
+      "animation": "Animate conceptual call frames expanding and collapsing with return tokens.",
+      "interview_definition": "Recursive calls solve smaller instances and combine their returned results.",
+      "experiment": "Change factorial n from 0 to 5.",
+      "independent_check": {
+        "prompt": "For fact(0)=1, fact(n)=n*fact(n-1), fact(3)?",
+        "answer_author_only": "6."
+      },
+      "misconception": "The first recursive call cannot return before its needed child result.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-051",
+      "ordinal": 51,
+      "module": "Arrays, strings and memory",
+      "title": "Arrays",
+      "previous_in_spine": "GL-001-050",
+      "canonical_skill_id": null,
+      "motivation": "A row of numbered lockers stores marks.",
+      "animation": "Animate a cursor accessing the indexed element; hide addresses initially.",
+      "interview_definition": "An array is an indexed collection; ordinary arrays in C, C++, Java use contiguous elements of their element representation.",
+      "experiment": "Change values and index.",
+      "independent_check": {
+        "prompt": "For [8,9,4], element at index 1?",
+        "answer_author_only": "9."
+      },
+      "misconception": "Python lists store references and are not raw C arrays.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-052",
+      "ordinal": 52,
+      "module": "Arrays, strings and memory",
+      "title": "Array boundaries",
+      "previous_in_spine": "GL-001-051",
+      "canonical_skill_id": null,
+      "motivation": "A locker number outside the row has no valid item.",
+      "animation": "Move cursor to first, last and invalid positions.",
+      "interview_definition": "For zero-based indexing, valid indices of length n are 0 through n-1.",
+      "experiment": "Change length including zero.",
+      "independent_check": {
+        "prompt": "Last valid index for length 6?",
+        "answer_author_only": "5."
+      },
+      "misconception": "A C out-of-bounds access is undefined behavior; Java/Python differ.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-053",
+      "ordinal": 53,
+      "module": "Arrays, strings and memory",
+      "title": "Array traversal",
+      "previous_in_spine": "GL-001-052",
+      "canonical_skill_id": null,
+      "motivation": "Read every student's score.",
+      "animation": "Animate pointer/cursor moving one element at a time.",
+      "interview_definition": "Traversal visits elements in a systematic order.",
+      "experiment": "Change traversal direction and length.",
+      "independent_check": {
+        "prompt": "Visit [2,5,9] from last to first.",
+        "answer_author_only": "9,5,2."
+      },
+      "misconception": "Traversal order matters for some tasks.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-054",
+      "ordinal": 54,
+      "module": "Arrays, strings and memory",
+      "title": "Maximum element",
+      "previous_in_spine": "GL-001-053",
+      "canonical_skill_id": null,
+      "motivation": "Find the highest score even when every value is negative.",
+      "animation": "Show current maximum replacing only when comparison succeeds.",
+      "interview_definition": "A running maximum retains the largest value seen so far.",
+      "experiment": "Change array and initial maximum.",
+      "independent_check": {
+        "prompt": "Max of [-9,-2,-7]?",
+        "answer_author_only": "-2."
+      },
+      "misconception": "Initializing to zero fails for all-negative input.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-055",
+      "ordinal": 55,
+      "module": "Arrays, strings and memory",
+      "title": "Linear search",
+      "previous_in_spine": "GL-001-054",
+      "canonical_skill_id": null,
+      "motivation": "Find an ID in an unordered collection.",
+      "animation": "Animate comparisons and stop at matching entry.",
+      "interview_definition": "Linear search checks candidates sequentially until a match or exhaustion.",
+      "experiment": "Change target and duplicate positions.",
+      "independent_check": {
+        "prompt": "Search [3,8,3] for first 3. Index?",
+        "answer_author_only": "0."
+      },
+      "misconception": "Unsorted search cannot safely discard half arbitrarily.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-056",
+      "ordinal": 56,
+      "module": "Arrays, strings and memory",
+      "title": "Strings as sequences",
+      "previous_in_spine": "GL-001-055",
+      "canonical_skill_id": null,
+      "motivation": "Read the letters of a word in order.",
+      "animation": "Slide focus over text units; use ASCII examples first.",
+      "interview_definition": "A string represents a sequence of text units; indexing semantics vary by language.",
+      "experiment": "Change ASCII word and index.",
+      "independent_check": {
+        "prompt": "In ASCII word CODE, index 2?",
+        "answer_author_only": "D."
+      },
+      "misconception": "Unicode grapheme count may differ from indexed units.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-057",
+      "ordinal": 57,
+      "module": "Arrays, strings and memory",
+      "title": "String immutability",
+      "previous_in_spine": "GL-001-056",
+      "canonical_skill_id": null,
+      "motivation": "Replace a letter without modifying the old text object.",
+      "animation": "Show a new string forming beside the old one.",
+      "interview_definition": "An immutable string cannot be modified in place; operations produce new values.",
+      "experiment": "Compare Java String with mutable character array.",
+      "independent_check": {
+        "prompt": "Java s=\"cat\"; t=s.toUpperCase(); s remains what?",
+        "answer_author_only": "cat."
+      },
+      "misconception": "A returned new string must be captured if needed.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-058",
+      "ordinal": 58,
+      "module": "Arrays, strings and memory",
+      "title": "Bytes and representation",
+      "previous_in_spine": "GL-001-057",
+      "canonical_skill_id": null,
+      "motivation": "A memory layout becomes relevant when comparing primitive types.",
+      "animation": "Zoom named cells into byte units with explicit language assumptions.",
+      "interview_definition": "A byte is eight bits in Java; Java int has 32-bit value representation.",
+      "experiment": "Toggle Java byte versus int; show C portability note.",
+      "independent_check": {
+        "prompt": "How many bits in a Java int?",
+        "answer_author_only": "32."
+      },
+      "misconception": "Do not infer all languages' object sizes from primitive widths.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-059",
+      "ordinal": 59,
+      "module": "Arrays, strings and memory",
+      "title": "Addresses and pointers",
+      "previous_in_spine": "GL-001-058",
+      "canonical_skill_id": null,
+      "motivation": "A note can identify where a C integer is stored.",
+      "animation": "Reveal simulated addresses and animate & and * operations.",
+      "interview_definition": "A C pointer stores an address value (or other permitted pointer value) and can designate an object.",
+      "experiment": "Change target and show safe null case without dereference.",
+      "independent_check": {
+        "prompt": "If int x=7; int *p=&x; what is *p?",
+        "answer_author_only": "7."
+      },
+      "misconception": "Address and stored value are distinct; use illustrative addresses only.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-060",
+      "ordinal": 60,
+      "module": "Arrays, strings and memory",
+      "title": "Array memory and indexing",
+      "previous_in_spine": "GL-001-059",
+      "canonical_skill_id": null,
+      "motivation": "Find an element by offset in a C array.",
+      "animation": "Animate base plus index times sizeof element on an illustrative byte strip.",
+      "interview_definition": "C array elements are contiguous; pointer arithmetic advances in units of the pointed-to type.",
+      "experiment": "Change index and explicitly assumed sizeof(int)=4.",
+      "independent_check": {
+        "prompt": "Base 1000 decimal, index 3, size 4. Address?",
+        "answer_author_only": "1012 decimal."
+      },
+      "misconception": "Do not confuse byte offsets with element indices.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-061",
+      "ordinal": 61,
+      "module": "DSA and hashing",
+      "title": "Complexity intuition",
+      "previous_in_spine": "GL-001-060",
+      "canonical_skill_id": null,
+      "motivation": "Compare finding an item by scanning versus known index.",
+      "animation": "Animate operation counters as size doubles.",
+      "interview_definition": "Asymptotic complexity describes growth of resource use with input size.",
+      "experiment": "Change sizes 4, 8, 16 and compare counters.",
+      "independent_check": {
+        "prompt": "If a full scan doubles n, approximate comparisons double or stay fixed?",
+        "answer_author_only": "Double."
+      },
+      "misconception": "Big-O is not a stopwatch or exact duration.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-062",
+      "ordinal": 62,
+      "module": "DSA and hashing",
+      "title": "Binary search",
+      "previous_in_spine": "GL-001-061",
+      "canonical_skill_id": null,
+      "motivation": "Find a number among sorted shelves.",
+      "animation": "Animate midpoint selection and discarded region with clear narration.",
+      "interview_definition": "Binary search repeatedly reduces a sorted search interval using comparisons.",
+      "experiment": "Change sorted values, target and absence.",
+      "independent_check": {
+        "prompt": "Mid value 20, target 7; retain which side?",
+        "answer_author_only": "Left side excluding midpoint."
+      },
+      "misconception": "Sortedness or a suitable monotone predicate is essential.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-063",
+      "ordinal": 63,
+      "module": "DSA and hashing",
+      "title": "Key-value mapping",
+      "previous_in_spine": "GL-001-062",
+      "canonical_skill_id": null,
+      "motivation": "Find marks using student ID rather than row number.",
+      "animation": "Fly ID card to its associated mark; distinguish key from value.",
+      "interview_definition": "A map associates unique keys with values.",
+      "experiment": "Insert, update and query IDs.",
+      "independent_check": {
+        "prompt": "put(8,70), put(8,90), get(8)?",
+        "answer_author_only": "90."
+      },
+      "misconception": "Updating the same key differs from adding a distinct key.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-064",
+      "ordinal": 64,
+      "module": "DSA and hashing",
+      "title": "Hash function and bucket index",
+      "previous_in_spine": "GL-001-063",
+      "canonical_skill_id": null,
+      "motivation": "A record needs a predictable storage destination.",
+      "animation": "Animate key through calculator to numbered shelves; recap remainder before formula.",
+      "interview_definition": "Hashing computes a hash value from a key; indexing maps it into table capacity.",
+      "experiment": "Change nonnegative key and bucket count.",
+      "independent_check": {
+        "prompt": "In toy model key%7, key 31 goes where?",
+        "answer_author_only": "3."
+      },
+      "misconception": "Real Java hashing is not simply key modulo bucket count.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-065",
+      "ordinal": 65,
+      "module": "DSA and hashing",
+      "title": "Hash collision",
+      "previous_in_spine": "GL-001-064",
+      "canonical_skill_id": null,
+      "motivation": "Different students may be sent to one shelf.",
+      "animation": "Animate both records converging into one bucket and preserve original keys.",
+      "interview_definition": "A bucket collision occurs when distinct keys map to the same bucket.",
+      "experiment": "Choose keys producing same or different indices.",
+      "independent_check": {
+        "prompt": "13 and 28 with 5 buckets collide?",
+        "answer_author_only": "Yes, bucket 3."
+      },
+      "misconception": "Colliding keys are not necessarily equal or identical full hash codes.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-066",
+      "ordinal": 66,
+      "module": "DSA and hashing",
+      "title": "Separate chaining",
+      "previous_in_spine": "GL-001-065",
+      "canonical_skill_id": null,
+      "motivation": "A busy shelf can store multiple records.",
+      "animation": "Animate curved linked entries and key comparisons during lookup.",
+      "interview_definition": "Separate chaining stores colliding entries in a per-bucket collection.",
+      "experiment": "Insert and remove entries; lookup present and missing keys.",
+      "independent_check": {
+        "prompt": "Bucket holds 12:78 then 57:81. get(57)?",
+        "answer_author_only": "81."
+      },
+      "misconception": "A bucket index alone does not identify the key.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-067",
+      "ordinal": 67,
+      "module": "DSA and hashing",
+      "title": "HashMap operations",
+      "previous_in_spine": "GL-001-066",
+      "canonical_skill_id": null,
+      "motivation": "Exam records must support lookup, insertion and removal.",
+      "animation": "Animate selected bucket, match check, update or removal; advanced view shows logical entries.",
+      "interview_definition": "A hash map implements key-based insertion, retrieval and deletion using hashing.",
+      "experiment": "Change keys, values and operation; handle missing key.",
+      "independent_check": {
+        "prompt": "After put(4,9), remove(4), Java get(4) on empty map?",
+        "answer_author_only": "null."
+      },
+      "misconception": "Java permits null values; containsKey can distinguish presence.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-068",
+      "ordinal": 68,
+      "module": "DSA and hashing",
+      "title": "Load factor and resizing",
+      "previous_in_spine": "GL-001-067",
+      "canonical_skill_id": null,
+      "motivation": "Storage shelves grow crowded.",
+      "animation": "Animate new table allocation and redistribution by new index rule.",
+      "interview_definition": "Load factor is entry count divided by bucket count; resizing can redistribute entries.",
+      "experiment": "Change number of entries and capacity.",
+      "independent_check": {
+        "prompt": "8 entries in 16 buckets gives load factor?",
+        "answer_author_only": "0.5."
+      },
+      "misconception": "Entries cannot simply keep old bucket indices under changed capacity.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-069",
+      "ordinal": 69,
+      "module": "DSA and hashing",
+      "title": "Frequency counting",
+      "previous_in_spine": "GL-001-068",
+      "canonical_skill_id": null,
+      "motivation": "Count repeated attendance IDs.",
+      "animation": "Animate array scan and increment existing count or initialize missing key.",
+      "interview_definition": "A frequency map associates each observed item with its occurrence count.",
+      "experiment": "Change input list including empty and repeated values.",
+      "independent_check": {
+        "prompt": "Counts of [4,2,4,4,2]?",
+        "answer_author_only": "4:3, 2:2."
+      },
+      "misconception": "Initialize missing counts to zero before increment.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-070",
+      "ordinal": 70,
+      "module": "DSA and hashing",
+      "title": "Two sum with hashing",
+      "previous_in_spine": "GL-001-069",
+      "canonical_skill_id": null,
+      "motivation": "Find two distinct items with a target total.",
+      "animation": "Animate complement calculation and lookup before inserting current index.",
+      "interview_definition": "A one-pass two-sum approach stores seen values and checks target minus current value.",
+      "experiment": "Change target and inputs including duplicates.",
+      "independent_check": {
+        "prompt": "[3,3], target 6: valid indices?",
+        "answer_author_only": "0 and 1."
+      },
+      "misconception": "Do not reuse a single element as both operands.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-071",
+      "ordinal": 71,
+      "module": "Core DSA patterns",
+      "title": "Two pointers",
+      "previous_in_spine": "GL-001-070",
+      "canonical_skill_id": null,
+      "motivation": "Find pairs in a sorted array.",
+      "animation": "Animate left and right markers moving based on sum comparison.",
+      "interview_definition": "Two pointers use coordinated positions to exploit structure and reduce repeated work.",
+      "experiment": "Change target and sorted values.",
+      "independent_check": {
+        "prompt": "Sorted [1,3,6,9], target 10. Pair?",
+        "answer_author_only": "1 and 9."
+      },
+      "misconception": "The opposite-end sum rule requires sorted data.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-072",
+      "ordinal": 72,
+      "module": "Core DSA patterns",
+      "title": "Fixed sliding window",
+      "previous_in_spine": "GL-001-071",
+      "canonical_skill_id": null,
+      "motivation": "Find best total for three consecutive days.",
+      "animation": "Animate outgoing token leaving and incoming token entering one moving window.",
+      "interview_definition": "A fixed window updates an aggregate as a constant-size interval shifts.",
+      "experiment": "Change width and data; validate width.",
+      "independent_check": {
+        "prompt": "Max sum of length 2 in [2,5,1,8]?",
+        "answer_author_only": "9."
+      },
+      "misconception": "Subtract outgoing value and add incoming, not both outgoing and incoming.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-073",
+      "ordinal": 73,
+      "module": "Core DSA patterns",
+      "title": "Prefix sums",
+      "previous_in_spine": "GL-001-072",
+      "canonical_skill_id": null,
+      "motivation": "Answer many interval-sum requests.",
+      "animation": "Animate running totals and subtract the prefix before a range.",
+      "interview_definition": "A prefix sum stores cumulative sums to answer range sums using differences.",
+      "experiment": "Change bounds and input.",
+      "independent_check": {
+        "prompt": "Using P[0]=0, P[i+1]=P[i]+a[i], sum indices 1..2 of [3,4,8]?",
+        "answer_author_only": "12."
+      },
+      "misconception": "For inclusive l..r use P[r+1]-P[l].",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-074",
+      "ordinal": 74,
+      "module": "Core DSA patterns",
+      "title": "Stack",
+      "previous_in_spine": "GL-001-073",
+      "canonical_skill_id": null,
+      "motivation": "A pile of plates is accessed from the top.",
+      "animation": "Animate push and pop with a single accessible end.",
+      "interview_definition": "A stack follows last-in, first-out access.",
+      "experiment": "Push, pop and inspect empty state.",
+      "independent_check": {
+        "prompt": "Push A then B then pop. Returned?",
+        "answer_author_only": "B."
+      },
+      "misconception": "LIFO is not FIFO.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-075",
+      "ordinal": 75,
+      "module": "Core DSA patterns",
+      "title": "Queue",
+      "previous_in_spine": "GL-001-074",
+      "canonical_skill_id": null,
+      "motivation": "Customers are served in arrival order.",
+      "animation": "Animate people enter tail and leave head.",
+      "interview_definition": "A queue follows first-in, first-out access.",
+      "experiment": "Enqueue and dequeue including empty state.",
+      "independent_check": {
+        "prompt": "Enqueue A then B, dequeue. Returned?",
+        "answer_author_only": "A."
+      },
+      "misconception": "Insertion end and removal end differ in a FIFO queue.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-076",
+      "ordinal": 76,
+      "module": "Core DSA patterns",
+      "title": "Linked list nodes",
+      "previous_in_spine": "GL-001-075",
+      "canonical_skill_id": null,
+      "motivation": "A chain of clues links one record to the next.",
+      "animation": "Animate curved next-reference edges; reveal node identities on demand.",
+      "interview_definition": "A singly linked list contains nodes with values and next references.",
+      "experiment": "Change links and inspect reachable nodes.",
+      "independent_check": {
+        "prompt": "A→B→C, set A.next=C. Reachable from A?",
+        "answer_author_only": "A,C."
+      },
+      "misconception": "Bypassing a node does not automatically free C allocation.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-077",
+      "ordinal": 77,
+      "module": "Core DSA patterns",
+      "title": "Linked list insertion",
+      "previous_in_spine": "GL-001-076",
+      "canonical_skill_id": null,
+      "motivation": "Add a new clue without losing the remainder.",
+      "animation": "Animate new.next assignment before predecessor.next update.",
+      "interview_definition": "Insertion after a known node rewires references to preserve the chain.",
+      "experiment": "Try both assignment orders with a simulated temporary.",
+      "independent_check": {
+        "prompt": "Insert X after A in A→B. First safe assignment without temp?",
+        "answer_author_only": "X.next=B."
+      },
+      "misconception": "Overwriting A.next too early can lose the old successor reference.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-078",
+      "ordinal": 78,
+      "module": "Core DSA patterns",
+      "title": "Sorting intuition",
+      "previous_in_spine": "GL-001-077",
+      "canonical_skill_id": null,
+      "motivation": "Put exam marks in ascending order.",
+      "animation": "Animate adjacent comparisons and swaps, retaining identities of equal values.",
+      "interview_definition": "Sorting arranges elements according to an ordering relation.",
+      "experiment": "Change duplicates, sorted and reverse inputs.",
+      "independent_check": {
+        "prompt": "Sort [4,1,4,2] ascending.",
+        "answer_author_only": "1,2,4,4."
+      },
+      "misconception": "Sorting changes positions, not multiplicity.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-079",
+      "ordinal": 79,
+      "module": "Core DSA patterns",
+      "title": "Tree basics",
+      "previous_in_spine": "GL-001-078",
+      "canonical_skill_id": null,
+      "motivation": "Folders contain subfolders.",
+      "animation": "Animate rooted branches with clear parent-child links.",
+      "interview_definition": "A rooted tree is a hierarchical acyclic connected structure with a distinguished root.",
+      "experiment": "Add a child and trace parent path.",
+      "independent_check": {
+        "prompt": "Root A has children B,C; B has D. Parent of D?",
+        "answer_author_only": "B."
+      },
+      "misconception": "A general tree is not necessarily a binary search tree.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-080",
+      "ordinal": 80,
+      "module": "Core DSA patterns",
+      "title": "Graph and BFS",
+      "previous_in_spine": "GL-001-079",
+      "canonical_skill_id": null,
+      "motivation": "Find fewest unweighted connections between friends.",
+      "animation": "Animate queue and visited layers, show edge traversal.",
+      "interview_definition": "Breadth-first search visits reachable vertices in increasing unweighted distance from a start.",
+      "experiment": "Change graph edges and start, include disconnected vertices.",
+      "independent_check": {
+        "prompt": "A-B, A-C, B-D. Shortest edge count A to D?",
+        "answer_author_only": "2."
+      },
+      "misconception": "Mark visited to avoid repeatedly processing cycles.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-081",
+      "ordinal": 81,
+      "module": "Object-oriented programming",
+      "title": "Classes and objects",
+      "previous_in_spine": "GL-001-080",
+      "canonical_skill_id": null,
+      "motivation": "A player blueprint creates multiple game characters.",
+      "animation": "Animate blueprint producing independent instances.",
+      "interview_definition": "A class defines an object type; an object is an instance.",
+      "experiment": "Create two players with different health.",
+      "independent_check": {
+        "prompt": "Changing one independent instance field changes the other?",
+        "answer_author_only": "No."
+      },
+      "misconception": "Class/static state is a separate case.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-082",
+      "ordinal": 82,
+      "module": "Object-oriented programming",
+      "title": "Fields and methods",
+      "previous_in_spine": "GL-001-081",
+      "canonical_skill_id": null,
+      "motivation": "A player has health and can heal.",
+      "animation": "Show state next to callable behavior and animate state update.",
+      "interview_definition": "Fields hold object state; methods define associated behavior.",
+      "experiment": "Change healing amount and player.",
+      "independent_check": {
+        "prompt": "Health 40, heal(5) adds 5. Health?",
+        "answer_author_only": "45."
+      },
+      "misconception": "Methods may read or change state; not every method mutates.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-083",
+      "ordinal": 83,
+      "module": "Object-oriented programming",
+      "title": "Constructors",
+      "previous_in_spine": "GL-001-082",
+      "canonical_skill_id": null,
+      "motivation": "New players require starting health.",
+      "animation": "Animate initialization before object becomes usable.",
+      "interview_definition": "A constructor initializes a new object according to language rules.",
+      "experiment": "Create with different initial values.",
+      "independent_check": {
+        "prompt": "Java new Player(70) calls constructor assigning health=h. Health?",
+        "answer_author_only": "70."
+      },
+      "misconception": "Constructor is not an ordinary returned-value method.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-084",
+      "ordinal": 84,
+      "module": "Object-oriented programming",
+      "title": "Encapsulation",
+      "previous_in_spine": "GL-001-083",
+      "canonical_skill_id": null,
+      "motivation": "A bank balance should change only through valid operations.",
+      "animation": "Animate public operation validating before accessing private field.",
+      "interview_definition": "Encapsulation bundles data and behavior and controls access to internal representation.",
+      "experiment": "Try valid and invalid withdrawal.",
+      "independent_check": {
+        "prompt": "Balance 50, withdrawal 60 rejected. New balance?",
+        "answer_author_only": "50."
+      },
+      "misconception": "Private alone does not guarantee valid invariants.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-085",
+      "ordinal": 85,
+      "module": "Object-oriented programming",
+      "title": "Abstraction in OOP",
+      "previous_in_spine": "GL-001-084",
+      "canonical_skill_id": null,
+      "motivation": "Drive a car without operating individual engine parts.",
+      "animation": "Show simple interface then optional zoom into implementation.",
+      "interview_definition": "Abstraction exposes essential operations while hiding implementation detail.",
+      "experiment": "Switch implementation behind a stable operation.",
+      "independent_check": {
+        "prompt": "Caller uses pay(amount); internals change but contract stays. Must caller change?",
+        "answer_author_only": "Not necessarily."
+      },
+      "misconception": "Abstraction and encapsulation are related but distinct.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-086",
+      "ordinal": 86,
+      "module": "Object-oriented programming",
+      "title": "Inheritance",
+      "previous_in_spine": "GL-001-085",
+      "canonical_skill_id": null,
+      "motivation": "A specialized vehicle reuses shared movement.",
+      "animation": "Animate base behavior inherited by a derived class; use Java example.",
+      "interview_definition": "Inheritance defines a derived type based on another type under language rules.",
+      "experiment": "Change shared behavior and derived override.",
+      "independent_check": {
+        "prompt": "Dog extends Animal with accessible eat(). Can Dog call eat()?",
+        "answer_author_only": "Yes."
+      },
+      "misconception": "Prefer composition when no genuine subtype relation exists.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-087",
+      "ordinal": 87,
+      "module": "Object-oriented programming",
+      "title": "Method overriding",
+      "previous_in_spine": "GL-001-086",
+      "canonical_skill_id": null,
+      "motivation": "Different shapes compute area differently.",
+      "animation": "Animate identical call dispatching to actual runtime object implementation.",
+      "interview_definition": "Overriding provides a subclass implementation of an inherited instance method under language rules.",
+      "experiment": "Change receiver type while keeping declared interface.",
+      "independent_check": {
+        "prompt": "Animal a=new Dog(); a.speak() overridden. Which implementation?",
+        "answer_author_only": "Dog's overriding instance method."
+      },
+      "misconception": "Static methods and fields do not behave like virtual instance methods.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-088",
+      "ordinal": 88,
+      "module": "Object-oriented programming",
+      "title": "Polymorphism",
+      "previous_in_spine": "GL-001-087",
+      "canonical_skill_id": null,
+      "motivation": "A single shape interface supports circles and rectangles.",
+      "animation": "Animate collection of receivers responding to area().",
+      "interview_definition": "Polymorphism lets a common interface support different implementations.",
+      "experiment": "Change concrete objects and compare outputs.",
+      "independent_check": {
+        "prompt": "Shape references Circle then Rectangle. Can same area call use different implementation?",
+        "answer_author_only": "Yes."
+      },
+      "misconception": "Polymorphism is not merely having multiple method names.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-089",
+      "ordinal": 89,
+      "module": "Object-oriented programming",
+      "title": "Composition",
+      "previous_in_spine": "GL-001-088",
+      "canonical_skill_id": null,
+      "motivation": "A car contains an engine rather than being an engine.",
+      "animation": "Animate one object holding reference to another and delegating behavior.",
+      "interview_definition": "Composition builds behavior from contained or referenced collaborating objects.",
+      "experiment": "Swap engine implementation in a model.",
+      "independent_check": {
+        "prompt": "Car has an Engine. Is this primarily composition or inheritance?",
+        "answer_author_only": "Composition."
+      },
+      "misconception": "Has-a is not is-a; ownership details differ by design.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-090",
+      "ordinal": 90,
+      "module": "Object-oriented programming",
+      "title": "Interfaces and contracts",
+      "previous_in_spine": "GL-001-089",
+      "canonical_skill_id": null,
+      "motivation": "Different payment implementations share a payment operation.",
+      "animation": "Animate a caller sending same request to interchangeable implementations.",
+      "interview_definition": "An interface specifies a contract of operations that implementations provide.",
+      "experiment": "Switch payment implementation and invalid contract response.",
+      "independent_check": {
+        "prompt": "Can a caller typed to a Java interface invoke its declared accessible method?",
+        "answer_author_only": "Yes."
+      },
+      "misconception": "An interface does not automatically guarantee semantic correctness.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-091",
+      "ordinal": 91,
+      "module": "Computer science foundations",
+      "title": "Processes and threads",
+      "previous_in_spine": "GL-001-090",
+      "canonical_skill_id": null,
+      "motivation": "Two apps run while one app has multiple tasks.",
+      "animation": "Animate separate process address spaces and threads sharing a process's resources.",
+      "interview_definition": "A process is a running program instance; threads are execution flows within a process.",
+      "experiment": "Change process/thread count; inspect shared and private conceptual regions.",
+      "independent_check": {
+        "prompt": "Two threads in same process generally share what: process address space or separate process address spaces?",
+        "answer_author_only": "Process address space."
+      },
+      "misconception": "Threads still have their own execution context and normally stacks.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-092",
+      "ordinal": 92,
+      "module": "Computer science foundations",
+      "title": "CPU scheduling",
+      "previous_in_spine": "GL-001-091",
+      "canonical_skill_id": null,
+      "motivation": "Several ready tasks need one CPU.",
+      "animation": "Animate a timeline selecting ready tasks, with round-robin example.",
+      "interview_definition": "CPU scheduling chooses which ready execution context runs next.",
+      "experiment": "Change arrivals and time quantum.",
+      "independent_check": {
+        "prompt": "Two ready jobs A,B, round robin quantum 2, A first. Who after A's quantum if both still ready?",
+        "answer_author_only": "B."
+      },
+      "misconception": "Scheduling order depends on policy and readiness.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-093",
+      "ordinal": 93,
+      "module": "Computer science foundations",
+      "title": "Race conditions",
+      "previous_in_spine": "GL-001-092",
+      "canonical_skill_id": null,
+      "motivation": "Two workers read and update the same count.",
+      "animation": "Animate interleaved read, add and write operations.",
+      "interview_definition": "A race condition occurs when correctness depends on uncontrolled timing or ordering of concurrent operations.",
+      "experiment": "Interleave two non-atomic increments.",
+      "independent_check": {
+        "prompt": "Both read 0 then both write 1. Final value?",
+        "answer_author_only": "1."
+      },
+      "misconception": "Two increment intentions do not guarantee two atomic increments.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-094",
+      "ordinal": 94,
+      "module": "Computer science foundations",
+      "title": "Mutual exclusion",
+      "previous_in_spine": "GL-001-093",
+      "canonical_skill_id": null,
+      "motivation": "Only one worker may update a shared ledger at a time.",
+      "animation": "Animate lock acquisition, waiting and release.",
+      "interview_definition": "Mutual exclusion prevents simultaneous entry into a protected critical section.",
+      "experiment": "Change worker arrival and lock order.",
+      "independent_check": {
+        "prompt": "A holds exclusive lock; can B enter same protected region before release?",
+        "answer_author_only": "No, with correct lock use."
+      },
+      "misconception": "A lock must protect all relevant accesses.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-095",
+      "ordinal": 95,
+      "module": "Computer science foundations",
+      "title": "Deadlocks",
+      "previous_in_spine": "GL-001-094",
+      "canonical_skill_id": null,
+      "motivation": "Two workers each hold what the other needs.",
+      "animation": "Animate resource ownership arrows and waiting cycle.",
+      "interview_definition": "Deadlock is a state where a set of participants cannot progress because each waits for resources or events dependent on the set.",
+      "experiment": "Choose opposite or consistent resource order.",
+      "independent_check": {
+        "prompt": "A holds R1 waits R2; B holds R2 waits R1. What state if neither can release?",
+        "answer_author_only": "Deadlock."
+      },
+      "misconception": "Waiting alone is not necessarily deadlock.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-096",
+      "ordinal": 96,
+      "module": "Computer science foundations",
+      "title": "Relational tables and keys",
+      "previous_in_spine": "GL-001-095",
+      "canonical_skill_id": null,
+      "motivation": "Student records must identify each student uniquely.",
+      "animation": "Animate rows and primary-key checks; distinguish duplicate names.",
+      "interview_definition": "A primary key uniquely identifies rows and is non-null in the relational schema.",
+      "experiment": "Insert same name with distinct ID versus duplicate ID.",
+      "independent_check": {
+        "prompt": "Can two students have the same name with distinct primary keys?",
+        "answer_author_only": "Yes."
+      },
+      "misconception": "Primary key uniqueness is on the key columns, not all attributes.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-097",
+      "ordinal": 97,
+      "module": "Computer science foundations",
+      "title": "SQL filtering and joins",
+      "previous_in_spine": "GL-001-096",
+      "canonical_skill_id": null,
+      "motivation": "Find students with marks from two related tables.",
+      "animation": "Animate filter, then matching key paths across tables.",
+      "interview_definition": "A join combines rows satisfying a join condition; WHERE filters rows according to its predicate.",
+      "experiment": "Switch inner and left join and alter sample records.",
+      "independent_check": {
+        "prompt": "Students 1,2; Marks only 1. LEFT JOIN from Students returns which IDs?",
+        "answer_author_only": "1 and 2."
+      },
+      "misconception": "NULL is not zero; WHERE predicates can change outer join results.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-098",
+      "ordinal": 98,
+      "module": "Computer science foundations",
+      "title": "Transactions and atomicity",
+      "previous_in_spine": "GL-001-097",
+      "canonical_skill_id": null,
+      "motivation": "Transfer money between accounts without losing funds mid-operation.",
+      "animation": "Animate debit and credit as one unit; simulate rollback before commit.",
+      "interview_definition": "Atomicity means a transaction's changes succeed as a unit or are rolled back.",
+      "experiment": "Inject a failure between updates.",
+      "independent_check": {
+        "prompt": "Debit succeeds, credit fails, transaction rolls back. Are committed balances changed?",
+        "answer_author_only": "No, under correct transactional operation."
+      },
+      "misconception": "Atomicity is not the same as isolation or durability.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-099",
+      "ordinal": 99,
+      "module": "Computer science foundations",
+      "title": "Networking and DNS",
+      "previous_in_spine": "GL-001-098",
+      "canonical_skill_id": null,
+      "motivation": "A browser knows a domain name but needs an address.",
+      "animation": "Animate name lookup through resolver/cache then connection destination.",
+      "interview_definition": "DNS resolves domain names to records, often including IP addresses.",
+      "experiment": "Change cached versus uncached illustrative lookup.",
+      "independent_check": {
+        "prompt": "Does DNS normally fetch the webpage body?",
+        "answer_author_only": "No."
+      },
+      "misconception": "DNS name resolution is not HTTP resource retrieval.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "authoring_id": "GL-001-100",
+      "ordinal": 100,
+      "module": "Computer science foundations",
+      "title": "TCP and HTTP",
+      "previous_in_spine": "GL-001-099",
+      "canonical_skill_id": null,
+      "motivation": "A browser requests a resource after establishing communication.",
+      "animation": "Animate illustrative TCP handshake followed by HTTP/1.1 request and response; note HTTPS/TLS and HTTP/3 differences.",
+      "interview_definition": "TCP provides a reliable ordered byte stream; HTTP defines application-level request and response semantics.",
+      "experiment": "Change request path and status; compare connection establishment to content exchange.",
+      "independent_check": {
+        "prompt": "Which defines HTTP status 404, TCP or HTTP?",
+        "answer_author_only": "HTTP."
+      },
+      "misconception": "Not all HTTP versions use TCP; HTTPS includes additional security negotiation.",
+      "deep_dive_requirement": "Author a concept-specific trace of the actual state transitions and relevant language/runtime or domain internals; do not invent physical addresses or widths.",
+      "revision_requirement": "Use a condensed definition and trace, then a fresh transfer item distinct from the guided example and basic check.",
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    }
+  ],
+  "checkpoints": [
+    {
+      "after_ordinal": 10,
+      "module": "Computational thinking",
+      "format": "untimed cumulative checkpoint by default; timed OA after sufficient placement foundations",
+      "prompt": "Plan a library return workflow, identify input, output, condition and state, then trace two returns.",
+      "answer_author_only": "Accept book ID and borrower data; validate active loan; update status and report result; invalid loan leaves state unchanged.",
+      "fresh_retest_brief": "Use a parcel pickup workflow with an invalid code.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "after_ordinal": 20,
+      "module": "Programming foundations",
+      "format": "untimed cumulative checkpoint by default; timed OA after sufficient placement foundations",
+      "prompt": "Trace x=6, y=2; x=x+y; y=x*2; describe source, state, integer representation and what a conversion of 4.8 to Java int does.",
+      "answer_author_only": "x=8, y=16, conversion 4; source is instructions, state is current values.",
+      "fresh_retest_brief": "Trace a different set of assignments with a negative cast.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "after_ordinal": 30,
+      "module": "Expressions and decisions",
+      "format": "untimed cumulative checkpoint by default; timed OA after sufficient placement foundations",
+      "prompt": "A discounted ticket costs 80 if age<18 AND member, else 100. Determine price for age 17/member false, then compute change from 120 and 27%5.",
+      "answer_author_only": "100,20,2. Explain failed AND and remainder.",
+      "fresh_retest_brief": "Different threshold and group size, including equality.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "after_ordinal": 40,
+      "module": "Control flow and loops",
+      "format": "untimed cumulative checkpoint by default; timed OA after sufficient placement foundations",
+      "prompt": "Trace a loop over [3,-2,5,0], skipping negatives and stopping at 0; compute accumulator and iteration count.",
+      "answer_author_only": "Inspect 4 values; add 3 and 5; total 8; break at zero.",
+      "fresh_retest_brief": "New array with zero first and a separate no-match case.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "after_ordinal": 50,
+      "module": "Functions and program structure",
+      "format": "untimed cumulative checkpoint by default; timed OA after sufficient placement foundations",
+      "prompt": "Trace a Java helper that takes int x, increments local x, returns x*2; caller int x=4, int y=helper(x). Also compute fact(3).",
+      "answer_author_only": "Caller x=4, y=10, fact=6; explain return and value passing.",
+      "fresh_retest_brief": "Fresh helper and recursive sum.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "after_ordinal": 60,
+      "module": "Arrays, strings and memory",
+      "format": "untimed cumulative checkpoint by default; timed OA after sufficient placement foundations",
+      "prompt": "Given [-8,-1,-3], find max and first index of -3. In a hypothetical C int array base 2000, size 4, compute address of index 2.",
+      "answer_author_only": "-1,2,2008; explain safe bounds and illustrative address assumptions.",
+      "fresh_retest_brief": "New negative array, empty boundary and a different offset.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "after_ordinal": 70,
+      "module": "DSA and hashing",
+      "format": "untimed cumulative checkpoint by default; timed OA after sufficient placement foundations",
+      "prompt": "Build frequency map for [5,7,5,12,7], toy bucket index key%5; identify collision and explain expected lookup behavior.",
+      "answer_author_only": "5:2,7:2,12:1; 7 and 12 collide in bucket 2; compare keys; expected constant under good distribution.",
+      "fresh_retest_brief": "New key set with update, remove and duplicate two-sum.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "after_ordinal": 80,
+      "module": "Core DSA patterns",
+      "format": "untimed cumulative checkpoint by default; timed OA after sufficient placement foundations",
+      "prompt": "Find max length-2 window of [4,1,7,3], then trace stack and queue after insert A,B,C and one removal; identify BFS distance in A-B-B-C.",
+      "answer_author_only": "10; stack removes C; queue removes A; A to C is 2 edges.",
+      "fresh_retest_brief": "Different window, graph with a cycle, and linked insertion.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "after_ordinal": 90,
+      "module": "Object-oriented programming",
+      "format": "untimed cumulative checkpoint by default; timed OA after sufficient placement foundations",
+      "prompt": "Design a payment interface with two implementations and a Wallet class with protected balance; trace dispatch and failed withdrawal.",
+      "answer_author_only": "Common contract, implementation-specific dispatch; reject insufficient balance without mutation; composition when Wallet holds collaborator.",
+      "fresh_retest_brief": "New notification interface and independent object-state trace.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    },
+    {
+      "after_ordinal": 100,
+      "module": "Computer science foundations",
+      "format": "untimed cumulative checkpoint by default; timed OA after sufficient placement foundations",
+      "prompt": "Two threads read counter 0 then each write 1; explain race and lock. Query all students with optional marks; explain what DNS and HTTP each do.",
+      "answer_author_only": "Final 1; use common critical-section lock; LEFT JOIN; DNS resolves records; HTTP exchanges application requests/responses.",
+      "fresh_retest_brief": "Alternate interleaving, join data and request flow.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED"
+    }
+  ]
+}

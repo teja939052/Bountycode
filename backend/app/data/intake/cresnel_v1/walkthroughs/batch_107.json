@@ -1,0 +1,2129 @@
+{
+  "schema": 1,
+  "source_blob": "6db64732de3a4ae68e68a299da7d0de1f5314e8a",
+  "source_batch": 107,
+  "family": "parametric:string-anagram-deletions",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-string-anagram-deletions-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "abbc"
+              },
+              {
+                "label": "B",
+                "value": "abcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "0"
+              },
+              {
+                "label": "deletions",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aabbc"
+              },
+              {
+                "label": "B",
+                "value": "aabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "0"
+              },
+              {
+                "label": "deletions",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aaabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "0"
+              },
+              {
+                "label": "deletions",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aaaabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "0"
+              },
+              {
+                "label": "deletions",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "abcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "deletions",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "deletions",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aaabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "deletions",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aaaabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "deletions",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "abcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "8"
+              },
+              {
+                "label": "deletions",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "8"
+              },
+              {
+                "label": "deletions",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aaabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "8"
+              },
+              {
+                "label": "deletions",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aaaabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "8"
+              },
+              {
+                "label": "deletions",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "abcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "12"
+              },
+              {
+                "label": "deletions",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "12"
+              },
+              {
+                "label": "deletions",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aaabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "12"
+              },
+              {
+                "label": "deletions",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aaaabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "12"
+              },
+              {
+                "label": "deletions",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaaaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "abcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "16"
+              },
+              {
+                "label": "deletions",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaaaaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "16"
+              },
+              {
+                "label": "deletions",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaaaaaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aaabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "16"
+              },
+              {
+                "label": "deletions",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-anagram-deletions-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string anagram deletions",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "aaaaaaaaaaaaaaaaaaaabbc"
+              },
+              {
+                "label": "B",
+                "value": "aaaabcc"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "a"
+              },
+              {
+                "label": "difference",
+                "value": "16"
+              },
+              {
+                "label": "deletions",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "b"
+              },
+              {
+                "label": "difference",
+                "value": "1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Delete the excess occurrences from whichever string has more.",
+            "cells": [
+              {
+                "label": "character",
+                "value": "c"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "deletions",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Identical frequency maps need zero deletions, regardless of order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n+m) expected",
+          "space": "O(u)",
+          "assumptions": "Count characters with a hash map; u distinct symbols."
+        }
+      }
+    }
+  ]
+}

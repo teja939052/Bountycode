@@ -15,7 +15,6 @@ from datetime import datetime, timezone
 from typing import Any, Optional
 from uuid import UUID, uuid4
 
-from bson import ObjectId
 
 logger = logging.getLogger(__name__)
 
@@ -41,7 +40,8 @@ def _to_datetime(val: Any) -> Optional[datetime]:
         return val
     if isinstance(val, str):
         try:
-            return datetime.fromisoformat(val).replace(tzinfo=timezone.utc)
+            parsed = datetime.fromisoformat(val.replace('Z', '+00:00'))
+            return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
         except ValueError:
             return None
     return None
@@ -50,8 +50,6 @@ def _to_datetime(val: Any) -> Optional[datetime]:
 def _to_str(val: Any) -> Optional[str]:
     if val is None:
         return None
-    if isinstance(val, ObjectId):
-        return str(val)
     return str(val)
 
 

@@ -1,0 +1,2049 @@
+{
+  "schema": 1,
+  "source_blob": "bd4e9094dcb08f6f7f0d8842159eb3de5a2d4243",
+  "source_batch": 177,
+  "family": "parametric:quant-two-year-compound-unequal-rates",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "310",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "2000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "5"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "2000"
+              },
+              {
+                "label": "rate",
+                "value": "5"
+              },
+              {
+                "label": "interest",
+                "value": "100"
+              },
+              {
+                "label": "balance",
+                "value": "2100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "2100"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "interest",
+                "value": "210"
+              },
+              {
+                "label": "balance",
+                "value": "2310"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "100"
+              },
+              {
+                "label": "i2",
+                "value": "210"
+              },
+              {
+                "label": "interest",
+                "value": "310"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "310"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "630",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "3000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "10"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "3000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "interest",
+                "value": "300"
+              },
+              {
+                "label": "balance",
+                "value": "3300"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "3300"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "interest",
+                "value": "330"
+              },
+              {
+                "label": "balance",
+                "value": "3630"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "300"
+              },
+              {
+                "label": "i2",
+                "value": "330"
+              },
+              {
+                "label": "interest",
+                "value": "630"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "630"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "1060",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "4000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "15"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "4000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "interest",
+                "value": "600"
+              },
+              {
+                "label": "balance",
+                "value": "4600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "4600"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "interest",
+                "value": "460"
+              },
+              {
+                "label": "balance",
+                "value": "5060"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "600"
+              },
+              {
+                "label": "i2",
+                "value": "460"
+              },
+              {
+                "label": "interest",
+                "value": "1060"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1060"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "1600",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "5000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "20"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "5000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "interest",
+                "value": "1000"
+              },
+              {
+                "label": "balance",
+                "value": "6000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "6000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "interest",
+                "value": "600"
+              },
+              {
+                "label": "balance",
+                "value": "6600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "1000"
+              },
+              {
+                "label": "i2",
+                "value": "600"
+              },
+              {
+                "label": "interest",
+                "value": "1600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1600"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "2250",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "6000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "25"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "6000"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "interest",
+                "value": "1500"
+              },
+              {
+                "label": "balance",
+                "value": "7500"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "7500"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "interest",
+                "value": "750"
+              },
+              {
+                "label": "balance",
+                "value": "8250"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "1500"
+              },
+              {
+                "label": "i2",
+                "value": "750"
+              },
+              {
+                "label": "interest",
+                "value": "2250"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2250"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "1452.5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "7000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "5"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "7000"
+              },
+              {
+                "label": "rate",
+                "value": "5"
+              },
+              {
+                "label": "interest",
+                "value": "350"
+              },
+              {
+                "label": "balance",
+                "value": "7350"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "7350"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "interest",
+                "value": "1102.5"
+              },
+              {
+                "label": "balance",
+                "value": "8452.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "350"
+              },
+              {
+                "label": "i2",
+                "value": "1102.5"
+              },
+              {
+                "label": "interest",
+                "value": "1452.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1452.5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "2120",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "8000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "10"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "8000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "interest",
+                "value": "800"
+              },
+              {
+                "label": "balance",
+                "value": "8800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "8800"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "interest",
+                "value": "1320"
+              },
+              {
+                "label": "balance",
+                "value": "10120"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "800"
+              },
+              {
+                "label": "i2",
+                "value": "1320"
+              },
+              {
+                "label": "interest",
+                "value": "2120"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2120"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "2902.5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "9000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "15"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "9000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "interest",
+                "value": "1350"
+              },
+              {
+                "label": "balance",
+                "value": "10350"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "10350"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "interest",
+                "value": "1552.5"
+              },
+              {
+                "label": "balance",
+                "value": "11902.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "1350"
+              },
+              {
+                "label": "i2",
+                "value": "1552.5"
+              },
+              {
+                "label": "interest",
+                "value": "2902.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2902.5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "3800",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "10000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "20"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "10000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "interest",
+                "value": "2000"
+              },
+              {
+                "label": "balance",
+                "value": "12000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "12000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "interest",
+                "value": "1800"
+              },
+              {
+                "label": "balance",
+                "value": "13800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "2000"
+              },
+              {
+                "label": "i2",
+                "value": "1800"
+              },
+              {
+                "label": "interest",
+                "value": "3800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3800"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "4812.5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "11000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "25"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "11000"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "interest",
+                "value": "2750"
+              },
+              {
+                "label": "balance",
+                "value": "13750"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "13750"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "interest",
+                "value": "2062.5"
+              },
+              {
+                "label": "balance",
+                "value": "15812.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "2750"
+              },
+              {
+                "label": "i2",
+                "value": "2062.5"
+              },
+              {
+                "label": "interest",
+                "value": "4812.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4812.5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "3120",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "12000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "5"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "12000"
+              },
+              {
+                "label": "rate",
+                "value": "5"
+              },
+              {
+                "label": "interest",
+                "value": "600"
+              },
+              {
+                "label": "balance",
+                "value": "12600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "12600"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "interest",
+                "value": "2520"
+              },
+              {
+                "label": "balance",
+                "value": "15120"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "600"
+              },
+              {
+                "label": "i2",
+                "value": "2520"
+              },
+              {
+                "label": "interest",
+                "value": "3120"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3120"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "4160",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "13000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "10"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "13000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "interest",
+                "value": "1300"
+              },
+              {
+                "label": "balance",
+                "value": "14300"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "14300"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "interest",
+                "value": "2860"
+              },
+              {
+                "label": "balance",
+                "value": "17160"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "1300"
+              },
+              {
+                "label": "i2",
+                "value": "2860"
+              },
+              {
+                "label": "interest",
+                "value": "4160"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4160"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "5320",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "14000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "15"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "14000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "interest",
+                "value": "2100"
+              },
+              {
+                "label": "balance",
+                "value": "16100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "16100"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "interest",
+                "value": "3220"
+              },
+              {
+                "label": "balance",
+                "value": "19320"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "2100"
+              },
+              {
+                "label": "i2",
+                "value": "3220"
+              },
+              {
+                "label": "interest",
+                "value": "5320"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5320"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "6600",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "15000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "20"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "15000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "interest",
+                "value": "3000"
+              },
+              {
+                "label": "balance",
+                "value": "18000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "18000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "interest",
+                "value": "3600"
+              },
+              {
+                "label": "balance",
+                "value": "21600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "3000"
+              },
+              {
+                "label": "i2",
+                "value": "3600"
+              },
+              {
+                "label": "interest",
+                "value": "6600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6600"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "8000",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "16000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "25"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "16000"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "interest",
+                "value": "4000"
+              },
+              {
+                "label": "balance",
+                "value": "20000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "20000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "interest",
+                "value": "4000"
+              },
+              {
+                "label": "balance",
+                "value": "24000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "4000"
+              },
+              {
+                "label": "i2",
+                "value": "4000"
+              },
+              {
+                "label": "interest",
+                "value": "8000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8000"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "5312.5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "17000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "5"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "17000"
+              },
+              {
+                "label": "rate",
+                "value": "5"
+              },
+              {
+                "label": "interest",
+                "value": "850"
+              },
+              {
+                "label": "balance",
+                "value": "17850"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "17850"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "interest",
+                "value": "4462.5"
+              },
+              {
+                "label": "balance",
+                "value": "22312.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "850"
+              },
+              {
+                "label": "i2",
+                "value": "4462.5"
+              },
+              {
+                "label": "interest",
+                "value": "5312.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5312.5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "6750",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "18000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "10"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "18000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "interest",
+                "value": "1800"
+              },
+              {
+                "label": "balance",
+                "value": "19800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "19800"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "interest",
+                "value": "4950"
+              },
+              {
+                "label": "balance",
+                "value": "24750"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "1800"
+              },
+              {
+                "label": "i2",
+                "value": "4950"
+              },
+              {
+                "label": "interest",
+                "value": "6750"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6750"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "8312.5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "19000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "15"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "19000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "interest",
+                "value": "2850"
+              },
+              {
+                "label": "balance",
+                "value": "21850"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "21850"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "interest",
+                "value": "5462.5"
+              },
+              {
+                "label": "balance",
+                "value": "27312.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "2850"
+              },
+              {
+                "label": "i2",
+                "value": "5462.5"
+              },
+              {
+                "label": "interest",
+                "value": "8312.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8312.5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "10000",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "20000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "20"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "20000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "interest",
+                "value": "4000"
+              },
+              {
+                "label": "balance",
+                "value": "24000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "24000"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "interest",
+                "value": "6000"
+              },
+              {
+                "label": "balance",
+                "value": "30000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "4000"
+              },
+              {
+                "label": "i2",
+                "value": "6000"
+              },
+              {
+                "label": "interest",
+                "value": "10000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10000"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-year-compound-unequal-rates-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two year compound unequal rates",
+        "answer": "11812.5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "21000"
+              },
+              {
+                "label": "Year 1 %",
+                "value": "25"
+              },
+              {
+                "label": "Year 2 %",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-one interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "21000"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "interest",
+                "value": "5250"
+              },
+              {
+                "label": "balance",
+                "value": "26250"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate year-two interest on the new balance.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "26250"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "interest",
+                "value": "6562.5"
+              },
+              {
+                "label": "balance",
+                "value": "32812.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Add both interest amounts; exclude the original principal.",
+            "cells": [
+              {
+                "label": "i1",
+                "value": "5250"
+              },
+              {
+                "label": "i2",
+                "value": "6562.5"
+              },
+              {
+                "label": "interest",
+                "value": "11812.5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Do not apply both rates to the original principal.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11812.5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

@@ -37,7 +37,7 @@ def _prune_deque(dq: Deque[float], window: float) -> None:
 
 def _cleanup_request_counts():
     """Clean up expired IP entries to prevent memory leaks."""
-    if len(request_counts) > MAX_IP_ENTRIES:
+    if len(request_counts) >= MAX_IP_ENTRIES:
         now = time.time()
         expired = [
             ip for ip, timestamps in request_counts.items()
@@ -101,6 +101,10 @@ class RateLimiterMiddleware(BaseHTTPMiddleware):
         Returns:
             bool: True if the request is within the rate limit, False otherwise.
         """
+        if client_ip not in request_counts and len(request_counts) >= MAX_IP_ENTRIES:
+            _cleanup_request_counts()
+            if len(request_counts) >= MAX_IP_ENTRIES:
+                return False
         dq = request_counts[client_ip]
         _prune_deque(dq, RATE_LIMIT_WINDOW)
         if len(dq) >= MAX_REQUESTS:
@@ -129,10 +133,7 @@ class RateLimiterMiddleware(BaseHTTPMiddleware):
         if path in ("/health", "/", "/docs", "/openapi.json"):
             return await call_next(request)
 
-        # Skip fire-and-forget telemetry endpoints — they're sent on every page
-        # view and would otherwise burn the whole IP budget (blocking auth too).
-        if path.startswith("/api/v1/analytics/track") or path.startswith("/api/v1/debug/log"):
-            return await call_next(request)
+        # Public telemetry and debug ingestion must also be rate-limited.
 
         # Check rate limit
         if self.use_redis:
@@ -159,6 +160,14 @@ def check_login_rate_limit(email: str):
     Raises:
         HTTPException: 429 if the account is locked due to too many failed attempts.
     """
+    email = email.strip().lower()
+    if email not in login_attempts and len(login_attempts) >= MAX_EMAIL_ENTRIES:
+        for key in list(login_attempts):
+            _prune_deque(login_attempts[key], LOGIN_LOCKOUT_SECONDS)
+            if not login_attempts[key]:
+                del login_attempts[key]
+        if len(login_attempts) >= MAX_EMAIL_ENTRIES:
+            raise HTTPException(status_code=429, detail="Login temporarily rate limited")
     dq = login_attempts[email]
     _prune_deque(dq, LOGIN_LOCKOUT_SECONDS)
     if len(dq) >= LOGIN_MAX_ATTEMPTS:
@@ -177,6 +186,9 @@ def record_login_failure(email: str):
     Args:
         email: Email address associated with the failed attempt.
     """
+    email = email.strip().lower()
+    if email not in login_attempts and len(login_attempts) >= MAX_EMAIL_ENTRIES:
+        return
     login_attempts[email].append(time.time())
     # Cleanup old entries to prevent memory leaks
     if len(login_attempts) > MAX_EMAIL_ENTRIES:
@@ -195,7 +207,7 @@ def clear_login_attempts(email: str):
     Args:
         email: Email address to clear attempts for.
     """
-    login_attempts.pop(email, None)
+    login_attempts.pop(email.strip().lower(), None)
 
 
 def get_rate_limit_status(email: str = None) -> dict:

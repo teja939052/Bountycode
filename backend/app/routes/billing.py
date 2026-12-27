@@ -151,3 +151,30 @@ async def start_trial_endpoint(user=Depends(get_current_user)):
 async def check_trial(user=Depends(get_current_user)):
     """Check trial status."""
     return {"success": True, "data": {"available": False, "active": False, "plan": user.get("plan","free")}}
+
+# Sandbox-only admin integration; no production entitlement or revenue writes.
+from app.middleware.auth import require_admin
+from app.services import razorpay_sandbox
+
+class SandboxVerification(BaseModel):
+    order_id: str = Field(min_length=7,max_length=86)
+    payment_id: str = Field(min_length=5,max_length=84)
+    signature: str = Field(min_length=64,max_length=64)
+
+@router.post("/sandbox/razorpay/order")
+async def razorpay_test_order(admin=Depends(require_admin)):
+    return await razorpay_sandbox.create_order(settings,admin["id"])
+
+@router.post("/sandbox/razorpay/verify")
+async def razorpay_test_verify(req: SandboxVerification,admin=Depends(require_admin)):
+    return await razorpay_sandbox.verify_checkout(settings,admin["id"],req.order_id,req.payment_id,req.signature)
+
+@router.post("/sandbox/razorpay/webhook")
+async def razorpay_test_webhook(request: Request):
+    razorpay_sandbox.require_sandbox(settings)
+    body=bytearray()
+    async for chunk in request.stream():
+        if len(body)+len(chunk)>65536:
+            raise HTTPException(413,"Webhook too large")
+        body.extend(chunk)
+    return await razorpay_sandbox.verify_webhook(settings,bytes(body),request.headers.get("X-Razorpay-Signature",""))

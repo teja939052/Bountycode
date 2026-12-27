@@ -1,0 +1,68 @@
+--- a/ristretto_vm/src/instruction/invokedynamic.rs
++++ b/ristretto_vm/src/instruction/invokedynamic.rs
+@@ -952,6 +952,15 @@
+         method_index
+     );
+
++    #[cfg(target_family = "wasm")]
++    if let Some((count, text)) = integer_concat(frame, stack, method_index) {
++        // Use the normal Java string allocator, never intern dynamic results.
++        let value = text.to_object(&thread).await?;
++        drop(stack.drain_last(count));
++        stack.push(value)?;
++        return Ok(ExecutionResult::Continue);
++    }
++
+     // Step 1: Resolve the call site (this may be cached on subsequent calls)
+     let call_site = resolve_call_site(frame, method_index).await?;
+     let target_method_handle = thread
+@@ -1100,3 +1109,49 @@
+         Ok(())
+     }
+ }
++
++// Java 21 browser runner only. Specialize the standard integer concat recipe.
++// Match every bootstrap descriptor before touching the stack. Other recipes,
++// constants, object conversions, and custom bootstraps go through normal linkage.
++#[cfg(target_family = "wasm")]
++fn integer_concat(frame: &Frame, stack: &OperandStack, index: u16) -> Option<(usize, String)> {
++    use crate::local_variables::FrameValue;
++    use ristretto_classfile::ReferenceKind;
++    use std::fmt::Write as _;
++
++    let pool = frame.constant_pool();
++    let (bsm, site) = get_bootstrap_method_attribute_name_and_type(pool, index).ok()?;
++    let (name, desc) = pool.try_get_name_and_type(site).ok()?;
++    let name = pool.try_get_utf8(*name).ok()?.as_str()?;
++    if name != "makeConcatWithConstants" { return None; }
++    let args = pool.try_get_utf8(*desc).ok()?.as_str()?
++        .strip_prefix('(')?.strip_suffix(")Ljava/lang/String;")?.as_bytes();
++    if args.is_empty() || !args.iter().all(|t| matches!(*t, b'I' | b'J' | b'B' | b'S'))
++        || args.len() + args.iter().filter(|&&t| t == b'J').count() > 200 { return None; }
++    let bootstrap = get_bootstrap_method_attribute(frame.class(), frame.class_file(), bsm).ok()?;
++    let (kind, reference) = pool.try_get_method_handle(bootstrap.bootstrap_method_ref).ok()?;
++    if *kind != ReferenceKind::InvokeStatic { return None; }
++    let (owner, signature) = pool.try_get_method_ref(*reference).ok()?;
++    let (method, descriptor) = pool.try_get_name_and_type(*signature).ok()?;
++    if pool.try_get_class(*owner).ok()?.as_str()? != "java/lang/invoke/StringConcatFactory"
++        || pool.try_get_utf8(*method).ok()?.as_str()? != name
++        || pool.try_get_utf8(*descriptor).ok()?.as_str()? != "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;"
++    { return None; }
++    let [recipe_index] = bootstrap.arguments.as_slice() else { return None; };
++    let recipe = pool.try_get_string(*recipe_index).ok()?.as_str()?;
++    if recipe.contains('\u{2}') { return None; }
++    let mut parts = recipe.split('\u{1}');
++    let mut result = String::from(parts.next()?);
++    for (pos, ty) in args.iter().enumerate() {
++        match (*ty, stack.peek_frame_at(args.len() - pos - 1).ok()?) {
++            (b'I', FrameValue::Int(v)) => write!(result, "{v}").ok()?,
++            (b'B', FrameValue::Int(v)) if i8::try_from(v).is_ok() => write!(result, "{v}").ok()?,
++            (b'S', FrameValue::Int(v)) if i16::try_from(v).is_ok() => write!(result, "{v}").ok()?,
++            (b'J', FrameValue::Long(v)) => write!(result, "{v}").ok()?,
++            _ => return None,
++        }
++        result.push_str(parts.next()?);
++    }
++    if parts.next().is_some() { return None; }
++    Some((args.len(), result))
++}

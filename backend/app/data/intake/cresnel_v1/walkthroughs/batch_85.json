@@ -1,0 +1,1809 @@
+{
+  "schema": 1,
+  "source_blob": "3c213a03baff4340881d30eb1cd7c52b5b9bd0b6",
+  "source_batch": 85,
+  "family": "parametric:cpp-reference-copy",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-cpp-reference-copy-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "41",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "3"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "3"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "3"
+              },
+              {
+                "label": "r",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "41"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "43",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4"
+              },
+              {
+                "label": "b",
+                "value": "4"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4"
+              },
+              {
+                "label": "b",
+                "value": "4"
+              },
+              {
+                "label": "r",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "4"
+              },
+              {
+                "label": "r",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "43"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5"
+              },
+              {
+                "label": "b",
+                "value": "5"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5"
+              },
+              {
+                "label": "b",
+                "value": "5"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "5"
+              },
+              {
+                "label": "r",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "47",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "6"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "6"
+              },
+              {
+                "label": "r",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "6"
+              },
+              {
+                "label": "r",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "47"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "49",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              },
+              {
+                "label": "r",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              },
+              {
+                "label": "r",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "49"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "51",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              },
+              {
+                "label": "r",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              },
+              {
+                "label": "r",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "51"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "53",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              },
+              {
+                "label": "r",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              },
+              {
+                "label": "r",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "53"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "55",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              },
+              {
+                "label": "r",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              },
+              {
+                "label": "r",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "57",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "11"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "11"
+              },
+              {
+                "label": "r",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "11"
+              },
+              {
+                "label": "r",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "57"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "59",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              },
+              {
+                "label": "r",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              },
+              {
+                "label": "r",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "59"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "61",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "13"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "13"
+              },
+              {
+                "label": "r",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "13"
+              },
+              {
+                "label": "r",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "61"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "63",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              },
+              {
+                "label": "r",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              },
+              {
+                "label": "r",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "41"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "63"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "65",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "15"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "15"
+              },
+              {
+                "label": "r",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "23"
+              },
+              {
+                "label": "b",
+                "value": "15"
+              },
+              {
+                "label": "r",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "23"
+              },
+              {
+                "label": "b",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "65"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "67",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              },
+              {
+                "label": "r",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "24"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              },
+              {
+                "label": "r",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "24"
+              },
+              {
+                "label": "b",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "67"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "69",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "17"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "17"
+              },
+              {
+                "label": "r",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "25"
+              },
+              {
+                "label": "b",
+                "value": "17"
+              },
+              {
+                "label": "r",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "25"
+              },
+              {
+                "label": "b",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "69"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "71",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "18"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "18"
+              },
+              {
+                "label": "r",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "26"
+              },
+              {
+                "label": "b",
+                "value": "18"
+              },
+              {
+                "label": "r",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "26"
+              },
+              {
+                "label": "b",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "71"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "73",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "19"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "19"
+              },
+              {
+                "label": "r",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "27"
+              },
+              {
+                "label": "b",
+                "value": "19"
+              },
+              {
+                "label": "r",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "27"
+              },
+              {
+                "label": "b",
+                "value": "46"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "73"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "75",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              },
+              {
+                "label": "r",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "28"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              },
+              {
+                "label": "r",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "28"
+              },
+              {
+                "label": "b",
+                "value": "47"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "75"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "77",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              },
+              {
+                "label": "r",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "29"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              },
+              {
+                "label": "r",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "29"
+              },
+              {
+                "label": "b",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "77"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-reference-copy-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through cpp reference copy",
+        "answer": "79",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              },
+              {
+                "label": "r",
+                "value": "ref a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "b copies a; r aliases a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              },
+              {
+                "label": "r",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign through r.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "30"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              },
+              {
+                "label": "r",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign to b independently.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "30"
+              },
+              {
+                "label": "b",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A C++ reference is not a second independent integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "79"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

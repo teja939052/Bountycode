@@ -1,5 +1,10 @@
 # BountyCode — Dual Database Retirement Readiness (Phase 7, PART H)
 
+> **Status correction — 2026-12-08 (source audit; runtime not verified).**
+> The matrix below is a historical Phase 7 inventory, not current runtime ownership. At baseline `9fbbc6434739518b03329ee8fa84d170b52fc042`, `app/database.py` uses SQLAlchemy/asyncpg only; `requirements.txt` has no Motor or PyMongo; aptitude, interview, interview-chat, interview-booking, resume, billing, community, gamification, learning-modules, lessons, OA and company-mock routes import PostgreSQL sessions. This is source wiring, not proof of functional parity or historical data import.
+>
+> Current work: align Compose and example configuration with PostgreSQL, migrate legacy tests and verification scripts, and run the full student flow on an isolated database. Preserve legacy data, backups, migration readers, and compatibility symbols until their retirement gates are satisfied. Never use `docker compose down -v` or volume pruning to retire data.
+
 ## Route Persistence Ownership Matrix
 
 ### ✅ PostgreSQL Authoritative (Migrated)

@@ -23,20 +23,23 @@ self.onmessage=async({data})=>{
  try{
    const sessionReused=Boolean(compiler);
    if(!compiler){
-   stage("load-compiler");
-   let compilerLib;
-   if(backend==="js") compilerLib=await import("./vendor/compiler.js");
-   else {
-     const {load}=await import("./vendor/compiler.wasm-runtime.js");
-     compilerLib=(await load(new URL("./vendor/compiler.wasm",import.meta.url).href)).exports;
-   }
-   if(typeof compilerLib.createCompiler!=="function")throw Error("Compiler export missing");
    stage("load-sdk");
-   const response=await fetch(new URL("./vendor/compile-classlib-teavm.bin",import.meta.url));
-   if(!response.ok)throw Error("Missing pinned compiler SDK: "+response.status);
+   // Fetch the immutable SDK concurrently with compiler module loading and
+   // evaluation. Both must finish before any student code is compiled.
+   const sdkPromise=fetch(new URL("./vendor/compile-classlib-teavm.bin",import.meta.url))
+     .then(response=>{
+       if(!response.ok)throw Error("Missing pinned compiler SDK: "+response.status);
+       return response.arrayBuffer();
+     });
+   stage("load-compiler");
+   const compilerPromise=backend==="js" ? import("./vendor/compiler.js") :
+     import("./vendor/compiler.wasm-runtime.js").then(async ({load})=>
+       (await load(new URL("./vendor/compiler.wasm",import.meta.url).href)).exports);
+   const [compilerLib,sdk]=await Promise.all([compilerPromise,sdkPromise]);
+   if(typeof compilerLib.createCompiler!=="function")throw Error("Compiler export missing");
    compiler=compilerLib.createCompiler();
    loadedBackend=backend;
-   compiler.setSdk(new Int8Array(await response.arrayBuffer()));
+   compiler.setSdk(new Int8Array(sdk));
    compiler.onDiagnostic(d=>{
      if(diagnostics.length<100)diagnostics.push({severity:String(d.severity),message:String(d.message).slice(0,2000),line:Number(d.lineNumber)});
    });

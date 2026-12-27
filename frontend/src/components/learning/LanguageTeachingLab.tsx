@@ -14,7 +14,7 @@ export function resolveTeachingLanguage(preference:string|undefined, fallback:Te
 }
 
 /** Local comparison only. Saved preference and canonical evidence remain server-owned. */
-export default function LanguageTeachingLab({lenses,preferredLanguage}:{lenses:LanguageLenses;preferredLanguage?:string}){
+export default function LanguageTeachingLab({lenses,preferredLanguage,contrast=false}:{lenses:LanguageLenses;preferredLanguage?:string;contrast?:boolean}){
  const [override,setOverride]=useState<TeachingLanguage|null>(null);
  const language=override??resolveTeachingLanguage(preferredLanguage);
  const lens=lenses[language];
@@ -31,6 +31,6 @@ export default function LanguageTeachingLab({lenses,preferredLanguage}:{lenses:L
    <dl className="mt-3 space-y-2 text-sm"><div><dt className="font-semibold">Library and operations</dt><dd>{lens.library}</dd></div><div><dt className="font-semibold">Cost model</dt><dd>{lens.complexity}</dd></div><div><dt className="font-semibold">Common mistake</dt><dd>{lens.pitfall}</dd></div></dl>
    <p className="mt-3 text-xs">Comparison changes this example only, not your saved study preference or progress.</p>
   </div>
-  <TeachingCaseLab key={language} cases={lens.teaching_cases}/>
+  <TeachingCaseLab key={language} cases={lens.teaching_cases} contrast={contrast}/>
  </section>;
 }

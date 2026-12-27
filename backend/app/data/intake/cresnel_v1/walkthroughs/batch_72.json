@@ -1,0 +1,5509 @@
+{
+  "schema": 1,
+  "source_blob": "e49b25c31da3ed3785818625beb0526aaead216c",
+  "source_batch": 72,
+  "family": "parametric:register-width",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-register-width-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "31",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "63",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "63"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "127",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "127"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "255",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "255"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "511",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "511"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "1023",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1023"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "2047",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2047"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "4095",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4095"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "8191",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "12"
+              },
+              {
+                "label": "weight",
+                "value": "4096"
+              },
+              {
+                "label": "maximum",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8191"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "16383",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "12"
+              },
+              {
+                "label": "weight",
+                "value": "4096"
+              },
+              {
+                "label": "maximum",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "13"
+              },
+              {
+                "label": "weight",
+                "value": "8192"
+              },
+              {
+                "label": "maximum",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16383"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "32767",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "12"
+              },
+              {
+                "label": "weight",
+                "value": "4096"
+              },
+              {
+                "label": "maximum",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "13"
+              },
+              {
+                "label": "weight",
+                "value": "8192"
+              },
+              {
+                "label": "maximum",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "14"
+              },
+              {
+                "label": "weight",
+                "value": "16384"
+              },
+              {
+                "label": "maximum",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32767"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "65535",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "12"
+              },
+              {
+                "label": "weight",
+                "value": "4096"
+              },
+              {
+                "label": "maximum",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "13"
+              },
+              {
+                "label": "weight",
+                "value": "8192"
+              },
+              {
+                "label": "maximum",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "14"
+              },
+              {
+                "label": "weight",
+                "value": "16384"
+              },
+              {
+                "label": "maximum",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "15"
+              },
+              {
+                "label": "weight",
+                "value": "32768"
+              },
+              {
+                "label": "maximum",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "65535"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "131071",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "12"
+              },
+              {
+                "label": "weight",
+                "value": "4096"
+              },
+              {
+                "label": "maximum",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "13"
+              },
+              {
+                "label": "weight",
+                "value": "8192"
+              },
+              {
+                "label": "maximum",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "14"
+              },
+              {
+                "label": "weight",
+                "value": "16384"
+              },
+              {
+                "label": "maximum",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "15"
+              },
+              {
+                "label": "weight",
+                "value": "32768"
+              },
+              {
+                "label": "maximum",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "16"
+              },
+              {
+                "label": "weight",
+                "value": "65536"
+              },
+              {
+                "label": "maximum",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "131071"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "262143",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "12"
+              },
+              {
+                "label": "weight",
+                "value": "4096"
+              },
+              {
+                "label": "maximum",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "13"
+              },
+              {
+                "label": "weight",
+                "value": "8192"
+              },
+              {
+                "label": "maximum",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "14"
+              },
+              {
+                "label": "weight",
+                "value": "16384"
+              },
+              {
+                "label": "maximum",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "15"
+              },
+              {
+                "label": "weight",
+                "value": "32768"
+              },
+              {
+                "label": "maximum",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "16"
+              },
+              {
+                "label": "weight",
+                "value": "65536"
+              },
+              {
+                "label": "maximum",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "17"
+              },
+              {
+                "label": "weight",
+                "value": "131072"
+              },
+              {
+                "label": "maximum",
+                "value": "262143"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "262143"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "524287",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "12"
+              },
+              {
+                "label": "weight",
+                "value": "4096"
+              },
+              {
+                "label": "maximum",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "13"
+              },
+              {
+                "label": "weight",
+                "value": "8192"
+              },
+              {
+                "label": "maximum",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "14"
+              },
+              {
+                "label": "weight",
+                "value": "16384"
+              },
+              {
+                "label": "maximum",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "15"
+              },
+              {
+                "label": "weight",
+                "value": "32768"
+              },
+              {
+                "label": "maximum",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "16"
+              },
+              {
+                "label": "weight",
+                "value": "65536"
+              },
+              {
+                "label": "maximum",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "17"
+              },
+              {
+                "label": "weight",
+                "value": "131072"
+              },
+              {
+                "label": "maximum",
+                "value": "262143"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "18"
+              },
+              {
+                "label": "weight",
+                "value": "262144"
+              },
+              {
+                "label": "maximum",
+                "value": "524287"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "524287"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "1048575",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "12"
+              },
+              {
+                "label": "weight",
+                "value": "4096"
+              },
+              {
+                "label": "maximum",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "13"
+              },
+              {
+                "label": "weight",
+                "value": "8192"
+              },
+              {
+                "label": "maximum",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "14"
+              },
+              {
+                "label": "weight",
+                "value": "16384"
+              },
+              {
+                "label": "maximum",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "15"
+              },
+              {
+                "label": "weight",
+                "value": "32768"
+              },
+              {
+                "label": "maximum",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "16"
+              },
+              {
+                "label": "weight",
+                "value": "65536"
+              },
+              {
+                "label": "maximum",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "17"
+              },
+              {
+                "label": "weight",
+                "value": "131072"
+              },
+              {
+                "label": "maximum",
+                "value": "262143"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "18"
+              },
+              {
+                "label": "weight",
+                "value": "262144"
+              },
+              {
+                "label": "maximum",
+                "value": "524287"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "19"
+              },
+              {
+                "label": "weight",
+                "value": "524288"
+              },
+              {
+                "label": "maximum",
+                "value": "1048575"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1048575"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "2097151",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "12"
+              },
+              {
+                "label": "weight",
+                "value": "4096"
+              },
+              {
+                "label": "maximum",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "13"
+              },
+              {
+                "label": "weight",
+                "value": "8192"
+              },
+              {
+                "label": "maximum",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "14"
+              },
+              {
+                "label": "weight",
+                "value": "16384"
+              },
+              {
+                "label": "maximum",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "15"
+              },
+              {
+                "label": "weight",
+                "value": "32768"
+              },
+              {
+                "label": "maximum",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "16"
+              },
+              {
+                "label": "weight",
+                "value": "65536"
+              },
+              {
+                "label": "maximum",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "17"
+              },
+              {
+                "label": "weight",
+                "value": "131072"
+              },
+              {
+                "label": "maximum",
+                "value": "262143"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "18"
+              },
+              {
+                "label": "weight",
+                "value": "262144"
+              },
+              {
+                "label": "maximum",
+                "value": "524287"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "19"
+              },
+              {
+                "label": "weight",
+                "value": "524288"
+              },
+              {
+                "label": "maximum",
+                "value": "1048575"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "20"
+              },
+              {
+                "label": "weight",
+                "value": "1048576"
+              },
+              {
+                "label": "maximum",
+                "value": "2097151"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2097151"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "4194303",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "12"
+              },
+              {
+                "label": "weight",
+                "value": "4096"
+              },
+              {
+                "label": "maximum",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "13"
+              },
+              {
+                "label": "weight",
+                "value": "8192"
+              },
+              {
+                "label": "maximum",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "14"
+              },
+              {
+                "label": "weight",
+                "value": "16384"
+              },
+              {
+                "label": "maximum",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "15"
+              },
+              {
+                "label": "weight",
+                "value": "32768"
+              },
+              {
+                "label": "maximum",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "16"
+              },
+              {
+                "label": "weight",
+                "value": "65536"
+              },
+              {
+                "label": "maximum",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "17"
+              },
+              {
+                "label": "weight",
+                "value": "131072"
+              },
+              {
+                "label": "maximum",
+                "value": "262143"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "18"
+              },
+              {
+                "label": "weight",
+                "value": "262144"
+              },
+              {
+                "label": "maximum",
+                "value": "524287"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "19"
+              },
+              {
+                "label": "weight",
+                "value": "524288"
+              },
+              {
+                "label": "maximum",
+                "value": "1048575"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "20"
+              },
+              {
+                "label": "weight",
+                "value": "1048576"
+              },
+              {
+                "label": "maximum",
+                "value": "2097151"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "21"
+              },
+              {
+                "label": "weight",
+                "value": "2097152"
+              },
+              {
+                "label": "maximum",
+                "value": "4194303"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4194303"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-register-width-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through register width",
+        "answer": "8388607",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bits",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              },
+              {
+                "label": "maximum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              },
+              {
+                "label": "maximum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              },
+              {
+                "label": "maximum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              },
+              {
+                "label": "maximum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              },
+              {
+                "label": "maximum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "5"
+              },
+              {
+                "label": "weight",
+                "value": "32"
+              },
+              {
+                "label": "maximum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "6"
+              },
+              {
+                "label": "weight",
+                "value": "64"
+              },
+              {
+                "label": "maximum",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "7"
+              },
+              {
+                "label": "weight",
+                "value": "128"
+              },
+              {
+                "label": "maximum",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "8"
+              },
+              {
+                "label": "weight",
+                "value": "256"
+              },
+              {
+                "label": "maximum",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "9"
+              },
+              {
+                "label": "weight",
+                "value": "512"
+              },
+              {
+                "label": "maximum",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "10"
+              },
+              {
+                "label": "weight",
+                "value": "1024"
+              },
+              {
+                "label": "maximum",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "11"
+              },
+              {
+                "label": "weight",
+                "value": "2048"
+              },
+              {
+                "label": "maximum",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "12"
+              },
+              {
+                "label": "weight",
+                "value": "4096"
+              },
+              {
+                "label": "maximum",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "13"
+              },
+              {
+                "label": "weight",
+                "value": "8192"
+              },
+              {
+                "label": "maximum",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "14"
+              },
+              {
+                "label": "weight",
+                "value": "16384"
+              },
+              {
+                "label": "maximum",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "15"
+              },
+              {
+                "label": "weight",
+                "value": "32768"
+              },
+              {
+                "label": "maximum",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "16"
+              },
+              {
+                "label": "weight",
+                "value": "65536"
+              },
+              {
+                "label": "maximum",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "17"
+              },
+              {
+                "label": "weight",
+                "value": "131072"
+              },
+              {
+                "label": "maximum",
+                "value": "262143"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "18"
+              },
+              {
+                "label": "weight",
+                "value": "262144"
+              },
+              {
+                "label": "maximum",
+                "value": "524287"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "19"
+              },
+              {
+                "label": "weight",
+                "value": "524288"
+              },
+              {
+                "label": "maximum",
+                "value": "1048575"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "20"
+              },
+              {
+                "label": "weight",
+                "value": "1048576"
+              },
+              {
+                "label": "maximum",
+                "value": "2097151"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "21"
+              },
+              {
+                "label": "weight",
+                "value": "2097152"
+              },
+              {
+                "label": "maximum",
+                "value": "4194303"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Set the next bit to one for the unsigned maximum.",
+            "cells": [
+              {
+                "label": "bit",
+                "value": "22"
+              },
+              {
+                "label": "weight",
+                "value": "4194304"
+              },
+              {
+                "label": "maximum",
+                "value": "8388607"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Signed two's-complement maximum is different.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8388607"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

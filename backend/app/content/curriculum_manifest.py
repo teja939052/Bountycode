@@ -143,6 +143,11 @@ FRONTEND_STEP_TYPES = (
 # transitions registered in lesson_runtime.py SIMULATION_ENGINES.
 
 SIMULATION_ENGINE_TYPES = (
+    "program_machine_v1",
+    "bfs_v1",
+    "round_robin_v1",
+    "join_v1",
+    "percentage_v1",
     "programming_state_v1",   # variable state, arithmetic, conditionals, loops
     "array_algorithm_v1",     # array traversal, swapping, pointer movement
     "mathematical_v1",        # percentage, ratio, rate, average

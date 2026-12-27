@@ -1,0 +1,57 @@
+{
+  "version": "cresnel-experience/1.0.0",
+  "status": "DESIGN_BASELINE_LOCKED_RELEASE_NOT_CERTIFIED",
+  "baseline": {
+    "url": "https://e415ab61.bountycode-java-notebook.pages.dev/",
+    "deployment_id": "e415ab61-95f1-47f1-922b-8a2cca3d5b44",
+    "asset_hashes": {
+      "/cresnel-discovery.js": "e97f5352376e70a48cb689ffde37675b",
+      "/index.html": "93def39a6796199638997cc7236a2b36"
+    },
+    "repository_base": "64ac97479b5089d8cb26d9bf250746687d5d8a64",
+    "character_path": "frontend/src/components/learning/GuideCreature.tsx",
+    "character_blob_sha": "f9f88c2632a07f512d0b51940fbc0cdc48ba64ac"
+  },
+  "phases": [
+    "feel",
+    "discover",
+    "predict",
+    "build",
+    "break",
+    "transfer",
+    "return"
+  ],
+  "anchors": [
+    "concept",
+    "code",
+    "visual",
+    "output"
+  ],
+  "design": {
+    "name": "Cresnel",
+    "character": "original repository bird",
+    "palette": "content-aligned blossom colors",
+    "motion": "meaningful anchor-to-anchor travel, one bird, reduced-motion support",
+    "teaching": "short story linked to observable state, prediction and manipulation, two-stage hints, explain after attempt",
+    "controls": "one primary action; back, optional narration and separate doubts",
+    "doubts": "contextual, authored and bounded; unsupported questions acknowledge uncertainty",
+    "prohibitions": [
+      "floating generic chat panel",
+      "automatic code edits or execution",
+      "decorative movement unrelated to the lesson",
+      "client-side independent grading",
+      "claims of mastery from guided activity"
+    ]
+  },
+  "release_gates": [
+    "validate canonical lesson/skill/version bindings",
+    "validate scene targets against integrated renderer",
+    "execute every teaching and transfer fixture with pinned runtime",
+    "verify all learner input and feedback states, including wrong answers and recovery",
+    "validate deterministic forward/back/reset and cancellation",
+    "browser accessibility, mobile, desktop, and cross-browser tests",
+    "independent assessment reference resolution and no answer leakage",
+    "human content review and hash-bound release approval"
+  ],
+  "release_policy": "No automatic TRUSTED/PUBLISHED promotion. Keep this intake outside serving registry until all gates pass."
+}

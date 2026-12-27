@@ -1,0 +1,3 @@
+# Batch 9A — Evidence and elimination
+
+176 locked authored identities: reasoning 98, verbal 78. Eleven prompt modes cover sequence, relationships, constraints, evidence, sufficiency, calculations, deduction, grammar, meaning, communication and coherence. Students mark alternatives, write evidence, then submit via the existing server-scored choices. No answer keys copied into manifest. Notes are local and optional; no confirmed diagnosis or evidence award. Enabled only by VITE_ENABLE_ELIMINATION_WORKSPACE=true in review builds. Structural eligibility and exact identities checked; tests authored, not executed. Existing assessment and publication gates unchanged. This is a reusable formative workflow, not 176 new computed simulators.

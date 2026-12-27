@@ -12,7 +12,7 @@ from pydantic import ValidationError
 
 from app.services import code_tracer
 from app.services.code_executor import CodeExecutionEngine
-from app.routes.compiler import TraceCodeRequest, trace_code_execution
+from app.routes.compiler import TraceCodeRequest, trace_code_execution, SourceAnalysisRequest, source_analysis
 from app.routes.visualizations import TraceRequest, generate_code_trace
 
 
@@ -60,3 +60,30 @@ def test_trace_input_size_is_bounded_before_runtime():
         TraceRequest(code="x" * 16001, language="python")
     with pytest.raises(ValidationError):
         TraceRequest(code="x = 1", stdin="y" * 10001)
+
+
+@pytest.mark.asyncio
+async def test_source_inspection_does_not_reenable_unsafe_execution():
+    for language, code, source in [
+        ("python", "raise RuntimeError('not executed')", "static_ast"),
+        ("c", "int main(){return 0;}", "static_lexical"),
+        ("cpp", "int main(){return 0;}", "static_lexical"),
+        ("java", "class Main { void f(){return;} }", "static_lexical"),
+    ]:
+        result = await source_analysis(SourceAnalysisRequest(code=code, language=language), user={"id": "test-user"})
+        assert result["source"] == source
+        assert result["execution_verified"] is False
+        assert all(not s["variables"] for s in result["steps"])
+    with pytest.raises(ValidationError):
+        SourceAnalysisRequest(code="x"*20001, language="python")
+
+
+@pytest.mark.asyncio
+async def test_structure_route_returns_only_static_evidence():
+    for lang, code in (("java", "class Main {void f(){return;}}"),
+                       ("cpp", "int f(){return 4;}"), ("c", "int f(){return 4;}"),
+                       ("python", "raise RuntimeError('never run')")):
+        result = await source_analysis(SourceAnalysisRequest(code=code, language=lang, structure=True),
+                                       user={"id":"test-user"})
+        assert result["source"] == "static_ast" and result["execution_verified"] is False
+        assert result["steps"] and all(not step["variables"] for step in result["steps"])

@@ -1,0 +1,3009 @@
+{
+  "schema": 1,
+  "source_blob": "6537ac1d14cc7c3b5ac409c04a983122e0863068",
+  "source_batch": 98,
+  "family": "parametric:array-product-except-self",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-array-product-except-self-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "2, 2, 0, 3, 2"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "3, 3, 0, 4, 2"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "160",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "4, 4, 0, 5, 2"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "80"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "160"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "160"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "5, 2, 0, 6, 2"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "6, 3, 0, 3, 2"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "7, 4, 0, 4, 2"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "8, 2, 0, 5, 2"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "324",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "9, 3, 0, 6, 2"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "162"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "324"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "324"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, 4, 0, 3, 2"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 2, 0, 4, 2"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, 3, 0, 5, 2"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, 4, 0, 6, 2"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "168",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, 2, 0, 3, 2"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "84"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "168"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "168"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, 3, 0, 4, 2"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, 4, 0, 5, 2"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, 2, 0, 6, 2"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, 3, 0, 3, 2"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "608",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, 4, 0, 4, 2"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "76"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "76"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "304"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "608"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "608"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "20, 2, 0, 5, 2"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array product except self",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "21, 3, 0, 6, 2"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Multiply the current included value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "included",
+                "value": "true"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Skip the requested index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "included",
+                "value": "false"
+              },
+              {
+                "label": "product",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zeros are valid; division by the excluded value can be invalid.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Single requested index; no division. All-index version uses prefix/suffix products."
+        }
+      }
+    }
+  ]
+}

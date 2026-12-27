@@ -1,0 +1,3232 @@
+{
+  "scope": "Trusted fixed-source native feasibility only, separate from actual browser practice. No deployed or untrusted native path.",
+  "isolation_probe": {
+    "command": "bwrap --unshare-all --die-with-parent --ro-bind /usr /usr --ro-bind /lib /lib --ro-bind /lib64 /lib64 -- /usr/bin/true",
+    "status": "BLOCKED",
+    "detail": "loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted"
+  },
+  "browser": {
+    "candidate": "53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3",
+    "verified_assets": 119,
+    "unit_tests": {
+      "pass": 99,
+      "fail": 0,
+      "skipped": 1
+    },
+    "first": [
+      {
+        "version": "53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 10,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      {
+        "language": "python",
+        "index": 0,
+        "ms": 1254.3000000000466,
+        "result": {
+          "success": true,
+          "stdout": "42/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.0135,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 0,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 1,
+        "ms": 285.4000000000233,
+        "result": {
+          "success": true,
+          "stdout": "45/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.004900000000023283,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 2,
+        "ms": 434.4000000000233,
+        "result": {
+          "success": true,
+          "stdout": "47/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.004,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 3,
+        "ms": 334.5,
+        "result": {
+          "success": true,
+          "stdout": "49/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.0048000000000465665,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 4,
+        "ms": 250.69999999995343,
+        "result": {
+          "success": true,
+          "stdout": "51/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.005099999999976717,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 5,
+        "ms": 289.5,
+        "result": {
+          "success": true,
+          "stdout": "53/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.0045,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 6,
+        "ms": 247,
+        "result": {
+          "success": true,
+          "stdout": "55/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.004199999999953434,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 7,
+        "ms": 248,
+        "result": {
+          "success": true,
+          "stdout": "57/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.004799999999930151,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 8,
+        "ms": 247.90000000002328,
+        "result": {
+          "success": true,
+          "stdout": "59/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.006400000000023283,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 9,
+        "ms": 475.5999999999767,
+        "result": {
+          "success": true,
+          "stdout": "61/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.004900000000023283,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 10,
+        "ms": 314.30000000004657,
+        "result": {
+          "success": true,
+          "stdout": "63/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.0052999999999301505,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "firstMs": 1254.3000000000466,
+        "warmMs": [
+          285.4000000000233,
+          434.4000000000233,
+          334.5,
+          250.69999999995343,
+          289.5,
+          247,
+          248,
+          247.90000000002328,
+          475.5999999999767,
+          314.30000000004657
+        ],
+        "p95Ms": 475.5999999999767,
+        "blocked": []
+      },
+      {
+        "version": "53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3",
+        "results": [
+          {
+            "language": "python",
+            "firstMs": 1254.3000000000466,
+            "warmMs": [
+              285.4000000000233,
+              434.4000000000233,
+              334.5,
+              250.69999999995343,
+              289.5,
+              247,
+              248,
+              247.90000000002328,
+              475.5999999999767,
+              314.30000000004657
+            ],
+            "p95Ms": 475.5999999999767,
+            "blocked": []
+          }
+        ]
+      }
+    ],
+    "repeat": [
+      {
+        "version": "53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 3,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      {
+        "language": "python",
+        "index": 0,
+        "ms": 1385.6000000000931,
+        "result": {
+          "success": true,
+          "stdout": "42/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.045099999999976714,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 0,
+          "runtimeInitializationMs": 1
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 1,
+        "ms": 529.6999999999534,
+        "result": {
+          "success": true,
+          "stdout": "45/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.008400000000023283,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 2,
+        "ms": 595.5,
+        "result": {
+          "success": true,
+          "stdout": "47/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.008300000000046565,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 3,
+        "ms": 607.7999999999302,
+        "result": {
+          "success": true,
+          "stdout": "49/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.005799999999930151,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "firstMs": 1385.6000000000931,
+        "warmMs": [
+          529.6999999999534,
+          595.5,
+          607.7999999999302
+        ],
+        "p95Ms": 607.7999999999302,
+        "blocked": []
+      },
+      {
+        "version": "53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3",
+        "results": [
+          {
+            "language": "python",
+            "firstMs": 1385.6000000000931,
+            "warmMs": [
+              529.6999999999534,
+              595.5,
+              607.7999999999302
+            ],
+            "p95Ms": 607.7999999999302,
+            "blocked": []
+          }
+        ]
+      }
+    ],
+    "parent_same_day": [
+      {
+        "version": "3e578b894f0f083f9f0f13bf4ca490047ea198c8a7673fb7f41f74f46cb468ee",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 10,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      {
+        "language": "python",
+        "index": 0,
+        "ms": 1413.4000000001397,
+        "result": {
+          "success": true,
+          "stdout": "42/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.015799999999813734,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 0,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 1,
+        "ms": 323.19999999995343,
+        "result": {
+          "success": true,
+          "stdout": "45/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.012699999999953434,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 2,
+        "ms": 342.19999999995343,
+        "result": {
+          "success": true,
+          "stdout": "47/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.004899999999906868,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 3,
+        "ms": 451,
+        "result": {
+          "success": true,
+          "stdout": "49/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.005699999999953434,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 4,
+        "ms": 452.80000000004657,
+        "result": {
+          "success": true,
+          "stdout": "51/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.009800000000046567,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 5,
+        "ms": 355.60000000009313,
+        "result": {
+          "success": true,
+          "stdout": "53/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.005,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 6,
+        "ms": 266.80000000004657,
+        "result": {
+          "success": true,
+          "stdout": "55/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.004399999999906868,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 7,
+        "ms": 330.4000000001397,
+        "result": {
+          "success": true,
+          "stdout": "57/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.004600000000093132,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 8,
+        "ms": 351.89999999990687,
+        "result": {
+          "success": true,
+          "stdout": "59/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.008199999999953434,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 9,
+        "ms": 452.5999999998603,
+        "result": {
+          "success": true,
+          "stdout": "61/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.006699999999953434,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "index": 10,
+        "ms": 471.9000000001397,
+        "result": {
+          "success": true,
+          "stdout": "63/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.004399999999906868,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 1,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "firstMs": 1413.4000000001397,
+        "warmMs": [
+          323.19999999995343,
+          342.19999999995343,
+          451,
+          452.80000000004657,
+          355.60000000009313,
+          266.80000000004657,
+          330.4000000001397,
+          351.89999999990687,
+          452.5999999998603,
+          471.9000000001397
+        ],
+        "p95Ms": 471.9000000001397,
+        "blocked": []
+      },
+      {
+        "version": "3e578b894f0f083f9f0f13bf4ca490047ea198c8a7673fb7f41f74f46cb468ee",
+        "results": [
+          {
+            "language": "python",
+            "firstMs": 1413.4000000001397,
+            "warmMs": [
+              323.19999999995343,
+              342.19999999995343,
+              451,
+              452.80000000004657,
+              355.60000000009313,
+              266.80000000004657,
+              330.4000000001397,
+              351.89999999990687,
+              452.5999999998603,
+              471.9000000001397
+            ],
+            "p95Ms": 471.9000000001397,
+            "blocked": []
+          }
+        ]
+      }
+    ],
+    "tamper_wasm": [
+      {
+        "version": "53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": false,
+        "semanticEdits": false,
+        "pause": 0,
+        "warmCount": 1,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      {
+        "language": "python",
+        "tamperedWasmRejected": true,
+        "observation": {
+          "error": "Error: Browser runtime unavailable. Your code is saved; try again."
+        }
+      },
+      {
+        "version": "53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3",
+        "results": [
+          {
+            "language": "python",
+            "tamperedWasmRejected": true,
+            "observation": {
+              "error": "Error: Browser runtime unavailable. Your code is saved; try again."
+            }
+          }
+        ]
+      }
+    ],
+    "tamper_snapshot": [
+      {
+        "version": "53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 1,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      {
+        "language": "python",
+        "index": 0,
+        "ms": 4289.899999999907,
+        "result": {
+          "success": true,
+          "stdout": "42/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.0105,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 0,
+          "pythonModuleReused": 0,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "tamperedSnapshotRejected": true,
+        "cleanInterpreterOutput": "42/1\n"
+      },
+      {
+        "language": "python",
+        "index": 1,
+        "ms": 1341.8000000000466,
+        "result": {
+          "success": true,
+          "stdout": "45/1\n",
+          "stderr": "",
+          "exit_code": 0,
+          "execution_time": 0.01760000000009313,
+          "output_truncated": false,
+          "source": "browser-practice",
+          "verified": false
+        },
+        "profile": {
+          "pythonSnapshotRestored": 1,
+          "pythonModuleReused": 0,
+          "runtimeInitializationMs": 0
+        },
+        "preparation": null,
+        "oldPreparation": null
+      },
+      {
+        "language": "python",
+        "firstMs": 4289.899999999907,
+        "warmMs": [
+          1341.8000000000466
+        ],
+        "p95Ms": 1341.8000000000466,
+        "blocked": []
+      },
+      {
+        "version": "53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3",
+        "results": [
+          {
+            "language": "python",
+            "firstMs": 4289.899999999907,
+            "warmMs": [
+              1341.8000000000466
+            ],
+            "p95Ms": 1341.8000000000466,
+            "blocked": []
+          }
+        ]
+      }
+    ]
+  },
+  "native": {
+    "first": [
+      {
+        "versions": {
+          "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+          "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+          "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+          "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+        },
+        "setup": {
+          "pch_bytes": 25661406,
+          "pch_sha256": "505fbf684448132a53434a394e92b0f58248b62c7f8a9a93fdb8ab9ce241ee7c",
+          "pch_build_ms": 1557.8381860000263,
+          "cds_bytes": 10825728,
+          "cds_sha256": "f3d8a98689a9833f18d0868daa9d14b06a0aab5d7632b493c95eeff5b919c046",
+          "cds_build_ms": 1613.4595309999895,
+          "cds_shared_compiler_classes": 1049
+        }
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 1,
+        "compile_and_setup_ms": 87.57100200000423,
+        "total_ms": 90.60080000017479,
+        "stdout": "43/1\n",
+        "source_sha256": "a4d0a10b27206e5ff346d32195c7484ac0c035b093f31a811f7426ef6c0578e9"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 2,
+        "compile_and_setup_ms": 45.358108000073116,
+        "total_ms": 46.664332000091235,
+        "stdout": "45/1\n",
+        "source_sha256": "4b65d79fd1ce7c4c21988e99a524db0e8a0b09e9e84fd6ed2dfe268f74fdfad6"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 3,
+        "compile_and_setup_ms": 49.22463500020058,
+        "total_ms": 51.1394840000321,
+        "stdout": "47/1\n",
+        "source_sha256": "908d93a925501391cd9bcc3e89aedd92d96e3de0e969468962924775bc9d9fd6"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 4,
+        "compile_and_setup_ms": 49.95596599997043,
+        "total_ms": 51.40727100001641,
+        "stdout": "49/1\n",
+        "source_sha256": "72749c96b965ea3b8f0318ea45a15a687f5eb5242981085e150006f6e2a46815"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 5,
+        "compile_and_setup_ms": 55.567868000025555,
+        "total_ms": 56.93198499989194,
+        "stdout": "51/1\n",
+        "source_sha256": "e8e1a1a30313f5ba19af40a69e88aa92d06c5b36fc973593ac77d6cd7236c742"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 6,
+        "compile_and_setup_ms": 44.24628299989308,
+        "total_ms": 45.80190199999379,
+        "stdout": "53/1\n",
+        "source_sha256": "a345515a8c2b6251bb22d92a31685db0bc93d59f9fd4e589dfdf33f79d6a118d"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 7,
+        "compile_and_setup_ms": 47.39274300004581,
+        "total_ms": 48.97291399993264,
+        "stdout": "55/1\n",
+        "source_sha256": "e7cd77376895981b099ed425cba2539d0ace3f4a1aad8e3aea0d9f0e23728224"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 8,
+        "compile_and_setup_ms": 46.61397099994247,
+        "total_ms": 47.94182599994201,
+        "stdout": "57/1\n",
+        "source_sha256": "215111ec5591eb6d5b17d162b159a099dbd54caa9bb9f33a2f4f38f0879c83a4"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 9,
+        "compile_and_setup_ms": 48.16308899989963,
+        "total_ms": 49.75321300003088,
+        "stdout": "59/1\n",
+        "source_sha256": "f61ee030725dc68d6624213f8a579e6550e1695314a5026d62d673687092fd6b"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 10,
+        "compile_and_setup_ms": 45.99746700000651,
+        "total_ms": 47.780039999906876,
+        "stdout": "61/1\n",
+        "source_sha256": "52ea5d9f7ca7faac5c66b5518ff73f10ee77e228a4e37e1b20536a7864ffcfe5"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 11,
+        "compile_and_setup_ms": 57.10596699987036,
+        "total_ms": 59.05621299984887,
+        "stdout": "63/1\n",
+        "source_sha256": "12689976f3b94ea7a286964799ca91200d6af327dfa02125286ca7cf6dc18805"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 12,
+        "compile_and_setup_ms": 46.158605000073294,
+        "total_ms": 48.02832300015325,
+        "stdout": "65/1\n",
+        "source_sha256": "2e7afd14db700e61687b02d56e786825f6a57c2d06869d9236aca449c6457be3"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 13,
+        "compile_and_setup_ms": 46.93447299996478,
+        "total_ms": 48.6481420000473,
+        "stdout": "67/1\n",
+        "source_sha256": "25df190bd639a6b60052b29503eab63ad31413adf92b3af6fa1251b9925c7567"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 14,
+        "compile_and_setup_ms": 42.34068300002036,
+        "total_ms": 43.93742899992503,
+        "stdout": "69/1\n",
+        "source_sha256": "e000db69f9e3f70ba637d60ddd387718fa79e6ae316f677eef70a6034406a698"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 15,
+        "compile_and_setup_ms": 46.9056020001517,
+        "total_ms": 48.25422600015372,
+        "stdout": "71/1\n",
+        "source_sha256": "84a21617326337b580fbdba1b4fe7d99f5ee6464c0eb344498562a107225555a"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 1,
+        "compile_and_setup_ms": 41.81895099986832,
+        "total_ms": 43.3883059999971,
+        "stdout": "43/1\n",
+        "source_sha256": "a4d0a10b27206e5ff346d32195c7484ac0c035b093f31a811f7426ef6c0578e9"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 2,
+        "compile_and_setup_ms": 47.695320999991964,
+        "total_ms": 49.36857000006967,
+        "stdout": "45/1\n",
+        "source_sha256": "4b65d79fd1ce7c4c21988e99a524db0e8a0b09e9e84fd6ed2dfe268f74fdfad6"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 3,
+        "compile_and_setup_ms": 47.033337999891955,
+        "total_ms": 48.613415999852805,
+        "stdout": "47/1\n",
+        "source_sha256": "908d93a925501391cd9bcc3e89aedd92d96e3de0e969468962924775bc9d9fd6"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 4,
+        "compile_and_setup_ms": 39.978337000093234,
+        "total_ms": 41.52360800003407,
+        "stdout": "49/1\n",
+        "source_sha256": "72749c96b965ea3b8f0318ea45a15a687f5eb5242981085e150006f6e2a46815"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 5,
+        "compile_and_setup_ms": 46.00774300001831,
+        "total_ms": 47.27720899995802,
+        "stdout": "51/1\n",
+        "source_sha256": "e8e1a1a30313f5ba19af40a69e88aa92d06c5b36fc973593ac77d6cd7236c742"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 6,
+        "compile_and_setup_ms": 39.05582100014726,
+        "total_ms": 40.542241000139256,
+        "stdout": "53/1\n",
+        "source_sha256": "a345515a8c2b6251bb22d92a31685db0bc93d59f9fd4e589dfdf33f79d6a118d"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 7,
+        "compile_and_setup_ms": 51.38843600002474,
+        "total_ms": 53.010607000032905,
+        "stdout": "55/1\n",
+        "source_sha256": "e7cd77376895981b099ed425cba2539d0ace3f4a1aad8e3aea0d9f0e23728224"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 8,
+        "compile_and_setup_ms": 41.32018599989351,
+        "total_ms": 42.73212499992951,
+        "stdout": "57/1\n",
+        "source_sha256": "215111ec5591eb6d5b17d162b159a099dbd54caa9bb9f33a2f4f38f0879c83a4"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 9,
+        "compile_and_setup_ms": 44.49537000004966,
+        "total_ms": 45.65185600017685,
+        "stdout": "59/1\n",
+        "source_sha256": "f61ee030725dc68d6624213f8a579e6550e1695314a5026d62d673687092fd6b"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 10,
+        "compile_and_setup_ms": 44.32383300013498,
+        "total_ms": 45.800165000173365,
+        "stdout": "61/1\n",
+        "source_sha256": "52ea5d9f7ca7faac5c66b5518ff73f10ee77e228a4e37e1b20536a7864ffcfe5"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 11,
+        "compile_and_setup_ms": 41.7514950001987,
+        "total_ms": 42.75925100000677,
+        "stdout": "63/1\n",
+        "source_sha256": "12689976f3b94ea7a286964799ca91200d6af327dfa02125286ca7cf6dc18805"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 12,
+        "compile_and_setup_ms": 43.900670999846625,
+        "total_ms": 45.37206099985269,
+        "stdout": "65/1\n",
+        "source_sha256": "2e7afd14db700e61687b02d56e786825f6a57c2d06869d9236aca449c6457be3"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 13,
+        "compile_and_setup_ms": 42.48937300008038,
+        "total_ms": 43.71942600005241,
+        "stdout": "67/1\n",
+        "source_sha256": "25df190bd639a6b60052b29503eab63ad31413adf92b3af6fa1251b9925c7567"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 14,
+        "compile_and_setup_ms": 40.533753000090655,
+        "total_ms": 42.117344999951456,
+        "stdout": "69/1\n",
+        "source_sha256": "e000db69f9e3f70ba637d60ddd387718fa79e6ae316f677eef70a6034406a698"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 15,
+        "compile_and_setup_ms": 40.49637499997516,
+        "total_ms": 43.46966299999622,
+        "stdout": "71/1\n",
+        "source_sha256": "84a21617326337b580fbdba1b4fe7d99f5ee6464c0eb344498562a107225555a"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 1,
+        "compile_and_setup_ms": 642.6057690000562,
+        "total_ms": 646.2102580001101,
+        "stdout": "43/1\n",
+        "source_sha256": "430bfe98444ee79cc62e0c536461b9ad140dc7477ba5d2db0e01c3490d751a8f"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 2,
+        "compile_and_setup_ms": 694.710177999923,
+        "total_ms": 697.699762999946,
+        "stdout": "45/1\n",
+        "source_sha256": "c86f0ed291d101a746ad5e3cbd48096efa29536838c0ae10af2de033feba3c98"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 3,
+        "compile_and_setup_ms": 758.6295830001291,
+        "total_ms": 761.9690730000457,
+        "stdout": "47/1\n",
+        "source_sha256": "2a3717ff1137dfd4c5adc55646edb960e55a9083434b3e5399ceb161db91b6fe"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 4,
+        "compile_and_setup_ms": 685.2699240000675,
+        "total_ms": 689.4856590001837,
+        "stdout": "49/1\n",
+        "source_sha256": "97ba69f5d543cccfd346a5fdba30eea87769970c163a5f4c9459b9c782042be2"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 5,
+        "compile_and_setup_ms": 610.1831129999482,
+        "total_ms": 612.4213250000139,
+        "stdout": "51/1\n",
+        "source_sha256": "615bfe96bab4fdb4fe1adf6eac694cf6cfc16d5f0f253483559e7f9ffce87792"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 6,
+        "compile_and_setup_ms": 459.20918100000563,
+        "total_ms": 462.274374999879,
+        "stdout": "53/1\n",
+        "source_sha256": "d8108cee724fcb03a943620c3cea234b86db123b8ab37f3cf823ef3e5bfee585"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 7,
+        "compile_and_setup_ms": 612.2087849998934,
+        "total_ms": 615.1641039998594,
+        "stdout": "55/1\n",
+        "source_sha256": "f9dea16f8e514e17664453ab813addde8efe9158b89617d06f5cb1933763baf7"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 8,
+        "compile_and_setup_ms": 1103.9572170000156,
+        "total_ms": 1107.7539630000501,
+        "stdout": "57/1\n",
+        "source_sha256": "dac7dcef9e9baca20ccb29bb3379a0d3e6bd6d27803bf62ec1384a4d3195eabe"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 9,
+        "compile_and_setup_ms": 616.7887459998838,
+        "total_ms": 625.1015539999116,
+        "stdout": "59/1\n",
+        "source_sha256": "643323bdadc8ac4a42158c021bb0f7a8dc0963f937accdef4320c87bc7fe3d67"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 10,
+        "compile_and_setup_ms": 586.7526429999543,
+        "total_ms": 588.9152439999634,
+        "stdout": "61/1\n",
+        "source_sha256": "11faf82fb3c076ec4daf6f89daf25d2364ff0a91722952336327249dfbf037c0"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 11,
+        "compile_and_setup_ms": 392.5034860001233,
+        "total_ms": 395.25741900001776,
+        "stdout": "63/1\n",
+        "source_sha256": "ad7452d296cd960d0d89ae3f9d9c08fb7f1f114224c5048ed0ac7691ace3640e"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 12,
+        "compile_and_setup_ms": 429.6377250000205,
+        "total_ms": 431.6482429999269,
+        "stdout": "65/1\n",
+        "source_sha256": "ebf0994d9a3b195c54e798b43ffd38a3a3018ffd1577f5b99b88561eba742328"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 13,
+        "compile_and_setup_ms": 423.35828999989644,
+        "total_ms": 425.44581099991774,
+        "stdout": "67/1\n",
+        "source_sha256": "e589dbcb2fc2be75cc763a67368eb84b0d3beae9b6c9d18241c220d827e3328b"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 14,
+        "compile_and_setup_ms": 402.3481259998789,
+        "total_ms": 406.86222099998304,
+        "stdout": "69/1\n",
+        "source_sha256": "9c449dce2c3d225c0a39923c0fc38b7fcfefb055e11a1447ea64082baa9a3836"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 15,
+        "compile_and_setup_ms": 422.5030820000484,
+        "total_ms": 424.7867840001618,
+        "stdout": "71/1\n",
+        "source_sha256": "c4de722cd94ed050941b30c5a5968ff29512ef062275793fe7dd241f25a9a196"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 1,
+        "compile_and_setup_ms": 158.55441000007886,
+        "total_ms": 160.6953519999479,
+        "stdout": "43/1\n",
+        "source_sha256": "430bfe98444ee79cc62e0c536461b9ad140dc7477ba5d2db0e01c3490d751a8f"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 2,
+        "compile_and_setup_ms": 172.1555530000387,
+        "total_ms": 174.17811299992536,
+        "stdout": "45/1\n",
+        "source_sha256": "c86f0ed291d101a746ad5e3cbd48096efa29536838c0ae10af2de033feba3c98"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 3,
+        "compile_and_setup_ms": 194.79696900020826,
+        "total_ms": 196.9789680001668,
+        "stdout": "47/1\n",
+        "source_sha256": "2a3717ff1137dfd4c5adc55646edb960e55a9083434b3e5399ceb161db91b6fe"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 4,
+        "compile_and_setup_ms": 172.04874400022163,
+        "total_ms": 174.45487900022272,
+        "stdout": "49/1\n",
+        "source_sha256": "97ba69f5d543cccfd346a5fdba30eea87769970c163a5f4c9459b9c782042be2"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 5,
+        "compile_and_setup_ms": 169.11746099981428,
+        "total_ms": 171.76234299995485,
+        "stdout": "51/1\n",
+        "source_sha256": "615bfe96bab4fdb4fe1adf6eac694cf6cfc16d5f0f253483559e7f9ffce87792"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 6,
+        "compile_and_setup_ms": 193.61414900004092,
+        "total_ms": 195.92377599997235,
+        "stdout": "53/1\n",
+        "source_sha256": "d8108cee724fcb03a943620c3cea234b86db123b8ab37f3cf823ef3e5bfee585"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 7,
+        "compile_and_setup_ms": 201.52310800017403,
+        "total_ms": 203.63167900018198,
+        "stdout": "55/1\n",
+        "source_sha256": "f9dea16f8e514e17664453ab813addde8efe9158b89617d06f5cb1933763baf7"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 8,
+        "compile_and_setup_ms": 181.8564340001103,
+        "total_ms": 186.16080800006785,
+        "stdout": "57/1\n",
+        "source_sha256": "dac7dcef9e9baca20ccb29bb3379a0d3e6bd6d27803bf62ec1384a4d3195eabe"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 9,
+        "compile_and_setup_ms": 183.18235200013078,
+        "total_ms": 185.85792900012166,
+        "stdout": "59/1\n",
+        "source_sha256": "643323bdadc8ac4a42158c021bb0f7a8dc0963f937accdef4320c87bc7fe3d67"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 10,
+        "compile_and_setup_ms": 189.13330100008352,
+        "total_ms": 191.71299000004183,
+        "stdout": "61/1\n",
+        "source_sha256": "11faf82fb3c076ec4daf6f89daf25d2364ff0a91722952336327249dfbf037c0"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 11,
+        "compile_and_setup_ms": 229.8623060000864,
+        "total_ms": 232.25105799997436,
+        "stdout": "63/1\n",
+        "source_sha256": "ad7452d296cd960d0d89ae3f9d9c08fb7f1f114224c5048ed0ac7691ace3640e"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 12,
+        "compile_and_setup_ms": 173.0502450000131,
+        "total_ms": 176.22451200008982,
+        "stdout": "65/1\n",
+        "source_sha256": "ebf0994d9a3b195c54e798b43ffd38a3a3018ffd1577f5b99b88561eba742328"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 13,
+        "compile_and_setup_ms": 185.282265999831,
+        "total_ms": 187.7618689998144,
+        "stdout": "67/1\n",
+        "source_sha256": "e589dbcb2fc2be75cc763a67368eb84b0d3beae9b6c9d18241c220d827e3328b"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 14,
+        "compile_and_setup_ms": 207.70112800005336,
+        "total_ms": 214.43085200007772,
+        "stdout": "69/1\n",
+        "source_sha256": "9c449dce2c3d225c0a39923c0fc38b7fcfefb055e11a1447ea64082baa9a3836"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 15,
+        "compile_and_setup_ms": 176.4171479999277,
+        "total_ms": 179.43031499999051,
+        "stdout": "71/1\n",
+        "source_sha256": "c4de722cd94ed050941b30c5a5968ff29512ef062275793fe7dd241f25a9a196"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 1,
+        "compile_and_setup_ms": 0.5421799999112409,
+        "total_ms": 21.41574799998125,
+        "stdout": "43/1\n",
+        "source_sha256": "daee130cd4c0fb60910f06a084c10ae07abc7fbf3dff8d318948cfec71b08503"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 2,
+        "compile_and_setup_ms": 0.17828299996835995,
+        "total_ms": 14.656841000032728,
+        "stdout": "45/1\n",
+        "source_sha256": "8e3e3ac217141794e64cf9c1da3e000aaf7a1bf2b241cba23f4b96b4cddd759f"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 3,
+        "compile_and_setup_ms": 0.4897030000847735,
+        "total_ms": 19.864878000134922,
+        "stdout": "47/1\n",
+        "source_sha256": "5b8ef5462f27c7814a511dfeaef1a6bd3312eb939f7ada86f0cdfe0437dff92f"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 4,
+        "compile_and_setup_ms": 0.27907999992748955,
+        "total_ms": 17.40094499996303,
+        "stdout": "49/1\n",
+        "source_sha256": "8831ea5d6e442cb35b20d00c288cfb925a44cdc59aa63eb835eb580f4dfe887a"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 5,
+        "compile_and_setup_ms": 0.11198900006093027,
+        "total_ms": 17.090815000074144,
+        "stdout": "51/1\n",
+        "source_sha256": "09360124d4e460a14ea025c89ff53768b40b4194e0aecdbeebd77e53c22b4ad9"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 6,
+        "compile_and_setup_ms": 0.11142800008201448,
+        "total_ms": 16.898779000030117,
+        "stdout": "53/1\n",
+        "source_sha256": "be48aa27274bfb85e3618c741f60392de7907861a59146bc8e28dd524090b1ed"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 7,
+        "compile_and_setup_ms": 0.12487300000429968,
+        "total_ms": 21.805177000032927,
+        "stdout": "55/1\n",
+        "source_sha256": "8bdbc751d242c6fe7256117730e9008aba93cb4f64e47eb9c0e9e162551acd8a"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 8,
+        "compile_and_setup_ms": 0.11553600006664055,
+        "total_ms": 17.852898000001005,
+        "stdout": "57/1\n",
+        "source_sha256": "d42032f3883b2e9b8dac8b6816d0e040ae63d8c24ebbfd8b1ef3f1b29f5e2639"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 9,
+        "compile_and_setup_ms": 0.15748300006634963,
+        "total_ms": 15.679155000043465,
+        "stdout": "59/1\n",
+        "source_sha256": "f192e77f982aacd8294bb9c72e1d05bb633126a442c02f4e601e9123299a1a09"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 10,
+        "compile_and_setup_ms": 0.15439699996022682,
+        "total_ms": 18.290674000127183,
+        "stdout": "61/1\n",
+        "source_sha256": "b9a0cc1a5243696289114334b9bc1a34010a3b397576d8384378f00c518b7249"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 11,
+        "compile_and_setup_ms": 0.3738670000075217,
+        "total_ms": 20.059744000036517,
+        "stdout": "63/1\n",
+        "source_sha256": "0e90606f3b798c05851bf3cb87312af247c36697a33a2438a4cb9f5c3449625f"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 12,
+        "compile_and_setup_ms": 0.14010099994266056,
+        "total_ms": 16.659828999991078,
+        "stdout": "65/1\n",
+        "source_sha256": "244feb7fe89606084afe563afffa01a003c717fe2ad151e119e2dae945b7f040"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 13,
+        "compile_and_setup_ms": 0.13132499998391722,
+        "total_ms": 18.04433000006611,
+        "stdout": "67/1\n",
+        "source_sha256": "dc993630edf098036e62f98ccc0242c07b4f0ebc69c5ac26581ce24745a5fcf7"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 14,
+        "compile_and_setup_ms": 0.12809899999410845,
+        "total_ms": 21.17998499988971,
+        "stdout": "69/1\n",
+        "source_sha256": "d4df8888c15bfaf281cf41d82384fdef96aa182219e8bf9d5b2d4b15bc6c1507"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 15,
+        "compile_and_setup_ms": 0.2486839998709911,
+        "total_ms": 18.15489399996295,
+        "stdout": "71/1\n",
+        "source_sha256": "b74fa891f36eccb783263aa44f20d0adb1d1995623386e9cd81b393aa55c731f"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 1,
+        "compile_and_setup_ms": 0.12683600016316632,
+        "total_ms": 20.231979000072897,
+        "stdout": "43/1\n",
+        "source_sha256": "daee130cd4c0fb60910f06a084c10ae07abc7fbf3dff8d318948cfec71b08503"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 2,
+        "compile_and_setup_ms": 0.12609500004145957,
+        "total_ms": 16.469012000015937,
+        "stdout": "45/1\n",
+        "source_sha256": "8e3e3ac217141794e64cf9c1da3e000aaf7a1bf2b241cba23f4b96b4cddd759f"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 3,
+        "compile_and_setup_ms": 0.13442099998428603,
+        "total_ms": 22.228763999919465,
+        "stdout": "47/1\n",
+        "source_sha256": "5b8ef5462f27c7814a511dfeaef1a6bd3312eb939f7ada86f0cdfe0437dff92f"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 4,
+        "compile_and_setup_ms": 0.12101599986635847,
+        "total_ms": 25.774754999929428,
+        "stdout": "49/1\n",
+        "source_sha256": "8831ea5d6e442cb35b20d00c288cfb925a44cdc59aa63eb835eb580f4dfe887a"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 5,
+        "compile_and_setup_ms": 0.1615410001249984,
+        "total_ms": 14.7566260000076,
+        "stdout": "51/1\n",
+        "source_sha256": "09360124d4e460a14ea025c89ff53768b40b4194e0aecdbeebd77e53c22b4ad9"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 6,
+        "compile_and_setup_ms": 0.11301100016680721,
+        "total_ms": 14.965365000080055,
+        "stdout": "53/1\n",
+        "source_sha256": "be48aa27274bfb85e3618c741f60392de7907861a59146bc8e28dd524090b1ed"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 7,
+        "compile_and_setup_ms": 0.10241099994345859,
+        "total_ms": 13.980429999946864,
+        "stdout": "55/1\n",
+        "source_sha256": "8bdbc751d242c6fe7256117730e9008aba93cb4f64e47eb9c0e9e162551acd8a"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 8,
+        "compile_and_setup_ms": 0.10231099986413028,
+        "total_ms": 17.071070999918447,
+        "stdout": "57/1\n",
+        "source_sha256": "d42032f3883b2e9b8dac8b6816d0e040ae63d8c24ebbfd8b1ef3f1b29f5e2639"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 9,
+        "compile_and_setup_ms": 0.11715799996636633,
+        "total_ms": 24.330887999894912,
+        "stdout": "59/1\n",
+        "source_sha256": "f192e77f982aacd8294bb9c72e1d05bb633126a442c02f4e601e9123299a1a09"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 10,
+        "compile_and_setup_ms": 0.17738099995767698,
+        "total_ms": 17.7097609998782,
+        "stdout": "61/1\n",
+        "source_sha256": "b9a0cc1a5243696289114334b9bc1a34010a3b397576d8384378f00c518b7249"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 11,
+        "compile_and_setup_ms": 0.19458299993857509,
+        "total_ms": 19.268533000058596,
+        "stdout": "63/1\n",
+        "source_sha256": "0e90606f3b798c05851bf3cb87312af247c36697a33a2438a4cb9f5c3449625f"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 12,
+        "compile_and_setup_ms": 0.5255589999251242,
+        "total_ms": 17.828458999929353,
+        "stdout": "65/1\n",
+        "source_sha256": "244feb7fe89606084afe563afffa01a003c717fe2ad151e119e2dae945b7f040"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 13,
+        "compile_and_setup_ms": 0.12428100012584764,
+        "total_ms": 19.125152000015078,
+        "stdout": "67/1\n",
+        "source_sha256": "dc993630edf098036e62f98ccc0242c07b4f0ebc69c5ac26581ce24745a5fcf7"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 14,
+        "compile_and_setup_ms": 0.28020199988532113,
+        "total_ms": 16.13510199990742,
+        "stdout": "69/1\n",
+        "source_sha256": "d4df8888c15bfaf281cf41d82384fdef96aa182219e8bf9d5b2d4b15bc6c1507"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 15,
+        "compile_and_setup_ms": 0.2571390000412066,
+        "total_ms": 17.6022410000769,
+        "stdout": "71/1\n",
+        "source_sha256": "b74fa891f36eccb783263aa44f20d0adb1d1995623386e9cd81b393aa55c731f"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 1,
+        "compile_and_setup_ms": 786.3842040001146,
+        "total_ms": 882.6602720000665,
+        "stdout": "43/1\n",
+        "source_sha256": "cd55cf4fa6159b1034d8c06f9e29349a9a9a1699917fef3c370b633ae5179267"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 2,
+        "compile_and_setup_ms": 630.6490259999009,
+        "total_ms": 734.8545639999884,
+        "stdout": "45/1\n",
+        "source_sha256": "6b00a4893b1be8cf8da9ad0d743d205080679b00113116b37d214ef4da4f41f0"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 3,
+        "compile_and_setup_ms": 604.3152659999578,
+        "total_ms": 684.7966410000481,
+        "stdout": "47/1\n",
+        "source_sha256": "623959584afb7122e9f5faa5e0c9837919ece295f448b237cfe76038531c9954"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 4,
+        "compile_and_setup_ms": 720.6070940001155,
+        "total_ms": 821.5417480000724,
+        "stdout": "49/1\n",
+        "source_sha256": "60508aa5a6865d2751b6162c17aee003d7f479f19356d543a2bcc8ddc4c1daad"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 5,
+        "compile_and_setup_ms": 646.2587250000524,
+        "total_ms": 738.028272000065,
+        "stdout": "51/1\n",
+        "source_sha256": "36ba67ef19752c1b41f9d9cc314bb1fddbe122a2163dfcf5bb6e849fec4c74d7"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 6,
+        "compile_and_setup_ms": 621.7586029999893,
+        "total_ms": 712.8548419998424,
+        "stdout": "53/1\n",
+        "source_sha256": "88c072ed2b2674e56043d9bca57c2f2fdf0fd39b27f8a416d52ceb7fcad612b9"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 7,
+        "compile_and_setup_ms": 693.6760199998844,
+        "total_ms": 787.5231049999911,
+        "stdout": "55/1\n",
+        "source_sha256": "3b9dfbc0422af61a5482d0c0de3eba6b772ef12995bf80dd8ce390147ed6cc65"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 8,
+        "compile_and_setup_ms": 626.6129749999436,
+        "total_ms": 727.7508699999089,
+        "stdout": "57/1\n",
+        "source_sha256": "32e6219f09a845b1eb3ec391312fa378661c18ca051789290c56a9261796b0c0"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 9,
+        "compile_and_setup_ms": 694.5263530001284,
+        "total_ms": 919.899808000082,
+        "stdout": "59/1\n",
+        "source_sha256": "39f2027808dfc89017a4a8b597222d0e36ac18ddeeccfbc45857324cac16eabc"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 10,
+        "compile_and_setup_ms": 591.0379520000788,
+        "total_ms": 680.3580390001116,
+        "stdout": "61/1\n",
+        "source_sha256": "51774caa88c1384303e58a7b901c57efbf46bef00c0a6dba23d23dfa50a04fe5"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 11,
+        "compile_and_setup_ms": 582.6006869999674,
+        "total_ms": 683.969586999865,
+        "stdout": "63/1\n",
+        "source_sha256": "fa868d7550812df2942421f0c55a54b62a299e887f88f768ebbb531a7d02f02b"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 12,
+        "compile_and_setup_ms": 722.2881520001465,
+        "total_ms": 824.7146979999798,
+        "stdout": "65/1\n",
+        "source_sha256": "43af11a9581f3311efa0a1bfd18d5c1f88de440d78996c1e315863538713d56b"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 13,
+        "compile_and_setup_ms": 644.5508540000446,
+        "total_ms": 745.4066780001085,
+        "stdout": "67/1\n",
+        "source_sha256": "25cfd26a9f2feca0167708f43579cbfcc561bfeac812db3eca54e07345436db7"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 14,
+        "compile_and_setup_ms": 620.4996540000138,
+        "total_ms": 716.5478059998804,
+        "stdout": "69/1\n",
+        "source_sha256": "a2729d9c8c0e01c0f16b815963129ee672fa722a092b626191a33d9be0956ae4"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 15,
+        "compile_and_setup_ms": 672.3665240001537,
+        "total_ms": 803.239713000039,
+        "stdout": "71/1\n",
+        "source_sha256": "1a7ed2cf11b55ca18171dc1184f76774b4bc2e185b9b51a935a3499067688c90"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 1,
+        "compile_and_setup_ms": 439.8554500000955,
+        "total_ms": 529.4615650000196,
+        "stdout": "43/1\n",
+        "source_sha256": "cd55cf4fa6159b1034d8c06f9e29349a9a9a1699917fef3c370b633ae5179267"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 2,
+        "compile_and_setup_ms": 403.297633999955,
+        "total_ms": 502.60138499993445,
+        "stdout": "45/1\n",
+        "source_sha256": "6b00a4893b1be8cf8da9ad0d743d205080679b00113116b37d214ef4da4f41f0"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 3,
+        "compile_and_setup_ms": 447.73063299999194,
+        "total_ms": 571.8978569998399,
+        "stdout": "47/1\n",
+        "source_sha256": "623959584afb7122e9f5faa5e0c9837919ece295f448b237cfe76038531c9954"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 4,
+        "compile_and_setup_ms": 546.1686659998577,
+        "total_ms": 647.900479999862,
+        "stdout": "49/1\n",
+        "source_sha256": "60508aa5a6865d2751b6162c17aee003d7f479f19356d543a2bcc8ddc4c1daad"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 5,
+        "compile_and_setup_ms": 389.120049000212,
+        "total_ms": 470.7857320001949,
+        "stdout": "51/1\n",
+        "source_sha256": "36ba67ef19752c1b41f9d9cc314bb1fddbe122a2163dfcf5bb6e849fec4c74d7"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 6,
+        "compile_and_setup_ms": 415.14689100017677,
+        "total_ms": 505.3618040001311,
+        "stdout": "53/1\n",
+        "source_sha256": "88c072ed2b2674e56043d9bca57c2f2fdf0fd39b27f8a416d52ceb7fcad612b9"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 7,
+        "compile_and_setup_ms": 453.8613509998868,
+        "total_ms": 592.2703609999189,
+        "stdout": "55/1\n",
+        "source_sha256": "3b9dfbc0422af61a5482d0c0de3eba6b772ef12995bf80dd8ce390147ed6cc65"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 8,
+        "compile_and_setup_ms": 527.4523909999971,
+        "total_ms": 637.0096980001563,
+        "stdout": "57/1\n",
+        "source_sha256": "32e6219f09a845b1eb3ec391312fa378661c18ca051789290c56a9261796b0c0"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 9,
+        "compile_and_setup_ms": 446.7789170000742,
+        "total_ms": 572.6052249999611,
+        "stdout": "59/1\n",
+        "source_sha256": "39f2027808dfc89017a4a8b597222d0e36ac18ddeeccfbc45857324cac16eabc"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 10,
+        "compile_and_setup_ms": 406.424184999878,
+        "total_ms": 510.5988719999459,
+        "stdout": "61/1\n",
+        "source_sha256": "51774caa88c1384303e58a7b901c57efbf46bef00c0a6dba23d23dfa50a04fe5"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 11,
+        "compile_and_setup_ms": 528.3639760000369,
+        "total_ms": 622.2620070000175,
+        "stdout": "63/1\n",
+        "source_sha256": "fa868d7550812df2942421f0c55a54b62a299e887f88f768ebbb531a7d02f02b"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 12,
+        "compile_and_setup_ms": 442.9967910000414,
+        "total_ms": 530.0212360000387,
+        "stdout": "65/1\n",
+        "source_sha256": "43af11a9581f3311efa0a1bfd18d5c1f88de440d78996c1e315863538713d56b"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 13,
+        "compile_and_setup_ms": 465.90431100003116,
+        "total_ms": 554.4505840000511,
+        "stdout": "67/1\n",
+        "source_sha256": "25cfd26a9f2feca0167708f43579cbfcc561bfeac812db3eca54e07345436db7"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 14,
+        "compile_and_setup_ms": 414.95127000007415,
+        "total_ms": 492.1970699999747,
+        "stdout": "69/1\n",
+        "source_sha256": "a2729d9c8c0e01c0f16b815963129ee672fa722a092b626191a33d9be0956ae4"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 15,
+        "compile_and_setup_ms": 509.5143830001234,
+        "total_ms": 597.7366019999408,
+        "stdout": "71/1\n",
+        "source_sha256": "1a7ed2cf11b55ca18171dc1184f76774b4bc2e185b9b51a935a3499067688c90"
+      },
+      {
+        "scope": "trusted native fixture processes; no tenant sandbox, network, API or empty host cache",
+        "summary": [
+          {
+            "language": "c",
+            "mode": "baseline",
+            "count": 15,
+            "first_ms": 90.60080000017479,
+            "p50_ms": 48.6481420000473,
+            "p95_ms": 90.60080000017479,
+            "max_ms": 90.60080000017479
+          },
+          {
+            "language": "c",
+            "mode": "optimized",
+            "count": 15,
+            "first_ms": 43.3883059999971,
+            "p50_ms": 43.71942600005241,
+            "p95_ms": 53.010607000032905,
+            "max_ms": 53.010607000032905
+          },
+          {
+            "language": "cpp",
+            "mode": "baseline",
+            "count": 15,
+            "first_ms": 646.2102580001101,
+            "p50_ms": 612.4213250000139,
+            "p95_ms": 1107.7539630000501,
+            "max_ms": 1107.7539630000501
+          },
+          {
+            "language": "cpp",
+            "mode": "optimized",
+            "count": 15,
+            "first_ms": 160.6953519999479,
+            "p50_ms": 186.16080800006785,
+            "p95_ms": 232.25105799997436,
+            "max_ms": 232.25105799997436
+          },
+          {
+            "language": "python",
+            "mode": "baseline",
+            "count": 15,
+            "first_ms": 21.41574799998125,
+            "p50_ms": 18.04433000006611,
+            "p95_ms": 21.805177000032927,
+            "max_ms": 21.805177000032927
+          },
+          {
+            "language": "python",
+            "mode": "optimized",
+            "count": 15,
+            "first_ms": 20.231979000072897,
+            "p50_ms": 17.7097609998782,
+            "p95_ms": 25.774754999929428,
+            "max_ms": 25.774754999929428
+          },
+          {
+            "language": "java",
+            "mode": "baseline",
+            "count": 15,
+            "first_ms": 882.6602720000665,
+            "p50_ms": 738.028272000065,
+            "p95_ms": 919.899808000082,
+            "max_ms": 919.899808000082
+          },
+          {
+            "language": "java",
+            "mode": "optimized",
+            "count": 15,
+            "first_ms": 529.4615650000196,
+            "p50_ms": 554.4505840000511,
+            "p95_ms": 647.900479999862,
+            "max_ms": 647.900479999862
+          }
+        ]
+      }
+    ],
+    "second": [
+      {
+        "versions": {
+          "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+          "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+          "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+          "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+        },
+        "setup": {
+          "pch_bytes": 25661383,
+          "pch_sha256": "9fdb80a300b6d3c228120c0ee4ed43f22392930ee14b4e1f0f590e83785ba8a5",
+          "pch_build_ms": 1094.4825249998757,
+          "cds_bytes": 10825728,
+          "cds_sha256": "966d7b90bd84eceb8d011346b30a7687d3b435f9ea26c5db192fb9f8b7d61e33",
+          "cds_build_ms": 1324.3438959998457,
+          "cds_shared_compiler_classes": 1049
+        }
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 1,
+        "compile_and_setup_ms": 40.8538750000389,
+        "total_ms": 41.90722800012736,
+        "stdout": "43/1\n",
+        "source_sha256": "a4d0a10b27206e5ff346d32195c7484ac0c035b093f31a811f7426ef6c0578e9"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 2,
+        "compile_and_setup_ms": 39.17536599988125,
+        "total_ms": 40.33369499984474,
+        "stdout": "45/1\n",
+        "source_sha256": "4b65d79fd1ce7c4c21988e99a524db0e8a0b09e9e84fd6ed2dfe268f74fdfad6"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 3,
+        "compile_and_setup_ms": 34.88910600003692,
+        "total_ms": 36.02716700015662,
+        "stdout": "47/1\n",
+        "source_sha256": "908d93a925501391cd9bcc3e89aedd92d96e3de0e969468962924775bc9d9fd6"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 4,
+        "compile_and_setup_ms": 34.766607999927146,
+        "total_ms": 36.27081400009047,
+        "stdout": "49/1\n",
+        "source_sha256": "72749c96b965ea3b8f0318ea45a15a687f5eb5242981085e150006f6e2a46815"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 5,
+        "compile_and_setup_ms": 47.71830399999999,
+        "total_ms": 48.91958299981525,
+        "stdout": "51/1\n",
+        "source_sha256": "e8e1a1a30313f5ba19af40a69e88aa92d06c5b36fc973593ac77d6cd7236c742"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 6,
+        "compile_and_setup_ms": 37.56214899999577,
+        "total_ms": 38.770681999949375,
+        "stdout": "53/1\n",
+        "source_sha256": "a345515a8c2b6251bb22d92a31685db0bc93d59f9fd4e589dfdf33f79d6a118d"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 7,
+        "compile_and_setup_ms": 41.3833220000015,
+        "total_ms": 42.57815899995876,
+        "stdout": "55/1\n",
+        "source_sha256": "e7cd77376895981b099ed425cba2539d0ace3f4a1aad8e3aea0d9f0e23728224"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 8,
+        "compile_and_setup_ms": 45.29391200003374,
+        "total_ms": 48.3938570000646,
+        "stdout": "57/1\n",
+        "source_sha256": "215111ec5591eb6d5b17d162b159a099dbd54caa9bb9f33a2f4f38f0879c83a4"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 9,
+        "compile_and_setup_ms": 40.79012200008947,
+        "total_ms": 41.81971100001647,
+        "stdout": "59/1\n",
+        "source_sha256": "f61ee030725dc68d6624213f8a579e6550e1695314a5026d62d673687092fd6b"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 10,
+        "compile_and_setup_ms": 38.687341000013475,
+        "total_ms": 40.00984599997537,
+        "stdout": "61/1\n",
+        "source_sha256": "52ea5d9f7ca7faac5c66b5518ff73f10ee77e228a4e37e1b20536a7864ffcfe5"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 11,
+        "compile_and_setup_ms": 39.75669500005097,
+        "total_ms": 41.344950000166136,
+        "stdout": "63/1\n",
+        "source_sha256": "12689976f3b94ea7a286964799ca91200d6af327dfa02125286ca7cf6dc18805"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 12,
+        "compile_and_setup_ms": 38.14454799999112,
+        "total_ms": 39.50434199987285,
+        "stdout": "65/1\n",
+        "source_sha256": "2e7afd14db700e61687b02d56e786825f6a57c2d06869d9236aca449c6457be3"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 13,
+        "compile_and_setup_ms": 37.89143099993453,
+        "total_ms": 39.53503399998226,
+        "stdout": "67/1\n",
+        "source_sha256": "25df190bd639a6b60052b29503eab63ad31413adf92b3af6fa1251b9925c7567"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 14,
+        "compile_and_setup_ms": 34.72564300000158,
+        "total_ms": 35.84272499983854,
+        "stdout": "69/1\n",
+        "source_sha256": "e000db69f9e3f70ba637d60ddd387718fa79e6ae316f677eef70a6034406a698"
+      },
+      {
+        "language": "c",
+        "mode": "baseline",
+        "edit": 15,
+        "compile_and_setup_ms": 38.08893000018543,
+        "total_ms": 39.180014000066876,
+        "stdout": "71/1\n",
+        "source_sha256": "84a21617326337b580fbdba1b4fe7d99f5ee6464c0eb344498562a107225555a"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 1,
+        "compile_and_setup_ms": 36.73383299997113,
+        "total_ms": 39.25531300001239,
+        "stdout": "43/1\n",
+        "source_sha256": "a4d0a10b27206e5ff346d32195c7484ac0c035b093f31a811f7426ef6c0578e9"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 2,
+        "compile_and_setup_ms": 42.23989799993433,
+        "total_ms": 43.257044000029055,
+        "stdout": "45/1\n",
+        "source_sha256": "4b65d79fd1ce7c4c21988e99a524db0e8a0b09e9e84fd6ed2dfe268f74fdfad6"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 3,
+        "compile_and_setup_ms": 37.06171599992558,
+        "total_ms": 38.257584999882965,
+        "stdout": "47/1\n",
+        "source_sha256": "908d93a925501391cd9bcc3e89aedd92d96e3de0e969468962924775bc9d9fd6"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 4,
+        "compile_and_setup_ms": 39.37122100001034,
+        "total_ms": 40.58728800009703,
+        "stdout": "49/1\n",
+        "source_sha256": "72749c96b965ea3b8f0318ea45a15a687f5eb5242981085e150006f6e2a46815"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 5,
+        "compile_and_setup_ms": 36.22975700000097,
+        "total_ms": 37.235639000073206,
+        "stdout": "51/1\n",
+        "source_sha256": "e8e1a1a30313f5ba19af40a69e88aa92d06c5b36fc973593ac77d6cd7236c742"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 6,
+        "compile_and_setup_ms": 34.83314100003554,
+        "total_ms": 35.79642700015029,
+        "stdout": "53/1\n",
+        "source_sha256": "a345515a8c2b6251bb22d92a31685db0bc93d59f9fd4e589dfdf33f79d6a118d"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 7,
+        "compile_and_setup_ms": 36.79042999988269,
+        "total_ms": 38.11839499985581,
+        "stdout": "55/1\n",
+        "source_sha256": "e7cd77376895981b099ed425cba2539d0ace3f4a1aad8e3aea0d9f0e23728224"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 8,
+        "compile_and_setup_ms": 35.352270999965185,
+        "total_ms": 37.213059999885445,
+        "stdout": "57/1\n",
+        "source_sha256": "215111ec5591eb6d5b17d162b159a099dbd54caa9bb9f33a2f4f38f0879c83a4"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 9,
+        "compile_and_setup_ms": 41.65858500005015,
+        "total_ms": 42.8959109999596,
+        "stdout": "59/1\n",
+        "source_sha256": "f61ee030725dc68d6624213f8a579e6550e1695314a5026d62d673687092fd6b"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 10,
+        "compile_and_setup_ms": 45.343108999986725,
+        "total_ms": 46.474456999931135,
+        "stdout": "61/1\n",
+        "source_sha256": "52ea5d9f7ca7faac5c66b5518ff73f10ee77e228a4e37e1b20536a7864ffcfe5"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 11,
+        "compile_and_setup_ms": 45.03654100017229,
+        "total_ms": 46.340592000206016,
+        "stdout": "63/1\n",
+        "source_sha256": "12689976f3b94ea7a286964799ca91200d6af327dfa02125286ca7cf6dc18805"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 12,
+        "compile_and_setup_ms": 37.030753000180994,
+        "total_ms": 38.575643000058335,
+        "stdout": "65/1\n",
+        "source_sha256": "2e7afd14db700e61687b02d56e786825f6a57c2d06869d9236aca449c6457be3"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 13,
+        "compile_and_setup_ms": 42.76736099996015,
+        "total_ms": 43.89444699995693,
+        "stdout": "67/1\n",
+        "source_sha256": "25df190bd639a6b60052b29503eab63ad31413adf92b3af6fa1251b9925c7567"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 14,
+        "compile_and_setup_ms": 43.77832099999068,
+        "total_ms": 45.07067999998071,
+        "stdout": "69/1\n",
+        "source_sha256": "e000db69f9e3f70ba637d60ddd387718fa79e6ae316f677eef70a6034406a698"
+      },
+      {
+        "language": "c",
+        "mode": "optimized",
+        "edit": 15,
+        "compile_and_setup_ms": 38.934785000037664,
+        "total_ms": 40.142145000118035,
+        "stdout": "71/1\n",
+        "source_sha256": "84a21617326337b580fbdba1b4fe7d99f5ee6464c0eb344498562a107225555a"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 1,
+        "compile_and_setup_ms": 465.94317999984014,
+        "total_ms": 468.2021909998184,
+        "stdout": "43/1\n",
+        "source_sha256": "430bfe98444ee79cc62e0c536461b9ad140dc7477ba5d2db0e01c3490d751a8f"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 2,
+        "compile_and_setup_ms": 603.308572999822,
+        "total_ms": 605.3894819999641,
+        "stdout": "45/1\n",
+        "source_sha256": "c86f0ed291d101a746ad5e3cbd48096efa29536838c0ae10af2de033feba3c98"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 3,
+        "compile_and_setup_ms": 376.221993000172,
+        "total_ms": 378.3430670000598,
+        "stdout": "47/1\n",
+        "source_sha256": "2a3717ff1137dfd4c5adc55646edb960e55a9083434b3e5399ceb161db91b6fe"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 4,
+        "compile_and_setup_ms": 521.346886999936,
+        "total_ms": 523.6724069998218,
+        "stdout": "49/1\n",
+        "source_sha256": "97ba69f5d543cccfd346a5fdba30eea87769970c163a5f4c9459b9c782042be2"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 5,
+        "compile_and_setup_ms": 524.5481460001429,
+        "total_ms": 526.9214980000925,
+        "stdout": "51/1\n",
+        "source_sha256": "615bfe96bab4fdb4fe1adf6eac694cf6cfc16d5f0f253483559e7f9ffce87792"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 6,
+        "compile_and_setup_ms": 374.72569899978225,
+        "total_ms": 377.1881789998588,
+        "stdout": "53/1\n",
+        "source_sha256": "d8108cee724fcb03a943620c3cea234b86db123b8ab37f3cf823ef3e5bfee585"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 7,
+        "compile_and_setup_ms": 503.11557999998513,
+        "total_ms": 505.3961809999237,
+        "stdout": "55/1\n",
+        "source_sha256": "f9dea16f8e514e17664453ab813addde8efe9158b89617d06f5cb1933763baf7"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 8,
+        "compile_and_setup_ms": 543.4114370000316,
+        "total_ms": 545.7326539999485,
+        "stdout": "57/1\n",
+        "source_sha256": "dac7dcef9e9baca20ccb29bb3379a0d3e6bd6d27803bf62ec1384a4d3195eabe"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 9,
+        "compile_and_setup_ms": 392.415174000007,
+        "total_ms": 395.150570999931,
+        "stdout": "59/1\n",
+        "source_sha256": "643323bdadc8ac4a42158c021bb0f7a8dc0963f937accdef4320c87bc7fe3d67"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 10,
+        "compile_and_setup_ms": 520.5566539998472,
+        "total_ms": 523.4198519999609,
+        "stdout": "61/1\n",
+        "source_sha256": "11faf82fb3c076ec4daf6f89daf25d2364ff0a91722952336327249dfbf037c0"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 11,
+        "compile_and_setup_ms": 406.1353859999599,
+        "total_ms": 408.41404899992995,
+        "stdout": "63/1\n",
+        "source_sha256": "ad7452d296cd960d0d89ae3f9d9c08fb7f1f114224c5048ed0ac7691ace3640e"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 12,
+        "compile_and_setup_ms": 416.32646800007933,
+        "total_ms": 419.27533500006575,
+        "stdout": "65/1\n",
+        "source_sha256": "ebf0994d9a3b195c54e798b43ffd38a3a3018ffd1577f5b99b88561eba742328"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 13,
+        "compile_and_setup_ms": 450.41572099989935,
+        "total_ms": 452.72799200006375,
+        "stdout": "67/1\n",
+        "source_sha256": "e589dbcb2fc2be75cc763a67368eb84b0d3beae9b6c9d18241c220d827e3328b"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 14,
+        "compile_and_setup_ms": 478.08373699990625,
+        "total_ms": 481.76667200004886,
+        "stdout": "69/1\n",
+        "source_sha256": "9c449dce2c3d225c0a39923c0fc38b7fcfefb055e11a1447ea64082baa9a3836"
+      },
+      {
+        "language": "cpp",
+        "mode": "baseline",
+        "edit": 15,
+        "compile_and_setup_ms": 426.0439069998938,
+        "total_ms": 428.50777199987533,
+        "stdout": "71/1\n",
+        "source_sha256": "c4de722cd94ed050941b30c5a5968ff29512ef062275793fe7dd241f25a9a196"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 1,
+        "compile_and_setup_ms": 171.2136130001909,
+        "total_ms": 173.72207900007197,
+        "stdout": "43/1\n",
+        "source_sha256": "430bfe98444ee79cc62e0c536461b9ad140dc7477ba5d2db0e01c3490d751a8f"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 2,
+        "compile_and_setup_ms": 171.43320400009543,
+        "total_ms": 174.043089999941,
+        "stdout": "45/1\n",
+        "source_sha256": "c86f0ed291d101a746ad5e3cbd48096efa29536838c0ae10af2de033feba3c98"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 3,
+        "compile_and_setup_ms": 166.05275199981406,
+        "total_ms": 169.38035799989848,
+        "stdout": "47/1\n",
+        "source_sha256": "2a3717ff1137dfd4c5adc55646edb960e55a9083434b3e5399ceb161db91b6fe"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 4,
+        "compile_and_setup_ms": 209.07308200003172,
+        "total_ms": 211.16664500004845,
+        "stdout": "49/1\n",
+        "source_sha256": "97ba69f5d543cccfd346a5fdba30eea87769970c163a5f4c9459b9c782042be2"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 5,
+        "compile_and_setup_ms": 181.76894399994126,
+        "total_ms": 186.07385099994644,
+        "stdout": "51/1\n",
+        "source_sha256": "615bfe96bab4fdb4fe1adf6eac694cf6cfc16d5f0f253483559e7f9ffce87792"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 6,
+        "compile_and_setup_ms": 183.979847000046,
+        "total_ms": 186.46303700006683,
+        "stdout": "53/1\n",
+        "source_sha256": "d8108cee724fcb03a943620c3cea234b86db123b8ab37f3cf823ef3e5bfee585"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 7,
+        "compile_and_setup_ms": 179.97588799994446,
+        "total_ms": 182.89919700009705,
+        "stdout": "55/1\n",
+        "source_sha256": "f9dea16f8e514e17664453ab813addde8efe9158b89617d06f5cb1933763baf7"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 8,
+        "compile_and_setup_ms": 184.0219339999294,
+        "total_ms": 187.03011100001277,
+        "stdout": "57/1\n",
+        "source_sha256": "dac7dcef9e9baca20ccb29bb3379a0d3e6bd6d27803bf62ec1384a4d3195eabe"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 9,
+        "compile_and_setup_ms": 228.71982600008778,
+        "total_ms": 230.9105700001055,
+        "stdout": "59/1\n",
+        "source_sha256": "643323bdadc8ac4a42158c021bb0f7a8dc0963f937accdef4320c87bc7fe3d67"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 10,
+        "compile_and_setup_ms": 184.6282589999646,
+        "total_ms": 193.1830410001112,
+        "stdout": "61/1\n",
+        "source_sha256": "11faf82fb3c076ec4daf6f89daf25d2364ff0a91722952336327249dfbf037c0"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 11,
+        "compile_and_setup_ms": 199.6206250000796,
+        "total_ms": 203.84918900003868,
+        "stdout": "63/1\n",
+        "source_sha256": "ad7452d296cd960d0d89ae3f9d9c08fb7f1f114224c5048ed0ac7691ace3640e"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 12,
+        "compile_and_setup_ms": 168.7685300000794,
+        "total_ms": 173.74972199991134,
+        "stdout": "65/1\n",
+        "source_sha256": "ebf0994d9a3b195c54e798b43ffd38a3a3018ffd1577f5b99b88561eba742328"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 13,
+        "compile_and_setup_ms": 162.29843800010713,
+        "total_ms": 164.60687199992208,
+        "stdout": "67/1\n",
+        "source_sha256": "e589dbcb2fc2be75cc763a67368eb84b0d3beae9b6c9d18241c220d827e3328b"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 14,
+        "compile_and_setup_ms": 165.791272999968,
+        "total_ms": 168.53177100006178,
+        "stdout": "69/1\n",
+        "source_sha256": "9c449dce2c3d225c0a39923c0fc38b7fcfefb055e11a1447ea64082baa9a3836"
+      },
+      {
+        "language": "cpp",
+        "mode": "optimized",
+        "edit": 15,
+        "compile_and_setup_ms": 182.1394710000277,
+        "total_ms": 186.6066510001474,
+        "stdout": "71/1\n",
+        "source_sha256": "c4de722cd94ed050941b30c5a5968ff29512ef062275793fe7dd241f25a9a196"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 1,
+        "compile_and_setup_ms": 0.12882999999419553,
+        "total_ms": 15.720557999884477,
+        "stdout": "43/1\n",
+        "source_sha256": "daee130cd4c0fb60910f06a084c10ae07abc7fbf3dff8d318948cfec71b08503"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 2,
+        "compile_and_setup_ms": 0.31050899997353554,
+        "total_ms": 15.275417999873753,
+        "stdout": "45/1\n",
+        "source_sha256": "8e3e3ac217141794e64cf9c1da3e000aaf7a1bf2b241cba23f4b96b4cddd759f"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 3,
+        "compile_and_setup_ms": 0.16842300010466715,
+        "total_ms": 28.024239000160378,
+        "stdout": "47/1\n",
+        "source_sha256": "5b8ef5462f27c7814a511dfeaef1a6bd3312eb939f7ada86f0cdfe0437dff92f"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 4,
+        "compile_and_setup_ms": 0.16556900004616182,
+        "total_ms": 50.64979899998434,
+        "stdout": "49/1\n",
+        "source_sha256": "8831ea5d6e442cb35b20d00c288cfb925a44cdc59aa63eb835eb580f4dfe887a"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 5,
+        "compile_and_setup_ms": 0.19599600000219652,
+        "total_ms": 23.759315999996033,
+        "stdout": "51/1\n",
+        "source_sha256": "09360124d4e460a14ea025c89ff53768b40b4194e0aecdbeebd77e53c22b4ad9"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 6,
+        "compile_and_setup_ms": 0.1351420000901271,
+        "total_ms": 25.975574000085544,
+        "stdout": "53/1\n",
+        "source_sha256": "be48aa27274bfb85e3618c741f60392de7907861a59146bc8e28dd524090b1ed"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 7,
+        "compile_and_setup_ms": 0.5645319999985077,
+        "total_ms": 19.943480999927488,
+        "stdout": "55/1\n",
+        "source_sha256": "8bdbc751d242c6fe7256117730e9008aba93cb4f64e47eb9c0e9e162551acd8a"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 8,
+        "compile_and_setup_ms": 0.14209500000106345,
+        "total_ms": 15.804033999984313,
+        "stdout": "57/1\n",
+        "source_sha256": "d42032f3883b2e9b8dac8b6816d0e040ae63d8c24ebbfd8b1ef3f1b29f5e2639"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 9,
+        "compile_and_setup_ms": 0.22138300005281053,
+        "total_ms": 16.126938000070368,
+        "stdout": "59/1\n",
+        "source_sha256": "f192e77f982aacd8294bb9c72e1d05bb633126a442c02f4e601e9123299a1a09"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 10,
+        "compile_and_setup_ms": 0.25850199995147705,
+        "total_ms": 15.16678400003002,
+        "stdout": "61/1\n",
+        "source_sha256": "b9a0cc1a5243696289114334b9bc1a34010a3b397576d8384378f00c518b7249"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 11,
+        "compile_and_setup_ms": 0.17074799984584388,
+        "total_ms": 18.543039999940447,
+        "stdout": "63/1\n",
+        "source_sha256": "0e90606f3b798c05851bf3cb87312af247c36697a33a2438a4cb9f5c3449625f"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 12,
+        "compile_and_setup_ms": 0.14224500000636908,
+        "total_ms": 18.755326000018613,
+        "stdout": "65/1\n",
+        "source_sha256": "244feb7fe89606084afe563afffa01a003c717fe2ad151e119e2dae945b7f040"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 13,
+        "compile_and_setup_ms": 0.13740600002165593,
+        "total_ms": 16.225424999902316,
+        "stdout": "67/1\n",
+        "source_sha256": "dc993630edf098036e62f98ccc0242c07b4f0ebc69c5ac26581ce24745a5fcf7"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 14,
+        "compile_and_setup_ms": 0.37261400007082557,
+        "total_ms": 17.467991999865262,
+        "stdout": "69/1\n",
+        "source_sha256": "d4df8888c15bfaf281cf41d82384fdef96aa182219e8bf9d5b2d4b15bc6c1507"
+      },
+      {
+        "language": "python",
+        "mode": "baseline",
+        "edit": 15,
+        "compile_and_setup_ms": 0.11979299983977398,
+        "total_ms": 19.880683999872417,
+        "stdout": "71/1\n",
+        "source_sha256": "b74fa891f36eccb783263aa44f20d0adb1d1995623386e9cd81b393aa55c731f"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 1,
+        "compile_and_setup_ms": 0.28501099995992263,
+        "total_ms": 15.642135999996754,
+        "stdout": "43/1\n",
+        "source_sha256": "daee130cd4c0fb60910f06a084c10ae07abc7fbf3dff8d318948cfec71b08503"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 2,
+        "compile_and_setup_ms": 0.24045899999691756,
+        "total_ms": 15.668582999978753,
+        "stdout": "45/1\n",
+        "source_sha256": "8e3e3ac217141794e64cf9c1da3e000aaf7a1bf2b241cba23f4b96b4cddd759f"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 3,
+        "compile_and_setup_ms": 0.32267200003843755,
+        "total_ms": 15.06909399995493,
+        "stdout": "47/1\n",
+        "source_sha256": "5b8ef5462f27c7814a511dfeaef1a6bd3312eb939f7ada86f0cdfe0437dff92f"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 4,
+        "compile_and_setup_ms": 0.11266999990766635,
+        "total_ms": 24.211769999965327,
+        "stdout": "49/1\n",
+        "source_sha256": "8831ea5d6e442cb35b20d00c288cfb925a44cdc59aa63eb835eb580f4dfe887a"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 5,
+        "compile_and_setup_ms": 0.15835499993954727,
+        "total_ms": 14.932549000150175,
+        "stdout": "51/1\n",
+        "source_sha256": "09360124d4e460a14ea025c89ff53768b40b4194e0aecdbeebd77e53c22b4ad9"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 6,
+        "compile_and_setup_ms": 0.14487099997495534,
+        "total_ms": 15.417564000017592,
+        "stdout": "53/1\n",
+        "source_sha256": "be48aa27274bfb85e3618c741f60392de7907861a59146bc8e28dd524090b1ed"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 7,
+        "compile_and_setup_ms": 0.12505299991971697,
+        "total_ms": 14.914645999851928,
+        "stdout": "55/1\n",
+        "source_sha256": "8bdbc751d242c6fe7256117730e9008aba93cb4f64e47eb9c0e9e162551acd8a"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 8,
+        "compile_and_setup_ms": 0.11748899987651384,
+        "total_ms": 13.946616999874095,
+        "stdout": "57/1\n",
+        "source_sha256": "d42032f3883b2e9b8dac8b6816d0e040ae63d8c24ebbfd8b1ef3f1b29f5e2639"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 9,
+        "compile_and_setup_ms": 0.1211649998822395,
+        "total_ms": 14.023152999925514,
+        "stdout": "59/1\n",
+        "source_sha256": "f192e77f982aacd8294bb9c72e1d05bb633126a442c02f4e601e9123299a1a09"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 10,
+        "compile_and_setup_ms": 0.10497599987502326,
+        "total_ms": 15.354641999920204,
+        "stdout": "61/1\n",
+        "source_sha256": "b9a0cc1a5243696289114334b9bc1a34010a3b397576d8384378f00c518b7249"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 11,
+        "compile_and_setup_ms": 0.10962400006064854,
+        "total_ms": 16.24637800000528,
+        "stdout": "63/1\n",
+        "source_sha256": "0e90606f3b798c05851bf3cb87312af247c36697a33a2438a4cb9f5c3449625f"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 12,
+        "compile_and_setup_ms": 0.12715699995169416,
+        "total_ms": 13.942869999937102,
+        "stdout": "65/1\n",
+        "source_sha256": "244feb7fe89606084afe563afffa01a003c717fe2ad151e119e2dae945b7f040"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 13,
+        "compile_and_setup_ms": 0.13420000004771282,
+        "total_ms": 16.076431999863416,
+        "stdout": "67/1\n",
+        "source_sha256": "dc993630edf098036e62f98ccc0242c07b4f0ebc69c5ac26581ce24745a5fcf7"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 14,
+        "compile_and_setup_ms": 0.11876099983965105,
+        "total_ms": 15.325391999795102,
+        "stdout": "69/1\n",
+        "source_sha256": "d4df8888c15bfaf281cf41d82384fdef96aa182219e8bf9d5b2d4b15bc6c1507"
+      },
+      {
+        "language": "python",
+        "mode": "optimized",
+        "edit": 15,
+        "compile_and_setup_ms": 0.1104259999920032,
+        "total_ms": 15.088700999967841,
+        "stdout": "71/1\n",
+        "source_sha256": "b74fa891f36eccb783263aa44f20d0adb1d1995623386e9cd81b393aa55c731f"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 1,
+        "compile_and_setup_ms": 564.1442429998733,
+        "total_ms": 655.7623730000159,
+        "stdout": "43/1\n",
+        "source_sha256": "cd55cf4fa6159b1034d8c06f9e29349a9a9a1699917fef3c370b633ae5179267"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 2,
+        "compile_and_setup_ms": 533.1293859999278,
+        "total_ms": 631.988735999812,
+        "stdout": "45/1\n",
+        "source_sha256": "6b00a4893b1be8cf8da9ad0d743d205080679b00113116b37d214ef4da4f41f0"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 3,
+        "compile_and_setup_ms": 585.6480590000501,
+        "total_ms": 668.0820340000082,
+        "stdout": "47/1\n",
+        "source_sha256": "623959584afb7122e9f5faa5e0c9837919ece295f448b237cfe76038531c9954"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 4,
+        "compile_and_setup_ms": 610.772881999992,
+        "total_ms": 702.4434459999611,
+        "stdout": "49/1\n",
+        "source_sha256": "60508aa5a6865d2751b6162c17aee003d7f479f19356d543a2bcc8ddc4c1daad"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 5,
+        "compile_and_setup_ms": 562.3984950000249,
+        "total_ms": 665.5087750000348,
+        "stdout": "51/1\n",
+        "source_sha256": "36ba67ef19752c1b41f9d9cc314bb1fddbe122a2163dfcf5bb6e849fec4c74d7"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 6,
+        "compile_and_setup_ms": 632.7975040001093,
+        "total_ms": 732.3623350000616,
+        "stdout": "53/1\n",
+        "source_sha256": "88c072ed2b2674e56043d9bca57c2f2fdf0fd39b27f8a416d52ceb7fcad612b9"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 7,
+        "compile_and_setup_ms": 705.2969649998886,
+        "total_ms": 804.6309349999774,
+        "stdout": "55/1\n",
+        "source_sha256": "3b9dfbc0422af61a5482d0c0de3eba6b772ef12995bf80dd8ce390147ed6cc65"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 8,
+        "compile_and_setup_ms": 642.9571579999447,
+        "total_ms": 733.3486479999465,
+        "stdout": "57/1\n",
+        "source_sha256": "32e6219f09a845b1eb3ec391312fa378661c18ca051789290c56a9261796b0c0"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 9,
+        "compile_and_setup_ms": 671.0174590000406,
+        "total_ms": 796.6403630000514,
+        "stdout": "59/1\n",
+        "source_sha256": "39f2027808dfc89017a4a8b597222d0e36ac18ddeeccfbc45857324cac16eabc"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 10,
+        "compile_and_setup_ms": 870.1766420001604,
+        "total_ms": 1039.6042229999694,
+        "stdout": "61/1\n",
+        "source_sha256": "51774caa88c1384303e58a7b901c57efbf46bef00c0a6dba23d23dfa50a04fe5"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 11,
+        "compile_and_setup_ms": 876.5334079998865,
+        "total_ms": 1028.634645000011,
+        "stdout": "63/1\n",
+        "source_sha256": "fa868d7550812df2942421f0c55a54b62a299e887f88f768ebbb531a7d02f02b"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 12,
+        "compile_and_setup_ms": 974.5391950000339,
+        "total_ms": 1162.51801899989,
+        "stdout": "65/1\n",
+        "source_sha256": "43af11a9581f3311efa0a1bfd18d5c1f88de440d78996c1e315863538713d56b"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 13,
+        "compile_and_setup_ms": 754.3420670001524,
+        "total_ms": 866.9789360001232,
+        "stdout": "67/1\n",
+        "source_sha256": "25cfd26a9f2feca0167708f43579cbfcc561bfeac812db3eca54e07345436db7"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 14,
+        "compile_and_setup_ms": 847.51964100019,
+        "total_ms": 968.2510280001679,
+        "stdout": "69/1\n",
+        "source_sha256": "a2729d9c8c0e01c0f16b815963129ee672fa722a092b626191a33d9be0956ae4"
+      },
+      {
+        "language": "java",
+        "mode": "baseline",
+        "edit": 15,
+        "compile_and_setup_ms": 788.2785809999859,
+        "total_ms": 892.6940119999927,
+        "stdout": "71/1\n",
+        "source_sha256": "1a7ed2cf11b55ca18171dc1184f76774b4bc2e185b9b51a935a3499067688c90"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 1,
+        "compile_and_setup_ms": 508.21333599992613,
+        "total_ms": 616.7636699999548,
+        "stdout": "43/1\n",
+        "source_sha256": "cd55cf4fa6159b1034d8c06f9e29349a9a9a1699917fef3c370b633ae5179267"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 2,
+        "compile_and_setup_ms": 523.0333199999677,
+        "total_ms": 628.564550999954,
+        "stdout": "45/1\n",
+        "source_sha256": "6b00a4893b1be8cf8da9ad0d743d205080679b00113116b37d214ef4da4f41f0"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 3,
+        "compile_and_setup_ms": 430.03347200010467,
+        "total_ms": 521.0275280001042,
+        "stdout": "47/1\n",
+        "source_sha256": "623959584afb7122e9f5faa5e0c9837919ece295f448b237cfe76038531c9954"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 4,
+        "compile_and_setup_ms": 402.5444910000715,
+        "total_ms": 518.860960999973,
+        "stdout": "49/1\n",
+        "source_sha256": "60508aa5a6865d2751b6162c17aee003d7f479f19356d543a2bcc8ddc4c1daad"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 5,
+        "compile_and_setup_ms": 706.2652069998876,
+        "total_ms": 835.1649569999609,
+        "stdout": "51/1\n",
+        "source_sha256": "36ba67ef19752c1b41f9d9cc314bb1fddbe122a2163dfcf5bb6e849fec4c74d7"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 6,
+        "compile_and_setup_ms": 404.24282300000414,
+        "total_ms": 517.5525460001609,
+        "stdout": "53/1\n",
+        "source_sha256": "88c072ed2b2674e56043d9bca57c2f2fdf0fd39b27f8a416d52ceb7fcad612b9"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 7,
+        "compile_and_setup_ms": 413.9088280001033,
+        "total_ms": 509.9360050000996,
+        "stdout": "55/1\n",
+        "source_sha256": "3b9dfbc0422af61a5482d0c0de3eba6b772ef12995bf80dd8ce390147ed6cc65"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 8,
+        "compile_and_setup_ms": 410.6227919999128,
+        "total_ms": 517.4490689998947,
+        "stdout": "57/1\n",
+        "source_sha256": "32e6219f09a845b1eb3ec391312fa378661c18ca051789290c56a9261796b0c0"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 9,
+        "compile_and_setup_ms": 688.3679810000558,
+        "total_ms": 780.8912559999044,
+        "stdout": "59/1\n",
+        "source_sha256": "39f2027808dfc89017a4a8b597222d0e36ac18ddeeccfbc45857324cac16eabc"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 10,
+        "compile_and_setup_ms": 346.8619259999741,
+        "total_ms": 426.8074819999583,
+        "stdout": "61/1\n",
+        "source_sha256": "51774caa88c1384303e58a7b901c57efbf46bef00c0a6dba23d23dfa50a04fe5"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 11,
+        "compile_and_setup_ms": 346.5846710000733,
+        "total_ms": 433.5683950000657,
+        "stdout": "63/1\n",
+        "source_sha256": "fa868d7550812df2942421f0c55a54b62a299e887f88f768ebbb531a7d02f02b"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 12,
+        "compile_and_setup_ms": 377.45290999987446,
+        "total_ms": 465.92659099997036,
+        "stdout": "65/1\n",
+        "source_sha256": "43af11a9581f3311efa0a1bfd18d5c1f88de440d78996c1e315863538713d56b"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 13,
+        "compile_and_setup_ms": 555.9944579999865,
+        "total_ms": 651.4967149998938,
+        "stdout": "67/1\n",
+        "source_sha256": "25cfd26a9f2feca0167708f43579cbfcc561bfeac812db3eca54e07345436db7"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 14,
+        "compile_and_setup_ms": 395.1183350000065,
+        "total_ms": 469.4281189999856,
+        "stdout": "69/1\n",
+        "source_sha256": "a2729d9c8c0e01c0f16b815963129ee672fa722a092b626191a33d9be0956ae4"
+      },
+      {
+        "language": "java",
+        "mode": "optimized",
+        "edit": 15,
+        "compile_and_setup_ms": 360.52347899999404,
+        "total_ms": 451.0290769999301,
+        "stdout": "71/1\n",
+        "source_sha256": "1a7ed2cf11b55ca18171dc1184f76774b4bc2e185b9b51a935a3499067688c90"
+      },
+      {
+        "syntax_errors": {
+          "c": {
+            "exit_code": 1,
+            "stderr": "main.c: In function \u2018main\u2019:\nmain.c:1:20: error: expected expression before \u2018;\u2019 token\n    1 | int main(){int x = ;}\n      |                    ^\n"
+          },
+          "cpp": {
+            "exit_code": 1,
+            "stderr": "main.cpp: In function \u2018int main()\u2019:\nmain.cpp:1:20: error: expected primary-expression before \u2018;\u2019 token\n    1 | int main(){int x = ;}\n      |                    ^\n"
+          },
+          "python": {
+            "exit_code": 1,
+            "stderr": "  File \"/tmp/bountyforge-native-proof-obytj0tm/invalid-oz_lkezp/main.py\", line 1\n    def broken(:\n               ^\nSyntaxError: invalid syntax\n"
+          },
+          "java": {
+            "exit_code": 1,
+            "stderr": "Main.java:1: error: illegal start of expression\npublic class Main { static int x = ; }\n                                   ^\n1 error\n"
+          }
+        }
+      },
+      {
+        "scope": "trusted native fixture processes; no tenant sandbox, network, API or empty host cache",
+        "summary": [
+          {
+            "language": "c",
+            "mode": "baseline",
+            "count": 15,
+            "first_ms": 41.90722800012736,
+            "p50_ms": 40.00984599997537,
+            "p95_ms": 48.91958299981525,
+            "max_ms": 48.91958299981525
+          },
+          {
+            "language": "c",
+            "mode": "optimized",
+            "count": 15,
+            "first_ms": 39.25531300001239,
+            "p50_ms": 40.142145000118035,
+            "p95_ms": 46.474456999931135,
+            "max_ms": 46.474456999931135
+          },
+          {
+            "language": "cpp",
+            "mode": "baseline",
+            "count": 15,
+            "first_ms": 468.2021909998184,
+            "p50_ms": 468.2021909998184,
+            "p95_ms": 605.3894819999641,
+            "max_ms": 605.3894819999641
+          },
+          {
+            "language": "cpp",
+            "mode": "optimized",
+            "count": 15,
+            "first_ms": 173.72207900007197,
+            "p50_ms": 186.07385099994644,
+            "p95_ms": 230.9105700001055,
+            "max_ms": 230.9105700001055
+          },
+          {
+            "language": "python",
+            "mode": "baseline",
+            "count": 15,
+            "first_ms": 15.720557999884477,
+            "p50_ms": 18.543039999940447,
+            "p95_ms": 50.64979899998434,
+            "max_ms": 50.64979899998434
+          },
+          {
+            "language": "python",
+            "mode": "optimized",
+            "count": 15,
+            "first_ms": 15.642135999996754,
+            "p50_ms": 15.325391999795102,
+            "p95_ms": 24.211769999965327,
+            "max_ms": 24.211769999965327
+          },
+          {
+            "language": "java",
+            "mode": "baseline",
+            "count": 15,
+            "first_ms": 655.7623730000159,
+            "p50_ms": 796.6403630000514,
+            "p95_ms": 1162.51801899989,
+            "max_ms": 1162.51801899989
+          },
+          {
+            "language": "java",
+            "mode": "optimized",
+            "count": 15,
+            "first_ms": 616.7636699999548,
+            "p50_ms": 517.5525460001609,
+            "p95_ms": 835.1649569999609,
+            "max_ms": 835.1649569999609
+          }
+        ]
+      }
+    ]
+  }
+}
