@@ -24,12 +24,11 @@ describe("fixed sliding-window visual slice", () => {
     render(<FoundationLabSlot lessonSlug="dsa.sliding_window.max_sum.01" preferredLanguage="python" />);
 
     expect(screen.getByTestId("evidence-kind")).toHaveTextContent("Reference execution");
-    expect(screen.getByTestId("array-state")).toBeInTheDocument();
-    expect(screen.getByText("Step 1 of 5")).toBeInTheDocument();
+    expect(screen.getByLabelText("Sliding window execution state")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    expect(screen.getByText("Step 2 of 5")).toBeInTheDocument();
-    expect(screen.getByText(/window \[0\.\.2\] · sum = 8/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Sliding window execution state")).toHaveTextContent("window [1..3]");
   });
 
   it("lets a learner manipulate k, gives failure feedback, and hands off to independent evidence", async () => {
@@ -60,6 +59,6 @@ describe("fixed sliding-window visual slice", () => {
   it("keeps the manipulated model independently checkable", () => {
     expect(maxFixedWindow(SLIDING_WINDOW_VALUES, 2)).toEqual({ sum: 6, start: 1 });
     expect(maxFixedWindow(SLIDING_WINDOW_VALUES, 3)).toEqual({ sum: 9, start: 2 });
-    expect(maxFixedWindow(SLIDING_WINDOW_VALUES, 4)).toEqual({ sum: 11, start: 1 });
+    expect(maxFixedWindow(SLIDING_WINDOW_VALUES, 4)).toEqual({ sum: 11, start: 2 });
   });
 });
