@@ -133,6 +133,10 @@ _VISUAL_INPUT_ORDER = {
     "pseudocode.loops": ("outer", "inner", "increment"),
     "aptitude.percentages": ("base", "up", "down"),
     "aptitude.ratio": ("first_ratio", "second_ratio", "value_per_part"),
+    "aptitude.percent_of": ("base", "percent"),
+    "aptitude.ratio_larger_share": ("first_ratio", "second_ratio", "total"),
+    "aptitude.average_of": ("array",),
+    "aptitude.distance": ("speed", "hours"),
 }
 
 # These labels are written by server-owned compiler/assessment boundaries.
@@ -259,6 +263,18 @@ def _visualization_input(raw: Any, spec: Any) -> Optional[dict[str, Any]]:
                 return None
         elif key == "inclusive":
             if type(value) is not bool:
+                return None
+        elif key == "percent":
+            if type(value) is not int or not 0 <= value <= 100:
+                return None
+        elif key == "total":
+            if type(value) is not int or not 1 <= value <= 1_000_000:
+                return None
+        elif key == "speed":
+            if type(value) is not int or not 0 <= value <= 1_000:
+                return None
+        elif key == "hours":
+            if type(value) is not int or not 0 <= value <= 100:
                 return None
         elif type(value) is not int:
             return None

@@ -49,3 +49,21 @@ def test_missing_contract_and_visual_engine_become_repair_actions():
     assert "explanation_missing" in row["review_reasons"]
     assert "visual_engine_pending" in row["review_reasons"]
     assert row["release_eligible"] is False
+
+
+def test_repaired_execution_contract_invalidates_stale_runtime_evidence():
+    candidate = _candidate()
+    candidate["execution_validation"] = {
+        "status": "passed",
+        "runtime": "python",
+        "cases": 3,
+    }
+    candidate["payload"]["testcases"] = [{"input": "[1, 2]", "output": "3"}]
+    result = process_candidates([candidate])
+    row = result["records"][0]
+
+    assert row["execution"]["status"] == "pending"
+    assert row["execution"]["reason"] == "content_changed_requires_reexecution"
+    assert "test_cases" in row["execution"]["invalidated_fields"]
+    assert row["execution"]["stale_evidence_status"] == "passed"
+    assert row["correction"]["changed"] is True

@@ -44,12 +44,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         "passed": compiler_counts.get("passed", 0),
         "failed": compiler_counts.get("failed", 0),
         "pending": compiler_counts.get("pending", 0),
+        "invalidated_prior_evidence": result["summary"].get("execution_invalidated_counts", {}),
         "release_eligible": 0,
         "evidence_policy": "strict_contract_and_case_evidence; no stdin_stdout_downgrade",
     }
     report_path.parent.mkdir(parents=True, exist_ok=True)
     queue_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    report_path.write_text(
+        json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     with queue_path.open("w", encoding="utf-8", newline="\n") as handle:
         for row in result["records"]:
             handle.write(json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n")

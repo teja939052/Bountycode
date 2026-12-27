@@ -83,9 +83,10 @@ type Props = {
   problem?: any;
   className?: string;
   onSolved?: (result: any) => void;
+  onResult?: (result: any) => void;
 };
 
-export default function LeetCodeEditorPanel({ problemId, problem, className = "", onSolved }: Props) {
+export default function LeetCodeEditorPanel({ problemId, problem, className = "", onSolved, onResult }: Props) {
   const reduced = useReducedMotion();
   const [language, setLanguage] = useState(() => getDefaultLanguage(problem));
   const [code, setCode] = useState(() => loadCachedCode(problemId, getDefaultLanguage(problem)) || DEFAULT_CODE[getDefaultLanguage(problem)]);
@@ -174,6 +175,7 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
       const data = await api.questions.submitCode(problemId, { code, language });
       setResult({ kind: "submit", ...data });
       setMode("result");
+      onResult?.(data);
       if (data?.passed || data?.all_passed) onSolved?.(data);
     } catch (err: any) {
       setError(err?.message || "Failed to submit solution");
@@ -181,7 +183,7 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
     } finally {
       setSubmitting(false);
     }
-  }, [code, language, problemId, onSolved]);
+  }, [code, language, problemId, onSolved, onResult]);
 
   const askCaptainByte = useCallback(async () => {
     setCaptainLoading(true);

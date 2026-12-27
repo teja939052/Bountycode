@@ -605,6 +605,21 @@ _ENGINES: dict[str, _EngineSpec] = {
         adapter="learning_studio_advanced", engine="learning_studio_advanced",
         source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_math",
     ),
+    "dsa.bit_manipulation": _model_spec(
+        "dsa.bit_manipulation", "bits", {"array": [29]}, (),
+        adapter="learning_studio_advanced", engine="learning_studio_advanced",
+        source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_bit_state",
+    ),
+    "dsa.linked_list.reverse": _model_spec(
+        "dsa.linked_list.reverse", "linked_reverse", {"array": [10, 20, 30, 40]}, (),
+        adapter="learning_studio_advanced", engine="learning_studio_advanced",
+        source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_link_state",
+    ),
+    "dsa.greedy.intervals": _model_spec(
+        "dsa.greedy.intervals", "intervals", {"array": [2, 1, 4, 2, 3]}, (),
+        adapter="learning_studio_advanced", engine="learning_studio_advanced",
+        source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_greedy_state",
+    ),
     # Exact row-level joins and arrival-aware scheduling reuse the existing
     # bounded domain laboratories rather than synthesizing a SQL/scheduler UI.
     "sql.joins.row_match": _EngineSpec(
@@ -716,6 +731,29 @@ _ENGINES: dict[str, _EngineSpec] = {
         "aptitude.number_system.lcm", "apt_lcm", {"a": 8, "b": 12}, (("a", 1, 12), ("b", 1, 12)),
         adapter="learning_studio_domains", engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
     ),
+    "aptitude.percent_of": _model_spec(
+        "aptitude.percent_of", "percent_of", {"base": 600, "percent": 50},
+        (("base", 1, 1_000_000), ("percent", 0, 100)), adapter="question_math",
+        engine="question_visualization", source="app.services.question_visualization._question_math_frames",
+        trace_kind="deterministic_math",
+    ),
+    "aptitude.ratio_larger_share": _model_spec(
+        "aptitude.ratio_larger_share", "ratio_larger_share", {"first_ratio": 3, "second_ratio": 5, "total": 400},
+        (("first_ratio", 1, 100), ("second_ratio", 1, 100), ("total", 1, 1_000_000)), adapter="question_math",
+        engine="question_visualization", source="app.services.question_visualization._question_math_frames",
+        trace_kind="deterministic_math",
+    ),
+    "aptitude.average_of": _model_spec(
+        "aptitude.average_of", "average_of", {"array": [10, 14, 18]}, (), adapter="question_math",
+        engine="question_visualization", source="app.services.question_visualization._question_math_frames",
+        trace_kind="deterministic_math",
+    ),
+    "aptitude.distance": _model_spec(
+        "aptitude.distance", "distance", {"speed": 120, "hours": 5},
+        (("speed", 0, 1_000), ("hours", 0, 100)), adapter="question_math",
+        engine="question_visualization", source="app.services.question_visualization._question_math_frames",
+        trace_kind="deterministic_math",
+    ),
     "reasoning.geometric": _model_spec(
         "reasoning.geometric", "reason_geometric", {"first": 2, "multiplier": 3, "term": 4},
         (("first", 1, 5), ("multiplier", 2, 4), ("term", 1, 6)), adapter="learning_studio_domains",
@@ -803,6 +841,34 @@ _ALIASES: dict[str, str] = {
 }
 
 _ALIASES.update({
+    "interest": "aptitude.interest",
+    "simple_interest": "aptitude.interest",
+    "compound": "aptitude.compound_interest",
+    "compound_interest": "aptitude.compound_interest",
+    "percentages": "aptitude.percentages",
+    "percentage": "aptitude.percentages",
+    "ratio_proportion": "aptitude.ratio",
+    "ratios": "aptitude.ratio",
+    "combined_work": "aptitude.time_work",
+    "time_work": "aptitude.time_work",
+    "time_and_work": "aptitude.time_work",
+    "speed_and_distance": "aptitude.speed_distance",
+    "averages": "aptitude.average",
+    "data_interpretation": "aptitude.data_interpretation",
+    "number_system": "aptitude.number_system.hcf",
+    "hcf": "aptitude.number_system.hcf",
+    "lcm": "aptitude.number_system.lcm",
+    "bit_manipulation": "dsa.bit_manipulation",
+    "dsa.bit_manipulation": "dsa.bit_manipulation",
+    "binary_search": "dsa.binary_search",
+    "linked_list": "dsa.linked_list.reverse",
+    "dsa.linked_list": "dsa.linked_list.reverse",
+    "greedy": "dsa.greedy.intervals",
+    "dsa.greedy": "dsa.greedy.intervals",
+    "union_find": "dsa.graphs.dsu",
+    "dsa.union_find": "dsa.graphs.dsu",
+    "topological_sort": "dsa.graphs.topological",
+    "dsa.topological_sort": "dsa.graphs.topological",
     "dsa.fibonacci": "dsa.dp.fibonacci",
     "dsa.dp.fibonacci": "dsa.dp.fibonacci",
     "dsa.grid_paths": "dsa.dp.grid_paths",
@@ -936,6 +1002,14 @@ _ALIASES.update({
     "reasoning.geometric": "reasoning.geometric",
     "reasoning.calendar": "reasoning.calendar",
     "reasoning.manhattan": "reasoning.manhattan",
+    "percent_of": "aptitude.percent_of",
+    "aptitude.percent_of": "aptitude.percent_of",
+    "ratio_larger_share": "aptitude.ratio_larger_share",
+    "aptitude.ratio_larger_share": "aptitude.ratio_larger_share",
+    "average_of": "aptitude.average_of",
+    "aptitude.average_of": "aptitude.average_of",
+    "distance": "aptitude.distance",
+    "aptitude.distance": "aptitude.distance",
 })
 
 # Broad canonical topics are valid context only when paired with a supported
@@ -1152,6 +1226,48 @@ def _graph_dfs_frames(graph: dict[str, list[str]], start: str) -> list[dict[str,
     visit(start)
     emit("complete")
     return frames
+
+
+def _question_math_frames(algorithm: str, values: dict[str, Any]) -> list[dict[str, Any]]:
+    """Trace exact arithmetic question variants with visible intermediate state."""
+
+    if algorithm == "percent_of":
+        base, percent = values["base"], values["percent"]
+        product = base * percent
+        return [
+            {"event": "read_inputs", "message": f"Read base {base} and percentage {percent}%.", "rows": [["base", base], ["percent", percent]]},
+            {"event": "multiply", "message": f"Multiply {base} × {percent} = {product}.", "rows": [["product", product]]},
+            {"event": "divide", "message": f"Divide by 100: {product}/100 = {product / 100:g}.", "rows": [["answer", product / 100]]},
+        ]
+    if algorithm == "ratio_larger_share":
+        first, second, total = values["first_ratio"], values["second_ratio"], values["total"]
+        parts = first + second
+        if total % parts:
+            raise ValueError("total must divide evenly into ratio parts")
+        one_part = total // parts
+        larger = max(first, second) * one_part
+        return [
+            {"event": "split_parts", "message": f"The ratio has {parts} total parts.", "rows": [["first", first], ["second", second], ["total_parts", parts]]},
+            {"event": "value_per_part", "message": f"One part is {total}/{parts} = {one_part}.", "rows": [["value_per_part", one_part]]},
+            {"event": "larger_share", "message": f"The larger share is {max(first, second)} × {one_part} = {larger}.", "rows": [["larger_share", larger]]},
+        ]
+    if algorithm == "average_of":
+        array = values["array"]
+        total = sum(array)
+        average = total / len(array)
+        return [
+            {"event": "read_values", "message": "Read the visible values in order.", "rows": [[str(i), value] for i, value in enumerate(array, 1)]},
+            {"event": "sum", "message": f"Add the values: {total}.", "rows": [["sum", total], ["count", len(array)]]},
+            {"event": "divide", "message": f"Divide {total} by {len(array)}: {average:g}.", "rows": [["average", average]]},
+        ]
+    if algorithm == "distance":
+        speed, hours = values["speed"], values["hours"]
+        distance = speed * hours
+        return [
+            {"event": "read_inputs", "message": f"Read speed {speed} km/h for {hours} hours.", "rows": [["speed", speed], ["hours", hours]]},
+            {"event": "multiply", "message": f"Distance = speed × time = {speed} × {hours} = {distance} km.", "rows": [["distance", distance]]},
+        ]
+    raise ValueError(f"Unknown question math algorithm: {algorithm}")
 
 
 def _validated_inputs(spec: _EngineSpec, raw: Any, manipulation: Any) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -1375,6 +1491,8 @@ def _trace_for(spec: _EngineSpec, values: dict[str, Any]) -> dict[str, Any]:
 
             result = round_robin_frames(values["processes"], values["quantum"])
             trace = _frames_trace(spec, result["frames"])
+        elif spec.adapter == "question_math":
+            trace = _frames_trace(spec, _question_math_frames(spec.algorithm, values), version="question-math-v1")
         else:
             raise UnsupportedVisualization(f"No adapter is registered for {spec.canonical_topic}.")
     except Exception as exc:

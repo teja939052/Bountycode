@@ -1,11 +1,16 @@
 {
   "compiler_validation": {
     "applicable_records": 3195,
-    "checked": 412,
+    "checked": 0,
     "evidence_policy": "strict_contract_and_case_evidence; no stdin_stdout_downgrade",
-    "failed": 228,
-    "passed": 184,
-    "pending": 2783,
+    "failed": 0,
+    "invalidated_prior_evidence": {
+      "failed": 228,
+      "passed": 184,
+      "pending": 1358
+    },
+    "passed": 0,
+    "pending": 3195,
     "release_eligible": 0
   },
   "content_manifest": {
@@ -116,9 +121,12 @@
   "review_queue_version": "question-review-queue.v1",
   "summary": {
     "compiler_execution_counts": {
-      "failed": 228,
-      "passed": 184,
-      "pending": 2783
+      "pending": 3195
+    },
+    "correction_counts": {
+      "content_changed": 2509,
+      "content_unchanged": 7491,
+      "correction_gate_pending": 1597
     },
     "domain_counts": {
       "aptitude": 5013,
@@ -134,9 +142,12 @@
       "verbal": 120
     },
     "execution_counts": {
+      "pending": 10000
+    },
+    "execution_invalidated_counts": {
       "failed": 228,
       "passed": 184,
-      "pending": 9588
+      "pending": 1358
     },
     "human_review_required": 10000,
     "processed": 10000,
@@ -147,10 +158,10 @@
       "structure_pass": 9314
     },
     "release_eligible": 0,
-    "review_ready": 8069,
+    "review_ready": 8296,
     "visual_counts": {
-      "available": 1962,
-      "unavailable": 8038
+      "available": 4305,
+      "unavailable": 5695
     }
   }
 }

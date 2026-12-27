@@ -88,6 +88,7 @@ import ProtectedRoute from "../components/ProtectedRoute";
 import OnboardingGuard from "../components/OnboardingGuard";
 import FeatureErrorBoundary from "../components/FeatureErrorBoundary";
 import TwoPointersMission from "../pages/TwoPointersMission";
+import QuestionWorkspace from "../pages/QuestionWorkspace";
 
 const AuthLayout = lazy(() => import("../components/AuthLayout"));
 
@@ -460,7 +461,15 @@ export function AnimatedRoutes() {
           path="/solve/:id"
           element={
             <FeatureErrorBoundary featureName="Question Bank">
-              <SolveProblem />
+              <QuestionWorkspace />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route
+          path="/question-workspace/:questionId"
+          element={
+            <FeatureErrorBoundary featureName="Question Bank">
+              <QuestionWorkspace />
             </FeatureErrorBoundary>
           }
         />
