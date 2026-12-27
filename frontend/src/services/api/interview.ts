@@ -79,6 +79,9 @@ export const interviewApi = {
       ),
       strength_areas: report.strengths || [],
       improvement_areas: report.improvements || [],
+      diagnosis: report.diagnosis || [],
+      degraded: Boolean(report.degraded),
+      evaluation_evidence: report.evaluation_evidence,
       transcript: session.messages || [],
       questions: [],
     };

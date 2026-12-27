@@ -12,7 +12,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_session
 from app.middleware.auth import get_current_user
-from app.services.ai import chat_completion, parse_json
+from app.services.ai import chat_completion
+from app.services.interview_evaluator import InterviewEvaluator
+from app.services.interview_learning_context import (
+    build_interview_learning_context,
+    format_interview_learning_context,
+)
 from app.services.postgres_assessments import PostgresAssessmentService
 from app.services.postgres_gamification import record_practice as pg_record_practice
 from app.services.structured_logging import get_logger, log_context, request_id_var
@@ -80,10 +85,20 @@ class ChatTurn(BaseModel):
     time_taken: Optional[float] = None
 
 
-def _system_prompt(round_type: str, job_role: str, company_target: str, difficulty: str) -> str:
+def _system_prompt(
+    round_type: str,
+    job_role: str,
+    company_target: str,
+    difficulty: str,
+    learning_context: Optional[dict] = None,
+) -> str:
     if round_type == "product":
-        return _product_round_prompt(job_role, company_target, difficulty)
-    return _service_round_prompt(job_role, company_target, difficulty)
+        prompt = _product_round_prompt(job_role, company_target, difficulty)
+    else:
+        prompt = _service_round_prompt(job_role, company_target, difficulty)
+    if learning_context is not None:
+        prompt += "\n\n" + format_interview_learning_context(learning_context)
+    return prompt
 
 
 def _round_type(interview_type: str) -> str:
@@ -102,6 +117,12 @@ async def start_chat_interview(
         raise HTTPException(status_code=400, detail="round_type must be 'service' or 'product'")
 
     now = datetime.now(timezone.utc)
+    learning_context = await build_interview_learning_context(
+        session,
+        user["id"],
+        company=req.company_target,
+        role=req.job_role,
+    )
 
     assessment_service = PostgresAssessmentService(session)
     chat_session = await assessment_service.interview_repo.create({
@@ -117,6 +138,7 @@ async def start_chat_interview(
             "messages": [],
             "turn_count": 0,
             "started_at": now.isoformat(),
+            "learning_context": learning_context,
         },
     })
     session_id = str(chat_session.id)
@@ -139,7 +161,11 @@ async def start_chat_interview(
             {
                 "role": "system",
                 "content": _system_prompt(
-                    req.round_type, req.job_role, req.company_target, req.difficulty
+                    req.round_type,
+                    req.job_role,
+                    req.company_target,
+                    req.difficulty,
+                    learning_context,
                 ),
             },
             {"role": "user", "content": "(The candidate enters the room. Begin.)"},
@@ -286,6 +312,7 @@ async def submit_turn(
                     chat_session.role,
                     chat_session.company,
                     chat_session.difficulty,
+                    metadata.get("learning_context"),
                 ),
             }
         ]
@@ -346,44 +373,27 @@ async def end_session(
     if len(history) < 2:
         raise HTTPException(status_code=400, detail="Nothing to evaluate — take at least one turn")
 
-    eval_instruction = f"""You are Captain Byte writing the post-interview debrief for this \
-{chat_session.interview_type}-round conversation ({chat_session.company} flavor, {chat_session.difficulty}).
-
-Grade ONLY the candidate's answers. Return STRICT JSON, no prose outside JSON:
-{{
-  "overall_score": <0-100 number>,
-  "breakdown": {{
-    "communication": <0-100>,
-    "technical_depth": <0-100>,
-    "problem_solving": <0-100>,
-    "pace_and_precision": <0-100>
-  }},
-  "strengths": [<2-3 short strings>],
-  "improvements": [<2-3 short strings>],
-  "verdict": "<one gruff Captain Byte sentence>"
-}}
-Service-round bias: reward speed, exact terms, correct outputs. Penalize waffle.
-Product-round bias: reward depth, trade-off articulation, complexity analysis."""
-
-    raw = await chat_completion(
-        history + [{"role": "user", "content": eval_instruction}],
-        use_cache=False,
-        temperature=0.3,
-        max_tokens=700,
+    candidate_transcript = "\n".join(
+        str(message.get("content", ""))
+        for message in messages
+        if message.get("role") == "user"
     )
+    question_transcript = "\n".join(
+        str(message.get("content", ""))
+        for message in messages
+        if message.get("role") == "assistant"
+    )
+    rubric = await InterviewEvaluator.evaluate_response(
+        question_text=question_transcript,
+        expected_points=[],
+        student_transcript=candidate_transcript,
+        company_target=chat_session.company or "general",
+        interview_mode="technical",
+    )
+    report = _report_from_rubric(rubric, chat_session.interview_type)
 
-    try:
-        report = parse_json(raw)
-    except Exception:
-        report = {
-            "overall_score": 60,
-            "breakdown": {},
-            "strengths": [],
-            "improvements": ["Evaluation parse failed — treat this session as practice only"],
-            "verdict": "Logbook glitch. Run another drill to get clean numbers.",
-        }
-
-    score = int(report.get("overall_score") or 60)
+    score_value = report.get("overall_score")
+    score = int(score_value) if isinstance(score_value, (int, float)) else 0
     score = max(0, min(100, score))
     now = datetime.now(timezone.utc)
 
@@ -404,10 +414,26 @@ Product-round bias: reward depth, trade-off articulation, complexity analysis.""
     )
 
     gamification_result = {"xp_gained": 0}
-    try:
-        gamification_result = await pg_record_practice(session, user["id"], "interview", float(score))
-    except Exception:
-        pass
+    if not report.get("degraded", True):
+        try:
+            # The gamification contract accepts a pedagogical score from 0-10;
+            # the interview report is displayed as a 0-100 percentage.
+            gamification_result = await pg_record_practice(
+                session,
+                user["id"],
+                "interview",
+                float(score) / 10.0,
+                metadata={
+                    "source": "quote_or_zero_interview_rubric",
+                    "session_id": session_id,
+                    "rubric_version": report.get("evaluation_evidence", {}).get("rubric_version"),
+                },
+                role="sde",
+                idempotency_key=f"interview:{session_id}",
+            )
+        except Exception:
+            # Evaluation remains persisted even when rewards are unavailable.
+            pass
 
     return {
         "report": report,
@@ -417,4 +443,86 @@ Product-round bias: reward depth, trade-off articulation, complexity analysis.""
         "level": gamification_result.get("level"),
         "new_badges": gamification_result.get("new_badges", []),
         "streak": gamification_result.get("new_streak", 0),
+        "diagnosis": report.get("diagnosis", []),
+        "evaluation_evidence": report.get("evaluation_evidence"),
+    }
+
+
+def _report_from_rubric(rubric: dict, interview_type: str) -> dict:
+    """Convert the canonical quote-verified rubric into the chat contract."""
+    if rubric.get("error"):
+        return {
+            "overall_score": 0,
+            "breakdown": {},
+            "strengths": [],
+            "improvements": ["Evaluation was unavailable; treat this session as practice only."],
+            "verdict": "The debrief could not be verified. Run another drill.",
+            "degraded": True,
+            "diagnosis": [],
+            "evaluation_evidence": {
+                "method": "quote_or_zero",
+                "rubric_version": rubric.get("rubric_version", "unknown"),
+                "status": "degraded",
+                "authoritative_for_readiness": False,
+            },
+            "rubric": rubric,
+        }
+
+    criteria = rubric.get("criteria") or []
+    breakdown = {}
+    strengths = []
+    improvements = []
+    diagnosis = []
+    verified_count = 0
+    for criterion in criteria:
+        criterion_id = str(criterion.get("id") or "competency")
+        label = str(criterion.get("label") or criterion_id)
+        maximum = max(1, int(criterion.get("max") or 1))
+        value = max(0, min(maximum, int(criterion.get("score") or 0)))
+        ratio = value / maximum
+        breakdown[criterion_id] = round(ratio * 100, 1)
+        quote_verified = bool(criterion.get("quote_verified"))
+        verified_count += int(quote_verified)
+        if ratio >= 0.75 and quote_verified:
+            strengths.append(label)
+        elif ratio < 0.60 and quote_verified:
+            improvements.append(label)
+            diagnosis.append(
+                {
+                    "competency": label,
+                    "criterion_id": criterion_id,
+                    "score": value,
+                    "max_score": maximum,
+                    "evidence": criterion.get("quote", ""),
+                    "evidence_source": "candidate_transcript",
+                    "next_action": f"Practice one {label.lower()} response and retest independently.",
+                    "authoritative": False,
+                }
+            )
+
+    max_total = sum(max(1, int(item.get("max") or 1)) for item in criteria) or 1
+    total = max(0, min(max_total, int(rubric.get("overall_score") or 0)))
+    overall = round(total / max_total * 100, 1)
+    return {
+        "overall_score": overall,
+        "breakdown": breakdown,
+        "strengths": strengths[:3],
+        "improvements": improvements[:3],
+        "verdict": (
+            "Strong evidence on the demonstrated competencies. Keep sharpening the edges."
+            if overall >= 75
+            else "The transcript shows specific gaps. Use the diagnosis to guide the next drill."
+        ),
+        "degraded": False,
+        "diagnosis": diagnosis[:3],
+        "evaluation_evidence": {
+            "method": "quote_or_zero",
+            "rubric_version": rubric.get("rubric_version", "unknown"),
+            "status": "verified",
+            "verified_criteria": verified_count,
+            "criteria_count": len(criteria),
+            "authoritative_for_readiness": False,
+            "interview_type": interview_type,
+        },
+        "rubric": rubric,
     }

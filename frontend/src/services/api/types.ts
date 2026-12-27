@@ -115,6 +115,26 @@ export interface InterviewResult {
   }>;
   readiness_score?: number;
   communication_score?: number;
+  degraded?: boolean;
+  diagnosis?: Array<{
+    competency: string;
+    criterion_id?: string;
+    score?: number;
+    max_score?: number;
+    evidence?: string;
+    evidence_source?: string;
+    next_action?: string;
+    authoritative?: boolean;
+  }>;
+  evaluation_evidence?: {
+    method?: string;
+    rubric_version?: string;
+    status?: string;
+    verified_criteria?: number;
+    criteria_count?: number;
+    authoritative_for_readiness?: boolean;
+    [key: string]: unknown;
+  };
   total_questions?: number;
   xp_earned?: number;
   level_up?: boolean;

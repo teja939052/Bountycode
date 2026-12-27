@@ -61,6 +61,11 @@ function normalizeChatResult(session: any, completion: any = {}) {
     improvement_areas: Array.isArray(report.improvements) ? report.improvements : [],
     feedback: report.verdict || "",
     transcript: completion.transcript || session?.messages || [],
+    diagnosis: Array.isArray(completion.diagnosis || report.diagnosis)
+      ? (completion.diagnosis || report.diagnosis)
+      : [],
+    degraded: Boolean(report.degraded),
+    evaluation_evidence: report.evaluation_evidence || completion.evaluation_evidence,
     questions: [],
   };
 }
@@ -267,6 +272,13 @@ export default function InterviewSession() {
                 <span className="font-mono text-sm text-cyber-purple">Communication: {result.communication_score}/100</span>
               </div>
             )}
+            {result.degraded && (
+              <div className="mt-5 rounded-lg border border-cyber-yellow/30 bg-cyber-yellow/5 px-4 py-3 text-left">
+                <p className="text-xs font-mono text-cyber-yellow">
+                  This debrief is in practice mode because the transcript could not be fully verified.
+                </p>
+              </div>
+            )}
           </motion.div>
 
           <div className="grid sm:grid-cols-2 gap-4 mb-8">
@@ -295,6 +307,28 @@ export default function InterviewSession() {
               </div>
             )}
           </div>
+
+          {result.diagnosis?.length > 0 && (
+            <div className="card mb-8 border-cyber-blue/20 bg-cyber-blue/5">
+              <h3 className="font-display font-bold text-cyber-blue text-sm mb-3 flex items-center gap-2">
+                <Target size={16} /> Evidence-linked next practice
+              </h3>
+              <div className="space-y-3">
+                {result.diagnosis.map((item, index) => (
+                  <div key={`${item.criterion_id || item.competency}-${index}`} className="rounded-lg border border-space-border bg-space-panel/70 p-3">
+                    <p className="text-sm font-display font-bold text-text-primary">{item.competency}</p>
+                    {item.evidence && (
+                      <p className="mt-1 text-xs italic text-brand-secondary">“{item.evidence}”</p>
+                    )}
+                    <p className="mt-2 text-xs font-mono text-cyber-blue">{item.next_action}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-[11px] font-mono text-brand-secondary">
+                This is an assistive interview diagnosis. Mastery and readiness change only through independently graded platform evidence.
+              </p>
+            </div>
+          )}
 
           {result.difficulty_progression?.length > 1 && (
             <div className="card mb-8">
