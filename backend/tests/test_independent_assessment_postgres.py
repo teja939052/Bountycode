@@ -53,12 +53,19 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                 async with factory() as db:
                     user=User(email="learner@example.invalid",name="Learner",password_hash="fixture")
                     other=User(email="other@example.invalid",name="Other",password_hash="fixture")
-                    # The fixture must use a real canonical skill.  The release
+                    # The fixture must use a real canonical skill. The release
                     # catalogue intentionally rejects arbitrary fixture-only
-                    # skill IDs, so a suffixed test name makes the catalogue
-                    # appear empty and hides the actual round-trip contract.
-                    skill=Skill(name="coding.variables",topic="coding",difficulty="medium")
-                    db.add_all([user,other,skill])
+                    # skill IDs. Migrations seed canonical skills, so reuse the
+                    # row when present instead of violating its unique name
+                    # constraint on CI; the fallback keeps this smoke test
+                    # usable against an isolated schema without seed data.
+                    skill = (await db.execute(select(Skill).where(
+                        Skill.name == "coding.variables", Skill.is_active.is_(True)
+                    ))).scalar_one_or_none()
+                    if skill is None:
+                        skill = Skill(name="coding.variables", topic="coding", difficulty="medium")
+                        db.add(skill)
+                    db.add_all([user, other])
                     await db.flush()
                     fixtures={}
                     for i in range(3):

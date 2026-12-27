@@ -123,7 +123,8 @@ async def _failed_judge(*, source_code, language, test_cases, function_name):
         "summary": "0/2 test cases passed",
         "results": [
             {
-                "test_case_index": 0,
+                # Compiler evidence is one-based at the judge boundary.
+                "test_case_index": 1,
                 "is_hidden": False,
                 "passed": False,
                 "input": "1",
@@ -132,7 +133,7 @@ async def _failed_judge(*, source_code, language, test_cases, function_name):
                 "execution_time": 1,
             },
             {
-                "test_case_index": 1,
+                "test_case_index": 2,
                 "is_hidden": True,
                 "passed": False,
                 "input": "2",
