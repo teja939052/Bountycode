@@ -20,10 +20,10 @@ describe("fixed sliding-window visual slice", () => {
     expect(slidingWindowMaxSumTrace.frames).toEqual(slidingWindowMaxSumTrace.frames);
   });
 
-  it("uses the shared evidence renderer in the reachable lesson slot", () => {
+  it("uses the shared evidence renderer in the reachable lesson slot", async () => {
     render(<FoundationLabSlot lessonSlug="dsa.sliding_window.max_sum.01" preferredLanguage="python" />);
 
-    expect(screen.getByTestId("evidence-kind")).toHaveTextContent("Reference execution");
+    expect(await screen.findByTestId("evidence-kind")).toHaveTextContent("Reference execution");
     expect(screen.getByLabelText("Sliding window execution state")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Next" })).toBeInTheDocument();
 
@@ -42,6 +42,7 @@ describe("fixed sliding-window visual slice", () => {
     studyToday.mockResolvedValue({ missions: [], revision: 1, next_action_id: null });
 
     render(<MemoryRouter><FoundationLabSlot lessonSlug="dsa.sliding_window.max_sum.01" preferredLanguage="python" /></MemoryRouter>);
+    await screen.findByLabelText("Window size");
     fireEvent.change(screen.getByLabelText("Window size"), { target: { value: "2" } });
     expect(screen.getByText("k = 2")).toBeInTheDocument();
 
