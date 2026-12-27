@@ -1,13 +1,11 @@
-import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Flame, Trophy, Target, CheckCircle2, Circle, Star, Zap,
   ArrowRight, CalendarDays, Medal, Sparkles, BookOpen,
   Brain, MessageSquareText, Swords, Gift, Clock,
-  ChevronRight, User, Gamepad2,
+  User, Gamepad2,
 } from "lucide-react";
 import { useState, useEffect, useMemo } from "react";
-import { Link } from "react-router-dom";
 
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import StaggerContainer, { StaggerItem } from "../components/motion/StaggerContainer";
@@ -27,6 +25,47 @@ const TYPE_CONFIG = {
   behavioral: { icon: MessageSquareText, color: "bg-orange-100 text-orange-600 border-orange-200", label: "Behavioral" },
 };
 
+type DailyQuest = {
+  type: "dsa" | "aptitude" | "behavioral";
+  difficulty: "easy" | "medium" | "hard";
+  title: string;
+  points?: number;
+  question_id?: string;
+};
+
+type TodayData = {
+  mentor_message?: string;
+  mentor_name?: string;
+  quests: DailyQuest[];
+  total_today_xp?: number;
+  daily_bonus_xp?: number;
+};
+
+type DailyProgress = {
+  enrolled?: boolean;
+  mentor_name?: string;
+  completion_percentage?: number;
+  total_days_completed?: number;
+  current_streak?: number;
+  longest_streak?: number;
+  total_xp?: number;
+  days_missed?: number;
+  chosen_path?: string;
+  calendar?: Array<{ day: number; status: string }>;
+};
+
+type DailyStatus = { enrolled?: boolean; current_day?: number; mentor_name?: string };
+type LeaderboardData = {
+  leaderboard?: Array<{ _id?: string; user_name?: string; current_day?: number; completed_days?: number; total_xp_earned?: number }>;
+  user_rank?: number;
+  total_participants?: number;
+};
+type MilestoneRewards = {
+  day: number;
+  newStreak: number;
+  reward?: { emoji?: string; title?: string; items?: Record<string, number | string> };
+};
+
 function formatCountdown(ms) {
   if (!ms || ms <= 0) return "0h 0m";
   const totalMinutes = Math.max(0, Math.floor(ms / 60000));
@@ -36,21 +75,21 @@ function formatCountdown(ms) {
 }
 
 export default function DailyChallenge() {
-  const { user } = useAuthStore();
+  useAuthStore();
   const reduced = useReducedMotion();
-  const { status, progress, leaderboard, today: todayData, enrollMutation, completeDayMutation, isLoading, isError, refetch } = useDailyChallenge();
+  const { status, progress, leaderboard, today: todayData, enrollMutation, completeDayMutation, isLoading } = useDailyChallenge();
 
   const [showEnrollModal, setShowEnrollModal] = useState(false);
   const [selectedPath, setSelectedPath] = useState("general");
   const [showCelebration, setShowCelebration] = useState(false);
   const [celebrationMessage, setCelebrationMessage] = useState("");
-  const [behavioralModal, setBehavioralModal] = useState(null);
+  const [behavioralModal, setBehavioralModal] = useState<number | null>(null);
   const [behavioralAnswer, setBehavioralAnswer] = useState("");
-  const [completedQuests, setCompletedQuests] = useState(new Set());
+  const [completedQuests, setCompletedQuests] = useState<Set<number>>(new Set());
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState("today");
   const [showMilestone, setShowMilestone] = useState(false);
-  const [milestoneRewards, setMilestoneRewards] = useState(null);
+  const [milestoneRewards, setMilestoneRewards] = useState<MilestoneRewards | null>(null);
   const [showFreezeModal, setShowFreezeModal] = useState(false);
   const [now, setNow] = useState(Date.now());
 
@@ -453,7 +492,6 @@ export default function DailyChallenge() {
             {activeTab === "today" && (
               <TodayQuestTab
                 todayData={todayData}
-                dayNum={dayNum}
                 completedQuests={completedQuests}
                 onQuestComplete={handleQuestComplete}
                 onCompleteDay={handleCompleteDay}
@@ -469,11 +507,11 @@ export default function DailyChallenge() {
             )}
 
             {activeTab === "progress" && (
-              <ProgressTab progress={progress} reduced={reduced} />
+              <ProgressTab progress={progress} />
             )}
 
             {activeTab === "leaderboard" && (
-              <LeaderboardTab leaderboard={leaderboard} reduced={reduced} />
+              <LeaderboardTab leaderboard={leaderboard} />
             )}
           </div>
 
@@ -497,10 +535,23 @@ export default function DailyChallenge() {
 }
 
 function TodayQuestTab({
-  todayData, dayNum, completedQuests, onQuestComplete,
+  todayData, completedQuests, onQuestComplete,
   onCompleteDay, allDone, completing,
   behavioralModal, behavioralAnswer, setBehavioralAnswer,
   onBehavioralSubmit, onCloseBehavioral, reduced,
+}: {
+  todayData: TodayData | null;
+  completedQuests: Set<number>;
+  onQuestComplete: (index: number) => void;
+  onCompleteDay: () => void;
+  allDone: boolean;
+  completing: boolean;
+  behavioralModal: number | null;
+  behavioralAnswer: string;
+  setBehavioralAnswer: (value: string) => void;
+  onBehavioralSubmit: () => void;
+  onCloseBehavioral: () => void;
+  reduced: boolean;
 }) {
   if (!todayData) {
     return (
@@ -522,7 +573,7 @@ function TodayQuestTab({
           className="bg-accent-primary/5 border border-accent-primary/10 p-5 rounded-2xl mb-6"
         >
           <p className="text-primary italic font-medium">
-            "{todayData.mentor_message}"
+            &quot;{todayData.mentor_message}&quot;
           </p>
           <p className="text-xs text-secondary mt-2 font-mono">— {todayData.mentor_name || "Your Mentor"}</p>
         </motion.div>
@@ -590,7 +641,7 @@ function TodayQuestTab({
         <div className="card p-5 border border-default mb-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-secondary">Today's total Diamonds</p>
+              <p className="text-sm text-secondary">Today&apos;s total Diamonds</p>
               <p className="text-2xl font-display font-bold text-primary">
                 {todayData.total_today_xp || 0} <span className="text-sm text-secondary font-normal">base</span>
                 <span className="text-accent-primary"> +{todayData.daily_bonus_xp || 10} bonus</span>
@@ -665,7 +716,7 @@ function TodayQuestTab({
   );
 }
 
-function ProgressTab({ progress, reduced }) {
+function ProgressTab({ progress }: { progress: DailyProgress | null }) {
   if (!progress?.enrolled) {
     return <div className="card p-10 text-center text-secondary border border-default">Not enrolled</div>;
   }
@@ -729,7 +780,7 @@ function ProgressTab({ progress, reduced }) {
   );
 }
 
-function LeaderboardTab({ leaderboard, reduced }) {
+function LeaderboardTab({ leaderboard }: { leaderboard: LeaderboardData | null }) {
   const entries = leaderboard?.leaderboard || [];
 
   return (
@@ -783,7 +834,7 @@ function LeaderboardTab({ leaderboard, reduced }) {
   );
 }
 
-function MentorCard({ mentorName, todayData }) {
+function MentorCard({ mentorName, todayData }: { mentorName?: string; todayData: TodayData | null }) {
   return (
     <div className="card p-5 border border-default">
       <div className="flex items-center gap-3 mb-3">
@@ -796,13 +847,13 @@ function MentorCard({ mentorName, todayData }) {
         </div>
       </div>
       {todayData?.mentor_message && (
-        <p className="text-sm text-secondary italic">"{todayData.mentor_message}"</p>
+        <p className="text-sm text-secondary italic">&quot;{todayData.mentor_message}&quot;</p>
       )}
     </div>
   );
 }
 
-function RewardsCard({ dayNum }) {
+function RewardsCard({ dayNum }: { dayNum: number }) {
   const milestones = [
     { day: 7, label: "Week 1 Complete", diamonds: "700 Diamonds" },
     { day: 14, label: "Week 2 Complete", diamonds: "1,750 Diamonds" },
@@ -842,7 +893,7 @@ function RewardsCard({ dayNum }) {
   );
 }
 
-function StatsCard({ progress, status }) {
+function StatsCard({ progress }: { progress: DailyProgress | null; status?: DailyStatus | null }) {
   return (
     <div className="card p-5 border border-default">
       <h3 className="font-display font-bold text-primary mb-3 flex items-center gap-2">
@@ -877,7 +928,7 @@ const MILESTONE_ITEM_LABELS = {
   skip_boss: { label: "Skip Boss", icon: "🛡️", color: "text-red-500" },
 };
 
-function StreakMilestoneModal({ rewards, onClose }) {
+function StreakMilestoneModal({ rewards, onClose }: { rewards: MilestoneRewards; onClose: () => void }) {
   const { day, reward, newStreak } = rewards;
   const items = reward?.items || {};
   const entries = Object.entries(items);
