@@ -36,13 +36,19 @@ export const lessonRuntimeApi = {
     _studentId: string,
     action: string,
     payload: Record<string, unknown>,
+    stepId?: string,
   ) =>
     requestWithRetry<LessonRuntimeInteractResponse>(
       `/api/v1/lesson-runtime/${encodeURIComponent(sessionId)}/interact`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload, action, submission_id: payload.submission_id ?? crypto.randomUUID() }),
+        body: JSON.stringify({
+          ...payload,
+          action,
+          step_id: stepId,
+          submission_id: payload.submission_id ?? crypto.randomUUID(),
+        }),
       },
     ),
 

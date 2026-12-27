@@ -71,6 +71,7 @@ class StartSessionResponse(BaseModel):
 
 class InteractRequest(BaseModel):
     action: str = Field(..., min_length=1, max_length=80)
+    step_id: Optional[str] = Field(default=None, max_length=300)
     submission_id: Optional[str] = Field(default=None, max_length=200)
     seed: Optional[int] = None
     # Simulation exploration actions
@@ -196,6 +197,7 @@ async def interact(
         student_id=student_id,
         action=req.action,
         action_payload=action_payload,
+        requested_step_id=req.step_id,
     )
 
     if error:
@@ -211,6 +213,10 @@ async def interact(
             raise HTTPException(status_code=404, detail="Lesson not found")
         if error == "no_more_steps":
             raise HTTPException(status_code=400, detail="No more steps")
+        if error == "invalid_step_id":
+            raise HTTPException(status_code=400, detail="Invalid lesson step")
+        if error == "step_not_current":
+            raise HTTPException(status_code=409, detail="This visual is not available at the current lesson position")
         if error == "max_retries_exceeded":
             raise HTTPException(status_code=400, detail="Max retries exceeded")
         if error == "session_not_found":

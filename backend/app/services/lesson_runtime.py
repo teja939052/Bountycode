@@ -380,6 +380,7 @@ class LessonRuntime:
         student_id: str,
         action: str,
         action_payload: Dict[str, Any],
+        requested_step_id: Optional[str] = None,
     ) -> Tuple[Optional[InteractionResult], Optional[str]]:
         """Process a student interaction. Server-authoritative evaluation.
 
@@ -428,8 +429,26 @@ class LessonRuntime:
             if db_session.current_step_index >= len(steps):
                 return None, "no_more_steps"
 
-            step = steps[db_session.current_step_index]
-            step_id = f"{db_session.lesson_id}_step_{db_session.current_step_index}"
+            current_step_index = db_session.current_step_index
+            target_step_index = current_step_index
+            out_of_order = False
+            if requested_step_id is not None:
+                prefix = f"{db_session.lesson_id}_step_"
+                if not requested_step_id.startswith(prefix):
+                    return None, "invalid_step_id"
+                try:
+                    target_step_index = int(requested_step_id[len(prefix):])
+                except (TypeError, ValueError):
+                    return None, "invalid_step_id"
+                if not 0 <= target_step_index < len(steps):
+                    return None, "invalid_step_id"
+                out_of_order = target_step_index != current_step_index
+
+            step = steps[target_step_index]
+            engine_id = getattr(step, "simulation_engine_id", step.get("simulation_engine_id") if isinstance(step, dict) else None)
+            if out_of_order and not engine_id:
+                return None, "step_not_current"
+            step_id = f"{db_session.lesson_id}_step_{target_step_index}"
             attempt_number = len(
                 [s for s in db_session.submissions if s.get("step_id") == step_id]
             ) + 1
@@ -438,7 +457,6 @@ class LessonRuntime:
                 return None, "max_retries_exceeded"
 
             # Evaluate using simulation engine if attached, else default evaluator
-            engine_id = getattr(step, "simulation_engine_id", step.get("simulation_engine_id") if isinstance(step, dict) else None)
             if engine_id:
                 result = self._evaluate_simulation_step(
                     step, action, action_payload, db_session, step_id, engine_id
@@ -492,14 +510,16 @@ class LessonRuntime:
 
             # Transition state
             new_state = result.next_state
-            if new_state == LessonState.TRANSITIONING:
+            if new_state == LessonState.TRANSITIONING and not out_of_order:
                 db_session.current_step_index += 1
                 new_state = LessonState.PRESENTING
 
             # Check completion using the actual lesson definition
-            if db_session.current_step_index >= len(steps):
+            if not out_of_order and db_session.current_step_index >= len(steps):
                 db_session.completed = True
                 new_state = LessonState.COMPLETED
+            elif out_of_order and new_state == LessonState.TRANSITIONING:
+                new_state = LessonState.PRESENTING
 
             await repo.update(db_session.id, {
                 "current_step_index": db_session.current_step_index,

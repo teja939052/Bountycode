@@ -301,13 +301,15 @@ export default function LessonPlayer() {
     if (!lesson) return;
     setStepError("");
     setCtInteracted(true);
-    if (!runtimeSession) return;
+    const activeStep = lesson.steps[currentStep];
+    if (!runtimeSession || !activeStep?.simulation_engine_id) return;
     try {
       const result = await api.lessonRuntime.submitInteraction(
         runtimeSession.session_id,
         runtimeSession.student_id,
         action,
         { ...payload, submission_id: `visual_${lessonSlug}_${currentStep}_${Date.now()}` },
+        `${lessonSlug}_step_${currentStep}`,
       );
       if (result.correct === false) {
         setStepError(result.feedback || "Try the interaction again.");
