@@ -69,8 +69,12 @@ def test_release_audit_keeps_structural_and_release_status_separate(tmp_path):
     assert item["schema_valid"] is True
     assert item["canonical_contract_valid"] is True
     assert item["automated_checks_clear"] is True
-    assert item["reviewed"] is True
-    assert item["release_eligible"] is True
+    assert item["reviewed"] is False
+    assert item["acceptance"]["content_complete"]["state"] == "complete"
+    assert item["acceptance"]["assessment"]["state"] == "blocked"
+    assert item["acceptance"]["human_review"]["state"] == "blocked"
+    assert item["release_eligible"] is False
+    assert "human_review_evidence_missing" in item["blocker_ids"]
 
 
 def test_release_audit_does_not_treat_missing_review_metadata_as_ready(tmp_path):
@@ -87,3 +91,23 @@ def test_release_audit_does_not_treat_missing_review_metadata_as_ready(tmp_path)
     assert report["human_reviewed"] == 0
     assert report["release_eligible"] == 0
     assert report["blockers"]["release_metadata_missing"] == 1
+
+
+def test_module_report_counts_each_acceptance_field_and_keeps_module_identity(tmp_path):
+    path = tmp_path / "coding.variables.audit_fixture.01.json"
+    path.write_text(json.dumps(_package()), encoding="utf-8")
+
+    report = audit_versioned_packages(tmp_path)
+
+    assert report["package_files"] == 1
+    assert report["acceptance_counts"]["content_complete"] == 1
+    assert report["acceptance_counts"]["assessment"] == 0
+    assert report["acceptance_counts"]["diagnostic"] == 0
+    assert report["acceptance_counts"]["repair"] == 0
+    assert report["acceptance_counts"]["compiler"] == 0
+    assert report["acceptance_counts"]["browser"] == 0
+    assert report["acceptance_counts"]["human_review"] == 0
+    module = report["module_inventory"][0]
+    assert module["module_id"] == "coding.variables.audit_fixture.01"
+    assert module["source_file"].endswith("coding.variables.audit_fixture.01.json")
+    assert "human_review_evidence_missing" in module["blocker_ids"]
