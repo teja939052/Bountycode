@@ -298,6 +298,13 @@ export default function LessonLab() {
   }
 
   const isLastStep = currentStepIndex >= lesson.steps.length - 1;
+  const isTeachingStep = Boolean(currentStep && [
+    "explain",
+    "discover",
+    "intuition",
+    "teach",
+    "demonstrate",
+  ].includes(currentStep.step_type));
 
   return (
     <div className="min-h-screen bg-canvas">
@@ -395,6 +402,23 @@ export default function LessonLab() {
               {stepError && (
                 <div className="mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-400/20">
                   <span className="text-xs text-rose-600">{stepError}</span>
+                </div>
+              )}
+
+              {isTeachingStep && phase === "learn" && (
+                <div className="flex items-center justify-between gap-4 rounded-lg border border-border bg-surface-elevated px-4 py-3">
+                  <p className="text-xs leading-5 text-text-muted">
+                    Read the explanation, then continue to the next notebook step.
+                  </p>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => void handleWidgetAction("continue")}
+                    disabled={!sessionId || !sessionStudentId}
+                    aria-label={isLastStep ? "Finish lesson" : "Continue to next lesson step"}
+                  >
+                    {isLastStep ? "Finish lesson" : "Continue"}
+                  </Button>
                 </div>
               )}
             </div>

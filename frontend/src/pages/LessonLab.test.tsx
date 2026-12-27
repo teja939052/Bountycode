@@ -109,4 +109,36 @@ describe("LessonLab learning contract", () => {
     expect(await screen.findByRole("heading", { name: "Build the change" })).toBeInTheDocument();
     expect(mocks.api.lessonRuntime.startSession).toHaveBeenCalledWith("percentages-01");
   });
+
+  it("advances an explanatory notebook step through the canonical runtime", async () => {
+    const user = userEvent.setup();
+    const notebookLesson = {
+      ...lesson,
+      steps: [
+        { id: "why-1", step_type: "explain", title: "Why this matters", content: "A percentage compares a part with a whole." },
+        { id: "predict-1", step_type: "predict", title: "Predict the change", options: [{ id: "correct", text: "The value increases" }], correct_index: 0 },
+      ],
+    };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => notebookLesson }));
+    mocks.api.lessonRuntime.submitInteraction.mockResolvedValue({
+      correct: null,
+      score: 0,
+      max_score: 0,
+      feedback: "Teaching step completed.",
+      next_state: "transitioning",
+      misconception_id: null,
+    });
+
+    renderLesson();
+
+    expect(await screen.findByRole("heading", { name: "Why this matters" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Continue to next lesson step" }));
+
+    expect(mocks.api.lessonRuntime.submitInteraction).toHaveBeenCalledWith(
+      "session-1",
+      "student-1",
+      "continue",
+      expect.objectContaining({ submission_id: expect.stringContaining("lab_") }),
+    );
+  });
 });
