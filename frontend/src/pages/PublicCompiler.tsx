@@ -1484,6 +1484,11 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                     <span className={`rounded-full px-3 py-1 text-[11px] font-bold ${activeVisualFrame.kind === "error" ? "bg-[#fff0ed] text-[#a33a2b]" : "bg-[#e7f4ea] text-[#1f7a5c]"}`}>{activeVisualFrame.kind}</span>
                   </div>
                   <p className="mt-2 text-sm leading-6 text-[#526158]">{activeVisualFrame.detail}</p>
+                  <div className="bf-event-strip" aria-label="Execution event">
+                    <div><span>LINE</span><strong>{activeVisualFrame.line ?? "—"}</strong></div>
+                    <div><span>OPERATION</span><strong>{activeVisualFrame.event?.label ?? activeVisualFrame.title}</strong></div>
+                    <div><span>STATE</span><strong>{Object.keys(activeVisualFrame.variables).length ? `${Object.keys(activeVisualFrame.variables).length} value${Object.keys(activeVisualFrame.variables).length === 1 ? "" : "s"} tracked` : "No state emitted"}</strong></div>
+                  </div>
                   <div className="mt-4 flex items-center gap-2" aria-label="Execution Cinema controls">
                     <button type="button" onClick={() => { setVisualPlaying(false); setVisualFrameIndex((index) => Math.max(0, index - 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Previous visual frame"><ChevronLeft size={15} /></button>
                     <button type="button" onClick={() => setVisualPlaying((playing) => !playing)} className="inline-flex items-center gap-2 rounded-lg bg-[#1f7a5c] px-3 py-2 text-xs font-bold text-white hover:bg-[#185d46]" aria-label={visualPlaying ? "Pause visual replay" : "Play visual replay"}>{visualPlaying ? <Pause size={14} /> : <Play size={14} />} {visualPlaying ? "Pause" : "Play"}</button>
@@ -1595,3 +1600,4 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     </div>
   );
 }
+
