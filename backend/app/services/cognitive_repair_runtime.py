@@ -16,6 +16,9 @@ PREFIX="cognitive-repair:"
 
 async def _owned(session, uid, mission_id):
     await _lock_user(session,uid)
+    # Keep completed missions readable so a retry of the final answer can
+    # replay its persisted DTO after the mission was closed.  New work still
+    # requires an open mission in advance() / answer().
     record=(await session.execute(select(RepairMission,Skill.name).join(
         Skill,Skill.id==RepairMission.skill_id).where(RepairMission.id==mission_id,
         RepairMission.user_id==uid,Skill.is_active.is_(True)).with_for_update(of=RepairMission))).one_or_none()
