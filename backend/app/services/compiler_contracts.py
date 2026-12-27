@@ -10,6 +10,7 @@ stdin/stdout problem when the function contract is malformed or unsupported.
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from typing import Any, Mapping, Optional, Sequence
@@ -707,7 +708,10 @@ def safe_execution_result(
     expected_total = len(cases)
     raw_passed_count = raw_result.get("passed_count")
     raw_total_count = raw_result.get("total_count")
+    raw_score = raw_result.get("score")
     indices: list[int] = []
+    trusted_passed_count: Optional[int] = None
+    trusted_score: Optional[float] = None
     evidence_valid = (
         expected_total > 0
         and raw_result.get("success") is True
@@ -727,12 +731,23 @@ def safe_execution_result(
                 evidence_valid = False
                 break
             indices.append(index)
-        evidence_valid = evidence_valid and sorted(indices) == list(range(1, expected_total + 1))
+        if evidence_valid and sorted(indices) == list(range(1, expected_total + 1)):
+            trusted_passed_count = sum(item["passed"] is True for item in raw_items)
+            trusted_score = round(trusted_passed_count / expected_total * 100, 1)
+            evidence_valid = (
+                type(raw_passed_count) is int
+                and raw_passed_count == trusted_passed_count
+                and type(raw_score) in (int, float)
+                and math.isfinite(float(raw_score))
+                and float(raw_score) == trusted_score
+            )
+        else:
+            evidence_valid = False
 
     # Never let a malformed executor payload become a zero-score completed
     # assessment.  The expected count comes from the released contract, not
     # from an executor response that may be truncated or spoofed.
-    passed_count = raw_passed_count if evidence_valid else 0
+    passed_count = trusted_passed_count if evidence_valid else 0
     total_count = expected_total
     state = execution_state(raw_result)
     if state == "completed" and not evidence_valid:
@@ -779,7 +794,7 @@ def safe_execution_result(
         "all_passed": evidence_valid and state == "completed" and passed_count == total_count,
         "passed_count": passed_count,
         "total_count": total_count,
-        "score": float(raw_result.get("score") or 0),
+        "score": trusted_score if evidence_valid else 0.0,
         "summary": summary,
         "results": public_results,
     }

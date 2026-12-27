@@ -62,7 +62,13 @@ class SkillStates:
         return SimpleNamespace(mastery_level="level_2", score=40)
 
 
-def make_service(*, evidence_type="independent", server_graded=True, hints_used=0):
+def make_service(
+    *,
+    evidence_type="independent",
+    server_graded=True,
+    hints_used=0,
+    question_payload=None,
+):
     user_id = uuid4()
     attempt_id = uuid4()
     skill_id = uuid4()
@@ -121,11 +127,14 @@ def make_service(*, evidence_type="independent", server_graded=True, hints_used=
         return [{"skill_id": selected_skill, "available": 1}]
 
     async def get_question(question_id, **kwargs):
-        return {
+        return question_payload or {
             "id": question_id,
             "type": "aptitude",
             "format": "single",
             "skill_id": "aptitude.percentages",
+            "version": "release-2026-01",
+            "pattern": "percentages",
+            "examples": [{"input": [1000, 20, 20], "expected": 960}],
         }
 
     service = QuestionIntelligenceService(
@@ -171,6 +180,21 @@ async def test_incorrect_trusted_attempt_returns_targeted_repair_and_independent
     assert first["mastery"]["advance_allowed"] is False
     assert first["mastery"]["gate"] == "independent_retest"
     assert first["srs"]["status"] == "scheduled"
+    assert first["visualization"]["status"] == "available"
+    assert first["visualization"]["binding"] == {
+        "question_id": "trusted-aptitude-1",
+        "content_version": "release-2026-01",
+        "input_source": "released_question.examples[0]",
+    }
+    assert first["visualization"]["request"] == {
+        "topic": "aptitude.percentages",
+        "pattern": "aptitude.percentages",
+        "input_data": {"base": 1000, "up": 20, "down": 20},
+        "speed": 1.0,
+        "playback": {"mode": "manual", "start_step": 0, "loop": False},
+    }
+    assert first["visualization"]["context"]["question_id"] == "trusted-aptitude-1"
+    assert first["visualization"]["context"]["diagnosis_codes"] == first["diagnosis"]["codes"]
     assert len(creator_calls) == 1
 
     # The second call reuses the persisted open mission and returns the same
@@ -217,3 +241,25 @@ async def test_conflicting_score_and_passed_fields_are_not_promoted_to_diagnosis
     assert result["diagnosis"]["codes"] == []
     assert result["repair"]["plan"] is None
     assert len(creator_calls) == 0
+
+
+@pytest.mark.asyncio
+async def test_visualization_never_uses_engine_defaults_without_released_input():
+    service, user_id, attempt_id, _missions, creator_calls = make_service(
+        question_payload={
+            "id": "trusted-aptitude-1",
+            "type": "aptitude",
+            "format": "single",
+            "skill_id": "aptitude.percentages",
+            "version": "release-2026-01",
+            "pattern": "percentages",
+            "examples": [],
+        }
+    )
+
+    result = await service.analyze_incorrect_attempt(user_id, attempt_id)
+
+    assert result["visualization"]["status"] == "unsupported"
+    assert result["visualization"]["request"] is None
+    assert "structured visible input" in result["visualization"]["reason"]
+    assert len(creator_calls) == 1

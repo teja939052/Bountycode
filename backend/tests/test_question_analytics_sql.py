@@ -223,6 +223,50 @@ def test_postgres_helpers_use_aggregate_sql_and_page_detail_queries():
         assert "LIMIT" in item and "OFFSET" in item
 
 
+def test_founder_rollups_partition_retention_and_skill_progress_per_student():
+    cutoff = NOW - timedelta(days=30)
+    founder_question_sql = str(
+        analytics._question_summary_statement(None, cutoff=cutoff, current=NOW).compile(
+            dialect=postgresql.dialect()
+        )
+    ).upper()
+    founder_skill_sql = str(
+        analytics._skill_summary_statement(None, cutoff=cutoff, current=NOW).compile(
+            dialect=postgresql.dialect()
+        )
+    ).upper()
+
+    assert "PARTITION BY LEARNING_ATTEMPTS.USER_ID, LEARNING_ATTEMPTS.QUESTION_ID" in founder_question_sql
+    assert "GROUP BY QUESTION_ATTEMPTS_RANKED.USER_ID, QUESTION_ATTEMPTS_RANKED.QUESTION_ID" in founder_question_sql
+    assert "PARTITION BY LEARNING_ATTEMPTS.USER_ID, LEARNING_ATTEMPTS.SKILL_ID" in founder_skill_sql
+    assert "GROUP BY SKILL_ATTEMPTS_RANKED.USER_ID, SKILL_ATTEMPTS_RANKED.SKILL_ID" in founder_skill_sql
+
+
+@pytest.mark.asyncio
+async def test_founder_projection_keeps_a_different_students_pass_out_of_retention():
+    session = _FakeSession(_responses(distinct_students=5))
+
+    result = await analytics.get_founder_question_analytics(
+        session,
+        now=NOW,
+        consent_granted=True,
+    )
+
+    question_summary = next(
+        statement
+        for statement in session.statements
+        if statement.get_execution_options().get("question_analytics_query") == "question_summary"
+    )
+    compiled = str(question_summary.compile(dialect=postgresql.dialect())).upper()
+
+    # The fake response represents one retained student-question pair.  The
+    # SQL must form that pair before the cohort summary, so another student's
+    # later pass cannot change the first student's latest_passed value.
+    assert result["metrics"]["retention"]["retained_questions"] == 1
+    assert "LEARNING_ATTEMPTS.USER_ID" in compiled
+    assert "QUESTION_ATTEMPTS_RANKED.USER_ID" in compiled
+
+
 def test_detail_page_validation_keeps_the_database_query_bounded():
     with pytest.raises(ValueError):
         analytics._pagination(1, 101)

@@ -227,6 +227,86 @@ def test_safe_result_rejects_completed_zero_of_zero_and_missing_case_evidence():
     assert "Invalid grading evidence" in result["summary"]
 
 
+def test_safe_result_derives_count_and_score_from_strict_case_outcomes():
+    question = _question()
+    contract = normalize_contract(question, "python")
+    cases = normalize_test_cases(question, contract)
+
+    result = safe_execution_result(
+        {
+            "success": True,
+            "passed_count": 1,
+            "total_count": 2,
+            "score": 50,
+            "results": [
+                {"test_case_index": 1, "passed": True, "actual": "1"},
+                {"test_case_index": 2, "passed": False, "actual": "2"},
+            ],
+        },
+        contract,
+        cases,
+    )
+
+    assert result["grading_valid"] is True
+    assert result["passed_count"] == 1
+    assert result["score"] == 50.0
+    assert result["all_passed"] is False
+
+
+def test_safe_result_rejects_executor_passed_count_mismatch():
+    question = _question()
+    contract = normalize_contract(question, "python")
+    cases = normalize_test_cases(question, contract)
+
+    result = safe_execution_result(
+        {
+            "success": True,
+            "passed_count": 1,
+            "total_count": 2,
+            "score": 100,
+            "results": [
+                {"test_case_index": 1, "passed": True, "actual": "1"},
+                {"test_case_index": 2, "passed": True, "actual": "3"},
+            ],
+        },
+        contract,
+        cases,
+    )
+
+    assert result["grading_valid"] is False
+    assert result["execution_state"] == "failed"
+    assert result["passed_count"] == 0
+    assert result["score"] == 0.0
+    assert result["all_passed"] is False
+
+
+def test_safe_result_rejects_executor_score_mismatch():
+    question = _question()
+    contract = normalize_contract(question, "python")
+    cases = normalize_test_cases(question, contract)
+
+    result = safe_execution_result(
+        {
+            "success": True,
+            "passed_count": 1,
+            "total_count": 2,
+            "score": 100,
+            "results": [
+                {"test_case_index": 1, "passed": True, "actual": "1"},
+                {"test_case_index": 2, "passed": False, "actual": "2"},
+            ],
+        },
+        contract,
+        cases,
+    )
+
+    assert result["grading_valid"] is False
+    assert result["execution_state"] == "failed"
+    assert result["passed_count"] == 0
+    assert result["score"] == 0.0
+    assert result["all_passed"] is False
+
+
 def test_assessment_draft_contract_is_read_without_being_downgraded():
     question = _question(
         assessment_draft={

@@ -811,15 +811,16 @@ def _question_rollup_statement(
     current: datetime,
 ) -> Any:
     first_rank = func.row_number().over(
-        partition_by=LearningAttempt.question_id,
+        partition_by=(LearningAttempt.user_id, LearningAttempt.question_id),
         order_by=(LearningAttempt.created_at.asc(), LearningAttempt.id.asc()),
     ).label("first_rank")
     last_rank = func.row_number().over(
-        partition_by=LearningAttempt.question_id,
+        partition_by=(LearningAttempt.user_id, LearningAttempt.question_id),
         order_by=(LearningAttempt.created_at.desc(), LearningAttempt.id.desc()),
     ).label("last_rank")
     ranked = (
         select(
+            LearningAttempt.user_id.label("user_id"),
             LearningAttempt.question_id.label("question_id"),
             case(
                 (
@@ -854,7 +855,7 @@ def _question_rollup_statement(
             ).label("latest_passed"),
         )
         .select_from(ranked)
-        .group_by(ranked.c.question_id)
+        .group_by(ranked.c.user_id, ranked.c.question_id)
         .subquery("question_rollup")
     )
 
@@ -938,15 +939,16 @@ def _skill_rollup_statement(
     current: datetime,
 ) -> Any:
     first_rank = func.row_number().over(
-        partition_by=LearningAttempt.skill_id,
+        partition_by=(LearningAttempt.user_id, LearningAttempt.skill_id),
         order_by=(LearningAttempt.created_at.asc(), LearningAttempt.id.asc()),
     ).label("first_rank")
     last_rank = func.row_number().over(
-        partition_by=LearningAttempt.skill_id,
+        partition_by=(LearningAttempt.user_id, LearningAttempt.skill_id),
         order_by=(LearningAttempt.created_at.desc(), LearningAttempt.id.desc()),
     ).label("last_rank")
     ranked = (
         select(
+            LearningAttempt.user_id.label("user_id"),
             LearningAttempt.skill_id.label("skill_id"),
             LearningAttempt.score.label("score"),
             first_rank,
@@ -968,7 +970,7 @@ def _skill_rollup_statement(
             func.max(case((ranked.c.last_rank == 1, ranked.c.score), else_=None)).label("last_score"),
         )
         .select_from(ranked)
-        .group_by(ranked.c.skill_id)
+        .group_by(ranked.c.user_id, ranked.c.skill_id)
         .subquery("skill_rollup")
     )
 
@@ -1469,8 +1471,8 @@ async def _get_sql_question_analytics(
         )
 
     retention_definition = (
-        "A question is retained when its latest persisted attempt is passed after "
-        "the same question was attempted on at least two UTC dates."
+        "A student-question pair is retained when its latest persisted attempt is passed "
+        "after the same student attempted that question on at least two UTC dates."
     )
     if not eligible_questions:
         retention_metric = _insufficient(
@@ -1489,7 +1491,10 @@ async def _get_sql_question_analytics(
             rate=_round(retained_questions / eligible_questions),
         )
 
-    skill_definition = "Last minus first server-persisted score per skill with at least two scored attempts."
+    skill_definition = (
+        "Last minus first server-persisted score per student-skill pair with at least "
+        "two scored attempts."
+    )
     if not skills:
         skill_metric = _insufficient(skill_definition, skills=0, average_delta=None)
     else:
