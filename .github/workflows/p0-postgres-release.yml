@@ -24,7 +24,8 @@ jobs:
     env:
       # These URLs are intentionally local to the disposable service below.
       # The tests reject non-local or non-bountycode_test targets.
-      BOUNTYCODE_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bountycode_test?sslmode=disable
+      BOUNTYCODE_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bountycode_test
+      SUPABASE_CLI_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bountycode_test?sslmode=disable
       BOUNTYCODE_TEST_DATABASE_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
       SUPABASE_DB_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
       AUTH_PROVIDER: legacy
@@ -93,7 +94,7 @@ jobs:
           version: 2.122.1
 
       - name: Apply canonical Supabase migrations
-        run: supabase db push --db-url "$BOUNTYCODE_MIGRATION_DATABASE_URL" --include-all --yes
+        run: supabase db push --db-url "$SUPABASE_CLI_DATABASE_URL" --include-all --yes
 
       - name: Verify migrated schema and residency rules
         run: python -m pytest tests/test_supabase_migration_compatibility.py -q --tb=short
