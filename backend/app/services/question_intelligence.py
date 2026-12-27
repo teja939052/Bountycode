@@ -1,0 +1,640 @@
+"""Question-to-mastery orchestration over persisted learning evidence.
+
+This module is deliberately a coordinator, not another grader or mastery
+engine.  It reads an already persisted :class:`LearningAttempt`, derives
+deterministic signals from the server-owned failure fields, delegates repair
+plan construction/mission reuse to the existing services, and exposes the
+server-owned retest gate.
+
+No client-supplied diagnosis is trusted as truth, no question content is
+written to PostgreSQL, and this service never writes rewards or mastery.
+"""
+from __future__ import annotations
+
+from dataclasses import asdict
+from datetime import datetime
+from typing import Any, Awaitable, Callable, Iterable, Optional
+from uuid import UUID
+
+from app.models.learning_event import ALL_DIAGNOSIS_CODES
+from app.repositories.learning import (
+    LearnerSkillStateRepository,
+    LearningAttemptRepository,
+    LearningEvidenceRepository,
+    RepairMissionRepository,
+    ReviewCardRepository,
+    SkillRepository,
+)
+from app.services.diagnosis import (
+    build_repair_plan,
+    diagnose_question_failure,
+)
+from app.services.misconception_intelligence import (
+    build_repair_plan as build_misconception_repair_plan,
+    diagnose_misconceptions,
+)
+
+
+RepairCreator = Callable[..., Awaitable[Any]]
+QuestionSelector = Callable[..., Awaitable[Any]]
+
+
+def _as_uuid(value: Any) -> Optional[UUID]:
+    if isinstance(value, UUID):
+        return value
+    try:
+        return UUID(str(value)) if value else None
+    except (TypeError, ValueError, AttributeError):
+        return None
+
+
+def _string(value: Any) -> Optional[str]:
+    if value is None:
+        return None
+    value = str(value).strip()
+    return value or None
+
+
+def _mapping(value: Any) -> dict:
+    return dict(value) if isinstance(value, dict) else {}
+
+
+def _first(mapping_values: Iterable[dict], *keys: str, default: Any = None) -> Any:
+    for mapping in mapping_values:
+        for key in keys:
+            if key in mapping and mapping[key] is not None:
+                return mapping[key]
+    return default
+
+
+def _valid_codes(values: Any) -> list[str]:
+    if not isinstance(values, (list, tuple, set)):
+        return []
+    return [str(value) for value in values if str(value) in ALL_DIAGNOSIS_CODES]
+
+
+def _merge_codes(*groups: Iterable[str]) -> list[str]:
+    merged: list[str] = []
+    for group in groups:
+        for code in group:
+            if code in ALL_DIAGNOSIS_CODES and code not in merged:
+                merged.append(code)
+    return merged[:4]
+
+
+def _subject_for(skill_name: Optional[str], question: dict, q_type: Optional[str]) -> Optional[str]:
+    explicit = _string(question.get("subject"))
+    if explicit:
+        return explicit.lower()
+
+    label = (skill_name or "").lower()
+    if label.startswith("aptitude."):
+        return "aptitude"
+    if label.startswith("dsa."):
+        return "dsa"
+    if label.startswith("sql."):
+        return "sql"
+    if label.startswith("ct.") or "computational_thinking" in label:
+        return "computational_thinking"
+    if q_type and (q_type == "coding" or "code" in q_type):
+        return "programming"
+    return None
+
+
+def _question_type(question: dict, metadata: dict, skill_name: Optional[str]) -> Optional[str]:
+    value = _first((metadata, question), "q_type", "question_type", "type", "format")
+    if value is not None:
+        return str(value).strip().lower() or None
+    if skill_name and any(token in skill_name.lower() for token in ("code", "program", "dsa")):
+        return "coding"
+    return None
+
+
+def _iso(value: Any) -> Optional[str]:
+    if isinstance(value, datetime):
+        return value.isoformat()
+    return _string(value)
+
+
+class QuestionIntelligenceService:
+    """Read an incorrect attempt and coordinate its canonical repair loop.
+
+    Repository and engine arguments are injectable so the behavioral contract
+    can be tested with in-memory repositories without a live database.  The
+    route uses the real PostgreSQL repositories and existing repair/question
+    selection services by default.
+    """
+
+    def __init__(
+        self,
+        session: Any,
+        *,
+        attempt_repo: Any = None,
+        evidence_repo: Any = None,
+        skill_repo: Any = None,
+        mission_repo: Any = None,
+        review_card_repo: Any = None,
+        skill_state_repo: Any = None,
+        repair_creator: Optional[RepairCreator] = None,
+        question_selector: Optional[QuestionSelector] = None,
+        question_getter: Optional[Callable[..., Awaitable[Optional[dict]]]] = None,
+    ) -> None:
+        self.session = session
+        self.attempt_repo = attempt_repo or LearningAttemptRepository(session)
+        self.evidence_repo = evidence_repo or LearningEvidenceRepository(session)
+        self.skill_repo = skill_repo or SkillRepository(session)
+        self.mission_repo = mission_repo or RepairMissionRepository(session)
+        self.review_card_repo = review_card_repo or ReviewCardRepository(session)
+        self.skill_state_repo = skill_state_repo or LearnerSkillStateRepository(session)
+        self.repair_creator = repair_creator
+        self.question_selector = question_selector
+        self.question_getter = question_getter
+
+    async def analyze_incorrect_attempt(self, user_id: str | UUID, attempt_id: str | UUID) -> dict:
+        """Return a deterministic diagnosis/repair/retest projection.
+
+        The operation is idempotent: it only reads the attempt/evidence and
+        reuses the existing open repair mission for the skill.  When a mission
+        is absent, the existing ``repair_service.create_repair_mission``
+        function is called; that function is itself an idempotent reuse/create
+        boundary.  No reward or mastery writer is called here.
+        """
+        uid = _as_uuid(user_id)
+        aid = _as_uuid(attempt_id)
+        if uid is None or aid is None:
+            return self._invalid_evidence(str(user_id), str(attempt_id), "invalid_identity")
+
+        attempt = await self.attempt_repo.get_by_id(aid)
+        if attempt is None or _as_uuid(getattr(attempt, "user_id", None)) != uid:
+            return self._not_found(str(uid), str(aid))
+
+        if getattr(attempt, "passed", None) is True:
+            return {
+                "user_id": str(uid),
+                "attempt_id": str(aid),
+                "status": "not_incorrect",
+                "reason": "Question intelligence only accepts incorrect attempts.",
+                "diagnosis": {"status": "not_applicable", "codes": [], "misconceptions": []},
+                "repair": {"status": "not_created", "mission_id": None, "plan": None},
+                "retest": {"required": False, "status": "not_required"},
+                "mastery": {"advance_allowed": True, "gate": "not_applicable"},
+            }
+
+        evidence_rows = await self.evidence_repo.get_by_attempt(aid)
+        evidence = evidence_rows[0] if evidence_rows else None
+        metadata = _mapping(getattr(attempt, "attempt_metadata", None))
+        evidence_data = _mapping(getattr(evidence, "evidence_data", None))
+        source_data = (metadata, evidence_data)
+
+        failure_fields = {
+            "score": getattr(attempt, "score", None),
+            "passed": getattr(attempt, "passed", None),
+            "time_spent_seconds": _first(source_data, "time_spent_seconds", "time_spent", default=None),
+            "hints_used": _first(source_data, "hints_used", "hint_count", default=None),
+            "attempt_number": _first(source_data, "attempt_number", default=getattr(attempt, "attempt_number", None)),
+            "error_message": _first(source_data, "error_message", "failure_reason", "error", default=None),
+            "error_type": _first(source_data, "error_type", "failure_type", default=None),
+            "passed_count": _first(source_data, "passed_count", default=None),
+            "total": _first(source_data, "total", "total_cases", "total_count", default=None),
+            "all_passed": _first(source_data, "all_passed", default=None),
+        }
+
+        question = await self._question_for_attempt(attempt, metadata)
+        skill = await self._skill_for_attempt(attempt)
+        skill_name = _string(getattr(skill, "name", None)) or _string(getattr(attempt, "skill_id", None))
+        q_type = _question_type(question, metadata, skill_name)
+        subject = _subject_for(skill_name, question, q_type)
+
+        insufficient_reason = self._evidence_problem(attempt, evidence, metadata, failure_fields, skill)
+        if insufficient_reason is not None:
+            return self._insufficient(
+                str(uid),
+                str(aid),
+                reason=insufficient_reason,
+                failure_fields=failure_fields,
+                subject=subject,
+                evidence_type=_string(getattr(attempt, "evidence_type", None)),
+            )
+
+        score = float(getattr(attempt, "score", 0) or 0)
+        time_spent = self._nonnegative_int(failure_fields["time_spent_seconds"])
+        hints_used = self._nonnegative_int(failure_fields["hints_used"])
+        diagnostic_metadata = {
+            "all_passed": failure_fields["all_passed"] is True,
+            "passed_count": self._int_or_zero(failure_fields["passed_count"]),
+            "total": self._int_or_zero(failure_fields["total"]),
+            "time_pressure": failure_fields["error_type"] in {"timeout", "time_limit", "timed_out"},
+            "time_spent": time_spent,
+            "hints_used": hints_used,
+        }
+        diagnosis = diagnose_question_failure(
+            score,
+            _string(_first(source_data, "answer_text", "answer", default="")) or "",
+            q_type or "unknown",
+            {},
+            metadata=diagnostic_metadata,
+        )
+        computed_codes = _valid_codes(diagnosis.get("codes"))
+        # Older canonical attempts persist server-derived codes.  They are
+        # retained as corroborating evidence, but invalid/client-shaped labels
+        # never enter the orchestration.
+        recorded_codes = _merge_codes(
+            _valid_codes(metadata.get("diagnosis_codes")),
+            _valid_codes(evidence_data.get("diagnosis_codes")),
+        )
+        codes = _merge_codes(computed_codes, recorded_codes)
+
+        activity_context = {
+            "error_message": _string(failure_fields["error_message"]) or "",
+            "error_type": _string(failure_fields["error_type"]),
+            "score": score,
+            "passed": False,
+            "hints_used": hints_used,
+            "time_spent_seconds": time_spent,
+        }
+        misconception_matches = (
+            diagnose_misconceptions(codes, activity_context, subject)
+            if subject else []
+        )
+        plan = build_repair_plan(
+            diagnosis_codes=codes,
+            score=score,
+            time_spent_seconds=time_spent,
+            hints_used=hints_used,
+            skill_id=skill_name,
+        )
+        if misconception_matches:
+            primary = misconception_matches[0]
+            steps = build_misconception_repair_plan(
+                primary,
+                {
+                    "attempt_id": str(aid),
+                    "skill_id": skill_name,
+                    "diagnosis_codes": codes,
+                    "observed_failure": failure_fields,
+                },
+            )
+            plan["misconception"] = primary
+            plan["steps"] = [asdict(step) for step in steps]
+
+        mission = await self._ensure_mission(uid, attempt, evidence, skill, skill_name)
+        mission_id = self._mission_id(mission)
+        retest = await self._retest_projection(uid, mission_id, skill_name)
+        mastery = await self._mastery_projection(uid, skill, retest)
+        srs = await self._srs_projection(uid, skill, skill_name)
+
+        return {
+            "user_id": str(uid),
+            "attempt_id": str(aid),
+            "status": "repair_pending",
+            "evidence": {
+                "quality": "trusted_independent_failure",
+                "server_graded": True,
+                "trust_status": "TRUSTED",
+                "evidence_type": "independent",
+                "failure_fields": failure_fields,
+            },
+            "diagnosis": {
+                "status": "observed",
+                "source": "deterministic_failure_fields",
+                "subject": subject or "unknown",
+                "question_type": q_type or "unknown",
+                "codes": codes,
+                "computed_codes": computed_codes,
+                "recorded_codes": recorded_codes,
+                "reason": diagnosis.get("reason"),
+                "misconceptions": misconception_matches,
+            },
+            "repair": {
+                "status": "open" if mission_id else "plan_ready",
+                "mission_id": mission_id,
+                "plan": plan,
+                "engine": "diagnosis + repair_service",
+            },
+            "retest": retest,
+            "mastery": mastery,
+            "srs": srs,
+        }
+
+    async def _question_for_attempt(self, attempt: Any, metadata: dict) -> dict:
+        if self.question_getter is None:
+            from app.services.question_store import get_grading_question
+
+            getter = get_grading_question
+        else:
+            getter = self.question_getter
+        question_id = _string(getattr(attempt, "question_id", None))
+        if not question_id:
+            return {}
+        version = _string(metadata.get("content_version"))
+        try:
+            result = await getter(
+                question_id,
+                session=self.session,
+                version=version,
+                allow_reserved=True,
+            )
+        except TypeError:
+            # Small fake getters used by behavior tests may only accept the
+            # question identity; production always takes the guarded path.
+            result = await getter(question_id)
+        except Exception:
+            # A revoked/missing release does not erase persisted failure
+            # evidence.  It simply leaves question-specific signals unknown.
+            return {}
+        return result if isinstance(result, dict) else {}
+
+    async def _skill_for_attempt(self, attempt: Any) -> Any:
+        value = getattr(attempt, "skill_id", None)
+        skill_uuid = _as_uuid(value)
+        if skill_uuid is not None:
+            skill = await self.skill_repo.get_by_id(skill_uuid)
+            if skill is not None:
+                return skill
+        if value is not None and hasattr(self.skill_repo, "get_by_name"):
+            return await self.skill_repo.get_by_name(str(value))
+        return None
+
+    @staticmethod
+    def _evidence_problem(
+        attempt: Any,
+        evidence: Any,
+        metadata: dict,
+        fields: dict,
+        skill: Any,
+    ) -> Optional[str]:
+        if getattr(attempt, "passed", None) is not False:
+            return "attempt_outcome_is_not_a_confirmed_failure"
+        if evidence is None:
+            return "learning_evidence_not_persisted"
+        if _string(getattr(attempt, "evidence_type", None)) != "independent":
+            return "failure_is_not_independent_evidence"
+        if metadata.get("server_graded") is not True:
+            return "server_grading_provenance_is_unknown"
+        if metadata.get("trust_status") != "TRUSTED":
+            return "question_release_is_not_trusted"
+        if skill is None:
+            return "canonical_skill_is_unknown"
+        if fields["hints_used"] is not None and (
+            not isinstance(fields["hints_used"], int) or fields["hints_used"] < 0
+        ):
+            return "hint_evidence_is_invalid"
+        if fields["attempt_number"] is not None and (
+            not isinstance(fields["attempt_number"], int) or fields["attempt_number"] < 1
+        ):
+            return "attempt_number_is_invalid"
+        try:
+            if float(getattr(attempt, "score", 0) or 0) >= 7:
+                return "score_and_passed_fields_conflict"
+        except (TypeError, ValueError):
+            return "score_is_unknown"
+        if fields["hints_used"] not in (None, 0):
+            return "independent_attempt_contains_hint_evidence"
+        if fields["attempt_number"] not in (None, 1):
+            return "independent_attempt_number_is_not_fresh"
+        return None
+
+    async def _ensure_mission(
+        self,
+        uid: UUID,
+        attempt: Any,
+        evidence: Any,
+        skill: Any,
+        skill_name: Optional[str],
+    ) -> Any:
+        metadata = _mapping(getattr(attempt, "attempt_metadata", None))
+        evidence_data = _mapping(getattr(evidence, "evidence_data", None))
+        referenced_id = _first((metadata, evidence_data), "repair_mission_id", "repair_id")
+        if referenced_id:
+            mission = await self._owned_mission(_as_uuid(referenced_id), uid, skill)
+            if mission is not None:
+                return mission
+
+        skill_uuid = _as_uuid(getattr(skill, "id", None))
+        if skill_uuid is not None and hasattr(self.mission_repo, "get_open_by_user_and_skill"):
+            existing = await self.mission_repo.get_open_by_user_and_skill(uid, skill_uuid)
+            if existing is not None:
+                return existing
+
+        if not skill_name:
+            return None
+        creator = self.repair_creator
+        if creator is None:
+            from app.services.repair_service import create_repair_mission
+
+            creator = create_repair_mission
+        try:
+            return await creator(str(uid), [skill_name], source="question_intelligence")
+        except Exception:
+            # The diagnosis/plan remains useful if mission persistence is
+            # temporarily unavailable.  Do not fabricate a mission ID.
+            return None
+
+    async def _owned_mission(self, mission_id: Optional[UUID], uid: UUID, skill: Any) -> Any:
+        if mission_id is None or not hasattr(self.mission_repo, "get_by_id"):
+            return None
+        mission = await self.mission_repo.get_by_id(mission_id)
+        if mission is None:
+            return None
+        if _as_uuid(getattr(mission, "user_id", None)) != uid:
+            return None
+        skill_id = _as_uuid(getattr(skill, "id", None))
+        if skill_id is not None and _as_uuid(getattr(mission, "skill_id", None)) != skill_id:
+            return None
+        if _string(getattr(mission, "status", None)) not in {"open", "in_progress"}:
+            return None
+        return mission
+
+    @staticmethod
+    def _mission_id(mission: Any) -> Optional[str]:
+        if mission is None:
+            return None
+        value = getattr(mission, "id", None)
+        if value is None and isinstance(mission, dict):
+            value = mission.get("mission_id") or mission.get("id")
+        return _string(value)
+
+    async def _retest_projection(self, uid: UUID, mission_id: Optional[str], skill_name: Optional[str]) -> dict:
+        result = {
+            "required": True,
+            "status": "blocked" if not mission_id else "unknown",
+            "independent": True,
+            "fresh_question": True,
+            "hints_allowed": False,
+            "selection_source": "released_assessment",
+            "available": None,
+            "start_endpoint": (
+                f"/api/v1/repair/missions/{mission_id}/follow-up" if mission_id else None
+            ),
+            "gate": "mastery_requires_a_fresh_independent_retest",
+        }
+        if not mission_id:
+            result["reason"] = "Open repair mission is required before a retest can start."
+            return result
+        if not skill_name:
+            result["reason"] = "Canonical skill is unknown; retest selection is unavailable."
+            return result
+        selector = self.question_selector
+        if selector is None:
+            from app.services.released_assessment import catalog
+
+            selector = catalog
+        try:
+            catalog_result = await selector(self.session, uid, skill_name)
+            available = self._catalog_count(catalog_result)
+            result["available"] = available
+            result["status"] = "ready" if available > 0 else "blocked"
+            result["reason"] = (
+                "A fresh released assessment question is available."
+                if available > 0
+                else "No unused released assessment question is currently available for this skill."
+            )
+        except Exception:
+            result["reason"] = "Retest availability could not be verified from the canonical selector."
+        return result
+
+    @staticmethod
+    def _catalog_count(value: Any) -> int:
+        if isinstance(value, dict):
+            if isinstance(value.get("available"), int):
+                return max(0, value["available"])
+            return 1
+        if not isinstance(value, list):
+            return 0
+        count = 0
+        for row in value:
+            if isinstance(row, dict) and isinstance(row.get("available"), int):
+                count += max(0, row["available"])
+            else:
+                count += 1
+        return count
+
+    async def _mastery_projection(self, uid: UUID, skill: Any, retest: dict) -> dict:
+        state = None
+        skill_id = _as_uuid(getattr(skill, "id", None))
+        if skill_id is not None and hasattr(self.skill_state_repo, "get_by_user_and_skill"):
+            state = await self.skill_state_repo.get_by_user_and_skill(uid, skill_id)
+        return {
+            "advance_allowed": False,
+            "gate": "independent_retest",
+            "required_evidence_type": "independent",
+            "fresh_question_required": True,
+            "hints_allowed": False,
+            "current_level": _string(getattr(state, "mastery_level", None)) if state else None,
+            "current_score": getattr(state, "score", None) if state else None,
+            "reason": "Mastery must not advance from this failure until the independent retest passes.",
+            "retest_status": retest["status"],
+        }
+
+    async def _srs_projection(self, uid: UUID, skill: Any, skill_name: Optional[str]) -> dict:
+        problem_id = _string(getattr(skill, "id", None)) or skill_name
+        if not problem_id or not hasattr(self.review_card_repo, "get_by_user_and_problem"):
+            return {"status": "unknown", "read_only": True, "card_id": None, "next_review": None}
+        try:
+            card = await self.review_card_repo.get_by_user_and_problem(uid, problem_id)
+        except Exception:
+            return {"status": "unknown", "read_only": True, "card_id": None, "next_review": None}
+        if card is None:
+            return {"status": "not_scheduled", "read_only": True, "card_id": None, "next_review": None}
+        return {
+            "status": "scheduled",
+            "read_only": True,
+            "card_id": _string(getattr(card, "id", None)),
+            "next_review": _iso(getattr(card, "next_review", None)),
+        }
+
+    @staticmethod
+    def _nonnegative_int(value: Any) -> int:
+        try:
+            return max(0, int(value or 0))
+        except (TypeError, ValueError):
+            return 0
+
+    @staticmethod
+    def _positive_int(value: Any, default: int = 1) -> int:
+        try:
+            value = int(value)
+            return value if value > 0 else default
+        except (TypeError, ValueError):
+            return default
+
+    @staticmethod
+    def _int_or_zero(value: Any) -> int:
+        try:
+            return max(0, int(value or 0))
+        except (TypeError, ValueError):
+            return 0
+
+    @staticmethod
+    def _not_found(user_id: str, attempt_id: str) -> dict:
+        return {
+            "user_id": user_id,
+            "attempt_id": attempt_id,
+            "status": "not_found",
+            "reason": "Attempt was not found for this user.",
+        }
+
+    @staticmethod
+    def _invalid_evidence(user_id: str, attempt_id: str, reason: str) -> dict:
+        return {
+            "user_id": user_id,
+            "attempt_id": attempt_id,
+            "status": "insufficient_evidence",
+            "reason": reason,
+            "diagnosis": {"status": "unknown", "codes": [], "misconceptions": []},
+            "repair": {"status": "not_created", "mission_id": None, "plan": None},
+            "retest": {"required": True, "status": "blocked", "independent": True},
+            "mastery": {"advance_allowed": False, "gate": "independent_retest"},
+        }
+
+    @staticmethod
+    def _insufficient(
+        user_id: str,
+        attempt_id: str,
+        *,
+        reason: str,
+        failure_fields: dict,
+        subject: Optional[str],
+        evidence_type: Optional[str],
+    ) -> dict:
+        return {
+            "user_id": user_id,
+            "attempt_id": attempt_id,
+            "status": "insufficient_evidence",
+            "reason": reason,
+            "evidence": {
+                "quality": "insufficient",
+                "server_graded": None,
+                "trust_status": None,
+                "evidence_type": evidence_type,
+                "failure_fields": failure_fields,
+            },
+            "diagnosis": {
+                "status": "unknown",
+                "source": "persisted_evidence_guard",
+                "subject": subject or "unknown",
+                "codes": [],
+                "misconceptions": [],
+                "reason": "No deterministic diagnosis was asserted because the persisted evidence is insufficient.",
+            },
+            "repair": {"status": "not_created", "mission_id": None, "plan": None},
+            "retest": {
+                "required": True,
+                "status": "blocked",
+                "independent": True,
+                "fresh_question": True,
+                "hints_allowed": False,
+                "gate": "mastery_requires_a_fresh_independent_retest",
+            },
+            "mastery": {
+                "advance_allowed": False,
+                "gate": "independent_retest",
+                "reason": "Insufficient evidence cannot advance mastery.",
+            },
+            "srs": {"status": "unknown", "read_only": True},
+        }
+
+
+async def analyze_incorrect_attempt(session: Any, user_id: str | UUID, attempt_id: str | UUID) -> dict:
+    """Convenience entry point used by the route and behavioral tests."""
+    return await QuestionIntelligenceService(session).analyze_incorrect_attempt(user_id, attempt_id)

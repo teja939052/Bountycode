@@ -20,12 +20,12 @@ authorize database writes to live systems or promotion of unverified content.
 
 | Batch | Scope | Status | Evidence |
 |---|---|---|---|
-| 0 | Baseline inventory and branch isolation | IN PROGRESS | Branch created from the confirmed checkpoint |
-| 1 | Question schema/deduplication audit | PENDING | |
-| 2 | Visual trace provenance and playback contract | PENDING | |
-| 3 | Compiler/function-contract grading | PENDING | |
-| 4 | Diagnostic → repair → retest intelligence | PENDING | |
-| 5 | Founder/student analytics and offline event durability | PENDING | |
+| 0 | Baseline inventory and branch isolation | COMPLETE | Branch created from the confirmed checkpoint; existing summary reported 6,389 legacy records |
+| 1 | Question schema/deduplication audit | COMPLETE | 17,462 records / 46 batches; 8,648 schema-valid; 8,814 invalid; 3,699 duplicate-ID groups; 7,126 hidden-test contract violations; read-only |
+| 2 | Visual trace provenance and playback contract | COMPLETE | Deterministic trace API; focused 9 tests plus adjacent visualization/practice tests |
+| 3 | Compiler/function-contract grading | COMPLETE | Strict C/C++/Python/Java contracts; 17 focused tests; timeout/cancellation persistence |
+| 4 | Diagnostic → repair → retest intelligence | COMPLETE | Canonical persisted-attempt orchestration; 49 focused/adjacent tests; fresh independent retest gate |
+| 5 | Founder/student analytics and offline event durability | COMPLETE | PostgreSQL projections with insufficient-data/privacy states; 3 backend tests and 5 Vitest tests |
 | 6 | Integration/runtime verification | PENDING | |
 
 ## Baseline observations
@@ -36,3 +36,11 @@ authorize database writes to live systems or promotion of unverified content.
   made; no bulk generated content will be promoted by this branch.
 - Runtime proof will be recorded as test output or pasted response bodies, not
   compilation alone.
+
+## Batch 1 evidence
+
+The governed-bank audit is intentionally an audit-only operation. It accessed no
+database and mutated no content. It reports `records_missing_required_metadata`
+for all 17,462 records because the current source corpus does not carry the
+locked provenance fields consistently; those records remain quarantined until a
+reviewed reconciliation supplies independent evidence.

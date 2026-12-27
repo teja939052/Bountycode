@@ -13,7 +13,7 @@ from functools import lru_cache
 from copy import deepcopy
 from typing import Optional
 
-from sqlalchemy import select
+from sqlalchemy import func, or_, select
 from app.database import get_session_factory
 from app.models.content import QuestionMetadata
 from app.services.question_governance import BANK_OWNERSHIP
@@ -156,15 +156,91 @@ def _matches(q, query):
     return True
 
 
+def _filter_values(wanted):
+    """Return the deliberately small filter language accepted by ``find``."""
+    if isinstance(wanted, dict):
+        if set(wanted) != {"$in"} or not isinstance(wanted["$in"], list):
+            raise ValueError("unsupported question filter operator")
+        return wanted["$in"]
+    return [wanted]
+
+
+def _apply_metadata_filters(stmt, query):
+    """Push safe metadata predicates into PostgreSQL before reading source files.
+
+    Source-only fields still go through ``_matches`` after release resolution.
+    Keeping this as a narrowing step preserves the existing fail-closed source
+    validation while avoiding a full published-bank scan for common filters.
+    """
+    direct_fields = {
+        "id": QuestionMetadata.question_id,
+        "skill_id": QuestionMetadata.canonical_skill_id,
+        "trust_status": QuestionMetadata.trust_status,
+        "serving_status": QuestionMetadata.serving_status,
+    }
+    normalized_fields = {
+        "topic": QuestionMetadata.topic,
+        "sub_topic": QuestionMetadata.sub_topic,
+        "difficulty": QuestionMetadata.difficulty,
+    }
+
+    for key, column in direct_fields.items():
+        if key not in query:
+            continue
+        values = _filter_values(query[key])
+        if not values:
+            return stmt.where(False)
+        if len(values) == 1:
+            stmt = stmt.where(column == values[0])
+        else:
+            stmt = stmt.where(column.in_(values))
+
+    for key, column in normalized_fields.items():
+        if key not in query:
+            continue
+        values = _filter_values(query[key])
+        if not values:
+            return stmt.where(False)
+        # Content tags historically use both hyphens and underscores.  Apply
+        # the same normalization as the in-memory matcher in SQL so the
+        # database predicate is only a narrowing optimization, not a semantic
+        # change.
+        normalized_column = func.replace(
+            func.replace(func.lower(column), "-", "_"), " ", "_"
+        )
+        normalized_values = [
+            normalize_tag(value) if isinstance(value, str) else value
+            for value in values
+        ]
+        predicates = [normalized_column == value for value in normalized_values]
+        stmt = stmt.where(or_(*predicates))
+
+    if "company" in query or "companies" in query:
+        wanted = query.get("companies", query.get("company"))
+        values = _filter_values(wanted)
+        normalized_values = [
+            normalize_tag(value) for value in values if isinstance(value, str)
+        ]
+        if not normalized_values:
+            return stmt.where(False)
+        # JSONB containment is indexable with the existing GIN index and
+        # preserves the any-company semantics of ``_matches``.
+        stmt = stmt.where(or_(*(
+            QuestionMetadata.companies.contains([value])
+            for value in normalized_values
+        )))
+    return stmt
+
+
 async def find(query=None, *, session=None):
     """Return public DTOs only. No mutable global trust cache or private fields."""
     query = query or {}
     if session is None:
         async with get_session_factory()() as owned:
             return await find(query, session=owned)
-    stmt = _release_query().order_by(QuestionMetadata.question_id)
-    if isinstance(query.get("id"), str):
-        stmt = stmt.where(QuestionMetadata.question_id == query["id"])
+    stmt = _apply_metadata_filters(
+        _release_query().order_by(QuestionMetadata.question_id), query
+    )
     rows = (await session.execute(stmt)).scalars().all()
     result = []
     for row in rows:
