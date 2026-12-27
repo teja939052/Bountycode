@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
 import type { CompilerRuntimeTrace, CompilerVisualTrace, VisualEvent, VisualFrame } from "../../services/compilerVisualization";
 
@@ -64,7 +64,7 @@ function ArrayRenderer({ frame, evidence }: { frame?: VisualFrame; evidence: str
       <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#718077]">{frame.array.name} · {evidence} structure</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {frame.array.values.map((value, index) => (
-          <div key={`${frame.array?.name}-${index}`} className={`min-w-14 rounded-xl border p-2 text-center transition-colors ${frame.array?.activeIndex === index ? "border-[#d6a553] bg-[#fff8e8]" : "border-[#dbe9df] bg-white"}`}>
+          <div key={`${frame.array?.name}-${index}`} data-arena-cell className={`min-w-14 rounded-xl border p-2 text-center transition-colors ${frame.array?.activeIndex === index ? "border-[#d6a553] bg-[#fff8e8]" : "border-[#dbe9df] bg-white"}`}>
             <div className="font-mono text-[10px] text-[#718077]">[{index}]</div>
             <div className="mt-1 font-mono text-sm font-black text-[#17211b]">{value}</div>
           </div>
@@ -107,6 +107,7 @@ function StructureRenderer({ family, frame, event, evidence, events, index }: { 
 }
 
 export default function AlgorithmArena({ source, trace, runtimeTrace }: AlgorithmArenaProps) {
+  const arenaRef = useRef<HTMLDivElement>(null);
   const family = useMemo(() => inferFamily(source, trace), [source, trace]);
   const events = useMemo(() => runtimeTrace?.events.length ? runtimeTrace.events : trace.events, [runtimeTrace, trace.events]);
   const evidence = runtimeTrace?.events.length ? runtimeTrace.evidence : trace.evidence;
@@ -114,6 +115,7 @@ export default function AlgorithmArena({ source, trace, runtimeTrace }: Algorith
   const [playing, setPlaying] = useState(false);
   const [direction, setDirection] = useState<1 | -1>(1);
   const eventsKey = events.map((item) => item.id).join("|");
+  const event = events[index];
 
   useEffect(() => {
     setIndex(0);
@@ -136,14 +138,25 @@ export default function AlgorithmArena({ source, trace, runtimeTrace }: Algorith
     return () => window.clearInterval(timer);
   }, [direction, events.length, playing]);
 
-  const event = events[index];
+  useEffect(() => {
+    const root = arenaRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    void import("gsap").then(({ gsap }) => {
+      if (cancelled || !arenaRef.current) return;
+      gsap.fromTo(arenaRef.current.querySelectorAll("[data-arena-cell]"), { y: 8, opacity: .45 }, { y: 0, opacity: 1, duration: .32, stagger: .035, ease: "power2.out", overwrite: true });
+      gsap.fromTo(arenaRef.current.querySelector('[data-arena-event]'), { x: -8, opacity: .55 }, { x: 0, opacity: 1, duration: .28, ease: "power2.out", overwrite: true });
+    });
+    return () => { cancelled = true; };
+  }, [index, event?.id]);
+
   // Static source frames are never relabeled as runtime evidence. A runtime
   // trace gets a structure renderer only from its own bounded event payloads.
   const frame = evidence === "static-analysis" ? frameForEvent(trace.frames, event, index) : undefined;
   const stepLabel = events.length ? `${index + 1} / ${events.length}` : "0 / 0";
 
   return (
-    <section className="mt-5 border-t border-[#e3ece5] pt-4" aria-label="BountyForge Algorithm Arena">
+    <section ref={arenaRef} className="mt-5 border-t border-[#e3ece5] pt-4" aria-label="BountyForge Algorithm Arena">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.18em] text-[#1f7a5c]">Algorithm Arena · universal event stage</p>
@@ -153,7 +166,7 @@ export default function AlgorithmArena({ source, trace, runtimeTrace }: Algorith
       </div>
 
       <div className="mt-4 grid gap-3 lg:grid-cols-[0.85fr_1.15fr]">
-        <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
+        <div data-arena-event className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
           <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#718077]">Current event</p>
           <p className="mt-2 text-sm font-black text-[#17211b]">{eventTitle(event)}</p>
           <p className="mt-1 text-xs leading-5 text-[#526158]">{event?.label || "No bounded event is available for this draft."}</p>
@@ -178,3 +191,4 @@ export default function AlgorithmArena({ source, trace, runtimeTrace }: Algorith
     </section>
   );
 }
+
