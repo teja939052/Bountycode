@@ -13,7 +13,7 @@ Run with an isolated local database only::
     python -m pytest tests/test_learning_cycle_postgres.py -q
 """
 
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from sqlalchemy import select
@@ -101,6 +101,19 @@ async def test_failure_retest_mastery_and_revision_are_persisted(release_pg, mon
         )
         assert failed["passed"] is False
         assert failed["repair_id"] is not None
+        assert failed["repair_plan"]["next_action"] == "guided_repair"
+        assert failed["repair_plan"]["primary_diagnosis"] == "CONCEPT_GAP"
+        assert failed["repair_plan"]["observed_failure"] == {
+            "score": 2.0,
+            "time_spent_seconds": 0,
+            "hints_used": 0,
+        }
+        assert failed["repair_plan"]["retest"] == {
+            "required": True,
+            "evidence_type": "independent",
+            "fresh_question": True,
+            "hints_allowed": False,
+        }
 
         mission = (
             await session.execute(
@@ -111,6 +124,18 @@ async def test_failure_retest_mastery_and_revision_are_persisted(release_pg, mon
             )
         ).scalar_one()
         assert mission.status == "open"
+        assert mission.description == failed["repair_plan"]["summary"]
+
+        failed_evidence = (
+            await session.execute(
+                select(LearningEvidence).where(
+                    LearningEvidence.user_id == user_id,
+                    LearningEvidence.attempt_id == UUID(failed["event_id"]),
+                )
+            )
+        ).scalar_one()
+        assert failed_evidence.evidence_type == "independent"
+        assert failed_evidence.evidence_data["repair_plan"] == failed["repair_plan"]
 
         passed = await service.record_activity(
             user_id=user_id,
@@ -161,6 +186,7 @@ async def test_failure_retest_mastery_and_revision_are_persisted(release_pg, mon
             (attempt.attempt_metadata or {}).get("server_graded") is True
             for attempt in attempts
         )
+        assert attempts[1].attempt_metadata["repair_mission_id"] == str(failed["repair_id"])
         assert (await session.execute(select(LearningEvidence).where(
             LearningEvidence.user_id == user_id,
             LearningEvidence.attempt_id == attempts[1].id,

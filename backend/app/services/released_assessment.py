@@ -220,6 +220,7 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
     outcome = {"status":"accepted","correct":verdict["correct"],"can_retry":False,
         "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"],"xp_awarded":int(result.get("xp_awarded",0) or 0),
         "new_repair_mission_id":result.get("repair_id") if not verdict["correct"] else None,
+        "repair_plan":result.get("repair_plan") if not verdict["correct"] else None,
         "repair_resolution_verified": bool(result.get("repair_resolved"))}
     if "cognitive_check" in q:
         outcome["check_kind"] = q["cognitive_check"]["kind"]

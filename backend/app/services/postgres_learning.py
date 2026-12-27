@@ -246,8 +246,9 @@ class PostgresLearningService:
                         "xp_applied": False,
                         "mastery_before": None,
                         "mastery_after": None,
-                        "diagnosis_codes": list(activity_data.get("diagnosis_codes", [])),
-                        "repair_id": None,
+                        "diagnosis_codes": list(existing_meta.get("diagnosis_codes", activity_data.get("diagnosis_codes", []))),
+                        "repair_id": existing_meta.get("repair_mission_id") if existing.passed is False else None,
+                        "repair_plan": existing_meta.get("repair_plan"),
                         "event_id": str(existing.id),
                         "fingerprint": fingerprint,
                     }
@@ -342,8 +343,9 @@ class PostgresLearningService:
                             "xp_applied": False,
                             "mastery_before": None,
                             "mastery_after": None,
-                            "diagnosis_codes": [],
-                            "repair_id": None,
+                            "diagnosis_codes": list(existing_meta.get("diagnosis_codes", [])),
+                            "repair_id": existing_meta.get("repair_mission_id") if existing.passed is False else None,
+                            "repair_plan": existing_meta.get("repair_plan"),
                             "event_id": str(existing.id),
                             "fingerprint": fingerprint,
                             "encounter_id": str(existing.encounter_id) if existing.encounter_id else None,
@@ -527,6 +529,21 @@ class PostgresLearningService:
                 except Exception as exc:
                     logger.warning("Auto-diagnosis failed for %s: %s", user_id, exc)
 
+            # A repair plan is a projection of the accepted independent
+            # failure.  It is deliberately created before the mission write so
+            # the same server-observed evidence is returned, persisted, and
+            # shown in the repair obligation.
+            repair_plan = None
+            if independent and not passed and skill_uuid:
+                from app.services.diagnosis import build_repair_plan
+                repair_plan = build_repair_plan(
+                    diagnosis_codes=diagnosis_codes,
+                    score=score,
+                    time_spent_seconds=time_spent,
+                    hints_used=hints_used,
+                    skill_id=skill_id_str,
+                )
+
             # 3. Create attempt record
             evidence_type = ("independent" if independent else "assisted") if eligible else "unverified"
             attempt = await self.attempt_repo.create({
@@ -561,11 +578,13 @@ class PostgresLearningService:
                         if independent and context_check is not None else {}),
                     "verification_version": activity_data.get("verification_version"),
                     "source_bank": activity_data.get("source_bank"),
+                    "diagnosis_codes": diagnosis_codes,
                     "assessment_session_id": str(assessment_session_id),
                     "encounter_id": str(encounter_id_obj)
                     if encounter_id_obj
                     else None,
                     "repair_mission_id": str(repair_mission.id) if repair_mission else None,
+                    "repair_plan": repair_plan,
                 },
             })
 
@@ -583,6 +602,7 @@ class PostgresLearningService:
                     "diagnosis_codes": diagnosis_codes,
                     "repair_id": str(repair_mission.id) if repair_mission else None,
                     "question_id": question_id,
+                    "repair_plan": repair_plan,
                 },
                 "evidence_type": evidence_type,
             })
@@ -698,14 +718,29 @@ class PostgresLearningService:
                     existing_mission = await self.repair_repo.get_open_by_user_and_skill(
                         user_id, skill_uuid
                     )
+                    if repair_plan is not None:
+                        mission_title = (
+                            f"Repair: {skill_id_str} — "
+                            f"{repair_plan['primary_diagnosis']}"
+                        )
+                        mission_description = repair_plan["summary"]
+                    else:
+                        mission_title = f"Repair: {skill_id_str}"
+                        mission_description = "Auto-generated repair mission from failed activity"
                     if existing_mission:
                         repair_id = existing_mission.id
+                        # Keep the existing mission identity, but refresh its
+                        # actionable description from the latest accepted
+                        # failure instead of leaving a generic obligation.
+                        if repair_plan is not None:
+                            existing_mission.title = mission_title
+                            existing_mission.description = mission_description
                     else:
                         mission = await self.repair_repo.create({
                             "user_id": user_id,
                             "skill_id": skill_uuid,
-                            "title": f"Repair: {skill_id_str}",
-                            "description": "Auto-generated repair mission from failed activity",
+                            "title": mission_title,
+                            "description": mission_description,
                             "status": "open",
                             "tier": "repair",
                             "estimated_minutes": 15,
@@ -721,6 +756,11 @@ class PostgresLearningService:
                             "repair_id": str(repair_id),
                         })
                     )
+                    attempt.attempt_metadata = {
+                        **(attempt.attempt_metadata or {}),
+                        "repair_mission_id": str(repair_id),
+                        "repair_plan": repair_plan,
+                    }
                 except Exception as exc:
                     logger.exception("Repair write failed for %s", user_id)
                     raise
@@ -781,6 +821,7 @@ class PostgresLearningService:
             "mastery_after": mastery_after,
             "diagnosis_codes": diagnosis_codes,
             "repair_id": str(repair_id) if repair_id else None,
+            "repair_plan": repair_plan,
             "repair_resolved": repair_resolved,
             "event_id": str(attempt.id),
             "fingerprint": fingerprint,

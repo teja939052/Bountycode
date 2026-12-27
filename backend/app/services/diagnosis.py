@@ -62,6 +62,79 @@ DIAGNOSIS_LABELS: Dict[str, str] = {
     REQUIREMENT_MISREAD: "Requirement misread",
 }
 
+# These are deliberately short, deterministic interventions.  They describe
+# the next observable learning action; they do not claim that the learner has
+# mastered anything or that a repair has already happened.
+REPAIR_ACTIONS: Dict[str, str] = {
+    CONCEPT_GAP: "Review the concept explanation, then complete one guided example for this skill.",
+    PATTERN_RECOGNITION: "Compare two worked patterns and identify the trigger before attempting a guided example.",
+    IMPLEMENTATION_ERROR: "Trace the failing logic on a worked example, fix the incorrect step, then try a guided example.",
+    EDGE_CASE_FAILURE: "List the boundary cases for this pattern and test each one in a guided example.",
+    COMPLEXITY_ERROR: "Compare the current approach with a more efficient pattern and practice choosing between them.",
+    TIME_MANAGEMENT: "Use a short timed guided attempt with a stop-and-switch rule before retesting.",
+    CARELESS_ERROR: "Recheck the inputs, operations, and final answer in a guided example before retesting.",
+    DEBUGGING: "Trace the state changes line by line, locate the first wrong state, and repair it in a guided example.",
+    KNOWLEDGE_RECALL: "Retrieve the relevant rule from memory, verify it, and apply it in a guided example.",
+    TRANSFER_FAILURE: "Contrast the original pattern with a new context and apply the same idea in a guided example.",
+    COMMUNICATION_DEPTH: "Structure the missing explanation or trade-off, then practise it in a guided response.",
+    TRADEOFF_REASONING: "Write down the competing constraints and compare the trade-offs in a guided example.",
+    REQUIREMENT_MISREAD: "Restate the requirement and acceptance condition, then solve a guided example against that checklist.",
+}
+
+
+def build_repair_plan(
+    *,
+    diagnosis_codes: List[str],
+    score: float,
+    time_spent_seconds: int = 0,
+    hints_used: int = 0,
+    skill_id: str | None = None,
+) -> Dict[str, Any]:
+    """Build an actionable repair projection from server-observed failure data.
+
+    The returned plan contains no question text or answer key.  It is safe to
+    persist beside learning evidence and is intentionally explicit that the
+    final proof must be a fresh, independent, no-hint retest.
+    """
+    codes = [
+        str(code)
+        for code in diagnosis_codes
+        if isinstance(code, str) and code in ALL_DIAGNOSIS_CODES
+    ][:4]
+    if not codes:
+        # A failed, server-graded MCQ with no usable code still has an honest
+        # next step.  This is a diagnosis fallback, not a mastery claim.
+        codes = [CONCEPT_GAP]
+
+    primary = codes[0]
+    score_text = f"{float(score):g}"
+    skill_text = f" for {skill_id}" if skill_id else ""
+    guided_step = REPAIR_ACTIONS.get(primary, REPAIR_ACTIONS[CONCEPT_GAP])
+    return {
+        "version": "repair-plan-v1",
+        "next_action": "guided_repair",
+        "skill_id": skill_id,
+        "primary_diagnosis": primary,
+        "diagnosis_codes": codes,
+        "guided_step": guided_step,
+        "retest": {
+            "required": True,
+            "evidence_type": "independent",
+            "fresh_question": True,
+            "hints_allowed": False,
+        },
+        "observed_failure": {
+            "score": float(score),
+            "time_spent_seconds": int(time_spent_seconds),
+            "hints_used": int(hints_used),
+        },
+        "summary": (
+            f"Server-graded independent attempt scored {score_text}/10{skill_text}. "
+            f"Diagnosis: {DIAGNOSIS_LABELS.get(primary, primary)}. "
+            f"Next: {guided_step} Then complete a fresh independent retest with no hints."
+        ),
+    }
+
 # ── Interview dimension → primary diagnosis code ────────────────────────
 _INTERVIEW_DIMENSION_DEFAULTS: Dict[str, str] = {
     "technical": CONCEPT_GAP,

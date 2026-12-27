@@ -221,7 +221,12 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     assert await checks.answer(db,user.id,sid,op,"0","v1")==verdict
                     second=await checks.start(db,user.id,skill.name)
                     assert second["question"]["id"]!=first["question"]["id"]
-                    await checks.answer(db,user.id,__import__("uuid").UUID(second["session_id"]),uuid4(),"1","v1")
+                    failed_verdict = await checks.answer(
+                        db,user.id,__import__("uuid").UUID(second["session_id"]),uuid4(),"1","v1"
+                    )
+                    assert failed_verdict["result"]["correct"] is False
+                    assert failed_verdict["result"]["repair_plan"]["next_action"] == "guided_repair"
+                    assert failed_verdict["result"]["repair_plan"]["observed_failure"]["score"] == 0.0
                     await db.flush()
                     for model,n in [(LearningAttempt,2),(LearningEvidence,2),(BKTObservation,2),(ReviewCard,1),(RepairMission,1)]:
                         assert (await db.execute(select(func.count()).select_from(model))).scalar_one()==n
@@ -236,6 +241,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert after["open_repair_count"] == 1
                         missions = (await client.get("/api/v1/repair/missions")).json()["missions"]
                         assert len(missions) == 1 and missions[0]["skill_id"] == skill.name
+                        assert missions[0]["description"] == failed_verdict["result"]["repair_plan"]["summary"]
                         mission_id = missions[0]["mission_id"]
                         assert (await client.post("/api/v1/repair/missions/" + mission_id + "/complete")).status_code == 409
                         identity["id"] = str(other.id)
