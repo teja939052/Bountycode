@@ -108,3 +108,32 @@ def test_slice_contains_only_supported_program_machine_instructions():
                 for expression in instruction.values()
                 if isinstance(expression, dict)
             )
+
+
+@pytest.mark.parametrize(
+    ("score", "expected_output"),
+    [
+        (59, ["Needs practice"]),
+        (60, ["C"]),
+        (74, ["C"]),
+        (75, ["B"]),
+        (89, ["B"]),
+        (90, ["A"]),
+    ],
+)
+def test_python_conditionals_respect_each_grade_boundary(score, expected_output):
+    package = load_package("python.conditionals.01")
+    activity = next(activity for activity in package.activities if activity.id == "predict")
+    program = activity.parameters["program"]
+    program[0]["expression"]["value"] = score
+
+    engine = get_simulation_engine("programming_state_v1")
+    state = engine.initialize({"program": program}, seed=123)
+    for _ in range(64):
+        if engine.public_view(state)["status"] == "halted":
+            break
+        state = engine.transition(state, "step_forward", {})
+
+    view = engine.public_view(state)
+    assert view["status"] == "halted"
+    assert view["output"] == expected_output
