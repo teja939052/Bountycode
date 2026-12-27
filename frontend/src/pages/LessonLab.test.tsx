@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
       getSimulationView: vi.fn(),
     },
   },
+  widgetProps: { current: null as Record<string, unknown> | null },
   learningContext: vi.fn(),
   studyToday: vi.fn(),
 }));
@@ -29,7 +30,16 @@ vi.mock("../components/design-system/Card", () => ({
     <div {...props}>{children}</div>
   ),
 }));
-vi.mock("../components/widgets/widgetRegistry", () => ({ WIDGET_REGISTRY: {} }));
+vi.mock("../components/widgets/widgetRegistry", () => ({
+  WIDGET_REGISTRY: {
+    execution_lab: {
+      component: (props: Record<string, unknown>) => {
+        mocks.widgetProps.current = props;
+        return null;
+      },
+    },
+  },
+}));
 vi.mock("../components/widgets/DecisionCard", () => ({
   default: ({ onAction }: { onAction: (action: string, payload: Record<string, unknown>) => void }) => (
     <button type="button" onClick={() => onAction("answer", { answer: "correct" })}>
@@ -64,6 +74,7 @@ function renderLesson() {
 describe("LessonLab learning contract", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.widgetProps.current = null;
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => lesson }));
     mocks.api.lessonRuntime.startSession.mockResolvedValue({
       session_id: "session-1",
@@ -115,7 +126,15 @@ describe("LessonLab learning contract", () => {
     const notebookLesson = {
       ...lesson,
       steps: [
-        { id: "why-1", step_type: "explain", title: "Why this matters", content: "A percentage compares a part with a whole." },
+        {
+          id: "why-1",
+          step_type: "explain",
+          title: "Why this matters",
+          content: "A percentage compares a part with a whole.",
+          widget_id: "execution_lab",
+          simulation_engine_id: "programming_state_v1",
+          simulation_parameters: { program: [{ op: "halt" }] },
+        },
         { id: "predict-1", step_type: "predict", title: "Predict the change", options: [{ id: "correct", text: "The value increases" }], correct_index: 0 },
       ],
     };
@@ -132,6 +151,11 @@ describe("LessonLab learning contract", () => {
     renderLesson();
 
     expect(await screen.findByRole("heading", { name: "Why this matters" })).toBeInTheDocument();
+    expect(mocks.widgetProps.current).toMatchObject({
+      parameters: { program: [{ op: "halt" }] },
+      sessionId: "session-1",
+      sessionStudentId: "student-1",
+    });
     await user.click(screen.getByRole("button", { name: "Continue to next lesson step" }));
 
     expect(mocks.api.lessonRuntime.submitInteraction).toHaveBeenCalledWith(

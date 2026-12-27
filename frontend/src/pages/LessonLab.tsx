@@ -265,6 +265,11 @@ export default function LessonLab() {
       Loading widget…
     </div>}>
       <WidgetComponent
+        {...(currentStep.simulation_parameters || {})}
+        parameters={currentStep.simulation_parameters}
+        simulationView={simulationView}
+        sessionId={sessionId}
+        sessionStudentId={sessionStudentId}
         skillId={lesson.canonical_skill}
         currentValue={simulationView?.current_value}
         memory={simulationView?.memory}
