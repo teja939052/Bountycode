@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Activity, ArrowUpRight, BookOpen, Eye, RefreshCw, ShieldCheck, Users, UserPlus, Layers, Clock } from "lucide-react";
 import { founderMissionControlApi, type FounderMissionControlSnapshot, type FounderOverview } from "../services/api/founderMissionControl";
+import { questionAnalyticsApi, type QuestionAnalyticsResponse } from "../services/api/questionAnalytics";
 import useAuthStore from "../store/authStore";
 import "./AdminDashboard.css";
 
@@ -119,6 +120,57 @@ function MissionControl({snapshot}:{snapshot:FounderMissionControlSnapshot}){
     {sourceErrors.length>0&&<p className="fc-mission-note" role="status">Some sources were unavailable: {sourceErrors.map(([key,message])=>`${key} (${message})`).join(" · ")}</p>}
   </section>;
 }
+
+type QuestionMetric = Record<string, unknown>;
+
+function questionMetric(response: QuestionAnalyticsResponse | null, key: string): QuestionMetric {
+  const value = response?.metrics?.[key];
+  return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+}
+
+function metricNumber(value: unknown) {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function metricLabel(metric: QuestionMetric, value: string) {
+  if (value !== "Unavailable") return value;
+  return typeof metric.reason === "string" && metric.reason ? metric.reason : "No sufficient persisted observations.";
+}
+
+function FounderMetric({label,value,detail,metric}:{label:string;value:string;detail:string;metric:QuestionMetric}){
+  const unavailable=value==="Unavailable";
+  return <div className={`fc-mission-metric${unavailable?" is-unavailable":""}`}><span>{label}</span><strong>{value}</strong><small>{unavailable?metricLabel(metric, value):detail}</small></div>;
+}
+
+function QuestionAnalyticsPanel({data,error,loading}:{data:QuestionAnalyticsResponse|null;error:string;loading:boolean}){
+  const attempts=questionMetric(data,"attempts");
+  const accuracy=questionMetric(data,"accuracy");
+  const repairs=questionMetric(data,"repair_effectiveness");
+  const retention=questionMetric(data,"retention");
+  const offline=questionMetric(data,"offline_sync");
+  const percentage=(metric:QuestionMetric)=>{const value=metricNumber(metric.rate);return value===null?"Unavailable":`${(value*100).toFixed(1)}%`;};
+  const countValue=(metric:QuestionMetric,key:string)=>{const value=metricNumber(metric[key]);return value===null?"Unavailable":n(value);};
+  const privacy=data?.privacy||{};
+  const suppressed=privacy.cohort_suppressed===true;
+  const distinctStudents=metricNumber(privacy.distinct_students_observed);
+  const minimumStudents=metricNumber(privacy.minimum_distinct_students);
+  return <section className="fc-panel" aria-labelledby="question-analytics-title">
+    <div className="fc-row fc-wrap"><div><h2 id="question-analytics-title">Question intelligence</h2><p className="fc-muted">Privacy-safe aggregate metrics from server-persisted question evidence.</p></div><span className="fc-source-badge">{data?.window?.days||30} days</span></div>
+    {loading&&<p role="status" className="fc-empty">Loading question evidence…</p>}
+    {!loading&&error&&<div role="alert" className="fc-error"><strong>Question analytics unavailable.</strong> {error}</div>}
+    {!loading&&!error&&data&&<>
+      {suppressed&&<p role="status" className="fc-mission-note">Aggregate metrics are unavailable until at least {minimumStudents||5} distinct students are observed. Current cohort: {distinctStudents??0}. No user-level data is shown.</p>}
+      <div className="fc-mission-metrics">
+        <FounderMetric label="Attempts" value={countValue(attempts,"count")} detail="persisted learning attempts" metric={attempts}/>
+        <FounderMetric label="Accuracy" value={percentage(accuracy)} detail="server-graded pass rate" metric={accuracy}/>
+        <FounderMetric label="Repair improved" value={percentage(repairs)} detail="linked before/after pairs" metric={repairs}/>
+        <FounderMetric label="Retention" value={percentage(retention)} detail="passed on a later UTC date" metric={retention}/>
+        <FounderMetric label="Offline sync" value={countValue(offline,"observed_events")} detail="consented persisted sync observations" metric={offline}/>
+      </div>
+      <p className="fc-muted">No question statements, answers, code, or student identifiers are returned by this projection. Missing observations remain unavailable.</p>
+    </>}
+  </section>;
+}
 export default function AdminDashboard(){
   const {user,loading}=useAuthStore();
   const allowed=!loading&&user?.is_admin===true&&user?.role==="admin";
@@ -128,6 +180,9 @@ export default function AdminDashboard(){
   const [mission,setMission]=useState<FounderMissionControlSnapshot|null>(null);
   const [busy,setBusy]=useState(true);
   const [error,setError]=useState("");
+  const [questionAnalytics,setQuestionAnalytics]=useState<QuestionAnalyticsResponse|null>(null);
+  const [questionAnalyticsBusy,setQuestionAnalyticsBusy]=useState(true);
+  const [questionAnalyticsError,setQuestionAnalyticsError]=useState("");
   useEffect(()=>{
     if(!allowed){setData(null);return;}
     const controller=new AbortController();
@@ -136,6 +191,20 @@ export default function AdminDashboard(){
       .then(result=>{if(!controller.signal.aborted){setMission(result);setData(result.overview as Overview|null);}})
       .catch(e=>{if(!controller.signal.aborted)setError(e?.message||"Analytics unavailable");})
       .finally(()=>{if(!controller.signal.aborted)setBusy(false);});
+    return()=>controller.abort();
+  },[allowed,user?.id,days,revision]);
+  useEffect(()=>{
+    if(!allowed){setQuestionAnalytics(null);setQuestionAnalyticsBusy(false);return;}
+    const consent: "granted" | "denied" = typeof window!=="undefined"&&window.localStorage.getItem("cookie_consent")==="accepted"?"granted":"denied";
+    if(consent!=="granted"){
+      setQuestionAnalytics(null);setQuestionAnalyticsError("Explicit analytics consent is required for founder question metrics.");setQuestionAnalyticsBusy(false);return;
+    }
+    const controller=new AbortController();
+    setQuestionAnalyticsBusy(true);setQuestionAnalyticsError("");setQuestionAnalytics(null);
+    questionAnalyticsApi.getFounder(days,"granted")
+      .then(result=>{if(!controller.signal.aborted)setQuestionAnalytics(result);})
+      .catch(e=>{if(!controller.signal.aborted)setQuestionAnalyticsError(e?.message||"Founder question analytics are unavailable.");})
+      .finally(()=>{if(!controller.signal.aborted)setQuestionAnalyticsBusy(false);});
     return()=>controller.abort();
   },[allowed,user?.id,days,revision]);
   if(loading)return <p className="fc-empty">Checking admin access…</p>;
@@ -159,6 +228,7 @@ export default function AdminDashboard(){
     <section className="fc-panel"><h2>Hourly traffic</h2><p className="fc-muted">Time of day in UTC, summed over selected period</p><div className="fc-hours">{Array.from({length:24},(_,h)=>{const views=data.hourly.find(x=>x.hour===h)?.views||0;const max=Math.max(1,...data.hourly.map(x=>x.views));return <div key={h} title={h+":00 UTC · "+n(views)+" views"}><div className="fc-hour-track"><span style={{height:100*views/max+"%"}}/></div><small>{h%3===0?String(h).padStart(2,"0"):""}</small></div>;})}</div></section>
     <footer className="fc-note"><Clock size={16}/><div>Snapshot: {new Date(data.as_of).toLocaleString("en-IN")} · {data.coverage} Historical activity before tracking was connected may be absent. Revenue is not shown until verified payment records are available.</div></footer></>}
     {mission&&<MissionControl snapshot={mission}/>}
+    <QuestionAnalyticsPanel data={questionAnalytics} error={questionAnalyticsError} loading={questionAnalyticsBusy}/>
     {data&&<UserDirectory key={user?.id}/> }
     {busy&&<p role="status" className="fc-empty">Loading real analytics from the database…</p>}
   </main>;

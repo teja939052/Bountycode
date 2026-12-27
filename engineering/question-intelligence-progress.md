@@ -26,7 +26,14 @@ authorize database writes to live systems or promotion of unverified content.
 | 3 | Compiler/function-contract grading | COMPLETE | Strict C/C++/Python/Java contracts; 17 focused tests; timeout/cancellation persistence |
 | 4 | Diagnostic → repair → retest intelligence | COMPLETE | Canonical persisted-attempt orchestration; 49 focused/adjacent tests; fresh independent retest gate |
 | 5 | Founder/student analytics and offline event durability | COMPLETE | PostgreSQL projections with insufficient-data/privacy states; 3 backend tests and 5 Vitest tests |
-| 6 | Integration/runtime verification | PENDING | |
+| 6 | Grading integrity, persistence and offline isolation | COMPLETE | 19 compiler-contract tests pass; zero-of-zero, missing case evidence, invalid payloads, and durable 503 error state fail closed; 7 Vitest offline-queue tests pass with owner-scoped flushes |
+| 7 | PostgreSQL/compiler E2E | PENDING | Local runtime availability check pending; no live database access |
+| 8 | Question-bank reconciliation manifest | COMPLETE | 10 focused tests pass; real `verified_question_bank.json` scan processed 9,620 records in 20 batches of 500, emitted no payloads, performed no promotion, and quarantined all records lacking required provenance |
+| 9 | Notebook/question intelligence integration | COMPLETE | 6 focused UI integration tests pass; canonical Mistake Notebook now renders server evidence, diagnosis → repair → independent retest, and deterministic trace states |
+| 10 | Remaining deterministic visual adapters | COMPLETE | 17 focused visualization tests plus 40 related deterministic-engine regressions pass; unsupported patterns remain explicit |
+| 11 | Student/founder analytics UI | COMPLETE | Student and admin surfaces use PostgreSQL-backed projections with privacy, consent, loading, error, and insufficient-evidence states; 13 UI tests and the frontend TypeScript check pass |
+| 12 | Controlled branch integration | PENDING | Requires integration testing with `integration/bountycode-p0e` |
+| 13 | End-to-end release certification | PENDING | Requires real database/compiler/mobile evidence |
 
 ## Baseline observations
 
@@ -36,6 +43,12 @@ authorize database writes to live systems or promotion of unverified content.
   made; no bulk generated content will be promoted by this branch.
 - Runtime proof will be recorded as test output or pasted response bodies, not
   compilation alone.
+
+## Current environment blocker
+
+- Local PostgreSQL, Docker Desktop, and native `gcc`, `g++`, `javac`, and `java`
+  runtimes were unavailable during this batch. PostgreSQL/compiler E2E remains
+  pending; no live database or BountyOps system was touched.
 
 ## Batch 1 evidence
 
