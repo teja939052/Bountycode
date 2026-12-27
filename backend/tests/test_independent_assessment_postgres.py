@@ -289,7 +289,10 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert (await client.post(check_path + "/answer", json=payload)).json() == answered.json()
                         assert (await client.get("/api/v1/repair/missions")).json()["missions"] == []
                         resolved_context = (await client.get(endpoint)).json()
-                        assert resolved_context["mastery"] == {"level": "level_1", "recorded_attempts": 3}
+                        # The canonical evidence policy reaches level 2 after
+                        # three distinct independent attempts; level 3 still
+                        # requires six attempts plus the accuracy gate.
+                        assert resolved_context["mastery"] == {"level": "level_2", "recorded_attempts": 3}
                         assert resolved_context["open_repair_count"] == 0
                         assert resolved_context["revision"]["scheduled"] is True
                         assert resolved_context["next_action"]["type"] == "retain"
