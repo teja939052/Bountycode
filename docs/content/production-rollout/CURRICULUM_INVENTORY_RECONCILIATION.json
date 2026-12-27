@@ -1,6 +1,6 @@
 {
   "audit": {
-    "audited_commit": "74592b3bd744c5d2fe69402b515c0b9d580db25e",
+    "audited_commit": "a4b4bfe01c5f7fb59aee08e0d3f7b26a267e50a4",
     "scope": "versioned lesson packages plus explicitly named draft/recovery evidence; no release promotion",
     "target_reviewed_lessons": 2000
   },
@@ -18,7 +18,7 @@
       "array_algorithm_v1": {
         "activity_count": 5,
         "module_count": 4,
-        "runtime_registered": false
+        "runtime_registered": true
       },
       "c_memory_v1": {
         "activity_count": 3,
@@ -38,7 +38,7 @@
       "probability_v1": {
         "activity_count": 4,
         "module_count": 2,
-        "runtime_registered": false
+        "runtime_registered": true
       },
       "programming_state_v1": {
         "activity_count": 26,
@@ -58,24 +58,16 @@
     },
     "declared_activity_count": 60,
     "declared_engine_count": 8,
-    "missing_runtime_registration": [
-      "array_algorithm_v1",
-      "probability_v1"
-    ],
+    "missing_runtime_registration": [],
     "modules_with_engine": 33,
-    "modules_with_missing_runtime_engine": [
-      "aptitude.probability.01",
-      "aptitude.probability.without_replacement.01",
-      "dsa.binary_search.01",
-      "dsa.sliding_window.discovery.01",
-      "dsa.sliding_window.max_sum.01",
-      "dsa.two_pointers.sum_pair.01"
-    ],
+    "modules_with_missing_runtime_engine": [],
     "modules_without_engine": 515,
     "runtime_registered_engine_ids": [
+      "array_algorithm_v1",
       "c_memory_v1",
       "cpp_polymorphism_v1",
       "java_dispatch_v1",
+      "probability_v1",
       "programming_state_v1",
       "python_reference_v1",
       "relational_table_v1"
@@ -94,14 +86,13 @@
     "independent_assessment_missing": 36,
     "release_metadata_missing": 544,
     "repair_runtime_evidence_missing": 544,
-    "runtime_engine_not_registered": 6,
     "schema_validation_failed": 4
   },
   "non_counting_evidence": {
     "ledger_rows_counted": 0,
     "metadata_rows_counted": 0,
-    "recent_changed_files": 5,
-    "recent_changed_package_files": 4,
+    "recent_changed_files": 12,
+    "recent_changed_package_files": 1,
     "recovered_existing_modules": 44,
     "staged_intake_records": 2204
   },
@@ -123,16 +114,13 @@
     "progressive_hints_missing": 493
   },
   "recent_batch": {
-    "base": "74592b3bd744c5d2fe69402b515c0b9d580db25e^",
-    "changed_files": 5,
-    "changed_package_files": 4,
+    "base": "74592b3bd744c5d2fe69402b515c0b9d580db25e",
+    "changed_files": 12,
+    "changed_package_files": 1,
     "changed_package_ids": [
-      "c.conditionals.01",
-      "c.loops.for.01",
-      "python.conditionals.01",
-      "python.loops.01"
+      "python.conditionals.01"
     ],
-    "head": "74592b3bd744c5d2fe69402b515c0b9d580db25e"
+    "head": "a4b4bfe01c5f7fb59aee08e0d3f7b26a267e50a4"
   },
   "recovered_existing_modules": {
     "blockers": [],
