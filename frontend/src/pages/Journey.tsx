@@ -21,7 +21,7 @@ import { useState, useEffect } from "react";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import Spinner from "../components/ui/Spinner";
 import useReducedMotion from "../hooks/useReducedMotion";
-import api from "../services/api";
+import apiClient from "../services/api";
 
 const DIFFICULTY_COLORS = {
   easy: { bg: "bg-green-500/10", text: "text-green-600", border: "border-green-500/30" },
@@ -703,8 +703,8 @@ export default function Journey() {
     setLoading(true);
     try {
       const [w, p] = await Promise.all([
-        api.journey.getWorld("foundations"),
-        api.journey.getProgress(),
+        apiClient.journey.getWorld("foundations"),
+        apiClient.journey.getProgress(),
       ]);
       setWorld(w.world);
       setProgress(p);
@@ -721,7 +721,7 @@ export default function Journey() {
 
   const handleSelectMission = async (mission) => {
     try {
-      const response = await api.journey.getMission(mission.id);
+      const response = await apiClient.journey.getMission(mission.id);
       if (response.success) {
         setActiveMission(response.mission);
         setStage("mission");
@@ -735,7 +735,7 @@ export default function Journey() {
 
   const handleSelectBoss = async (mission) => {
     try {
-      const response = await api.journey.getBoss(mission.id);
+      const response = await apiClient.journey.getBoss(mission.id);
       if (response.success) {
         setActiveBoss(response.boss);
         setStage("boss");
@@ -757,12 +757,12 @@ export default function Journey() {
 
   const handleComplete = async (payload) => {
     if (!activeMission) return null;
-    return await api.journey.completeMission(activeMission.progression.mission_id, payload);
+    return await apiClient.journey.completeMission(activeMission.progression.mission_id, payload);
   };
 
   const handleBossAttempt = async (payload) => {
     if (!activeBoss) return null;
-    return await api.journey.attemptBoss(activeBoss.progression.mission_id, payload);
+    return await apiClient.journey.attemptBoss(activeBoss.progression.mission_id, payload);
   };
 
   if (loading) {
