@@ -43,6 +43,7 @@ def _dto(submission) -> dict:
         "execution_state": evidence.get(
             "execution_state", "pending" if submission.status == "pending" else "completed"
         ),
+        "grading_valid": evidence.get("grading_valid"),
         "contract": evidence.get("contract"),
         "results": evidence.get("results", []),
         "created_at": submission.submitted_at.isoformat() if submission.submitted_at else None,

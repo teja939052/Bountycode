@@ -11,6 +11,7 @@ from unittest.mock import AsyncMock
 from uuid import uuid4
 
 import pytest
+from fastapi import HTTPException
 
 from app.services import coding_submission as submission_module
 from app.services.coding_submission import CodingSubmissionService
@@ -40,12 +41,16 @@ def _question(**overrides):
 class FakeSession:
     def __init__(self):
         self.added = []
+        self.commit_count = 0
 
     def add(self, row):
         self.added.append(row)
 
     async def flush(self):
         return None
+
+    async def commit(self):
+        self.commit_count += 1
 
 
 class FakeAssessments:
@@ -197,6 +202,31 @@ def test_safe_result_preserves_normalized_visible_output_and_redacts_hidden_outp
     assert "6" not in json.dumps(result["results"])
 
 
+def test_safe_result_rejects_completed_zero_of_zero_and_missing_case_evidence():
+    question = _question()
+    contract = normalize_contract(question, "python")
+    cases = normalize_test_cases(question, contract)
+
+    result = safe_execution_result(
+        {
+            "success": True,
+            "all_passed": True,
+            "passed_count": 0,
+            "total_count": 0,
+            "score": 0,
+            "results": [],
+        },
+        contract,
+        cases,
+    )
+
+    assert result["grading_valid"] is False
+    assert result["execution_state"] == "failed"
+    assert result["all_passed"] is False
+    assert result["total_count"] == len(cases)
+    assert "Invalid grading evidence" in result["summary"]
+
+
 def test_assessment_draft_contract_is_read_without_being_downgraded():
     question = _question(
         assessment_draft={
@@ -304,3 +334,37 @@ async def test_submission_persists_cancelled_state_without_learning(monkeypatch)
     assert assessments.updated[1] == "cancelled"
     assert result["status"] == "cancelled"
     writer.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_invalid_executor_evidence_is_committed_before_503(monkeypatch):
+    question = _question()
+    session = FakeSession()
+    assessments = FakeAssessments()
+    service = CodingSubmissionService(session)
+    service.assessments = assessments
+    service.engine = SimpleNamespace(
+        execute_against_test_cases=AsyncMock(
+            return_value={
+                "success": True,
+                "all_passed": True,
+                "passed_count": 0,
+                "total_count": 0,
+                "results": [],
+            }
+        )
+    )
+    monkeypatch.setattr(submission_module, "get_grading_question", AsyncMock(return_value=question))
+
+    with pytest.raises(HTTPException) as caught:
+        await service.submit(
+            user_id=str(uuid4()),
+            question_id=question["id"],
+            code="print(1)",
+            language="python",
+        )
+
+    assert caught.value.status_code == 503
+    assert assessments.updated[1] == "error"
+    assert assessments.updated[2]["grading_valid"] is False
+    assert session.commit_count == 1

@@ -144,7 +144,15 @@ class CodingSubmissionService:
             await self.assessments.update_submission_result(
                 submission.id, "error", safe_result, score
             )
+            await self._commit_failure_state()
             raise HTTPException(503, result.get("error") or "Grading is temporarily unavailable")
+
+        if not safe_result.get("grading_valid") and state not in {"timeout", "cancelled"}:
+            await self.assessments.update_submission_result(
+                submission.id, "error", safe_result, 0
+            )
+            await self._commit_failure_state()
+            raise HTTPException(503, "Compiler returned invalid grading evidence")
 
         status = "timeout" if state == "timeout" else ("accepted" if solved else "wrong_answer")
         if state == "cancelled":
@@ -238,3 +246,15 @@ class CodingSubmissionService:
                 "deduplicated": bool(learning.get("deduplicated", False)),
             },
         }
+
+    async def _commit_failure_state(self) -> None:
+        """Make a failed judge attempt durable before the route raises 503.
+
+        The route dependency rolls back its transaction on exceptions.  Error
+        evidence is still valuable for diagnostics and compiler telemetry, so
+        commit only the already-recorded failure boundary here.  Test doubles
+        without a transaction API remain supported.
+        """
+        commit = getattr(self.session, "commit", None)
+        if commit is not None:
+            await commit()

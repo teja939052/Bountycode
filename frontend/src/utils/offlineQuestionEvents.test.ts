@@ -23,6 +23,28 @@ const consented = (payload: Record<string, unknown> = {}) => ({
   analyticsConsent: "granted" as const,
 });
 
+function deferred<T>() {
+  let resolve!: (value: T | PromiseLike<T>) => void;
+  const promise = new Promise<T>((resolvePromise) => { resolve = resolvePromise; });
+  return { promise, resolve };
+}
+
+async function settlesWithin<T>(promise: Promise<T>, timeoutMs = 250) {
+  const timedOut = Symbol("timed out");
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const timeout = new Promise<typeof timedOut>((resolve) => {
+      timer = setTimeout(() => resolve(timedOut), timeoutMs);
+    });
+    const result = await Promise.race([promise, timeout]);
+    return result === timedOut
+      ? { settled: false as const }
+      : { settled: true as const, value: result as T };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 describe("offline question event durability", () => {
   it("keeps an idempotent event until the server acknowledges it", async () => {
     const store = memoryStore();
@@ -65,21 +87,102 @@ describe("offline question event durability", () => {
     expect((await queue.flush("student-a", async () => ({ recorded: true }))).acknowledged).toBe(1);
   });
 
+  it("does not share an active flush when the current account switches", async () => {
+    let id = 0;
+    const queue = createOfflineQuestionEventQueue({
+      store: memoryStore(),
+      makeId: () => `evt-${++id}`,
+    });
+    await queue.enqueue("student-a", { ...consented({ answer: "A" }), idempotencyKey: "student-a:1" });
+    await queue.enqueue("student-a", { ...consented({ answer: "A-2" }), idempotencyKey: "student-a:2" });
+    await queue.enqueue("student-b", { ...consented({ answer: "B" }), idempotencyKey: "student-b:1" });
+
+    const accountAStarted = deferred<void>();
+    const releaseAccountA = deferred<void>();
+    const sentByA: string[] = [];
+    const sentByB: string[] = [];
+    const flushA = queue.flush("student-a", async (event) => {
+      sentByA.push(event.idempotency_key);
+      if (sentByA.length === 1) {
+        accountAStarted.resolve();
+        await releaseAccountA.promise;
+      }
+      return { accepted: true };
+    });
+
+    await accountAStarted.promise;
+    const flushB = queue.flush("student-b", async (event) => {
+      sentByB.push(event.idempotency_key);
+      return { accepted: true };
+    });
+
+    try {
+      const accountBResult = await settlesWithin(flushB);
+      expect(accountBResult).toEqual({
+        settled: true,
+        value: { acknowledged: 1, retried: 0, quarantined: 0, skipped: 0, remaining: 0 },
+      });
+      expect(sentByA).toEqual(["student-a:1"]);
+      expect(sentByB).toEqual(["student-b:1"]);
+      expect((await queue.list("student-a")).map((event) => event.idempotencyKey)).toEqual(["student-a:1", "student-a:2"]);
+      expect(await queue.list("student-b")).toEqual([]);
+    } finally {
+      releaseAccountA.resolve();
+      expect(await flushA).toEqual({ acknowledged: 2, retried: 0, quarantined: 0, skipped: 0, remaining: 0 });
+      await flushB;
+    }
+    expect(sentByA).toEqual(["student-a:1", "student-a:2"]);
+  });
+
+  it("keeps account event storage and acknowledgement isolated", async () => {
+    let id = 0;
+    const queue = createOfflineQuestionEventQueue({
+      store: memoryStore(),
+      makeId: () => `evt-${++id}`,
+    });
+    await queue.enqueue("student-a", { ...consented({ answer: "A" }), idempotencyKey: "student-a:1" });
+    await queue.enqueue("student-b", { ...consented({ answer: "B" }), idempotencyKey: "student-b:1" });
+
+    const sent: string[] = [];
+    const first = await queue.flush("student-a", async (event) => {
+      sent.push(event.idempotency_key);
+      return { recorded: true };
+    });
+
+    expect(first).toEqual({ acknowledged: 1, retried: 0, quarantined: 0, skipped: 0, remaining: 0 });
+    expect(sent).toEqual(["student-a:1"]);
+    expect((await queue.list("student-a")).length).toBe(0);
+    expect((await queue.list("student-b")).map((event) => event.idempotencyKey)).toEqual(["student-b:1"]);
+
+    await queue.flush("student-b", async (event) => {
+      sent.push(event.idempotency_key);
+      return { accepted: true };
+    });
+    expect(sent).toEqual(["student-a:1", "student-b:1"]);
+  });
+
   it("rejects local claims about server authority and does not silently evict a full queue", async () => {
     const queue = createOfflineQuestionEventQueue({ store: memoryStore(), maxEvents: 1, makeId: (() => {
       let count = 0;
       return () => `evt-${++count}`;
     })() });
-    await expect(queue.enqueue("student-a", consented({ passed: true }))).rejects.toThrow("Server-authoritative");
+    await expect(queue.enqueue("student-a", consented({ progress: { completed: true } }))).rejects.toThrow("Server-authoritative");
     await queue.enqueue("student-a", consented({ answer: "C" }));
     await expect(queue.enqueue("student-a", consented({ answer: "D" }))).rejects.toThrow("queue is full");
     expect((await queue.getState("student-a")).capacity).toBe(1);
     expect(MAX_OFFLINE_QUESTION_EVENTS).toBeGreaterThan(1);
   });
 
-  it("requires explicit consent before durable storage", async () => {
+  it("does not persist or replay a consent-revoked event", async () => {
     const queue = createOfflineQuestionEventQueue({ store: memoryStore() });
     await expect(queue.enqueue("student-a", { ...consented(), analyticsConsent: "denied" })).rejects.toThrow("consent");
     expect((await queue.getState("student-a")).total).toBe(0);
+
+    const sent: unknown[] = [];
+    expect(await queue.flush("student-a", async (event) => {
+      sent.push(event);
+      return { accepted: true };
+    })).toEqual({ acknowledged: 0, retried: 0, quarantined: 0, skipped: 0, remaining: 0 });
+    expect(sent).toEqual([]);
   });
 });
