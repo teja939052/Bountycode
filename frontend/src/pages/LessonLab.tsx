@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
+import LessonLearningHandoff from "@/components/learning/LessonLearningHandoff";
 import api from "@/services/api";
 import { WIDGET_REGISTRY, getWidget } from "@/components/widgets/widgetRegistry";
 import DecisionCard from "@/components/widgets/DecisionCard";
@@ -392,16 +393,19 @@ export default function LessonLab() {
 
           {/* Completion */}
           {phase === "completed" && (
+            <>
             <Card className="text-center py-12">
               <div className="text-4xl mb-4">🎉</div>
               <h3 className="font-bold text-text-primary text-lg mb-2">Lesson Complete!</h3>
               <p className="text-xs text-text-secondary mb-6">
-                You've mastered {lesson.canonical_skill}. Your progress has been recorded.
+                This guided lesson is complete. Independent evidence is still needed to demonstrate mastery of {lesson.canonical_skill}.
               </p>
               <Button variant="primary" onClick={() => navigate("/today")}>
                 Back to Today
               </Button>
             </Card>
+            <LessonLearningHandoff lessonSlug={lesson.slug} entry="teaching" />
+            </>
           )}
         </motion.div>
       </div>

@@ -1,0 +1,83 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  api: {
+    lessons: { get: vi.fn() },
+    lessonRuntime: {
+      startSession: vi.fn(),
+      submitInteraction: vi.fn(),
+      getSimulationView: vi.fn(),
+    },
+  },
+  learningContext: vi.fn(),
+  studyToday: vi.fn(),
+}));
+
+vi.mock("../services/api", () => ({ default: mocks.api }));
+vi.mock("../services/api/lessons", () => ({ lessonsApi: { learningContext: mocks.learningContext } }));
+vi.mock("../services/api/request", () => ({ requestWithRetry: mocks.studyToday }));
+vi.mock("../components/design-system/Button", () => ({
+  Button: ({ children, ...props }: { children?: React.ReactNode } & Record<string, unknown>) => (
+    <button {...props}>{children}</button>
+  ),
+}));
+vi.mock("../components/design-system/Card", () => ({
+  Card: ({ children, ...props }: { children?: React.ReactNode } & Record<string, unknown>) => (
+    <div {...props}>{children}</div>
+  ),
+}));
+vi.mock("../components/widgets/widgetRegistry", () => ({ WIDGET_REGISTRY: {} }));
+vi.mock("../components/widgets/DecisionCard", () => ({
+  default: ({ onAction }: { onAction: (action: string, payload: Record<string, unknown>) => void }) => (
+    <button type="button" onClick={() => onAction("answer", { answer: "correct" })}>
+      Submit guided answer
+    </button>
+  ),
+}));
+vi.mock("../components/learning/GuideCreature", () => ({ default: () => null }));
+
+import LessonLab from "./LessonLab";
+
+const lesson = {
+  id: "percentages-01",
+  slug: "percentages-01",
+  title: "Percentages",
+  concept: "Percent change",
+  mental_model: "A percentage is a part of a whole.",
+  canonical_skill: "aptitude.percentages",
+  estimated_minutes: 10,
+  diamonds: 25,
+  steps: [{ id: "predict-1", step_type: "predict", title: "Predict the change", options: [{ id: "correct", text: "The value increases" }], correct_index: 0 }],
+};
+
+function renderLesson() {
+  return render(
+    <MemoryRouter initialEntries={["/lab/percentages-01"]}>
+      <Routes><Route path="/lab/:slug" element={<LessonLab />} /></Routes>
+    </MemoryRouter>,
+  );
+}
+
+describe("LessonLab learning contract", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => lesson }));
+    mocks.api.lessonRuntime.startSession.mockResolvedValue({ session_id: "session-1", student_id: "student-1" });
+    mocks.api.lessonRuntime.submitInteraction.mockResolvedValue({ correct: true, score: 10, max_score: 10, feedback: "Correct", next_state: "completed", misconception_id: null });
+    mocks.learningContext.mockResolvedValue({ skill_id: "aptitude.percentages", status: "available", assessment_available: 1, open_repair_count: 0, mastery: null });
+    mocks.studyToday.mockResolvedValue({ missions: [], revision: 1, next_action_id: null });
+  });
+
+  it("shows independent evidence after a formative lesson completes", async () => {
+    const user = userEvent.setup();
+    renderLesson();
+    await user.click(await screen.findByRole("button", { name: "Submit guided answer" }));
+    expect(await screen.findByText(/Independent evidence is still needed/)).toBeInTheDocument();
+    expect(screen.queryByText(/You've mastered/)).not.toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /Start or resume independent check/ })).toHaveAttribute("href", "/prepare/assessment/aptitude.percentages");
+    expect(mocks.learningContext).toHaveBeenCalledWith("percentages-01");
+  });
+});
