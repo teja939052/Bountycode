@@ -24,7 +24,7 @@ jobs:
     env:
       # These URLs are intentionally local to the disposable service below.
       # The tests reject non-local or non-bountycode_test targets.
-      BOUNTYCODE_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bountycode_test
+      BOUNTYCODE_MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bountycode_test?sslmode=disable
       BOUNTYCODE_TEST_DATABASE_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
       SUPABASE_DB_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
       AUTH_PROVIDER: legacy
