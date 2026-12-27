@@ -16,12 +16,14 @@ const response = {
 describe("compilerTraceToEvidenceTrace", () => {
   it("maps verified runtime events to the existing variable renderer contract", () => {
     const normalized = normalizeTrace(response, 2);
-    const trace = compilerTraceToEvidenceTrace(normalized, "python");
+    const trace = compilerTraceToEvidenceTrace(normalized, "python", "x = 7\nprint(x)");
 
     expect(trace?.evidence.kind).toBe("runtime");
     expect(trace?.subject).toBe("variables");
     expect(trace?.frames[1].output).toBe("7\n");
     expect(trace?.frames[0].cells[0]).toMatchObject({ label: "x", value: "7", active: true });
+    expect(trace?.frames[0].line).toBe(1);
+    expect(trace?.sourceCode).toContain("print(x)");
   });
 
   it("keeps browser observations visibly distinct from verified grading evidence", () => {

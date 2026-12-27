@@ -13,9 +13,10 @@ const trace: EvidenceTrace = {
     note: "This is a deterministic teaching trace, not a scored submission.",
   },
   frames: [
-    { title: "Read index 0", narration: "Read the first value.", cells: [{ label: "0", value: "4", active: true }] },
-    { title: "Read index 1", narration: "Add the next value.", cells: [{ label: "0", value: "4", status: "checked" }, { label: "1", value: "7", status: "match" }], output: "11" },
+    { line: 1, title: "Read index 0", narration: "Read the first value.", cells: [{ label: "0", value: "4", active: true }] },
+    { line: 2, title: "Read index 1", narration: "Add the next value.", cells: [{ label: "0", value: "4", status: "checked" }, { label: "1", value: "7", status: "match" }], output: "11" },
   ],
+  sourceCode: "const values = [4, 7];\nconst total = values[0] + values[1];",
 };
 
 describe("EvidenceTraceRenderer", () => {
@@ -25,6 +26,7 @@ describe("EvidenceTraceRenderer", () => {
     expect(screen.getByTestId("evidence-kind")).toHaveTextContent("Reference execution");
     expect(screen.getByTestId("evidence-source")).toHaveTextContent("authored foundation lab: arrays");
     expect(screen.getByTestId("array-state")).toBeInTheDocument();
+    expect(screen.getByTestId("source-context")).toHaveTextContent("const values = [4, 7];");
     expect(screen.getByText("Step 1 of 2")).toBeInTheDocument();
   });
 

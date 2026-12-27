@@ -792,11 +792,11 @@ function CompilerWarmupOnEntry() {
     const controllers: AbortController[] = [];
     const languages = compilerWarmupLanguages(location.pathname).filter(browserCompilerEnabled);
     const start = () => {
-      languages.forEach(language => {
-        const controller = new AbortController();
-        controllers.push(controller);
-        void prepareBrowserRuntime(language, controller.signal).catch(() => {});
-      });
+      const language = languages[0];
+      if (!language) return;
+      const controller = new AbortController();
+      controllers.push(controller);
+      void prepareBrowserRuntime(language, controller.signal).catch(() => {});
     };
     const idleWindow = window as Window & {
       requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;

@@ -235,8 +235,8 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
     [traceData, code],
   );
   const evidenceCompilerTrace = useMemo(
-    () => normalizedCompilerTrace ? compilerTraceToEvidenceTrace(normalizedCompilerTrace, language) : null,
-    [normalizedCompilerTrace, language],
+    () => normalizedCompilerTrace ? compilerTraceToEvidenceTrace(normalizedCompilerTrace, language, code) : null,
+    [normalizedCompilerTrace, language, code],
   );
   useEffect(()=>{
     practiceEpoch.current++;

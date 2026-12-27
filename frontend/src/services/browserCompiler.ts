@@ -37,13 +37,12 @@ export function browserCompilerEnabled(language: string) {
 }
 export function initialCompilerLanguage(pathname: string): BrowserLanguage | null {
   const match = pathname.match(/^\/compiler(?:\/(c|cpp|python|java))?(?:\/|$)/);
-  if (match) return (match[1] as BrowserLanguage | undefined) ?? "c";
-  if (pathname === "/" || pathname === "/dashboard" || pathname === "/prepare") return "c";
+  if (match) return (match[1] as BrowserLanguage | undefined) ?? "python";
   return null;
 }
 export function compilerWarmupLanguages(pathname: string): BrowserLanguage[] {
   const preferred = initialCompilerLanguage(pathname) ?? "c";
-  return [preferred, ...(["c", "cpp", "python", "java"] as BrowserLanguage[]).filter(language => language !== preferred)];
+  return initialCompilerLanguage(pathname) ? [preferred] : [];
 }
 // Conservative entrypoint check for LeetCode-style function-only templates.
 export function isStandaloneProgram(language: string, code: string): boolean {

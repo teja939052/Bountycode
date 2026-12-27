@@ -25,6 +25,7 @@ export type EvidenceTrace = {
   subject: EvidenceSubject;
   frames: readonly Frame[];
   evidence: TraceEvidence;
+  sourceCode?: string;
 };
 
 type Props = {
@@ -133,6 +134,10 @@ export default function EvidenceTraceRenderer({ trace, className = "" }: Props) 
   const cursor = clampCursor(index, frames.length);
   const frame = frames[cursor];
   const atEnd = cursor === frames.length - 1;
+  const sourceLines = useMemo(() => trace.sourceCode?.split(/\r?\n/) ?? [], [trace.sourceCode]);
+  const sourceLine = frame?.line && frame.line >= 1 && frame.line <= sourceLines.length ? frame.line : null;
+  const sourceStart = sourceLine ? Math.max(1, sourceLine - 2) : 0;
+  const sourceEnd = sourceLine ? Math.min(sourceLines.length, sourceLine + 2) : 0;
 
   useLayoutEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
@@ -190,6 +195,15 @@ export default function EvidenceTraceRenderer({ trace, className = "" }: Props) 
           <span>Step {cursor + 1} of {frames.length}</span>
           <span className="font-medium text-slate-800">{frame.title}</span>
         </div>
+        {sourceLine && (
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-950 text-slate-100" data-testid="source-context" aria-label={`Source context around line ${sourceLine}`}>
+            <div className="border-b border-white/10 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Source · line {sourceLine}</div>
+            <pre className="overflow-x-auto p-3 text-xs leading-6"><code>{Array.from({ length: sourceEnd - sourceStart + 1 }, (_, offset) => {
+              const lineNumber = sourceStart + offset;
+              return <span key={lineNumber} className={`block rounded px-2 ${lineNumber === sourceLine ? "bg-amber-300/20 text-amber-100" : "text-slate-300"}`}><span className="mr-3 inline-block w-6 select-none text-right text-slate-500">{lineNumber}</span>{sourceLines[lineNumber - 1] || " "}</span>;
+            })}</code></pre>
+          </div>
+        )}
         <SubjectFrame subject={trace.subject} frame={frame} />
         <p className="foundation-narration p-3 text-sm leading-relaxed text-slate-800">{frame.narration}</p>
       </div>

@@ -21,11 +21,13 @@ function subjectFor(trace: NormalizedTrace): EvidenceSubject {
 export function compilerTraceToEvidenceTrace(
   trace: NormalizedTrace,
   language: CompilerTraceLanguage,
+  sourceCode?: string,
 ): EvidenceTrace | null {
   const evidenceKind = EVIDENCE_KIND[trace.kind];
   if (!evidenceKind || trace.steps.length === 0) return null;
 
   const frames = trace.steps.map((step, index) => ({
+    ...(step.line ? { line: step.line } : {}),
     title: step.line ? `Line ${step.line}: ${step.action}` : step.action,
     narration: step.explanation || step.action,
     cells: step.cells.map((cell) => ({ ...cell, active: true })),
@@ -42,5 +44,6 @@ export function compilerTraceToEvidenceTrace(
       source: trace.source,
       note: trace.message,
     },
+    ...(sourceCode ? { sourceCode } : {}),
   };
 }
