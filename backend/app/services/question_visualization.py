@@ -126,6 +126,7 @@ class _EngineSpec:
     trace_kind: str = "deterministic_algorithm"
     parameter_order: tuple[str, ...] = ()
     parameter_bounds: tuple[tuple[str, int, int], ...] = ()
+    trace_parameter: str | None = None
 
 
 def _model_spec(
@@ -138,6 +139,7 @@ def _model_spec(
     engine: str,
     source: str,
     trace_kind: str = "deterministic_domain_model",
+    trace_parameter: str | None = None,
 ) -> _EngineSpec:
     """Describe an existing bounded model without duplicating its algorithm."""
 
@@ -152,6 +154,7 @@ def _model_spec(
         trace_kind=trace_kind,
         parameter_order=tuple(defaults),
         parameter_bounds=bounds,
+        trace_parameter=trace_parameter,
     )
 
 
@@ -531,6 +534,202 @@ _ENGINES: dict[str, _EngineSpec] = {
         engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
         trace_kind="deterministic_network_state",
     ),
+    # Advanced learning-studio traces. These consume the same bounded input
+    # contract as the lesson engines; the adapter only changes the response
+    # envelope, never the computed frames.
+    "dsa.recursion.call_stack": _model_spec(
+        "dsa.recursion.call_stack", "recursion", {"array": [2, 1, 3]},
+        (), adapter="learning_studio_advanced", engine="learning_studio_advanced",
+        source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_recursion",
+    ),
+    "dsa.recursion.subsets": _model_spec(
+        "dsa.recursion.subsets", "subsets", {"array": [1, 2, 3]},
+        (), adapter="learning_studio_advanced", engine="learning_studio_advanced",
+        source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_recursion",
+    ),
+    "dsa.dp.lis": _model_spec(
+        "dsa.dp.lis", "lis", {"array": [3, 1, 2, 5, 4]},
+        (), adapter="learning_studio_advanced", engine="learning_studio_advanced",
+        source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_dynamic_programming",
+    ),
+    "dsa.dp.coin_change": _EngineSpec(
+        "dsa.dp.coin_change", "coin_change", {"array": [1, 3, 4], "amount": 6},
+        frozenset({"array", "amount"}), adapter="learning_studio_advanced",
+        engine="learning_studio_advanced", source="app.services.learning_studio.advanced.trace",
+        trace_kind="deterministic_dynamic_programming", parameter_order=("array", "amount"),
+        parameter_bounds=(("amount", 0, 50),), trace_parameter="amount",
+    ),
+    "dsa.graphs.dfs": _EngineSpec(
+        "dsa.graphs.dfs", "dfs", {"graph": {"A": ["B", "C"], "B": ["D"], "C": [], "D": []}, "start": "A"},
+        frozenset({"graph", "start"}), adapter="domain_dfs", engine="domain_laboratories",
+        source="app.services.question_visualization.graph_dfs_frames", trace_kind="deterministic_graph_traversal",
+    ),
+    "dsa.graphs.dijkstra": _model_spec(
+        "dsa.graphs.dijkstra", "dijkstra", {"array": [2, 7, 3, 4], "start": 0},
+        (("start", 0, 5),), adapter="learning_studio_advanced", engine="learning_studio_advanced",
+        source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_graph_traversal",
+        trace_parameter="start",
+    ),
+    "dsa.graphs.topological": _model_spec(
+        "dsa.graphs.topological", "topological", {"array": [2, 7, 3, 4], "start": 0},
+        (("start", 0, 5),), adapter="learning_studio_advanced", engine="learning_studio_advanced",
+        source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_graph_traversal",
+        trace_parameter="start",
+    ),
+    "dsa.graphs.dsu": _EngineSpec(
+        "dsa.graphs.dsu", "dsu", {"array": [2, 7, 3, 4], "edge_count": 4},
+        frozenset({"array", "edge_count"}), adapter="learning_studio_advanced",
+        engine="learning_studio_advanced", source="app.services.learning_studio.advanced.trace",
+        trace_kind="deterministic_graph_traversal", parameter_bounds=(("edge_count", 0, 7),),
+        trace_parameter="edge_count",
+    ),
+    "dsa.trees.bst_insert": _model_spec(
+        "dsa.trees.bst_insert", "bst", {"array": [8, 3, 10, 1, 6]}, (),
+        adapter="learning_studio_advanced", engine="learning_studio_advanced",
+        source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_tree_state",
+    ),
+    "dsa.trees.heap_insert": _model_spec(
+        "dsa.trees.heap_insert", "heap", {"array": [7, 2, 5, 1]}, (),
+        adapter="learning_studio_advanced", engine="learning_studio_advanced",
+        source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_tree_state",
+    ),
+    "dsa.trees.traversal": _EngineSpec(
+        "dsa.trees.traversal", "tree_traversal",
+        {"tree": {"value": 8, "left": {"value": 3, "left": None, "right": {"value": 6, "left": None, "right": None}},
+                  "right": {"value": 10, "left": None, "right": None}}, "order": "inorder"},
+        frozenset({"tree", "order"}), adapter="domain_tree_traversal", engine="question_visualization",
+        source="app.services.question_visualization.tree_traversal_frames", trace_kind="deterministic_tree_traversal",
+    ),
+    "dsa.math.gcd": _model_spec(
+        "dsa.math.gcd", "gcd", {"array": [48, 18]}, (),
+        adapter="learning_studio_advanced", engine="learning_studio_advanced",
+        source="app.services.learning_studio.advanced.trace", trace_kind="deterministic_math",
+    ),
+    # Exact row-level joins and arrival-aware scheduling reuse the existing
+    # bounded domain laboratories rather than synthesizing a SQL/scheduler UI.
+    "sql.joins.row_match": _EngineSpec(
+        "sql.joins.row_match", "row_match",
+        {"left": [{"id": 1}, {"id": 2}], "right": [{"customer_id": 1}, {"customer_id": 3}],
+         "left_key": "id", "right_key": "customer_id", "join_kind": "inner"},
+        frozenset({"left", "right", "left_key", "right_key", "join_kind"}), adapter="domain_join",
+        engine="domain_laboratories", source="app.services.domain_laboratories.join_frames",
+        trace_kind="deterministic_sql_join",
+    ),
+    "os.scheduling.arrivals_round_robin": _EngineSpec(
+        "os.scheduling.arrivals_round_robin", "round_robin_timeline",
+        {"processes": [["P1", 0, 3], ["P2", 1, 4], ["P3", 2, 2]], "quantum": 2},
+        frozenset({"processes", "quantum"}), adapter="domain_round_robin", engine="domain_laboratories",
+        source="app.services.domain_laboratories.round_robin_frames", trace_kind="deterministic_os_schedule",
+        parameter_bounds=(("quantum", 1, 100),),
+    ),
+    # The mathematical and reasoning models already live in the learning
+    # studio. Register them here so recovered placement candidates can select
+    # a real trace instead of falling back to an unsupported placeholder.
+    "aptitude.average": _model_spec(
+        "aptitude.average", "average", {"group_a": 2, "group_b": 3, "mean_a": 10, "mean_b": 20},
+        (("group_a", 1, 10), ("group_b", 1, 10), ("mean_a", 1, 30), ("mean_b", 1, 30)),
+        adapter="learning_studio_domains", engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_math",
+    ),
+    "aptitude.profit_loss": _model_spec(
+        "aptitude.profit_loss", "profit", {"base": 5, "rate": 20},
+        (("base", 1, 20), ("rate", 1, 80)), adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "aptitude.interest": _model_spec(
+        "aptitude.interest", "interest", {"principal": 5, "rate": 10, "years": 2},
+        (("principal", 1, 50), ("rate", 1, 20), ("years", 1, 8)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "aptitude.compound_interest": _model_spec(
+        "aptitude.compound_interest", "compound", {"principal": 5, "rate": 10, "years": 2},
+        (("principal", 1, 20), ("rate", 1, 20), ("years", 1, 3)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "aptitude.time_work": _model_spec(
+        "aptitude.time_work", "work_rate", {"days_a": 4, "days_b": 6},
+        (("days_a", 1, 20), ("days_b", 1, 20)), adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "aptitude.speed_distance": _model_spec(
+        "aptitude.speed_distance", "speed", {"speed_a": 40, "speed_b": 30, "hours": 2},
+        (("speed_a", 1, 100), ("speed_b", 1, 100), ("hours", 1, 5)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "aptitude.mixture": _model_spec(
+        "aptitude.mixture", "mixture", {"litres_a": 2, "concentration_a": 10, "litres_b": 3, "concentration_b": 20},
+        (("litres_a", 1, 20), ("concentration_a", 0, 100), ("litres_b", 1, 20), ("concentration_b", 0, 100)),
+        adapter="learning_studio_domains", engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "aptitude.combinatorics": _model_spec(
+        "aptitude.combinatorics", "combinations", {"objects": 6, "selection": 2},
+        (("objects", 2, 12), ("selection", 0, 2)), adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "aptitude.probability": _model_spec(
+        "aptitude.probability", "probability", {"red": 3, "blue": 5},
+        (("red", 1, 12), ("blue", 1, 12)), adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "aptitude.data_interpretation": _model_spec(
+        "aptitude.data_interpretation", "data_interpretation", {"january": 12, "february": 15, "march": 18},
+        (("january", 1, 100), ("february", 1, 100), ("march", 1, 100)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "reasoning.series": _model_spec(
+        "reasoning.series", "number_series", {"first": 3, "difference": 4, "terms": 5},
+        (("first", -20, 20), ("difference", -10, 10), ("terms", 3, 8)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
+    ),
+    "reasoning.direction_sense": _model_spec(
+        "reasoning.direction_sense", "directions", {"east": 5, "north": 3, "west": 2},
+        (("east", 1, 20), ("north", 1, 20), ("west", 1, 20)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
+    ),
+    "reasoning.ranking": _model_spec(
+        "reasoning.ranking", "ranking", {"ahead": 4, "behind": 5},
+        (("ahead", 0, 20), ("behind", 0, 20)), adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
+    ),
+    "reasoning.syllogisms": _model_spec(
+        "reasoning.syllogisms", "syllogism", {"member_index": 1, "b_mask": 3, "c_mask": 5},
+        (("member_index", 0, 2), ("b_mask", 0, 7), ("c_mask", 0, 7)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
+    ),
+    "ct.boolean_logic": _model_spec(
+        "ct.boolean_logic", "boolean_logic", {"a": 1, "b": 0, "operator": 0},
+        (("a", 0, 1), ("b", 0, 1), ("operator", 0, 2)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
+    ),
+    "pseudocode.conditions": _model_spec(
+        "pseudocode.conditions", "pseudo_branch", {"x": 4, "threshold": 2, "adjustment": 3},
+        (("x", -10, 10), ("threshold", -5, 5), ("adjustment", 1, 10)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
+    ),
+    # Expansion models provide additional bounded coverage without a second
+    # math/reasoning implementation.
+    "aptitude.number_system.hcf": _model_spec(
+        "aptitude.number_system.hcf", "apt_hcf", {"a": 8, "b": 12}, (("a", 1, 12), ("b", 1, 12)),
+        adapter="learning_studio_domains", engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "aptitude.number_system.lcm": _model_spec(
+        "aptitude.number_system.lcm", "apt_lcm", {"a": 8, "b": 12}, (("a", 1, 12), ("b", 1, 12)),
+        adapter="learning_studio_domains", engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "reasoning.geometric": _model_spec(
+        "reasoning.geometric", "reason_geometric", {"first": 2, "multiplier": 3, "term": 4},
+        (("first", 1, 5), ("multiplier", 2, 4), ("term", 1, 6)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
+    ),
+    "reasoning.calendar": _model_spec(
+        "reasoning.calendar", "reason_calendar", {"weekday": 4, "days": 10}, (("weekday", 0, 6), ("days", 0, 100)),
+        adapter="learning_studio_domains", engine="learning_studio_domains", source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
+    ),
+    "reasoning.manhattan": _model_spec(
+        "reasoning.manhattan", "reason_manhattan", {"horizontal": -3, "vertical": 4},
+        (("horizontal", -12, 12), ("vertical", -12, 12)), adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
+    ),
 }
 
 _ALIASES: dict[str, str] = {
@@ -681,6 +880,62 @@ _ALIASES.update({
     "networking.packet_segmentation": "networking.packet_segmentation",
     "cn.stop_wait": "networking.stop_wait",
     "networking.stop_wait": "networking.stop_wait",
+    "dsa.recursion.call_stack": "dsa.recursion.call_stack",
+    "recursion.call_stack": "dsa.recursion.call_stack",
+    "dsa.recursion.subsets": "dsa.recursion.subsets",
+    "dsa.backtracking.subsets": "dsa.recursion.subsets",
+    "dsa.dp.lis": "dsa.dp.lis",
+    "dsa.dp.coin_change": "dsa.dp.coin_change",
+    "dsa.graph.dfs": "dsa.graphs.dfs",
+    "dsa.graphs.dfs": "dsa.graphs.dfs",
+    "dfs": "dsa.graphs.dfs",
+    "dsa.graph.dijkstra": "dsa.graphs.dijkstra",
+    "dsa.graphs.dijkstra": "dsa.graphs.dijkstra",
+    "dsa.graph.topological": "dsa.graphs.topological",
+    "dsa.graphs.topological": "dsa.graphs.topological",
+    "dsa.graph.dsu": "dsa.graphs.dsu",
+    "dsa.graphs.dsu": "dsa.graphs.dsu",
+    "dsa.tree.bst": "dsa.trees.bst_insert",
+    "dsa.trees.bst": "dsa.trees.bst_insert",
+    "dsa.trees.bst_insert": "dsa.trees.bst_insert",
+    "dsa.trees.traversal": "dsa.trees.traversal",
+    "dsa.tree.traverse": "dsa.trees.traversal",
+    "dsa.heap": "dsa.trees.heap_insert",
+    "dsa.trees.heap": "dsa.trees.heap_insert",
+    "dsa.math.gcd": "dsa.math.gcd",
+    "sql.joins.row_match": "sql.joins.row_match",
+    "sql.join.rows": "sql.joins.row_match",
+    "sql.equality_join": "sql.joins.row_match",
+    "os.scheduling.arrivals_round_robin": "os.scheduling.arrivals_round_robin",
+    "os.round_robin.arrivals": "os.scheduling.arrivals_round_robin",
+    "aptitude.average": "aptitude.average",
+    "aptitude.averages": "aptitude.average",
+    "aptitude.profit_loss": "aptitude.profit_loss",
+    "aptitude.interest": "aptitude.interest",
+    "aptitude.compound_interest": "aptitude.compound_interest",
+    "aptitude.time_work": "aptitude.time_work",
+    "aptitude.speed_distance": "aptitude.speed_distance",
+    "aptitude.mixture": "aptitude.mixture",
+    "aptitude.combinatorics": "aptitude.combinatorics",
+    "aptitude.probability": "aptitude.probability",
+    "aptitude.data_interpretation": "aptitude.data_interpretation",
+    "reasoning.series": "reasoning.series",
+    "reasoning.number_series": "reasoning.series",
+    "reasoning.direction_sense": "reasoning.direction_sense",
+    "reasoning.directions": "reasoning.direction_sense",
+    "reasoning.ranking": "reasoning.ranking",
+    "reasoning.syllogisms": "reasoning.syllogisms",
+    "reasoning.syllogism": "reasoning.syllogisms",
+    "ct.boolean": "ct.boolean_logic",
+    "ct.boolean_logic": "ct.boolean_logic",
+    "pseudocode.conditions": "pseudocode.conditions",
+    "aptitude.number_system.hcf": "aptitude.number_system.hcf",
+    "aptitude.hcf": "aptitude.number_system.hcf",
+    "aptitude.number_system.lcm": "aptitude.number_system.lcm",
+    "aptitude.lcm": "aptitude.number_system.lcm",
+    "reasoning.geometric": "reasoning.geometric",
+    "reasoning.calendar": "reasoning.calendar",
+    "reasoning.manhattan": "reasoning.manhattan",
 })
 
 # Broad canonical topics are valid context only when paired with a supported
@@ -785,6 +1040,120 @@ def _mapping(value: Any, name: str) -> dict[str, Any]:
     return value
 
 
+def _validate_adjacency_graph(value: Any) -> dict[str, list[str]]:
+    if not isinstance(value, dict) or not 1 <= len(value) <= 32:
+        raise InvalidVisualizationInput("graph must contain 1–32 adjacency-list nodes.")
+    for node, neighbors in value.items():
+        if (
+            not isinstance(node, str)
+            or not node
+            or len(node) > 30
+            or not isinstance(neighbors, list)
+            or len(neighbors) > 32
+            or any(not isinstance(neighbor, str) or neighbor not in value for neighbor in neighbors)
+        ):
+            raise InvalidVisualizationInput("graph must be a bounded adjacency list of known string nodes.")
+    return deepcopy(value)
+
+
+def _validate_tree_node(value: Any, *, depth: int = 0, counter: list[int] | None = None) -> dict[str, Any] | None:
+    if value is None:
+        return None
+    if counter is None:
+        counter = [0]
+    if depth > 8 or not isinstance(value, dict) or set(value) != {"value", "left", "right"}:
+        raise InvalidVisualizationInput("tree nodes must contain value, left and right within depth 8.")
+    if type(value["value"]) is not int:
+        raise InvalidVisualizationInput("tree node value must be an integer.")
+    counter[0] += 1
+    if counter[0] > 32:
+        raise InvalidVisualizationInput("tree must contain at most 32 nodes.")
+    return {
+        "value": value["value"],
+        "left": _validate_tree_node(value["left"], depth=depth + 1, counter=counter),
+        "right": _validate_tree_node(value["right"], depth=depth + 1, counter=counter),
+    }
+
+
+def _validate_join_rows(value: Any, name: str) -> list[dict[str, Any]]:
+    if not isinstance(value, list) or len(value) > 16:
+        raise InvalidVisualizationInput(f"{name} must contain at most 16 rows.")
+    rows: list[dict[str, Any]] = []
+    for row in value:
+        if not isinstance(row, dict) or any(type(v) not in (type(None), int, str) for v in row.values()):
+            raise InvalidVisualizationInput(f"{name} rows must contain only integer, string or NULL values.")
+        rows.append(deepcopy(row))
+    return rows
+
+
+def _tree_traversal_frames(tree: dict[str, Any], order: str) -> list[dict[str, Any]]:
+    """Trace each real recursive visit; no frame is authored independently of the tree."""
+
+    frames: list[dict[str, Any]] = []
+    visited: list[int] = []
+    stack: list[int] = []
+
+    def emit(event: str, node: int | None = None) -> None:
+        frames.append({"event": event, "node": node, "stack": stack[:], "visited": visited[:]})
+
+    emit("initialize")
+
+    def walk(current: dict[str, Any] | None) -> None:
+        if current is None:
+            emit("return_null")
+            return
+        value = current["value"]
+        stack.append(value)
+        emit("enter", value)
+        if order == "preorder":
+            visited.append(value)
+            emit("visit", value)
+        walk(current["left"])
+        if order == "inorder":
+            visited.append(value)
+            emit("visit", value)
+        walk(current["right"])
+        if order == "postorder":
+            visited.append(value)
+            emit("visit", value)
+        stack.pop()
+        emit("return", value)
+
+    walk(tree)
+    emit("complete")
+    return frames
+
+
+def _graph_dfs_frames(graph: dict[str, list[str]], start: str) -> list[dict[str, Any]]:
+    """Depth-first trace over the supplied adjacency list in edge order."""
+
+    frames: list[dict[str, Any]] = []
+    visited: list[str] = []
+    stack: list[str] = []
+
+    def emit(event: str, node: str | None = None) -> None:
+        frames.append({"event": event, "node": node, "stack": stack[:], "visited": visited[:]})
+
+    emit("initialize", start)
+
+    def visit(node: str) -> None:
+        visited.append(node)
+        stack.append(node)
+        emit("enter", node)
+        for neighbor in graph[node]:
+            if neighbor in visited:
+                emit("skip_visited", neighbor)
+            else:
+                emit("discover", neighbor)
+                visit(neighbor)
+        stack.pop()
+        emit("return", node)
+
+    visit(start)
+    emit("complete")
+    return frames
+
+
 def _validated_inputs(spec: _EngineSpec, raw: Any, manipulation: Any) -> tuple[dict[str, Any], dict[str, Any]]:
     base = _mapping(raw, "input_data")
     patch = _mapping(manipulation, "manipulation") if manipulation is not None else {}
@@ -857,6 +1226,53 @@ def _validated_inputs(spec: _EngineSpec, raw: Any, manipulation: Any) -> tuple[d
             ):
                 raise InvalidVisualizationInput("graph must be a bounded adjacency list of known string nodes.")
 
+    if spec.adapter == "domain_dfs":
+        values["graph"] = _validate_adjacency_graph(values.get("graph"))
+        if not isinstance(values.get("start"), str) or values["start"] not in values["graph"]:
+            raise InvalidVisualizationInput("start must name a node in graph.")
+
+    if spec.adapter == "domain_tree_traversal":
+        values["tree"] = _validate_tree_node(values.get("tree"))
+        if values["tree"] is None:
+            raise InvalidVisualizationInput("tree must have a root node.")
+        if values.get("order") not in {"preorder", "inorder", "postorder"}:
+            raise InvalidVisualizationInput("order must be preorder, inorder or postorder.")
+
+    if spec.adapter == "domain_join":
+        values["left"] = _validate_join_rows(values.get("left"), "left")
+        values["right"] = _validate_join_rows(values.get("right"), "right")
+        for name in ("left_key", "right_key"):
+            if not isinstance(values.get(name), str) or not values[name].strip() or len(values[name]) > 40:
+                raise InvalidVisualizationInput(f"{name} must be a non-empty column name.")
+        if values.get("join_kind") not in {"inner", "left"}:
+            raise InvalidVisualizationInput("join_kind must be inner or left.")
+        if any(values["left_key"] not in row for row in values["left"]):
+            raise InvalidVisualizationInput("left_key must exist in every left row.")
+        if any(values["right_key"] not in row for row in values["right"]):
+            raise InvalidVisualizationInput("right_key must exist in every right row.")
+
+    if spec.adapter == "domain_round_robin":
+        processes = values.get("processes")
+        if not isinstance(processes, list) or not 1 <= len(processes) <= 20:
+            raise InvalidVisualizationInput("processes must contain 1–20 process rows.")
+        normalized: list[list[Any]] = []
+        for process in processes:
+            if (
+                not isinstance(process, list)
+                or len(process) != 3
+                or not isinstance(process[0], str)
+                or not process[0]
+                or type(process[1]) is not int
+                or not 0 <= process[1] <= 500
+                or type(process[2]) is not int
+                or not 1 <= process[2] <= 100
+            ):
+                raise InvalidVisualizationInput("each process must be [id, arrival, burst].")
+            normalized.append(process[:])
+        if len({row[0] for row in normalized}) != len(normalized) or sum(row[2] for row in normalized) > 500:
+            raise InvalidVisualizationInput("process ids must be unique and total burst must be at most 500.")
+        values["processes"] = normalized
+
     if spec.algorithm == "binary_search" and values["array"] != sorted(values["array"]):
         raise InvalidVisualizationInput("binary_search requires a non-decreasing array.")
     if spec.algorithm == "two_sum" and values["array"] != sorted(values["array"]):
@@ -903,7 +1319,8 @@ def _trace_for(spec: _EngineSpec, values: dict[str, Any]) -> dict[str, Any]:
         elif spec.adapter == "learning_studio_advanced":
             from app.services.learning_studio.advanced import trace as advanced_trace
 
-            trace = _frames_trace(spec, advanced_trace(spec.algorithm, values["array"], None))
+            parameter = values.get(spec.trace_parameter) if spec.trace_parameter else None
+            trace = _frames_trace(spec, advanced_trace(spec.algorithm, values["array"], parameter))
         elif spec.adapter == "program_machine":
             from app.services.program_machine import initialize, loop_program, run
 
@@ -941,6 +1358,23 @@ def _trace_for(spec: _EngineSpec, values: dict[str, Any]) -> dict[str, Any]:
             from app.services.domain_laboratories import bfs_frames
 
             trace = _frames_trace(spec, bfs_frames(values["graph"], values["start"]))
+        elif spec.adapter == "domain_dfs":
+            trace = _frames_trace(spec, _graph_dfs_frames(values["graph"], values["start"]))
+        elif spec.adapter == "domain_tree_traversal":
+            trace = _frames_trace(spec, _tree_traversal_frames(values["tree"], values["order"]))
+        elif spec.adapter == "domain_join":
+            from app.services.domain_laboratories import join_frames
+
+            result = join_frames(
+                values["left"], values["right"], values["left_key"], values["right_key"],
+                kind=values["join_kind"],
+            )
+            trace = _frames_trace(spec, result["frames"])
+        elif spec.adapter == "domain_round_robin":
+            from app.services.domain_laboratories import round_robin_frames
+
+            result = round_robin_frames(values["processes"], values["quantum"])
+            trace = _frames_trace(spec, result["frames"])
         else:
             raise UnsupportedVisualization(f"No adapter is registered for {spec.canonical_topic}.")
     except Exception as exc:

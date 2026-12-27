@@ -238,7 +238,7 @@ def test_ratio_trace_reuses_existing_domain_frames():
     assert result["steps"][-1]["rows"] == [["A", 72], ["B", 48]]
 
 
-@pytest.mark.parametrize("topic", ["dsa.graph", "python.loops", "aptitude.time_work"])
+@pytest.mark.parametrize("topic", ["dsa.graph", "python.loops"])
 def test_unsupported_topics_remain_explicit_unsupported(topic):
     with pytest.raises(UnsupportedVisualization) as caught:
         build_visualization({"topic": topic})
@@ -246,6 +246,16 @@ def test_unsupported_topics_remain_explicit_unsupported(topic):
     assert caught.value.code == "UNSUPPORTED_VISUALIZATION"
     assert caught.value.status == "unsupported"
     assert "deterministic visualization engine" in caught.value.message
+
+
+def test_new_aptitude_time_work_adapter_is_deterministic():
+    result = build_visualization({
+        "pattern": "aptitude.time_work",
+        "input_data": {"days_a": 4, "days_b": 6},
+    })
+    assert result.canonical_topic == "aptitude.time_work"
+    assert result.provenance["trace_kind"] == "deterministic_math"
+    assert result.steps
 
 
 @pytest.mark.parametrize("speed", [0.49, 2.01, float("inf"), float("nan")])

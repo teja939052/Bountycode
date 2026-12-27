@@ -1,42 +1,6 @@
 {
-  "candidate_code_executed": true,
-  "content_mutated": false,
-  "content_policy": {
-    "automatic_validation_scope": "schema, content-field completeness, and explicit hidden-contract shape only",
-    "candidate_status": "UNVERIFIED",
-    "correctness_claim": "none until independent solver/compiler evidence and human review",
-    "no_fabricated_provenance": true,
-    "no_fabricated_visual_traces": true,
-    "no_llm": true,
-    "serving_status": "QUARANTINED"
-  },
-  "database_accessed": false,
-  "decision_policy": {
-    "no_automatic_promotion": true,
-    "release_eligible_count": 0,
-    "review_status": "HUMAN_REVIEW_PENDING",
-    "runtime_evidence": "not executed by recovery; native/compiler validation remains a separate gate",
-    "serving_status": "QUARANTINED",
-    "source_claims": "UNVERIFIED",
-    "trust_status": "UNVERIFIED"
-  },
-  "deterministic": true,
-  "domain": "pseudocode",
-  "inventory": {
-    "discovered_question_shaped_records": 85526,
-    "discovered_sources": 164,
-    "non_question_shape_candidates": 84,
-    "path_candidate_files": 264,
-    "quarantined_sources": 164,
-    "registered_files_skipped": 16,
-    "scanned_json_files": 1604,
-    "schema_shape_counts": {
-      "canonical_question_shape": 35726,
-      "question_like": 49800
-    },
-    "unreadable_candidates": 0
-  },
-  "questions": [
+  "candidate_code_executed": false,
+  "candidates": [
     {
       "assessment_category": "coding",
       "assessment_competency": "iteration",
@@ -312,7 +276,7 @@
       "assessment_family": "coding_hidden_tests",
       "automated_validation": {
         "checks": {
-          "candidate_code_executed": true,
+          "candidate_code_executed": false,
           "content_fields_complete": false,
           "hidden_test_contract": true,
           "release_schema_normalized": true
@@ -356,12 +320,44 @@
       },
       "domain": "pseudocode",
       "execution_validation": {
-        "cases_available": 6,
-        "cases_checked": 6,
-        "cases_passed": 4,
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
         "oracle": "existing_local_sandbox",
-        "reason": "At least one supplied source expected output disagreed with local execution.",
-        "status": "failed"
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
       },
       "fingerprint": "12af793aca656ca7685f68aded8a237251a8321775a0ffb2c9361d350d199a8e",
       "lesson_slug": "variables_basics",
@@ -603,11 +599,12 @@
           "runtime_evidence": false
         },
         "python": {
-          "available": true,
+          "available": false,
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": true
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -977,7 +974,7 @@
       "assessment_family": "coding_hidden_tests",
       "automated_validation": {
         "checks": {
-          "candidate_code_executed": true,
+          "candidate_code_executed": false,
           "content_fields_complete": false,
           "hidden_test_contract": true,
           "release_schema_normalized": true
@@ -1021,12 +1018,44 @@
       },
       "domain": "pseudocode",
       "execution_validation": {
-        "cases_available": 6,
-        "cases_checked": 6,
-        "cases_passed": 4,
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
         "oracle": "existing_local_sandbox",
-        "reason": "At least one supplied source expected output disagreed with local execution.",
-        "status": "failed"
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
       },
       "fingerprint": "1f291f15e5f1e9103556d5eba829ff03214ca19af1e9266a9f9dab1cf432d88c",
       "lesson_slug": "variables_basics",
@@ -1268,11 +1297,12 @@
           "runtime_evidence": false
         },
         "python": {
-          "available": true,
+          "available": false,
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": true
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -1373,7 +1403,7 @@
       "assessment_family": "coding_hidden_tests",
       "automated_validation": {
         "checks": {
-          "candidate_code_executed": true,
+          "candidate_code_executed": false,
           "content_fields_complete": false,
           "hidden_test_contract": true,
           "release_schema_normalized": true
@@ -1417,12 +1447,44 @@
       },
       "domain": "pseudocode",
       "execution_validation": {
-        "cases_available": 6,
-        "cases_checked": 6,
-        "cases_passed": 4,
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
         "oracle": "existing_local_sandbox",
-        "reason": "At least one supplied source expected output disagreed with local execution.",
-        "status": "failed"
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
       },
       "fingerprint": "24a0256aa8eee2b88e7fa56d6a808c2aaf468f6c682da5c2ad4ea628be3c43b0",
       "lesson_slug": "variables_basics",
@@ -1664,11 +1726,12 @@
           "runtime_evidence": false
         },
         "python": {
-          "available": true,
+          "available": false,
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": true
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -1812,6 +1875,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "3f77a4aa866e6d3f2e2ac4eb57d999efc56d5532f7063a3030eba3b798519d56",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -2055,7 +2158,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -2199,6 +2303,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "403eb4a996c68652fcf21260f6409c9baf5f55313a89c102618322475215564f",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -2442,7 +2586,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -2586,6 +2731,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "45f902d810aea7f9641e818c5e9eefeb646b3bb79900ee075a2613a215f1ff29",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -2829,7 +3014,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -2973,6 +3159,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "54e1bcb1990a2560aa668d1a67d634d64037da73ae0b04d9843721744ad1c94a",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -3216,7 +3442,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -3360,6 +3587,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "56cc05c6395914634bce6449b1943dae40c39f921d41e53bdae126f62f02b7e4",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -3603,7 +3870,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -3747,6 +4015,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "58a1a213b29643a2597c018bf5e4eecb7b58ba008f74c56d782d4af2d3a55ca0",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -3990,7 +4298,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -4134,6 +4443,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "6187bf11983fe1b8cc31f9893b80b3b74077bcfefc91da867f21d37b4d307be3",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -4377,7 +4726,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -4521,6 +4871,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "6bd67cd75b0ebded8fdacf9e59c1c5cc27be1e746c3fa5e543f1b61edece40b3",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -4764,7 +5154,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -4908,6 +5299,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "7b7da43d1f1632f38bda741981053390e2c65817116b130fb07eba15b92f8e73",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -5151,7 +5582,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -5564,6 +5996,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "86caf6dbd0daf5eaa1c131751cad289ee1c6a4cc5efb69e21b80652d3f380197",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -5807,7 +6279,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -5951,6 +6424,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "9509392130bfbf93b611f72ca8c609c5b26158d9d2aded28624f06fbaa7cada4",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -6194,7 +6707,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -6607,6 +7121,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "aee4859081ff0f9bf9380c1f584be0bb2738abc23c85ce99df40fd307b8f39a6",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -6850,7 +7404,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -6994,6 +7549,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "b5818256f39175381dde4767ba2cab0064f30e82d35cd6598fe90463949508cc",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -7237,7 +7832,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -7381,6 +7977,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "b8f7c5a46c0aaca4df165b1690f98c8ee20c9071e22732aea7567969f1bafa4b",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -7624,7 +8260,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -7768,6 +8405,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "d90a4c18616b7446fed3766d90410bacf9ea3e6b6fef376612702230deaa1938",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -8011,7 +8688,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -8155,6 +8833,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "e557d934591214fcb3b346e32cff14bfc3d4eaf5780af52a82b109d2aa90156e",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -8398,7 +9116,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -8811,6 +9530,46 @@
         "score": 88
       },
       "domain": "pseudocode",
+      "execution_validation": {
+        "case_classification": {
+          "by_status": {
+            "pending": 2
+          },
+          "details": [
+            {
+              "index": 1,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            },
+            {
+              "index": 2,
+              "reason_code": "missing_case_visibility",
+              "status": "pending",
+              "visibility": "combined"
+            }
+          ],
+          "pending": 2,
+          "ready": 0,
+          "total": 2
+        },
+        "cases_available": 0,
+        "cases_checked": 0,
+        "cases_passed": 0,
+        "contract": null,
+        "expected_output_source": "recovered_payload_unverified",
+        "independent_correctness_verified": false,
+        "language": "python",
+        "oracle": "existing_local_sandbox",
+        "pending_reason_codes": [
+          "missing_case_visibility"
+        ],
+        "pending_reasons": [
+          "Combined grading cases require an explicit boolean visibility flag."
+        ],
+        "reason": "Combined grading cases require an explicit boolean visibility flag.",
+        "status": "pending"
+      },
       "fingerprint": "f4d23819c1094eceab7fc8078164a4563ffc9e553efd8ce21a9c12e7d5f832c5",
       "lesson_slug": "variables_basics",
       "mapping": {
@@ -9054,7 +9813,8 @@
           "contract_declared": true,
           "reason": "Candidate runtime was not executed during recovery; native/compiler evidence is required.",
           "reference_evidence": true,
-          "runtime_evidence": false
+          "runtime_evidence": false,
+          "validator": "validate_recovered_candidates"
         }
       },
       "serving_status": "QUARANTINED",
@@ -9150,6 +9910,42 @@
       }
     }
   ],
+  "content_mutated": false,
+  "content_policy": {
+    "automatic_validation_scope": "schema, content-field completeness, and explicit hidden-contract shape only",
+    "candidate_status": "UNVERIFIED",
+    "correctness_claim": "none until independent solver/compiler evidence and human review",
+    "no_fabricated_provenance": true,
+    "no_fabricated_visual_traces": true,
+    "no_llm": true,
+    "serving_status": "QUARANTINED"
+  },
+  "database_accessed": false,
+  "decision_policy": {
+    "no_automatic_promotion": true,
+    "release_eligible_count": 0,
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "runtime_evidence": "not executed by recovery; native/compiler validation remains a separate gate",
+    "serving_status": "QUARANTINED",
+    "source_claims": "UNVERIFIED",
+    "trust_status": "UNVERIFIED"
+  },
+  "deterministic": true,
+  "domain": "pseudocode",
+  "inventory": {
+    "discovered_question_shaped_records": 85526,
+    "discovered_sources": 164,
+    "non_question_shape_candidates": 84,
+    "path_candidate_files": 264,
+    "quarantined_sources": 164,
+    "registered_files_skipped": 16,
+    "scanned_json_files": 1604,
+    "schema_shape_counts": {
+      "canonical_question_shape": 35726,
+      "question_like": 49800
+    },
+    "unreadable_candidates": 0
+  },
   "service_version": "question-candidate-recovery.v1",
   "summary": {
     "auto_validated": 9457,
@@ -9167,9 +9963,10 @@
     "question_records_loaded": 85526,
     "recovered": 37296,
     "release_eligible": 0,
-    "runtime_execution_checked": 321,
-    "runtime_execution_failed": 51,
-    "runtime_execution_passed": 270,
+    "runtime_execution_checked": 0,
+    "runtime_execution_failed": 0,
+    "runtime_execution_passed": 0,
+    "runtime_execution_pending": 20,
     "selected_domain": "pseudocode",
     "selected_domain_counts": {
       "aptitude": 5013,

@@ -1,0 +1,156 @@
+{
+  "compiler_validation": {
+    "applicable_records": 3195,
+    "checked": 412,
+    "evidence_policy": "strict_contract_and_case_evidence; no stdin_stdout_downgrade",
+    "failed": 228,
+    "passed": 184,
+    "pending": 2783,
+    "release_eligible": 0
+  },
+  "content_manifest": {
+    "manifest_sha256": "b78287e6a0e7282ede6435814535a89e7ecaa2d63d28f298591d3c254eef99d2",
+    "manifest_version": "question-candidate-recovery.v1",
+    "path": "app/data/candidates/question_recovery_v1/manifest.json",
+    "summary": {
+      "auto_validated": 9457,
+      "corrected": 42225,
+      "deduplicated": 43966,
+      "domain_bank_count": 11,
+      "domain_bank_files": {
+        "aptitude": {
+          "count": 5013,
+          "path": "aptitude.json"
+        },
+        "behavioral": {
+          "count": 50,
+          "path": "behavioral.json"
+        },
+        "coding": {
+          "count": 500,
+          "path": "coding.json"
+        },
+        "computational_thinking": {
+          "count": 1,
+          "path": "computational_thinking.json"
+        },
+        "cs_fundamentals": {
+          "count": 85,
+          "path": "cs_fundamentals.json"
+        },
+        "dsa": {
+          "count": 3000,
+          "path": "dsa.json"
+        },
+        "interview": {
+          "count": 150,
+          "path": "interview.json"
+        },
+        "pseudocode": {
+          "count": 25,
+          "path": "pseudocode.json"
+        },
+        "reasoning": {
+          "count": 719,
+          "path": "reasoning.json"
+        },
+        "sql": {
+          "count": 337,
+          "path": "sql.json"
+        },
+        "verbal": {
+          "count": 120,
+          "path": "verbal.json"
+        }
+      },
+      "duplicate_groups": 19690,
+      "emitted_candidates": 10000,
+      "fingerprint_failures": 0,
+      "human_review_pending": 41560,
+      "inventory_question_shaped_records": 85526,
+      "loaded_records": 111696,
+      "non_question_records": 26170,
+      "potential": 85526,
+      "quarantined": 32589,
+      "question_records_loaded": 85526,
+      "recovered": 37296,
+      "release_eligible": 0,
+      "runtime_execution_checked": 321,
+      "runtime_execution_failed": 51,
+      "runtime_execution_passed": 270,
+      "selected_domain_counts": {
+        "aptitude": 5013,
+        "behavioral": 50,
+        "coding": 500,
+        "computational_thinking": 1,
+        "cs_fundamentals": 85,
+        "dsa": 3000,
+        "interview": 150,
+        "pseudocode": 25,
+        "reasoning": 719,
+        "sql": 337,
+        "verbal": 120
+      },
+      "source_files_discovered": 164,
+      "source_files_loaded": 164,
+      "source_read_errors": 0,
+      "status_counts": {
+        "HUMAN_REVIEW_PENDING": 8971,
+        "QUARANTINED": 32589
+      },
+      "unique_candidates": 41560
+    }
+  },
+  "content_policy": {
+    "database_accessed": false,
+    "human_review_required": true,
+    "no_llm": true,
+    "payload_mutated": false,
+    "release_eligible": 0,
+    "serving_status": "QUARANTINED",
+    "trust_status": "UNVERIFIED"
+  },
+  "content_version": "question-recovery-v1:b78287e6a0e7282e",
+  "pipeline_version": "question-production.v1",
+  "processed": 10000,
+  "review_queue_version": "question-review-queue.v1",
+  "summary": {
+    "compiler_execution_counts": {
+      "failed": 228,
+      "passed": 184,
+      "pending": 2783
+    },
+    "domain_counts": {
+      "aptitude": 5013,
+      "behavioral": 50,
+      "coding": 500,
+      "computational_thinking": 1,
+      "cs_fundamentals": 85,
+      "dsa": 3000,
+      "interview": 150,
+      "pseudocode": 25,
+      "reasoning": 719,
+      "sql": 337,
+      "verbal": 120
+    },
+    "execution_counts": {
+      "failed": 228,
+      "passed": 184,
+      "pending": 9588
+    },
+    "human_review_required": 10000,
+    "processed": 10000,
+    "quality_counts": {
+      "execution_shape_fail": 462,
+      "execution_shape_pass": 9538,
+      "structure_fail": 686,
+      "structure_pass": 9314
+    },
+    "release_eligible": 0,
+    "review_ready": 8069,
+    "visual_counts": {
+      "available": 1962,
+      "unavailable": 8038
+    }
+  }
+}
