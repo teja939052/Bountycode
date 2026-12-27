@@ -1,11 +1,13 @@
-import {useEffect,useState} from "react";
-import type {DryRun} from "../../utils/dryRunModel.mjs";
+import { useEffect, useState } from "react";
+
+import type { DryRun } from "../../utils/dryRunModel.mjs";
+import { changedCells, clampCursor } from "../../utils/learningTimeline.mjs";
+import { assessVisualFrames } from "../../utils/visualClarity.mjs";
+
 import DryRunStateTable from "./DryRunStateTable";
-import {clampCursor,changedCells} from "../../utils/learningTimeline.mjs";
+import SnapshotChanges from "./SnapshotChanges";
 import TraceControls from "./TraceControls";
 import VisualState from "./VisualState";
-import SnapshotChanges from "./SnapshotChanges";
-import {assessVisualFrames} from "../../utils/visualClarity.mjs";
 
 export default function DryRunReplay({run}:{run:DryRun}){
  return <Replay key={JSON.stringify(run)} run={run}/>;
