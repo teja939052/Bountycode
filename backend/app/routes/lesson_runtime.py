@@ -20,6 +20,7 @@ from app.content.curriculum_quarantine import is_servable
 from app.content.lesson_public import public_lesson_content
 from app.content.lesson_access import lesson_available, preview_enabled
 from app.content.cresnel_review import load_review
+from app.content.curriculum.candidate_preview import load_candidate_preview, list_candidate_previews
 from pathlib import Path
 
 # Convert representative examples to dicts for JSON serialization
@@ -276,6 +277,31 @@ async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1), user=De
     if not lesson_available(lesson, slug, preview=preview_enabled()):
         raise HTTPException(status_code=404, detail="Lesson not available")
     return public_lesson_content(lesson)
+
+
+@router.get("/preview/content/{slug}")
+async def get_candidate_preview(slug: str = FastAPIPath(..., min_length=1, max_length=255), user=Depends(get_current_user)):
+    """Serve one unreleased Kinetic candidate to an authenticated review user.
+
+    Preview is intentionally a separate namespace and never mutates the
+    production lesson cache, lesson sessions, mastery, rewards or publication
+    state.  The feature flag is restricted to development/test/staging by the
+    shared access policy.
+    """
+    if not preview_enabled():
+        raise HTTPException(status_code=404, detail="Candidate preview unavailable")
+    lesson = load_candidate_preview(slug)
+    if lesson is None:
+        raise HTTPException(status_code=404, detail="Candidate lesson unavailable")
+    return lesson
+
+
+@router.get("/preview/content")
+async def list_candidate_preview(user=Depends(get_current_user)):
+    """List unreleased candidates for the authorized review environment only."""
+    if not preview_enabled():
+        raise HTTPException(status_code=404, detail="Candidate preview unavailable")
+    return {"lessons": list_candidate_previews()}
 
 
 @router.get("/content")

@@ -56,6 +56,15 @@ WIDGET_CAPABILITY_CONTRACTS = {
         "empty_check_fields": ["array"],
         "supported_intents": ["discover", "predict", "construct"],
     },
+    "binary_search": {
+        "required_params": ["algorithm", "array"],
+        "param_checks": {
+            "algorithm": lambda value: value == "binary_search",
+            "array": lambda value: isinstance(value, list) and len(value) > 0,
+        },
+        "empty_check_fields": ["array"],
+        "supported_intents": ["discover", "predict", "construct"],
+    },
     "linked_list_lab": {
         "required_params": ["operation", "initial_values"],
         "empty_check_fields": ["initial_values"],

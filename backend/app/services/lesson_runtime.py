@@ -247,6 +247,17 @@ def _available_runtime_lesson(lesson_id: str):
     # Runtime and direct lesson routes share the same metadata gate.
     if lesson_id.startswith("released-practice:"):
         return None
+    # Candidate lessons are available only in the explicitly enabled review
+    # environment. They are adapted into the existing runtime shape so an
+    # authenticated reviewer can step through real simulations, while they
+    # remain outside the production cache and publication registry.
+    if lesson_id.startswith("kinetic.") and preview_enabled():
+        from app.content.curriculum.candidate_preview import load_candidate_package
+        from app.content.lesson_package import package_to_lesson_definition
+
+        candidate = load_candidate_package(lesson_id)
+        if candidate is not None:
+            return package_to_lesson_definition(candidate)
     lesson = get_lesson_by_id(lesson_id) or EXAMPLE_BY_ID.get(lesson_id) or get_lesson_dict(lesson_id)
     if lesson is None:
         return None
