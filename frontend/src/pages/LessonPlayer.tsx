@@ -1007,6 +1007,17 @@ export default function LessonPlayer() {
                   output={simulationView?.output}
                   variables={simulationView?.variables}
                   current_line={simulationView?.current_line}
+                  onComplete={(correct: boolean = true) => {
+                    const passed = Boolean(correct);
+                    setCtInteracted(passed);
+                    setAnswerResult({
+                      correct: passed,
+                      correctIndex: null,
+                      explanation: passed
+                        ? "Visual interaction complete. Continue to the next step."
+                        : "The visual check is not complete yet. Adjust the model and try again.",
+                    });
+                  }}
                   onAction={handleVisualAction}
                 />
               </Suspense>
