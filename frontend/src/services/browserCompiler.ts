@@ -1,7 +1,5 @@
-import { buildFunctionProgram, functionOutputMatches, parseFunctionContract, supportsFunctionContract } from "./browserFunctionHarness";
 import type { FunctionContract } from "./browserFunctionHarness";
 import {normalizeBrowserObservation,normalizeRuntimePhase,runtimeProfile,canCompareObservation} from "../utils/runtimeEvidence.mjs";
-import {buildPythonTraceProgram,parsePythonTrace} from "../utils/pythonTraceHarness.mjs";
 // Practice-only execution. Never use this result as assessment evidence.
 export type BrowserLanguage = "c" | "cpp" | "python" | "java";
 export type PracticeResult = {
@@ -441,6 +439,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
  */
 export async function observePythonTrace(code: string, stdin = "", signal?: AbortSignal): Promise<BrowserTraceObservation> {
   const nonce = crypto.randomUUID().replaceAll("-", "");
+  const {buildPythonTraceProgram, parsePythonTrace} = await import("../utils/pythonTraceHarness.mjs");
   const observed = await runBrowserCode(
     "python",
     buildPythonTraceProgram(code, nonce),
@@ -459,13 +458,14 @@ const compare = (s: string) => s.replace(/\r\n/g, "\n").trim();
 export async function runBrowserTests(language: string, code: string, cases: VisibleCase[], signal?: AbortSignal, contract?: FunctionContract,onPhase?: (phase:RuntimePhase,index:number,total:number)=>void) {
   const results = [];
   if (!supportsBrowserLanguage(language)) throw new Error("Unsupported browser language.");
-  if (contract && (!parseFunctionContract(contract) || !supportsFunctionContract(language, contract))) throw new Error("Unsupported function contract.");
+  const harness = await import("./browserFunctionHarness");
+  if (contract && (!harness.parseFunctionContract(contract) || !harness.supportsFunctionContract(language, contract))) throw new Error("Unsupported function contract.");
   for (const [index,test] of visiblePracticeCases(cases).entries()) {
-    const program = contract ? buildFunctionProgram(language, code, contract, test.input) : {code, stdin:test.input};
+    const program = contract ? harness.buildFunctionProgram(language, code, contract, test.input) : {code, stdin:test.input};
     onPhase?.("connecting",index+1,cases.length);
     const result = await runBrowserCode(language, program.code, program.stdin, signal,undefined,phase=>onPhase?.(phase,index+1,cases.length));
     results.push({ input: test.input, expected: test.expected, actual: result.stdout,
-      passed: canCompareObservation(result) && (contract ? functionOutputMatches(result.stdout,test.expected,contract) : compare(result.stdout) === compare(test.expected)),
+      passed: canCompareObservation(result) && (contract ? harness.functionOutputMatches(result.stdout,test.expected,contract) : compare(result.stdout) === compare(test.expected)),
       error: result.output_truncated ? "Output incomplete; comparison unavailable." : result.compile_error || result.stderr, execution_time: result.execution_time, is_hidden: false });
     if (result.compile_error) break;
   }

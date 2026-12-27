@@ -151,6 +151,11 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       if (!controller.signal.aborted) setVisualizing(false);
     }
   };
+  const cancelVisualAnalysis = () => {
+    traceAbortRef.current?.abort();
+    traceAbortRef.current = null;
+    setVisualizing(false);
+  };
   useEffect(() => {
     const flush = () => { clearTimeout(draftTimer.current); writeDraft(storageKey, latestDraft.current); };
     window.addEventListener("pagehide", flush);
@@ -213,6 +218,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   };
   const run = async () => {
     if (running) return;
+    cancelVisualAnalysis();
     // A pending prefetch must not queue behind Run just to be cancelled by
     // its completion. An already started prefetch still hands Run its worker.
     clearTimeout(pythonTimer.current);
@@ -235,7 +241,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       }
     }
   };
-  const stop = () => { executionRef.current += 1; abortRef.current?.abort(); javaPrepareRef.current?.abort(); precompileRef.current?.abort(); traceAbortRef.current?.abort(); setRunning(false); setPreparing(false); setVisualizing(false); setPrepareMessage(""); setProgress(null); setPhase("cancelled"); };
+  const stop = () => { executionRef.current += 1; abortRef.current?.abort(); javaPrepareRef.current?.abort(); precompileRef.current?.abort(); cancelVisualAnalysis(); setRunning(false); setPreparing(false); setPrepareMessage(""); setProgress(null); setPhase("cancelled"); };
   const reset = () => { stop(); updateCode(meta.starter); updateStdin(""); setOutput(""); setError(""); removeDraft(storageKey); };
   const download = () => { const url = URL.createObjectURL(new Blob([code], { type: "text/plain" })); const a = document.createElement("a"); a.href = url; a.download = meta.filename; a.click(); URL.revokeObjectURL(url); };
   const upload = (event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (!file) return; event.target.value = ""; if (file.size > 120000) { setError("Source file exceeds the 120 KB upload limit."); return; } const reader = new FileReader(); reader.onerror = () => setError("Could not read the source file."); reader.onload = () => updateCode(String(reader.result || "")); reader.readAsText(file); };
