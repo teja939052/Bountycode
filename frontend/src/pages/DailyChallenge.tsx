@@ -13,7 +13,6 @@ import StreakFreezeModal from "../components/StreakFreezeModal";
 import { getLevelForXP } from "../components/XPBar";
 import { useDailyChallenge } from "../hooks/useDailyChallenge";
 import useReducedMotion from "../hooks/useReducedMotion";
-import useAuthStore from "../store/authStore";
 
 
 const DIFFICULTY_STARS = { easy: 1, medium: 2, hard: 3 };
@@ -75,7 +74,6 @@ function formatCountdown(ms) {
 }
 
 export default function DailyChallenge() {
-  useAuthStore();
   const reduced = useReducedMotion();
   const { status, progress, leaderboard, today: todayData, enrollMutation, completeDayMutation, isLoading } = useDailyChallenge();
 
