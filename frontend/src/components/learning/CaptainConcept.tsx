@@ -7,8 +7,7 @@ import {Volume2,Play,Pause,RotateCcw,ChevronLeft,ChevronRight} from "lucide-reac
 
 
 function AuthoredText({text}:{text:string}){
- return <>{text.split(/(\*\*[^*\
-]+\*\*)/g).map((part,i)=>part.startsWith("**")&&part.endsWith("**")&&part.length>4?<strong key={i} className="rounded bg-[var(--bc-brand-soft)] px-0.5 font-semibold text-[var(--bc-ink)]">{part.slice(2,-2)}</strong>:part)}</>;
+ return <>{text.split(/(\*\*[^*\n]+\*\*)/g).map((part,i)=>part.startsWith("**")&&part.endsWith("**")&&part.length>4?<strong key={i} className="rounded bg-[var(--bc-brand-soft)] px-0.5 font-semibold text-[var(--bc-ink)]">{part.slice(2,-2)}</strong>:part)}</>;
 }
 
 export default function CaptainConcept({title,content}:{title:string;content:string}){
