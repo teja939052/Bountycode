@@ -41,6 +41,14 @@ async def start_repair_followup(mission_id: UUID, user=Depends(get_current_user)
                RepairMission.status.in_(["open", "in_progress"]))
     )).scalar_one_or_none()
     if skill_name is None:
+        owned_mission = (await session.execute(
+            select(RepairMission.id).where(
+                RepairMission.id == mission_id,
+                RepairMission.user_id == uid,
+            )
+        )).scalar_one_or_none()
+        if owned_mission is not None:
+            raise HTTPException(409, "Repair mission is no longer open")
         raise HTTPException(404, "Open repair mission not found")
     return await released_assessment.start(session, uid, skill_name, repair_mission_id=mission_id)
 
