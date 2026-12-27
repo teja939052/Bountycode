@@ -41,10 +41,10 @@ const EVIDENCE_LABEL: Record<EvidenceKind, string> = {
 };
 
 const EVIDENCE_STYLE: Record<EvidenceKind, string> = {
-  runtime: "border-emerald-300 bg-emerald-50 text-emerald-900",
-  observed: "border-violet-300 bg-violet-50 text-violet-900",
-  static: "border-blue-300 bg-blue-50 text-blue-900",
-  reference: "border-amber-300 bg-amber-50 text-amber-950",
+  runtime: "border-success/30 bg-success/10 text-success-text",
+  observed: "border-info/30 bg-info/10 text-info-text",
+  static: "border-info/30 bg-info/10 text-info-text",
+  reference: "border-warning/30 bg-warning/10 text-warning-text",
 };
 
 function isReducedMotion(): boolean {

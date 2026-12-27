@@ -1,7 +1,6 @@
 import {useEffect,useRef,useState} from "react";
 import {compilerApi} from "../../services/api/coding";
-import {browserCompilerEnabled,runBrowserCode} from "../../services/browserCompiler";
-import {buildPythonTraceProgram,parsePythonTrace} from "../../utils/pythonTraceHarness.mjs";
+import {browserCompilerEnabled,observePythonTrace} from "../../services/browserCompiler";
 import {normalizeTrace, type NormalizedTrace} from "../../utils/tracePresentation.mjs";
 import VisualState from "./VisualState";
 import SnapshotChanges from "./SnapshotChanges";
@@ -44,9 +43,8 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
   const run=++epoch.current,controller=new AbortController();localTrace.current=controller;
   setTrace(null);setIndex(0);setPlaying(false);setBusy(true);
   try{
-   const nonce=crypto.randomUUID().replaceAll("-","");
-   const result=await runBrowserCode("python",buildPythonTraceProgram(code,nonce),stdin,controller.signal);
-   if(epoch.current===run)setTrace(normalizeTrace(parsePythonTrace(result,nonce,lines.length),lines.length));
+   const result=await observePythonTrace(code,stdin,controller.signal);
+   if(epoch.current===run)setTrace(normalizeTrace(result,lines.length));
   }catch(e){
    if(epoch.current===run)setTrace({kind:"unavailable",source:"unavailable",steps:[],output:null,message:e instanceof Error?e.message:"Instrumented browser run unavailable."});
   }finally{if(localTrace.current===controller)localTrace.current=null;if(epoch.current===run)setBusy(false)}
@@ -66,7 +64,7 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
   <header><p className="cr-kicker">CRESNEL · CODE ANALYSIS</p><h2>Understand the program</h2><p>{language.toUpperCase()} · {trace?.kind==="recorded"?"Recorded execution":trace?.kind==="observed"?"Instrumented browser observation":trace?.kind==="illustrative"?"Illustrative analysis":trace?.kind==="static"?(trace.source==="static_lexical"?"Lexical source landmarks":"Static AST structure"):"Trace availability"}</p></header>
   {busy?<p role="status">{localTrace.current?"Running instrumented browser observation…":"Inspecting source…"}</p>:<p role="status">{trace?.message??"Request source analysis when you are ready. Runtime variable tracing requires an isolated runtime."}</p>}
   <div className="grid min-w-0 gap-4 lg:grid-cols-2">
-   <pre className="cr-code max-h-[30rem] overflow-auto"><code>{lines.map((line,i)=><span key={i} className="block whitespace-pre" aria-current={(step?.line??trace?.diagnostic?.line)===i+1?"step":undefined} style={(step?.line??trace?.diagnostic?.line)===i+1?{background:"var(--cr-line,#c9bbd4)"}:undefined}><span className="mr-3 opacity-60">{i+1}</span>{line||" "}</span>)}</code></pre>
+   <pre className="cr-code max-h-[30rem] overflow-auto"><code>{lines.map((line,i)=><span key={i} className="block whitespace-pre" aria-current={(step?.line??trace?.diagnostic?.line)===i+1?"step":undefined} style={(step?.line??trace?.diagnostic?.line)===i+1?{background:"var(--cr-line,var(--pp-border,#d1ded5))"}:undefined}><span className="mr-3 opacity-60">{i+1}</span>{line||" "}</span>)}</code></pre>
    {step&&<div className="min-w-0 space-y-3"><p className="text-sm">{trace?.kind==="observed"?"Observed event":trace?.kind==="illustrative"?"Suggested event":trace?.kind==="static"?(trace.source==="static_lexical"?"Source token":"Source statement"):"Recorded event"} {index+1} / {steps.length}{step.line?" · line "+step.line:""}</p>
     <div className="cr-narration"><GuideCreature state={playing?"speaking":"thinking"}/><div><strong>{step.action}</strong>{step.explanation!==step.action&&<p>{step.explanation}</p>}</div></div>
     {step.structure&&<div className="rounded border p-3 text-sm space-y-1"><strong>Lexical structure</strong><p>{step.structure.parentKind===null?"Top-level statement":`Inside ${step.structure.parentKind} at line ${step.structure.parentLine}`} · depth {step.structure.depth}</p><p>Source span: line {step.line}{step.structure.endLine!==step.line?`–${step.structure.endLine}`:""}. This is source nesting, not a runtime call stack.</p></div>}

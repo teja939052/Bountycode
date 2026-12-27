@@ -13,10 +13,9 @@ import EvidenceTraceRenderer from "../components/learning/foundation-labs/Eviden
 import { compilerTraceToEvidenceTrace } from "../components/learning/foundation-labs/compilerTraceEvidence";
 import DiagnosticHints from "../components/learning/DiagnosticHints";
 import {normalizeTrace} from "../utils/tracePresentation.mjs";
-import {buildPythonTraceProgram,parsePythonTrace} from "../utils/pythonTraceHarness.mjs";
 import { playSound } from "../utils/soundEffects";
 import { useCompilerQueue } from "../hooks/useCompilerQueue";
-import { browserCompilerEnabled, runBrowserCode, runBrowserTests } from "../services/browserCompiler";
+import { browserCompilerEnabled, observePythonTrace, runBrowserCode, runBrowserTests } from "../services/browserCompiler";
 import {
   Play, RotateCcw, Plus, Trash2, CheckCircle, XCircle,
   AlertTriangle, Terminal, Settings2, Send,
@@ -510,15 +509,8 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
     try {
       let data: TraceData;
       if (language === "python" && browserCompilerEnabled(language)) {
-        const nonce = crypto.randomUUID().replaceAll("-", "");
         try {
-          const observed = await runBrowserCode(
-            language,
-            buildPythonTraceProgram(code, nonce),
-            stdin,
-            controller.signal,
-          );
-          const trace = parsePythonTrace(observed, nonce, code.split("\n").length) as TraceData & { success?: boolean };
+          const trace = await observePythonTrace(code, stdin, controller.signal) as TraceData & { success?: boolean };
           data = trace.success
             ? trace
             : await compilerApi.analyzeSource({code, language}) as TraceData;

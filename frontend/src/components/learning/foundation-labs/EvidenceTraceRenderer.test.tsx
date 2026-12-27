@@ -62,4 +62,15 @@ describe("EvidenceTraceRenderer", () => {
     expect(screen.getByTestId("variable-state")).toBeInTheDocument();
     expect(screen.getAllByTestId("variable-box")).toHaveLength(1);
   });
+
+  it("uses semantic info tokens for observed browser evidence", () => {
+    render(<EvidenceTraceRenderer trace={{
+      ...trace,
+      evidence: { kind: "observed", source: "browser observation", note: "Not grading evidence." },
+    }} />);
+
+    const badge = screen.getByTestId("evidence-kind");
+    expect(badge).toHaveClass("border-info/30", "bg-info/10", "text-info-text");
+    expect(badge.className).not.toMatch(/purple|violet/i);
+  });
 });

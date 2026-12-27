@@ -1,6 +1,7 @@
 import { buildFunctionProgram, functionOutputMatches, parseFunctionContract, supportsFunctionContract } from "./browserFunctionHarness";
 import type { FunctionContract } from "./browserFunctionHarness";
 import {normalizeBrowserObservation,normalizeRuntimePhase,runtimeProfile,canCompareObservation} from "../utils/runtimeEvidence.mjs";
+import {buildPythonTraceProgram,parsePythonTrace} from "../utils/pythonTraceHarness.mjs";
 // Practice-only execution. Never use this result as assessment evidence.
 export type BrowserLanguage = "c" | "cpp" | "python" | "java";
 export type PracticeResult = {
@@ -12,6 +13,7 @@ export type RuntimeProgress = { loaded: number; total: number; cached?: boolean 
 export type RuntimePhase = "connecting" | "downloading" | "verifying" | "initializing" | "compiling" | "executing" | "completed" | "cancelled" | "failed";
 export type RuntimeMetrics = { language: BrowserLanguage; reused: boolean; initializationCount: number };
 export type RuntimeProfile = { language: BrowserLanguage; phases: Record<string, number> };
+export type BrowserTraceObservation = { success: boolean; [key: string]: unknown };
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
 export function compilerBaseUrl(raw: string | undefined, appOrigin: string): string {
@@ -429,6 +431,25 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     if (signal?.aborted) cancel();
   });
 }
+
+/**
+ * Opt-in visual observation through the existing isolated browser runtime.
+ *
+ * Normal compiler runs stay on runBrowserCode and never receive trace
+ * instrumentation. The visual path owns its envelope and provenance here so
+ * every consumer uses the same bounded event protocol and parser.
+ */
+export async function observePythonTrace(code: string, stdin = "", signal?: AbortSignal): Promise<BrowserTraceObservation> {
+  const nonce = crypto.randomUUID().replaceAll("-", "");
+  const observed = await runBrowserCode(
+    "python",
+    buildPythonTraceProgram(code, nonce),
+    stdin,
+    signal,
+  );
+  return parsePythonTrace(observed, nonce, code.split("\n").length) as BrowserTraceObservation;
+}
+
 export function visiblePracticeCases(cases: VisibleCase[]): VisibleCase[] {
   if (cases.some(c => c.isHidden || c.is_hidden)) throw new Error("Hidden cases must be executed by the server.");
   if (!cases.length || cases.length > 20) throw new Error("Select between 1 and 20 visible test cases.");

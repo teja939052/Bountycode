@@ -7,9 +7,8 @@ class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
-import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
+import { browserCompilerEnabled, isStandaloneProgram, observePythonTrace, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
 import { compilerApi } from "../services/api/coding";
-import { buildPythonTraceProgram, parsePythonTrace } from "../utils/pythonTraceHarness.mjs";
 const CodeTracer = lazy(() => import("../components/learning/CodeTracer"));
 
 type LanguageId = "c" | "cpp" | "python" | "java";
@@ -134,10 +133,8 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     try {
       let trace: any;
       if (language === "python" && browserCompilerEnabled(language)) {
-        const nonce = crypto.randomUUID().replaceAll("-", "");
         try {
-          const observed = await runBrowserCode(language, buildPythonTraceProgram(code, nonce), stdin, controller.signal);
-          const parsed = parsePythonTrace(observed, nonce, code.split("\n").length) as { success?: boolean; [key: string]: unknown };
+          const parsed = await observePythonTrace(code, stdin, controller.signal);
           trace = parsed.success ? parsed : await compilerApi.analyzeSource({ code, language });
         } catch (error) {
           if (controller.signal.aborted) throw error;
