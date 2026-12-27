@@ -4,7 +4,9 @@ from uuid import uuid4
 import pytest
 
 from app.routes.interview_chat import _report_from_rubric
+from app.routes.gamification import _skill_graph_projection
 from app.services import interview_learning_context as context_module
+from app.services.skill_assessment import _next_readiness_action
 from app.services.interview_learning_context import (
     build_interview_learning_context,
     format_interview_learning_context,
@@ -161,3 +163,52 @@ async def test_context_builder_projects_canonical_learning_and_mock_state(monkey
     assert result["learning"]["weak_skills"][0]["name"] == "SQL joins"
     assert result["repairs"]["open_count"] == 1
     assert result["assessments"]["recent_mocks"][0]["score"] == 64.5
+
+
+def test_readiness_next_action_is_deterministic_and_prioritizes_repair():
+    skills = [{"skill_id": "skill-1", "status": "developing"}]
+
+    assert _next_readiness_action(skills, [], 2)["type"] == "RETAIN"
+    assert _next_readiness_action(
+        skills,
+        [{"id": "mission-1", "skill_id": "skill-1"}],
+        2,
+    ) == {
+        "type": "REPAIR",
+        "label": "Complete your highest-priority repair",
+        "mission_id": "mission-1",
+        "skill_id": "skill-1",
+        "reason": "A demonstrated weakness has an open repair mission.",
+    }
+
+
+def test_readiness_next_action_requires_proof_before_judging():
+    assert _next_readiness_action(
+        [{"skill_id": "skill-1", "status": "insufficient_evidence"}],
+        [],
+        0,
+    )["type"] == "PROVE"
+
+
+def test_gamification_skill_endpoint_projects_canonical_graph_without_new_state():
+    projected = _skill_graph_projection(
+        {
+            "user_id": "user-1",
+            "skills": [
+                {
+                    "name": "Binary Search",
+                    "topic": "DSA",
+                    "mastery_probability": 0.75,
+                    "total_attempts": 3,
+                    "last_practiced": "2026-12-26T00:00:00+00:00",
+                }
+            ],
+            "mastered": 0,
+            "developing": 1,
+            "not_assessed": 0,
+        }
+    )
+
+    assert projected["categories"]["dsa"]["name"] == "DSA"
+    assert projected["categories"]["dsa"]["skills"]["Binary Search"]["score"] == 0.75
+    assert projected["overall_score"] == 0.75

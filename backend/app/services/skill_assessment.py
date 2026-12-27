@@ -16,7 +16,10 @@ from app.repositories.learning import (
     LearnerSkillStateRepository,
     SkillRepository,
     LearningAttemptRepository,
+    RepairMissionRepository,
+    ReviewCardRepository,
 )
+from app.repositories.assessments import OASessionRepository, InterviewSessionRepository
 from app.repositories.identity import UserRepository
 from app.models.identity import User
 from app.services.learner_state_engine import (
@@ -157,8 +160,15 @@ async def get_user_skills(user_id: str, *, session=None) -> list:
 
 
 async def get_readiness_score(user_id: str) -> dict:
-    """Calculate overall readiness score from skill mastery probabilities."""
+    """Calculate readiness and expose the persisted next-action context.
+
+    The numeric score remains the trusted skill-evidence average.  Mock and
+    interview records are returned as labeled context, not silently blended
+    into readiness, because an assistive interview report is not independent
+    placement evidence.
+    """
     skills = await get_user_skills(user_id)
+    context = await _readiness_context(user_id)
     if not skills:
         return {
             "user_id": user_id,
@@ -166,6 +176,11 @@ async def get_readiness_score(user_id: str) -> dict:
             "readiness_level": "not_assessed",
             "skills": [],
             "distinct_skills": 0,
+            "weak_skills": [],
+            "strong_skills": [],
+            "blockers": [],
+            "next_action": _next_readiness_action([], context["open_repairs"], context["due_reviews"]),
+            **context,
         }
 
     # Unknown skills are not positive readiness evidence. This is a
@@ -186,6 +201,28 @@ async def get_readiness_score(user_id: str) -> dict:
 
     assessed = len(eligible)
 
+    weak_skills = [
+        {
+            "skill_id": skill["skill_id"],
+            "name": skill["name"],
+            "score": round(skill["mastery_probability"] * 100, 1),
+            "status": skill["status"],
+        }
+        for skill in skills
+        if skill["status"] == "insufficient_evidence" or skill["mastery_probability"] < 0.60
+    ][:5]
+    strong_skills = [
+        {
+            "skill_id": skill["skill_id"],
+            "name": skill["name"],
+            "score": round(skill["mastery_probability"] * 100, 1),
+            "status": skill["status"],
+        }
+        for skill in reversed(skills)
+        if skill["status"] != "insufficient_evidence" and skill["mastery_probability"] >= 0.70
+    ][:5]
+    action = _next_readiness_action(skills, context["open_repairs"], context["due_reviews"])
+
     return {
         "user_id": user_id,
         "overall_readiness": round(overall * 100, 1),
@@ -194,10 +231,16 @@ async def get_readiness_score(user_id: str) -> dict:
         "assessed_skills": assessed,
         "assessment_coverage": round(assessed / len(skills), 4),
         "readiness_scope": "tracked_skills_not_company_certification",
+        "weak_skills": weak_skills,
+        "strong_skills": strong_skills,
+        "blockers": [item["name"] for item in weak_skills[:3]],
+        "next_action": action,
+        **context,
         "skills": [
             {
                 "skill_id": s["skill_id"],
                 "name": s["name"],
+                "topic": s.get("topic") or s.get("domain"),
                 "score": round(s["mastery_probability"] * 100, 1) if s["status"] != "insufficient_evidence" else 0,
                 "mastery_level": s["mastery_level"],
                 "status": s["status"],
@@ -205,6 +248,123 @@ async def get_readiness_score(user_id: str) -> dict:
             for s in skills
         ],
     }
+
+
+def _next_readiness_action(
+    skills: list,
+    open_repairs: list[dict],
+    due_reviews: int,
+) -> dict:
+    """Choose the next action using only persisted server state."""
+    eligible = [skill for skill in skills if skill.get("status") != "insufficient_evidence"]
+    if not skills or not eligible:
+        target = skills[0] if skills else None
+        return {
+            "type": "PROVE",
+            "label": "Complete an independent assessment",
+            "skill_id": target.get("skill_id") if target else None,
+            "reason": "There is not enough trusted evidence to judge readiness.",
+        }
+    if open_repairs:
+        mission = open_repairs[0]
+        return {
+            "type": "REPAIR",
+            "label": "Complete your highest-priority repair",
+            "mission_id": mission.get("id"),
+            "skill_id": mission.get("skill_id"),
+            "reason": "A demonstrated weakness has an open repair mission.",
+        }
+    if due_reviews > 0:
+        return {
+            "type": "RETAIN",
+            "label": "Complete due retrieval practice",
+            "reason": f"{due_reviews} spaced-retrieval review{'s' if due_reviews != 1 else ''} are due.",
+        }
+    return {
+        "type": "ADVANCE",
+        "label": "Advance to the next priority skill",
+        "reason": "No open repair or due-review blocker is recorded.",
+    }
+
+
+async def _readiness_context(user_id: str) -> dict:
+    """Read bounded dashboard context from the canonical PostgreSQL stores."""
+    empty = {
+        "open_repairs": [],
+        "open_repair_count": 0,
+        "due_reviews": 0,
+        "last_mock": None,
+        "interview_summary": {
+            "completed_count": 0,
+            "verified_rubric_count": 0,
+            "average_score": None,
+            "readiness_influence": "assistive_only",
+        },
+    }
+    try:
+        uid = UUID(user_id)
+        async with get_session_factory()() as session:
+            missions = await RepairMissionRepository(session).get_by_user(uid)
+            all_open_repairs = [
+                {
+                    "id": str(mission.id),
+                    "title": mission.title,
+                    "skill_id": str(mission.skill_id),
+                    "status": mission.status,
+                }
+                for mission in missions
+                if mission.status in {"open", "in_progress"}
+            ]
+            open_repairs = all_open_repairs[:5]
+            due_reviews = await ReviewCardRepository(session).count_due(uid)
+
+            mocks = await OASessionRepository(session).list_by_user(uid, limit=10)
+            last_mock = None
+            for mock in mocks:
+                if mock.status != "completed":
+                    continue
+                runtime = (mock.blueprint or {}).get("__runtime") or {}
+                result = runtime.get("result") or {}
+                score = result.get("overall_readiness")
+                last_mock = {
+                    "session_id": str(mock.id),
+                    "company": mock.company,
+                    "role": mock.role,
+                    "score": round(float(score), 1) if isinstance(score, (int, float)) else None,
+                    "completed_at": mock.completed_at.isoformat() if mock.completed_at else None,
+                }
+                break
+
+            interviews = await InterviewSessionRepository(session).list_by_user(uid, limit=20)
+            verified_scores = []
+            completed_count = 0
+            for interview in interviews:
+                if interview.status != "completed":
+                    continue
+                completed_count += 1
+                report = (interview.attempt_metadata or {}).get("report") or {}
+                evidence = report.get("evaluation_evidence") or {}
+                if evidence.get("status") == "verified" and isinstance(report.get("overall_score"), (int, float)):
+                    verified_scores.append(float(report["overall_score"]))
+
+            return {
+                "open_repairs": open_repairs,
+                "open_repair_count": len(all_open_repairs),
+                "due_reviews": int(due_reviews or 0),
+                "last_mock": last_mock,
+                "interview_summary": {
+                    "completed_count": completed_count,
+                    "verified_rubric_count": len(verified_scores),
+                    "average_score": round(sum(verified_scores) / len(verified_scores), 1)
+                    if verified_scores
+                    else None,
+                    "readiness_influence": "assistive_only",
+                },
+            }
+    except Exception:
+        # The readiness score remains available even if an optional dashboard
+        # projection is temporarily unavailable.
+        return empty
 
 
 async def get_skill_graph(user_id: str) -> dict:
