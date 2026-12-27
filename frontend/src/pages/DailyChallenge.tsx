@@ -1,20 +1,22 @@
-import { useState, useEffect, useMemo } from "react";
+import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
-import useAuthStore from "../store/authStore";
-import { useDailyChallenge } from "../hooks/useDailyChallenge";
 import {
   Flame, Trophy, Target, CheckCircle2, Circle, Star, Zap,
   ArrowRight, CalendarDays, Medal, Sparkles, BookOpen,
   Brain, MessageSquareText, Swords, Gift, Clock,
   ChevronRight, User, Gamepad2,
 } from "lucide-react";
-import StaggerContainer, { StaggerItem } from "../components/motion/StaggerContainer";
+import { useState, useEffect, useMemo } from "react";
+import { Link } from "react-router-dom";
+
 import CelebrationOverlay from "../components/CelebrationOverlay";
+import StaggerContainer, { StaggerItem } from "../components/motion/StaggerContainer";
 import StreakFreezeModal from "../components/StreakFreezeModal";
 import { getLevelForXP } from "../components/XPBar";
+import { useDailyChallenge } from "../hooks/useDailyChallenge";
 import useReducedMotion from "../hooks/useReducedMotion";
-import confetti from "canvas-confetti";
+import useAuthStore from "../store/authStore";
+
 
 const DIFFICULTY_STARS = { easy: 1, medium: 2, hard: 3 };
 const DIFFICULTY_COLORS = { easy: "text-green-500", medium: "text-yellow-500", hard: "text-red-500" };
