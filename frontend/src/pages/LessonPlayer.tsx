@@ -87,6 +87,7 @@ type Step = {
   widget_id?: string;
   simulation_engine_id?: string;
   simulation_parameters?: Record<string, unknown>;
+  instructional_intent?: string;
 };
 
 
@@ -126,6 +127,7 @@ type LessonContent = {
     mission?: string;
     success_criteria?: string[];
   };
+  lesson_beats?: Array<{ id: string; covered?: boolean }>;
 };
 
 type AnswerResult = {
@@ -137,6 +139,52 @@ type AnswerResult = {
   feedback?: string;
   sqlResults?: Array<Record<string, unknown>>;
 } | null;
+
+const LESSON_BEATS = ["Feel", "Discover", "Predict", "Build", "Break", "Transfer", "Return"] as const;
+const LESSON_BEAT_INDEX = new Map(LESSON_BEATS.map((beat, index) => [beat.toLowerCase(), index]));
+const INTENT_TO_BEAT: Record<string, string> = {
+  discover: "discover",
+  predict: "predict",
+  construct: "build",
+  debug: "break",
+  transfer: "transfer",
+  retrieve: "return",
+};
+
+function lessonBeatRoute(
+  steps: Step[],
+  currentStep: number,
+  declaredBeats?: LessonContent["lesson_beats"],
+): { current: number } | null {
+  if (declaredBeats && !LESSON_BEATS.every((beat) => declaredBeats.some(
+    (candidate) => candidate.id.toLowerCase() === beat.toLowerCase() && candidate.covered === true,
+  ))) return null;
+  const authored = steps
+    .map((step) => LESSON_BEAT_INDEX.get(String(
+      step.cresnel_phase || INTENT_TO_BEAT[String(step.instructional_intent || "").trim().toLowerCase()] || "",
+    ).trim().toLowerCase()))
+    .filter((index): index is number => index !== undefined);
+  if (new Set(authored).size !== LESSON_BEATS.length) return null;
+
+  const currentBeat = LESSON_BEAT_INDEX.get(String(
+    steps[currentStep]?.cresnel_phase || INTENT_TO_BEAT[String(steps[currentStep]?.instructional_intent || "").trim().toLowerCase()] || "",
+  ).trim().toLowerCase());
+  if (currentBeat !== undefined) return { current: currentBeat };
+
+  for (let index = currentStep - 1; index >= 0; index -= 1) {
+    const previousBeat = LESSON_BEAT_INDEX.get(String(
+      steps[index]?.cresnel_phase || INTENT_TO_BEAT[String(steps[index]?.instructional_intent || "").trim().toLowerCase()] || "",
+    ).trim().toLowerCase());
+    if (previousBeat !== undefined) return { current: previousBeat };
+  }
+  for (let index = currentStep + 1; index < steps.length; index += 1) {
+    const nextBeat = LESSON_BEAT_INDEX.get(String(
+      steps[index]?.cresnel_phase || INTENT_TO_BEAT[String(steps[index]?.instructional_intent || "").trim().toLowerCase()] || "",
+    ).trim().toLowerCase());
+    if (nextBeat !== undefined) return { current: nextBeat };
+  }
+  return { current: 0 };
+}
 
 type StepRequestGuard = () => boolean;
 
@@ -909,6 +957,7 @@ export default function LessonPlayer() {
   const languageGuidance = hasLanguageLenses ? "Examples follow your study language. Compare other implementations without changing your saved preference." : authoredLanguages.length
     ? `This lesson's runnable examples use ${authoredLanguages.join(", ")}. Use the compiler for independent practice in ${preferredLanguageLabel}.`
     : `Use the compiler for independent solutions in ${preferredLanguageLabel}.`;
+  const beatRoute = lessonBeatRoute(lesson.steps, currentStep, lesson.lesson_beats);
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
@@ -961,7 +1010,12 @@ export default function LessonPlayer() {
         </div>
       </div>
 
-      <CresnelRoute titles={lesson.steps.map(s=>s.title)} current={currentStep}/>
+      <CresnelRoute
+        titles={beatRoute ? [...LESSON_BEATS] : lesson.steps.map(s=>s.title)}
+        current={beatRoute?.current ?? currentStep}
+        routeLabel={beatRoute ? "Seven-beat learning route" : "Sequential learning route"}
+        routeKind={beatRoute ? "seven-beat" : "steps"}
+      />
 
       <details className="mb-4 rounded-xl border border-emerald-200 bg-white p-3">
         <summary className="cursor-pointer text-sm font-medium text-emerald-800">Lesson context · {learningMode.label}</summary>

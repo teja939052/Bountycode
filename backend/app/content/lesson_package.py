@@ -36,6 +36,42 @@ EXPERIENCE_TEMPLATES = (
     "personalized_journey",
 )
 
+# The student-facing notebook is deliberately one shared sequence.  A package
+# may cover only the beats that are meaningful for its current release, so the
+# adapter reports missing beats instead of silently turning explanation into
+# evidence.  This is also the source used by the curriculum coverage ledger.
+NOTEBOOK_BEATS = (
+    ("feel", "Feel", ("feel", "context", "story")),
+    ("discover", "Discover", ("discover",)),
+    ("predict", "Predict", ("predict",)),
+    ("build", "Build", ("construct",)),
+    ("break", "Break", ("debug",)),
+    ("transfer", "Transfer", ("transfer",)),
+    ("return", "Return", ("retrieve",)),
+)
+
+
+def notebook_beat_coverage(activities: List[Activity]) -> List[Dict[str, Any]]:
+    """Return honest, public coverage for the shared seven-beat notebook.
+
+    The result is descriptive only.  ``covered`` means an authored activity
+    explicitly uses the beat's canonical instructional intent; it never means
+    that the student has completed it or that the content passed human review.
+    """
+    coverage: List[Dict[str, Any]] = []
+    for beat_id, label, intents in NOTEBOOK_BEATS:
+        matched = [activity for activity in activities if activity.intent in intents]
+        coverage.append({
+            "id": beat_id,
+            "label": label,
+            "covered": bool(matched),
+            "activity_ids": [activity.id for activity in matched],
+            "interactive": any(bool(activity.widget_id) for activity in matched),
+            "deterministic_engine": any(bool(activity.simulation_engine_id) for activity in matched),
+            "server_evidence": any(activity.scored for activity in matched),
+        })
+    return coverage
+
 # ─── Validation error ───────────────────────────────────────────────────────
 
 
@@ -329,6 +365,7 @@ def package_to_lesson_definition(package: LessonPackage) -> Dict[str, Any]:
         "why_this_matters": "",
         "builds_toward": package.skill_id,
         "steps": [activity_to_step(a, i) for i, a in enumerate(package.activities)],
+        "lesson_beats": notebook_beat_coverage(package.activities),
         "unlocks": "",
         "experience": package.experience,
         "content_version": package.content_version,

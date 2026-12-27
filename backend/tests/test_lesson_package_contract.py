@@ -111,6 +111,14 @@ def test_package_to_lesson_definition_shape():
     assert ld["id"] == pkg.lesson_id
     assert ld["canonical_skill"] == pkg.skill_id
     assert len(ld["steps"]) == 2
+    assert [beat["id"] for beat in ld["lesson_beats"]] == [
+        "feel", "discover", "predict", "build", "break", "transfer", "return",
+    ]
+    assert ld["lesson_beats"][1]["covered"] is True
+    assert ld["lesson_beats"][2]["covered"] is True
+    assert ld["lesson_beats"][0]["covered"] is False
+    assert ld["lesson_beats"][1]["activity_ids"] == ["explore"]
+    assert ld["lesson_beats"][2]["activity_ids"] == ["predict"]
     # Scored activity is an assessment; unscored is interactive.
     assert ld["steps"][0]["step_type"] == "interactive"
     assert ld["steps"][1]["step_type"] == "assessment"

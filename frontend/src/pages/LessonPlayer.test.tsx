@@ -45,7 +45,13 @@ vi.mock("../hooks/useBrowserRuntime", () => ({
 }));
 
 vi.mock("../components/learning/GuideCreature", () => ({ default: () => null }));
-vi.mock("../components/learning/CresnelRoute", () => ({ default: () => null }));
+vi.mock("../components/learning/CresnelRoute", () => ({
+  default: ({ titles, current, routeLabel, routeKind }: { titles: string[]; current: number; routeLabel: string; routeKind: string }) => (
+    <section aria-label={routeLabel} data-route-kind={routeKind} data-current={current}>
+      {titles.map((title) => <span key={title}>{title}</span>)}
+    </section>
+  ),
+}));
 vi.mock("../components/learning/CresnelDoubts", () => ({ default: () => null }));
 vi.mock("../components/learning/LessonMilestone", () => ({ default: () => null }));
 vi.mock("../components/learning/ConceptExperiment", () => ({ default: () => null }));
@@ -207,5 +213,27 @@ describe("LessonPlayer behavioral guards", () => {
       expect(screen.queryByText("Correct — nice work")).not.toBeInTheDocument();
     });
     expect(mocks.api.lessons.checkpoint).not.toHaveBeenCalled();
+  });
+
+  it("uses the seven-beat route only when all authored beats are present", async () => {
+    configureLesson(lesson([
+      ...["feel", "discover", "predict", "build", "break", "transfer", "return"].map((cresnel_phase, index) => ({
+        step_id: `beat-${index}`,
+        step_number: index + 1,
+        step_type: "explain",
+        cresnel_phase,
+        title: `Authored ${cresnel_phase}`,
+        content: `Content for ${cresnel_phase}`,
+      })),
+    ]));
+
+    renderLesson();
+
+    expect(await screen.findByRole("heading", { name: "Authored feel" })).toBeInTheDocument();
+    const route = screen.getByRole("region", { name: "Seven-beat learning route" });
+    expect(route).toHaveAttribute("data-route-kind", "seven-beat");
+    expect(route).toHaveAttribute("data-current", "0");
+    expect(screen.getByText("Feel")).toBeInTheDocument();
+    expect(screen.getByText("Return")).toBeInTheDocument();
   });
 });
