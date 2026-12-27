@@ -32,6 +32,7 @@ import api from "../services/api";
 import {requestWithRetry} from "../services/api/request";
 import type {StudyProfile} from "../components/learning/experience/contracts";
 import LessonExplanation from "../components/learning/LessonExplanation";
+import NotebookText from "../components/learning/NotebookText";
 import CaptainConcept from "../components/learning/CaptainConcept";
 
 
@@ -1059,9 +1060,9 @@ export default function LessonPlayer() {
             )}
           </div>
 
-          {step.content && (step.cresnel_phase ? <section className="cresnel-review" data-blossom={lesson.cresnel_theme}><div className="cr-narration">{step.cresnel_lab?<span aria-hidden="true"/>:<GuideCreature state={step.cresnel_phase==="predict"?"thinking":"speaking"}/>}<div><p className="cr-kicker">CRESNEL · {step.cresnel_phase.toUpperCase()}</p><p className="whitespace-pre-wrap">{step.content}</p></div></div></section> : ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
+          {step.content && (step.cresnel_phase ? <section className="cresnel-review" data-blossom={lesson.cresnel_theme}><div className="cr-narration">{step.cresnel_lab?<span aria-hidden="true"/>:<GuideCreature state={step.cresnel_phase==="predict"?"thinking":"speaking"}/>}<div><p className="cr-kicker">CRESNEL · {step.cresnel_phase.toUpperCase()}</p><NotebookText key={activeStepKey} text={step.content}/></div></div></section> : ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
-            : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
+            : <div className="mb-4"><NotebookText key={activeStepKey} text={step.content}/></div>)}
 
 
           {step.visual && (
