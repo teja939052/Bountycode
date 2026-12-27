@@ -13,11 +13,13 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
 from typing import Any
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LEDGER_SCHEMA_VERSION = 1
+LEDGER_SCHEMA_VERSION = 2
 
 
 SOURCE_SPECS = (
@@ -99,6 +101,98 @@ def _evidence_status(report: dict[str, Any]) -> str:
     return "REPORTED"
 
 
+def _git_context(repo_root: Path) -> dict[str, str | None]:
+    """Return stable provenance for the checkout used to build the ledger."""
+    try:
+        commit = subprocess.run(
+            ["git", "-C", str(repo_root), "rev-parse", "HEAD"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        generated_at = subprocess.run(
+            ["git", "-C", str(repo_root), "show", "-s", "--format=%cI", "HEAD"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return {"current_commit": None, "generated_at": None}
+    return {
+        "current_commit": commit or None,
+        "generated_at": generated_at or None,
+    }
+
+
+def _build_current_lesson_audit(repo_root: Path) -> dict[str, Any] | None:
+    """Run the canonical read-only lesson audit for this checkout when present."""
+    backend = repo_root / "backend"
+    audit_module = backend / "app" / "scripts" / "audit_learning_release.py"
+    if not audit_module.is_file():
+        return None
+
+    backend_text = str(backend)
+    added_to_path = backend_text not in sys.path
+    if added_to_path:
+        sys.path.insert(0, backend_text)
+    try:
+        from app.scripts.audit_learning_release import build_report
+
+        return build_report()
+    finally:
+        if added_to_path:
+            sys.path.remove(backend_text)
+
+
+def _count_true(rows: list[dict[str, Any]], field: str) -> int:
+    return sum(bool(row.get(field)) for row in rows)
+
+
+def _current_audit_entry(repo_root: Path, git_context: dict[str, str | None]) -> dict[str, Any]:
+    """Build a current, fail-closed summary from the canonical lesson audit."""
+    report = _build_current_lesson_audit(repo_root)
+    entry: dict[str, Any] = {
+        "source": "backend/app/scripts/audit_learning_release.py",
+        "status": "NOT_AVAILABLE",
+        "current_commit": git_context["current_commit"],
+        "generated_at": git_context["generated_at"],
+        "approval": {"status": "NOT_RECORDED", "value": None},
+        "module_counts_by_acceptance_field": {},
+        "blockers_by_lesson_id": {},
+    }
+    if report is None:
+        return entry
+
+    lessons = [row for row in report.get("lessons", []) if isinstance(row, dict)]
+    package_report = report.get("versioned_lesson_packages") or {}
+    entry["status"] = "REPORTED"
+    entry["scope"] = report.get("scope")
+    entry["module_counts_by_acceptance_field"] = {
+        "audited_lessons": {
+            "total": len(lessons),
+            "production_gate_open": _count_true(lessons, "production_gate_open"),
+            "automated_checks_clear": _count_true(lessons, "automated_checks_clear"),
+            "release_candidate": _count_true(lessons, "release_candidate"),
+        },
+        "versioned_lesson_packages": {
+            "total": package_report.get("package_files", 0),
+            "schema_valid": package_report.get("schema_valid", 0),
+            "canonical_contract_valid": package_report.get("canonical_contract_valid", 0),
+            "automated_checks_clear": package_report.get("automated_checks_clear", 0),
+            "human_reviewed": package_report.get("human_reviewed", 0),
+            "release_eligible": package_report.get("release_eligible", 0),
+        },
+    }
+    entry["blocker_counts"] = deepcopy(report.get("blockers", {}))
+    entry["finding_counts"] = deepcopy(report.get("findings", {}))
+    entry["blockers_by_lesson_id"] = {
+        str(row["lesson_id"]): list(row.get("blockers", []))
+        for row in lessons
+        if row.get("lesson_id") and row.get("blockers")
+    }
+    return entry
+
+
 def _source_entry(repo_root: Path, spec: dict[str, Any]) -> dict[str, Any]:
     relative_path = Path(spec["path"])
     path = repo_root / relative_path
@@ -142,17 +236,22 @@ def _source_entry(repo_root: Path, spec: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_ledger(repo_root: str | Path = REPO_ROOT) -> dict[str, Any]:
-    """Return a deterministic ledger made only from the declared audit files."""
+    """Return a deterministic ledger from checked-in reports and this HEAD."""
     root = Path(repo_root).resolve()
+    git_context = _git_context(root)
     sources = [_source_entry(root, spec) for spec in SOURCE_SPECS]
     return {
         "schema_version": LEDGER_SCHEMA_VERSION,
         "ledger_id": "bountycode.launch_coverage",
         "purpose": "Index existing launch-relevant audit evidence without making a release decision.",
+        "current_commit": git_context["current_commit"],
+        "generated_at": git_context["generated_at"],
+        "current_audit": _current_audit_entry(root, git_context),
         "source_policy": {
             "counts": "Facts are copied verbatim per source and are never summed across sources.",
             "approvals": "Only an explicit approval field is copied; missing approval remains NOT_RECORDED.",
             "release_claim": "This ledger does not authorize publication, deployment, or promotion.",
+            "current_audit": "The lesson audit is regenerated from the checkout at current_commit; no historical tracker counts are used as current evidence.",
         },
         "coverage": [
             {
