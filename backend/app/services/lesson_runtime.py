@@ -406,7 +406,14 @@ class LessonRuntime:
             if submission_id:
                 for existing in db_session.submissions or []:
                     if existing.get("submission_id") == submission_id:
-                        if existing.get("payload") != action_payload or existing.get("action") != action:
+                        if (
+                            existing.get("payload") != action_payload
+                            or existing.get("action") != action
+                            or (
+                                requested_step_id is not None
+                                and existing.get("step_id") != requested_step_id
+                            )
+                        ):
                             return None, "submission_conflict"
                         return InteractionResult.model_validate(existing["result"]).model_copy(update={"private_data": {}}), None
 
@@ -449,11 +456,19 @@ class LessonRuntime:
             if out_of_order and not engine_id:
                 return None, "step_not_current"
             step_id = f"{db_session.lesson_id}_step_{target_step_index}"
-            attempt_number = len(
-                [s for s in db_session.submissions if s.get("step_id") == step_id]
-            ) + 1
+            submission_actions = {
+                "predict_variable", "submit_answer", "submit_array",
+                "submit_assignment", "submit_query", "check_constraint",
+            }
+            is_scored_submission = action in submission_actions
+            previous_attempts = [
+                s for s in db_session.submissions
+                if s.get("step_id") == step_id
+                and s.get("action") in submission_actions
+            ]
+            attempt_number = len(previous_attempts) + 1
 
-            if attempt_number > db_session.max_retries_per_step:
+            if is_scored_submission and attempt_number > db_session.max_retries_per_step:
                 return None, "max_retries_exceeded"
 
             # Evaluate using simulation engine if attached, else default evaluator
@@ -520,6 +535,10 @@ class LessonRuntime:
                 new_state = LessonState.COMPLETED
             elif out_of_order and new_state == LessonState.TRANSITIONING:
                 new_state = LessonState.PRESENTING
+
+            # Return the authoritative persisted state, including out-of-order
+            # formative interactions that must not advance the lesson cursor.
+            result.next_state = new_state
 
             await repo.update(db_session.id, {
                 "current_step_index": db_session.current_step_index,
@@ -611,7 +630,7 @@ class LessonRuntime:
             if _runtime_version(lesson) != db_session.content_version:
                 return None, "lesson_version_changed"
 
-            steps = lesson.steps
+            steps = lesson.get("steps", []) if isinstance(lesson, dict) else lesson.steps
             try:
                 step_index = int(step_id.rsplit("_", 1)[-1])
             except (ValueError, IndexError):
@@ -621,7 +640,11 @@ class LessonRuntime:
                 return None, "step_not_found"
 
             step = steps[step_index]
-            engine_id = getattr(step, "simulation_engine_id", None)
+            engine_id = (
+                step.get("simulation_engine_id")
+                if isinstance(step, dict)
+                else getattr(step, "simulation_engine_id", None)
+            )
             if engine_id is None:
                 return None, "no_simulation_engine"
 
@@ -725,8 +748,13 @@ class LessonRuntime:
         # Initialize simulation state if this is the first interaction with this step.
         # Seed is generated server-side; client-supplied seeds are ignored.
         simulation_states = db_session.simulation_states or {}
+        db_session.simulation_states = simulation_states
         if step_id not in simulation_states:
-            parameters = getattr(step, "simulation_parameters", {}) or {}
+            parameters = (
+                step.get("simulation_parameters", {})
+                if isinstance(step, dict)
+                else getattr(step, "simulation_parameters", {})
+            ) or {}
             seed = uuid.uuid4().int & 0xFFFFFFFF
             simulation_states[step_id] = engine.initialize(parameters, seed)
 
@@ -794,17 +822,20 @@ class LessonRuntime:
         private_context: Dict[str, Any] = {}
 
         # Expected answer from step definition
-        if hasattr(step, "answer") and step.answer:
-            private_context["expected_answer"] = step.answer
-        if hasattr(step, "correct_index") and step.correct_index is not None:
-            private_context["correct_index"] = step.correct_index
-        if hasattr(step, "correct_order") and step.correct_order:
-            private_context["correct_order"] = step.correct_order
-        if hasattr(step, "expected_output") and step.expected_output:
-            private_context["expected_output"] = step.expected_output
+        value = lambda key, default=None: (
+            step.get(key, default) if isinstance(step, dict) else getattr(step, key, default)
+        )
+        if value("answer"):
+            private_context["expected_answer"] = value("answer")
+        if value("correct_index") is not None:
+            private_context["correct_index"] = value("correct_index")
+        if value("correct_order"):
+            private_context["correct_order"] = value("correct_order")
+        if value("expected_output"):
+            private_context["expected_output"] = value("expected_output")
 
         # Simulation-derived expected values
-        engine_id = getattr(step, "simulation_engine_id", None)
+        engine_id = value("simulation_engine_id")
         if engine_id == "programming_state_v1":
             private_context["actual_variables"] = state.get("variables", {})
             private_context["expected_output"] = state.get("output", [])

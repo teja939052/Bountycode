@@ -27,3 +27,23 @@ async def test_generate_visualization_never_invents_runtime_values(monkeypatch):
     assert "output" not in result
     assert "complexity" not in result
     assert all("variables" not in step or step["variables"] == {} for step in result["steps"])
+
+
+@pytest.mark.asyncio
+async def test_generate_visualization_marks_unsupported_solution_unavailable(monkeypatch):
+    monkeypatch.setattr(
+        question_store,
+        "get_question_for_serving",
+        lambda question_id: {
+            "question_title": "Unsupported trace",
+            "solution": {"language": "rust", "code": "fn main() {}"},
+        },
+    )
+
+    result = await generate_visualization("unsupported", "ignored-input", user={"id": "student"})
+
+    assert result["execution_verified"] is False
+    assert result["trace_kind"] == "unavailable"
+    assert result["source"] == "unavailable"
+    assert result["steps"] == []
+    assert "output" not in result
