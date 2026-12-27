@@ -1,0 +1,142 @@
+{
+  "artifact": "golden20-certification-slice",
+  "artifact_version": 1,
+  "purpose": "Bounded runtime and contract evidence; not content promotion or human review.",
+  "branch": "integration/bountycode-p0e",
+  "tested_revision": "270734038a29ade4533cb6ee6d46ddb1e652e177",
+  "remote_revision_before_slice": "7c7ecb53e7613f50a8bdec3a673dc455b172112b",
+  "source_files": {
+    "candidate_inventory": "backend/app/data/releases/golden20_review_candidates.json",
+    "test": "backend/tests/test_golden20_review_candidates.py",
+    "lesson_package_contract": "backend/app/content/lesson_package.py",
+    "runtime_contract": "backend/app/services/lesson_runtime.py",
+    "runtime_engines": "backend/app/services/simulation_engines.py",
+    "repair_contract": "backend/app/services/diagnosis.py"
+  },
+  "candidate_inventory": {
+    "candidate_questions": 38,
+    "canonical_skills": 18,
+    "review_state": "unverified",
+    "release_resolution": "none; candidates are UNVERIFIED/UNPUBLISHED"
+  },
+  "evidence_slice": [
+    {
+      "lesson_id": "c.loops.for.01",
+      "package": "backend/app/content/lesson_packages/c.loops.for.01.json",
+      "content_version": 4,
+      "package_contract": "passed",
+      "activity": "predict",
+      "engine": "programming_state_v1",
+      "independent_expected_observation": {
+        "status": "halted",
+        "output": [0, 1, 2]
+      },
+      "observed_public_view": {
+        "status": "halted",
+        "output": [0, 1, 2],
+        "variables": {"i": 3}
+      },
+      "private_assessment_ref": "c.loops.for.01.construct.assess",
+      "embedded_answer_key": false
+    },
+    {
+      "lesson_id": "dsa.binary_search.01",
+      "package": "backend/app/content/lesson_packages/dsa.binary_search.01.json",
+      "content_version": 1,
+      "package_contract": "passed",
+      "activity": "model",
+      "engine": "array_algorithm_v1",
+      "independent_expected_observation": {
+        "status": "found",
+        "found_index": 5,
+        "current_value": 23
+      },
+      "observed_public_view": {
+        "status": "found",
+        "found_index": 5,
+        "current_value": 23,
+        "comparison": "equal",
+        "step": 1
+      },
+      "private_assessment_ref": "dsa.binary_search.01.assess",
+      "embedded_answer_key": false
+    },
+    {
+      "lesson_id": "python.aliasing.mutation.01",
+      "package": "backend/app/content/lesson_packages/python.aliasing.mutation.01.json",
+      "content_version": 2,
+      "package_contract": "passed",
+      "activity": "predict",
+      "engine": "python_reference_v1",
+      "independent_expected_observation": {
+        "a": [99, 2, 3],
+        "b": [99, 2, 3],
+        "object_count": 1,
+        "error": null
+      },
+      "observed_public_view": {
+        "a": [99, 2, 3],
+        "b": [99, 2, 3],
+        "object_count": 1,
+        "error": null
+      },
+      "private_assessment_ref": "python.aliasing.mutation.01.construct.assess",
+      "embedded_answer_key": false
+    }
+  ],
+  "repair_next_action": {
+    "test": "backend/tests/test_golden20_review_candidates.py::test_golden20_slice_repair_contract_requires_independent_retest",
+    "observed_next_action": "guided_repair",
+    "observed_diagnosis": "EDGE_CASE_FAILURE",
+    "observed_retest": {
+      "required": true,
+      "evidence_type": "independent",
+      "fresh_question": true,
+      "hints_allowed": false
+    },
+    "persistence_roundtrip": "not verified; PostgreSQL test database is unavailable"
+  },
+  "assessment_availability": {
+    "package_refs_are_private": true,
+    "package_refs_found_in_checked_in_experience_private_intake": 0,
+    "live_postgresql_release_metadata": "not verified",
+    "reason": "The package contains only assessment_ref and empty scored parameters; the release resolver requires TRUSTED/PUBLISHED PostgreSQL metadata."
+  },
+  "verification": {
+    "focused_golden20": {
+      "command": "python -m pytest tests/test_golden20_review_candidates.py -q",
+      "result": "7 passed"
+    },
+    "bounded_regression": {
+      "command": "python -m pytest tests/test_golden20_review_candidates.py tests/test_repair_plan.py tests/test_lesson_package_contract.py tests/test_loop_conditional_package_slice.py -q",
+      "result": "28 passed"
+    },
+    "canonical_contracts": {
+      "command": "python -m pytest tests/test_module_package_foundations_batch.py tests/test_lesson_runtime_route_contract.py tests/test_independent_assessment_postgres.py tests/test_learning_cycle_postgres.py -q",
+      "result": "20 passed, 2 skipped; PostgreSQL database not configured"
+    },
+    "existing_broader_check": {
+      "command": "python -m pytest tests/test_lesson_package_contract.py tests/test_curriculum_quality.py tests/test_cresnel_catalogue.py tests/test_golden20_review_candidates.py -q",
+      "result": "28 passed, 9 failed",
+      "failures": "The legacy Cresnel catalogue expects 70 rows and IDs absent from the current 50-row catalogue; this slice does not alter that unrelated contract."
+    },
+    "native_verifiers": {
+      "java": "blocked: javac is unavailable",
+      "c_cpp": "blocked: gcc/g++ are unavailable"
+    }
+  },
+  "certification": {
+    "runtime_evidence_modules": 3,
+    "package_contract_modules": 3,
+    "independent_assessments_available": false,
+    "repair_persistence_verified": false,
+    "human_review_recorded": false,
+    "release_eligible": 0,
+    "promoted": false
+  },
+  "blockers": [
+    "The live PostgreSQL release metadata and independent assessment round-trip could not be verified in this checkout.",
+    "The pinned Java/C/C++ verifiers cannot run because their native toolchains are unavailable.",
+    "The existing Cresnel catalogue suite has nine failures from a stale 70-row/legacy-ID expectation mismatch; no frontend, engine, migration, or content implementation was changed here."
+  ]
+}
