@@ -32,7 +32,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
     url=os.environ.get("SUPABASE_DB_URL","")
     parsed=urlsplit(url)
     if parsed.hostname not in {"localhost","127.0.0.1"} or parsed.path!="/bountycode_test":
-        pytest.fail("This smoke test requires the isolated local bountycode_test database")
+        pytest.skip("PostgreSQL integration database is not configured; set SUPABASE_DB_URL to an isolated local bountycode_test database")
     engine=create_async_engine(url)
     schema="check_"+uuid4().hex
     try:
