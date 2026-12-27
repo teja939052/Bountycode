@@ -2005,6 +2005,14 @@ class ArrayAlgorithmEngine(SimulationEngine):
             raise ValueError(f"{name} must be an index within the array")
         return value
 
+    @staticmethod
+    def _boundary(value: Any, length: int, name: str) -> int:
+        lower = -1 if name == "hi" else 0
+        upper = length if name == "lo" else length - 1
+        if isinstance(value, bool) or not isinstance(value, int) or not lower <= value <= upper:
+            raise ValueError(f"{name} must be a valid binary-search boundary")
+        return value
+
     def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
         from copy import deepcopy
 
@@ -2015,11 +2023,21 @@ class ArrayAlgorithmEngine(SimulationEngine):
         algorithm = params.get("algorithm") or params.get("mode") or "traverse"
         if algorithm not in {"binary_search", "traverse"}:
             raise ValueError("array algorithm must be binary_search or traverse")
+        if algorithm == "binary_search":
+            try:
+                if any(raw_array[index] > raw_array[index + 1] for index in range(len(raw_array) - 1)):
+                    raise ValueError("binary_search requires a sorted array")
+            except TypeError as exc:
+                raise ValueError("binary_search requires comparable sorted values") from exc
 
         raw_pointers = params.get("pointers") or {}
         if not isinstance(raw_pointers, dict):
             raise ValueError("pointers must be an object")
-        pointers = {key: self._index(value, len(raw_array), key) for key, value in raw_pointers.items()}
+        pointers = {
+            key: (self._boundary(value, len(raw_array), key) if algorithm == "binary_search" and key in {"lo", "hi"}
+                  else self._index(value, len(raw_array), key))
+            for key, value in raw_pointers.items()
+        }
         window_size = params.get("window_size", 3)
         if isinstance(window_size, bool) or not isinstance(window_size, int) or not 1 <= window_size <= len(raw_array):
             window_size = min(3, len(raw_array))
@@ -2027,7 +2045,10 @@ class ArrayAlgorithmEngine(SimulationEngine):
         if algorithm == "binary_search":
             pointers.setdefault("lo", 0)
             pointers.setdefault("hi", len(raw_array) - 1)
-            pointers.setdefault("mid", (pointers["lo"] + pointers["hi"]) // 2)
+            if pointers["lo"] <= pointers["hi"]:
+                pointers.setdefault("mid", (pointers["lo"] + pointers["hi"]) // 2)
+            else:
+                pointers["mid"] = 0
 
         return {
             "parameters": params,
@@ -2063,11 +2084,15 @@ class ArrayAlgorithmEngine(SimulationEngine):
     def _binary_compare(self, state: Dict[str, Any]) -> None:
         array = state["array"]
         pointers = state["pointers"]
-        lo, hi, mid = pointers["lo"], pointers["hi"], pointers["mid"]
+        lo, hi = pointers["lo"], pointers["hi"]
         if lo > hi:
             state["status"] = "exhausted"
             state["comparison"] = "exhausted"
             return
+        mid = pointers.get("mid")
+        if not isinstance(mid, int) or not lo <= mid <= hi:
+            mid = (lo + hi) // 2
+            pointers["mid"] = mid
         value = array[mid]
         target = state.get("target")
         state["current_value"] = value
@@ -2145,7 +2170,11 @@ class ArrayAlgorithmEngine(SimulationEngine):
             if action in {"set_lo", "set_hi", "set_mid"}:
                 key = action[4:]
                 index = payload.get("index", payload.get("value"))
-                new_state["pointers"][key] = self._index(index, len(new_state["array"]), key)
+                new_state["pointers"][key] = (
+                    self._boundary(index, len(new_state["array"]), key)
+                    if key in {"lo", "hi"}
+                    else self._index(index, len(new_state["array"]), key)
+                )
                 new_state["status"] = "range_selected"
                 self._record(new_state, action, {"pointer": key, "index": index})
                 return new_state
@@ -2224,6 +2253,7 @@ class ProbabilityLaboratoryEngine(SimulationEngine):
 
     def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
         from copy import deepcopy
+        import random
 
         params = deepcopy(parameters or {})
         population = params.get("population", [])
@@ -2236,10 +2266,17 @@ class ProbabilityLaboratoryEngine(SimulationEngine):
         target = params.get("target")
         if target is None:
             target = population[0]
+        rng = random.Random(seed)
+        if replacement:
+            draw_order = [rng.randrange(len(population)) for _ in range(max(draws, 1))]
+        else:
+            draw_order = rng.sample(range(len(population)), len(population))
         return {
             "parameters": params,
             "population": population,
             "remaining": list(population),
+            "remaining_indices": list(range(len(population))),
+            "draw_order": draw_order,
             "replacement": replacement,
             "draws": draws,
             "target": target,
@@ -2293,19 +2330,34 @@ class ProbabilityLaboratoryEngine(SimulationEngine):
             self._record(new_state, action, {"probability": new_state["theoretical_probability"]})
             return new_state
         if action == "draw":
-            if not new_state["remaining"]:
+            if not new_state["replacement"] and not new_state["remaining_indices"]:
+                new_state["status"] = "complete"
+                return new_state
+            if new_state["replacement"] and not new_state["draw_order"]:
+                new_state["status"] = "complete"
+                return new_state
+            cursor = int(new_state["draw_cursor"])
+            if new_state["replacement"]:
+                index = new_state["draw_order"][cursor % len(new_state["draw_order"])]
+            else:
+                index = new_state["draw_order"][cursor]
+            chosen = new_state["population"][index]
+            if not new_state["replacement"]:
+                new_state["remaining_indices"].remove(index)
+                new_state["remaining"] = [
+                    new_state["population"][remaining_index]
+                    for remaining_index in new_state["remaining_indices"]
+                ]
+            if not new_state["replacement"] and not new_state["remaining"]:
+                new_state["remaining"] = []
+            if not new_state["replacement"] and cursor >= len(new_state["draw_order"]):
                 if not new_state["replacement"]:
                     new_state["status"] = "complete"
                     return new_state
-                new_state["remaining"] = list(new_state["population"])
-            chosen = new_state["remaining"][0]
-            if not new_state["replacement"]:
-                new_state["remaining"].pop(0)
             new_state["drawn"].append(chosen)
             new_state["draw_cursor"] += 1
-            if chosen == new_state["target"]:
-                matches = sum(item == new_state["target"] for item in new_state["drawn"])
-                new_state["experimental_probability"] = matches / len(new_state["drawn"])
+            matches = sum(item == new_state["target"] for item in new_state["drawn"])
+            new_state["experimental_probability"] = matches / len(new_state["drawn"])
             new_state["status"] = "drawn" if len(new_state["drawn"]) < new_state["draws"] else "complete"
             self._record(new_state, action, {"outcome": chosen, "draw_index": new_state["draw_cursor"]})
             return new_state

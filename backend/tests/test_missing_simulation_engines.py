@@ -35,6 +35,18 @@ def test_array_engines_are_registered_and_binary_search_is_deterministic():
     assert engine.completion_condition(state)
 
 
+def test_array_engine_rejects_unsorted_binary_search_and_honors_terminal_boundaries():
+    engine = ArrayAlgorithmEngine()
+    with pytest.raises(ValueError, match="sorted"):
+        engine.initialize({"array": [3, 1, 2], "algorithm": "binary_search", "target": 2}, seed=1)
+
+    state = engine.initialize({"array": [1, 2, 3], "algorithm": "binary_search", "target": 9}, seed=1)
+    state = engine.transition(state, "set_lo", {"index": 3})
+    state = engine.transition(state, "compare", {})
+    assert engine.public_view(state)["status"] == "exhausted"
+    assert engine.completion_condition(state)
+
+
 def test_array_engine_replays_sliding_window_and_two_pointer_frames():
     engine = ArrayAlgorithmEngine()
     state = engine.initialize({"array": [1, 2, 3, 4, 5], "algorithm": "traverse"}, seed=1)
@@ -82,3 +94,20 @@ def test_probability_engine_calculates_without_replacement_compound_probability(
         {"expected_probability": state["theoretical_probability"]},
     )
     assert (result.correct, result.score) == (True, 1.0)
+
+
+def test_probability_engine_uses_seeded_sampling_and_updates_experimental_rate_every_draw():
+    engine = ProbabilityLaboratoryEngine()
+    state = engine.initialize(
+        {"population": ["B", "R"], "replacement": True, "draws": 2, "target": "R"},
+        seed=4,
+    )
+    state = engine.transition(state, "draw", {})
+    first = engine.public_view(state)
+    assert first["drawn"] == ["B"]
+    assert first["experimental_probability"] == 0.0
+
+    state = engine.transition(state, "draw", {})
+    second = engine.public_view(state)
+    assert second["drawn"] == ["B", "R"]
+    assert second["experimental_probability"] == pytest.approx(0.5)

@@ -76,7 +76,19 @@ def asyncpg_database_url(url: str) -> str:
 
 
 def migration_versions() -> list[str]:
-    return [path.stem for path in sorted(MIGRATION_DIR.glob("*.sql"))]
+    """Return the version keys stored by Supabase's migration history.
+
+    Supabase CLI stores the numeric/timestamp prefix from a migration filename
+    in ``schema_migrations.version``. Comparing full filename stems here makes
+    a correctly migrated database look incomplete (for example, ``001`` versus
+    ``001_initial_schema``).
+    """
+    return [path.stem.split("_", 1)[0] for path in sorted(MIGRATION_DIR.glob("*.sql"))]
+
+
+def normalize_migration_version(value: str) -> str:
+    """Accept CLI history and older local fixture history safely."""
+    return value.split("_", 1)[0]
 
 
 async def ensure_canonical_schema(url: str) -> None:
@@ -97,7 +109,7 @@ async def ensure_canonical_schema(url: str) -> None:
             "version VARCHAR(255) PRIMARY KEY, name VARCHAR(255) NOT NULL)"
         )
         history = {
-            row["version"]
+            normalize_migration_version(row["version"])
             for row in await conn.fetch(
                 "SELECT version FROM supabase_migrations.schema_migrations"
             )
@@ -133,12 +145,12 @@ async def ensure_canonical_schema(url: str) -> None:
             await conn.execute(
                 "INSERT INTO supabase_migrations.schema_migrations(version, name) "
                 "VALUES($1, $2)",
-                path.stem,
+                path.stem.split("_", 1)[0],
                 path.name,
             )
 
         applied = {
-            row["version"]
+            normalize_migration_version(row["version"])
             for row in await conn.fetch(
                 "SELECT version FROM supabase_migrations.schema_migrations"
             )
