@@ -112,14 +112,14 @@ export default function LaunchLanding(){
  return <div ref={root} className="fieldbook first-line" data-public-route="home">
   <a className="bs-skip" href="#fl-main">Skip to content</a>{ready&&<GoogleOneTap/>}
   <header className="fl-header"><nav className="fl-wrap fl-nav" aria-label="Main navigation"><Brand/>
-   <div className={"fl-nav-links "+(menu?"is-open":"")} id="fl-menu"><a href="#learning" onClick={()=>setMenu(false)}>The method</a><a href="#companies" onClick={()=>setMenu(false)}>Your targets</a><a href="#planner" onClick={()=>setMenu(false)}>Daily plan</a>{!user&&<Link to="/login">Sign in</Link>}</div>
+   <div className={"fl-nav-links "+(menu?"is-open":"")} id="fl-menu"><a href="#learning" onClick={()=>setMenu(false)}>The method</a><a href="#companies" onClick={()=>setMenu(false)}>Your targets</a><a href="#planner" onClick={()=>setMenu(false)}>Daily plan</a><Link to="/compiler" onClick={()=>setMenu(false)}>Compiler</Link>{!user&&<Link to="/login">Sign in</Link>}</div>
    <div className="fl-nav-actions"><Link className="fl-action" to={start}>{user?"Dashboard":"Get started"}<ArrowUpRight size={18}/></Link><button className="fl-menu-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} aria-controls="fl-menu" onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div>
   </nav></header>
   <main id="fl-main">
    <section className="fl-hero fl-wrap">
     <div className="fl-kicker"><span>PROGRAMMING &amp; PLACEMENT PREPARATION</span><span>BOUNTYCODE</span></div>
     <div className="fl-hero-composition">
-     <div className="fl-hero-copy"><h1>Learn to code.<br/><em>Learn to think.</em></h1><p>Understand programming, solve unfamiliar problems, and prepare for your next opportunity.</p><div className="fl-hero-actions"><Link className="fl-action" to={start}>{user?"Continue learning":"Start learning"} <ArrowRight size={20}/></Link><a className="fl-follow" href="#learning">Explore the method <span aria-hidden="true">↓</span></a></div></div>
+     <div className="fl-hero-copy"><h1>Learn to code.<br/><em>Learn to think.</em></h1><p>Understand programming, solve unfamiliar problems, and prepare for your next opportunity.</p><div className="fl-hero-actions"><Link className="fl-action" to={start}>{user?"Continue learning":"Start learning"} <ArrowRight size={20}/></Link><Link className="fl-follow" to="/compiler">Open the browser compiler <ArrowUpRight size={18}/></Link><a className="fl-follow" href="#learning">Explore the method <span aria-hidden="true">↓</span></a></div></div>
      <div className="fl-hero-art"><PaperArchitecture/></div>
     </div>
    </section>
