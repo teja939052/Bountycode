@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+
 import App, { preloadInitialRoute } from "./App";
 import "./index.css";
 import { initSentry } from "./observability/sentry";
