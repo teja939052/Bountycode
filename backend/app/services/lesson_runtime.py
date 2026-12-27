@@ -949,6 +949,10 @@ class LessonRuntime:
             private_context["scenario"] = state["scenario"]
         elif engine_id == "array_algorithm_v1":
             private_context["actual_array"] = state.get("array", [])
+            private_context["array_result"] = state.get("result")
+            private_context["found_index"] = state.get("found_index")
+        elif engine_id == "probability_v1":
+            private_context["expected_probability"] = state.get("theoretical_probability")
         elif engine_id == "mathematical_v1":
             private_context["expected_value"] = state.get("current_value", 0)
             private_context["tolerance"] = 0.01
@@ -1982,9 +1986,373 @@ class PercentageLaboratoryEngine(SimulationEngine):
         )
 
 
+class ArrayAlgorithmEngine(SimulationEngine):
+    """Deterministic, evidence-backed frames for common array patterns.
+
+    This is a conceptual laboratory, not a trace of arbitrary student code.
+    The authored parameters are the source of truth and every frame is derived
+    from them so the client can render pointers, ranges and window sums without
+    inventing execution evidence.
+    """
+
+    engine_id = "array_algorithm_v1"
+    label = "Array Algorithms"
+    subject = "dsa"
+
+    @staticmethod
+    def _index(value: Any, length: int, name: str) -> int:
+        if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value < length:
+            raise ValueError(f"{name} must be an index within the array")
+        return value
+
+    def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
+        from copy import deepcopy
+
+        params = deepcopy(parameters or {})
+        raw_array = params.get("array", [])
+        if not isinstance(raw_array, list) or not raw_array or len(raw_array) > 128:
+            raise ValueError("array must contain between 1 and 128 values")
+        algorithm = params.get("algorithm") or params.get("mode") or "traverse"
+        if algorithm not in {"binary_search", "traverse"}:
+            raise ValueError("array algorithm must be binary_search or traverse")
+
+        raw_pointers = params.get("pointers") or {}
+        if not isinstance(raw_pointers, dict):
+            raise ValueError("pointers must be an object")
+        pointers = {key: self._index(value, len(raw_array), key) for key, value in raw_pointers.items()}
+        window_size = params.get("window_size", 3)
+        if isinstance(window_size, bool) or not isinstance(window_size, int) or not 1 <= window_size <= len(raw_array):
+            window_size = min(3, len(raw_array))
+
+        if algorithm == "binary_search":
+            pointers.setdefault("lo", 0)
+            pointers.setdefault("hi", len(raw_array) - 1)
+            pointers.setdefault("mid", (pointers["lo"] + pointers["hi"]) // 2)
+
+        return {
+            "parameters": params,
+            "array": raw_array,
+            "algorithm": algorithm,
+            "target": params.get("target"),
+            "pointers": pointers,
+            "window_size": window_size,
+            "window_start": 0,
+            "step": 0,
+            "history": [],
+            "result": None,
+            "current_sum": None,
+            "current_value": None,
+            "comparison": None,
+            "found_index": None,
+            "status": "ready",
+            "seed": seed,
+        }
+
+    def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
+        if state.get("algorithm") == "binary_search":
+            return ["set_lo", "set_hi", "set_mid", "compare", "reset"]
+        return ["move_pointer", "compare", "advance", "inspect", "reset"]
+
+    @staticmethod
+    def _record(state: Dict[str, Any], action: str, detail: Dict[str, Any]) -> None:
+        history = list(state.get("history") or [])
+        history.append({"step": state.get("step", 0), "action": action, **detail})
+        state["history"] = history[-64:]
+        state["step"] = int(state.get("step", 0)) + 1
+
+    def _binary_compare(self, state: Dict[str, Any]) -> None:
+        array = state["array"]
+        pointers = state["pointers"]
+        lo, hi, mid = pointers["lo"], pointers["hi"], pointers["mid"]
+        if lo > hi:
+            state["status"] = "exhausted"
+            state["comparison"] = "exhausted"
+            return
+        value = array[mid]
+        target = state.get("target")
+        state["current_value"] = value
+        if target is None:
+            state["comparison"] = "inspected"
+            state["status"] = "compared"
+            return
+        if value == target:
+            state["found_index"] = mid
+            state["comparison"] = "equal"
+            state["status"] = "found"
+            return
+        if value < target:
+            pointers["lo"] = mid + 1
+            state["comparison"] = "too_small"
+        else:
+            pointers["hi"] = mid - 1
+            state["comparison"] = "too_large"
+        if pointers["lo"] <= pointers["hi"]:
+            pointers["mid"] = (pointers["lo"] + pointers["hi"]) // 2
+            state["status"] = "searching"
+        else:
+            state["status"] = "exhausted"
+
+    def _traverse_advance(self, state: Dict[str, Any]) -> None:
+        array = state["array"]
+        pointers = state["pointers"]
+        if "left" in pointers and "right" in pointers:
+            left, right = pointers["left"], pointers["right"]
+            if left >= right:
+                state["status"] = "complete"
+                return
+            current_sum = array[left] + array[right]
+            state["current_sum"] = current_sum
+            target = state.get("target")
+            if target is not None and current_sum == target:
+                state["status"] = "found"
+                state["result"] = [left, right]
+            elif target is not None and current_sum < target:
+                pointers["left"] = left + 1
+                state["status"] = "searching"
+            elif target is not None:
+                pointers["right"] = right - 1
+                state["status"] = "searching"
+            else:
+                pointers["left"] = left + 1
+                state["status"] = "compared"
+            return
+
+        start = int(state.get("window_start", 0))
+        size = int(state.get("window_size", min(3, len(array))))
+        window = array[start : start + size]
+        state["current_sum"] = sum(window) if all(isinstance(item, (int, float)) for item in window) else None
+        state["result"] = window
+        pointers["window_start"] = start
+        pointers["window_end"] = start + size - 1
+        if start + size >= len(array):
+            state["status"] = "complete"
+        else:
+            state["window_start"] = start + 1
+            state["status"] = "traversing"
+
+    def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
+        from copy import deepcopy
+
+        new_state = deepcopy(state)
+        payload = action_payload if isinstance(action_payload, dict) else {}
+        if action == "reset":
+            return self.initialize(new_state.get("parameters", {}), int(new_state.get("seed", 0)))
+        if action == "inspect":
+            new_state["status"] = "inspected"
+            self._record(new_state, action, {"status": new_state["status"]})
+            return new_state
+        if new_state.get("algorithm") == "binary_search":
+            if action in {"set_lo", "set_hi", "set_mid"}:
+                key = action[4:]
+                index = payload.get("index", payload.get("value"))
+                new_state["pointers"][key] = self._index(index, len(new_state["array"]), key)
+                new_state["status"] = "range_selected"
+                self._record(new_state, action, {"pointer": key, "index": index})
+                return new_state
+            if action in {"compare", "advance"}:
+                self._binary_compare(new_state)
+                self._record(new_state, action, {"comparison": new_state.get("comparison")})
+                return new_state
+            raise ValueError(f"unsupported array action: {action}")
+
+        if action == "move_pointer":
+            pointer = payload.get("pointer", payload.get("name", "left"))
+            if pointer not in {"left", "right", "window_start"}:
+                raise ValueError("pointer must be left, right or window_start")
+            current = int(new_state["pointers"].get(pointer, new_state.get("window_start", 0)))
+            if "index" in payload:
+                next_index = payload["index"]
+            else:
+                delta = payload.get("delta", 1)
+                if isinstance(delta, bool) or not isinstance(delta, int):
+                    raise ValueError("delta must be an integer")
+                next_index = current + delta
+            new_state["pointers"][pointer] = self._index(next_index, len(new_state["array"]), pointer)
+            if pointer == "window_start":
+                new_state["window_start"] = next_index
+            new_state["status"] = "pointer_moved"
+            self._record(new_state, action, {"pointer": pointer, "index": next_index})
+            return new_state
+        if action in {"compare", "advance"}:
+            self._traverse_advance(new_state)
+            self._record(new_state, action, {"status": new_state.get("status")})
+            return new_state
+        raise ValueError(f"unsupported array action: {action}")
+
+    def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        from copy import deepcopy
+
+        return {
+            "array": deepcopy(state.get("array", [])),
+            "algorithm": state.get("algorithm"),
+            "pointers": deepcopy(state.get("pointers", {})),
+            "step": state.get("step", 0),
+            "history": deepcopy(state.get("history", [])),
+            "current_value": state.get("current_value"),
+            "current_sum": state.get("current_sum"),
+            "result": deepcopy(state.get("result")),
+            "found_index": state.get("found_index"),
+            "comparison": state.get("comparison"),
+            "status": state.get("status"),
+            "allowed_actions": self.allowed_actions(state),
+        }
+
+    def completion_condition(self, state: Dict[str, Any]) -> bool:
+        return state.get("status") in {"found", "complete", "exhausted"}
+
+    def evaluate_submission(self, submission: Dict[str, Any], private_context: Dict[str, Any]) -> InteractionResult:
+        actual = submission.get("array", submission.get("result")) if isinstance(submission, dict) else None
+        expected = private_context.get("array_result", private_context.get("actual_array"))
+        if actual is None or expected is None:
+            return InteractionResult(feedback="Submit the observed array state first.", next_state=LessonState.FEEDBACK)
+        correct = actual == expected
+        return InteractionResult(
+            correct=correct,
+            score=1.0 if correct else 0.0,
+            max_score=1.0,
+            feedback="Correct array state." if correct else "Compare the pointer movement with the current array frame.",
+            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
+        )
+
+
+class ProbabilityLaboratoryEngine(SimulationEngine):
+    """Finite-population probability lab with deterministic sample frames."""
+
+    engine_id = "probability_v1"
+    label = "Finite Population Probability"
+    subject = "aptitude"
+
+    def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
+        from copy import deepcopy
+
+        params = deepcopy(parameters or {})
+        population = params.get("population", [])
+        if not isinstance(population, list) or not population or len(population) > 64:
+            raise ValueError("population must contain between 1 and 64 outcomes")
+        replacement = bool(params.get("replacement", False))
+        draws = params.get("draws", 1)
+        if isinstance(draws, bool) or not isinstance(draws, int) or not 1 <= draws <= len(population):
+            raise ValueError("draws must be a positive integer within the population size")
+        target = params.get("target")
+        if target is None:
+            target = population[0]
+        return {
+            "parameters": params,
+            "population": population,
+            "remaining": list(population),
+            "replacement": replacement,
+            "draws": draws,
+            "target": target,
+            "drawn": [],
+            "draw_cursor": 0,
+            "theoretical_probability": None,
+            "experimental_probability": None,
+            "history": [],
+            "status": "ready",
+            "seed": seed,
+        }
+
+    def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
+        actions = ["draw", "compute_theoretical", "inspect", "reset"]
+        return actions
+
+    def _theoretical(self, state: Dict[str, Any]) -> float:
+        total = len(state["population"])
+        favourable = state["population"].count(state["target"])
+        draws = int(state["draws"])
+        if state["replacement"]:
+            return (favourable / total) ** draws
+        probability = 1.0
+        remaining_favourable, remaining_total = favourable, total
+        for _ in range(draws):
+            probability *= remaining_favourable / remaining_total
+            remaining_favourable -= 1
+            remaining_total -= 1
+            if remaining_favourable < 0:
+                return 0.0
+        return probability
+
+    def _record(self, state: Dict[str, Any], action: str, detail: Dict[str, Any]) -> None:
+        history = list(state.get("history") or [])
+        history.append({"action": action, **detail})
+        state["history"] = history[-64:]
+
+    def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
+        from copy import deepcopy
+
+        new_state = deepcopy(state)
+        if action == "reset":
+            return self.initialize(new_state.get("parameters", {}), int(new_state.get("seed", 0)))
+        if action == "inspect":
+            new_state["status"] = "inspected"
+            self._record(new_state, action, {"remaining": len(new_state["remaining"])})
+            return new_state
+        if action == "compute_theoretical":
+            new_state["theoretical_probability"] = self._theoretical(new_state)
+            new_state["status"] = "computed"
+            self._record(new_state, action, {"probability": new_state["theoretical_probability"]})
+            return new_state
+        if action == "draw":
+            if not new_state["remaining"]:
+                if not new_state["replacement"]:
+                    new_state["status"] = "complete"
+                    return new_state
+                new_state["remaining"] = list(new_state["population"])
+            chosen = new_state["remaining"][0]
+            if not new_state["replacement"]:
+                new_state["remaining"].pop(0)
+            new_state["drawn"].append(chosen)
+            new_state["draw_cursor"] += 1
+            if chosen == new_state["target"]:
+                matches = sum(item == new_state["target"] for item in new_state["drawn"])
+                new_state["experimental_probability"] = matches / len(new_state["drawn"])
+            new_state["status"] = "drawn" if len(new_state["drawn"]) < new_state["draws"] else "complete"
+            self._record(new_state, action, {"outcome": chosen, "draw_index": new_state["draw_cursor"]})
+            return new_state
+        raise ValueError(f"unsupported probability action: {action}")
+
+    def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        from copy import deepcopy
+
+        return {
+            "population": deepcopy(state.get("population", [])),
+            "remaining_count": len(state.get("remaining", [])),
+            "drawn": deepcopy(state.get("drawn", [])),
+            "draws": state.get("draws", 1),
+            "replacement": bool(state.get("replacement", False)),
+            "target": state.get("target"),
+            "favourable_count": state.get("population", []).count(state.get("target")),
+            "theoretical_probability": state.get("theoretical_probability"),
+            "experimental_probability": state.get("experimental_probability"),
+            "history": deepcopy(state.get("history", [])),
+            "status": state.get("status"),
+            "allowed_actions": self.allowed_actions(state),
+        }
+
+    def completion_condition(self, state: Dict[str, Any]) -> bool:
+        return state.get("theoretical_probability") is not None or len(state.get("drawn", [])) >= int(state.get("draws", 1))
+
+    def evaluate_submission(self, submission: Dict[str, Any], private_context: Dict[str, Any]) -> InteractionResult:
+        actual = submission.get("probability", submission.get("answer")) if isinstance(submission, dict) else None
+        expected = private_context.get("expected_probability")
+        try:
+            correct = expected is not None and abs(float(actual) - float(expected)) < 1e-9
+        except (TypeError, ValueError):
+            correct = False
+        return InteractionResult(
+            correct=correct,
+            score=1.0 if correct else 0.0,
+            max_score=1.0,
+            feedback="Correct probability." if correct else "Count favourable outcomes over the current sample space.",
+            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
+        )
+
+
 # Register package engines
 register_simulation_engine(ProgramMachineEngine())
 register_simulation_engine(BFSLaboratoryEngine())
 register_simulation_engine(RoundRobinLaboratoryEngine())
 register_simulation_engine(JoinLaboratoryEngine())
 register_simulation_engine(PercentageLaboratoryEngine())
+register_simulation_engine(ArrayAlgorithmEngine())
+register_simulation_engine(ProbabilityLaboratoryEngine())

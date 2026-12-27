@@ -1,12 +1,12 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import App, { preloadInitialRoute } from "./App";
 import "./index.css";
-import "./styles/candy.css";
+import { initSentry } from "./observability/sentry";
+import { QueryProvider } from "./providers/QueryProvider";
 import { registerServiceWorker } from "./pwa";
 import { installGlobalErrorTracker } from "./services/errorTracker";
-import { initSentry } from "./observability/sentry";
-import App, { preloadInitialRoute } from "./App";
-import { QueryProvider } from "./providers/QueryProvider";
+import "./styles/candy.css";
 const PwaInstallPrompt=React.lazy(()=>import("./components/PwaInstallPrompt"));
 const DebugPanel=import.meta.env.DEV?React.lazy(()=>import("./components/DebugPanel")):null;
 
