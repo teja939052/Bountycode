@@ -137,6 +137,16 @@ type AnswerResult = {
   sqlResults?: Array<Record<string, unknown>>;
 } | null;
 
+type StepRequestGuard = () => boolean;
+
+function hasRegisteredVisualWidget(step: Step | undefined): boolean {
+  return Boolean(
+    step?.step_type === "visual_lab"
+      && step.widget_id
+      && WIDGET_REGISTRY[step.widget_id]?.component,
+  );
+}
+
 export default function LessonPlayer() {
   const { slug, lessonId: routeLessonId } = useParams();
   const queryClient = useQueryClient();
@@ -194,6 +204,28 @@ export default function LessonPlayer() {
   const [resumeWarning, setResumeWarning] = useState("");
   const [runtimeSession, setRuntimeSession] = useState<{session_id: string; student_id: string} | null>(null);
   const [simulationView, setSimulationView] = useState<Record<string, unknown> | null>(null);
+  const activeStepKey = `${lessonSlug}:${currentStep}:${lesson?.steps[currentStep]?.step_id ?? currentStep}`;
+  const activeStepKeyRef = useRef(activeStepKey);
+  activeStepKeyRef.current = activeStepKey;
+  const latestStepRequestRef = useRef(0);
+  const invalidatePendingStepRequests = useCallback(() => {
+    latestStepRequestRef.current += 1;
+  }, []);
+  const beginStepRequest = useCallback((): StepRequestGuard | null => {
+    if (activeStepKeyRef.current !== activeStepKey) return null;
+    const requestId = ++latestStepRequestRef.current;
+    return () => latestStepRequestRef.current === requestId && activeStepKeyRef.current === activeStepKey;
+  }, [activeStepKey]);
+  const recordInteractionOutcome = useCallback((stepKey: string, correct: boolean, explanation: string) => {
+    if (activeStepKeyRef.current !== stepKey) return;
+    const passed = correct === true;
+    setCtInteracted(passed);
+    setAnswerResult({
+      correct: passed,
+      correctIndex: null,
+      explanation,
+    });
+  }, []);
   useEffect(() => {
     let cancelled = false;
     progressLoaded.current = false;
@@ -299,6 +331,8 @@ export default function LessonPlayer() {
 
   const handleVisualAction = useCallback(async (action: string, payload: Record<string, unknown> = {}) => {
     if (!lesson) return;
+    const isCurrentRequest = beginStepRequest();
+    if (!isCurrentRequest) return;
     setStepError("");
     setCtInteracted(true);
     const activeStep = lesson.steps[currentStep];
@@ -311,6 +345,7 @@ export default function LessonPlayer() {
         { ...payload, submission_id: `visual_${lessonSlug}_${currentStep}_${Date.now()}` },
         `${lessonSlug}_step_${currentStep}`,
       );
+      if (!isCurrentRequest()) return;
       if (result.correct === false) {
         setStepError(result.feedback || "Try the interaction again.");
         setCtInteracted(false);
@@ -320,11 +355,14 @@ export default function LessonPlayer() {
         runtimeSession.student_id,
         `${lessonSlug}_step_${currentStep}`,
       ).catch(() => null);
+      if (!isCurrentRequest()) return;
       if (view?.view) setSimulationView(view.view);
     } catch (error: any) {
-      setStepError(error?.message || "The visual interaction could not be saved. You can continue exploring locally.");
+      if (isCurrentRequest()) {
+        setStepError(error?.message || "The visual interaction could not be saved. You can continue exploring locally.");
+      }
     }
-  }, [lesson, runtimeSession, lessonSlug, currentStep]);
+  }, [lesson, runtimeSession, lessonSlug, currentStep, beginStepRequest]);
 
   const handleAnswer = useCallback(
     async (index: number) => {
@@ -332,11 +370,14 @@ export default function LessonPlayer() {
       const step = lesson.steps[currentStep];
       if (!["interactive", "practice", "debug_choice", "api_scenario"].includes(step.step_type)) return;
 
+      const isCurrentRequest = beginStepRequest();
+      if (!isCurrentRequest) return;
       setSelectedAnswer(index);
       setStepError("");
       setSaving(true);
       try {
         const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(index)});
+        if (!isCurrentRequest()) return;
         const result = response?.data ?? response;
         if (!result || typeof result.correct !== "boolean") throw new Error(result?.explanation || "The answer could not be graded.");
         if (result.correct) {
@@ -344,8 +385,10 @@ export default function LessonPlayer() {
             lesson_id: lessonSlug,
             step_id: step.step_id ?? String(currentStep),
           });
+          if (!isCurrentRequest()) return;
           if (!checkpoint.checkpoint_saved) throw new Error("Your answer was checked, but your position was not saved. Please retry.");
         }
+        if (!isCurrentRequest()) return;
         setAttemptedCount((count) => count + 1);
         if (result.correct) setCorrectCount((count) => count + 1);
         setAnswerResult({
@@ -356,13 +399,15 @@ export default function LessonPlayer() {
         setShowExplanation(true);
         void queryClient.invalidateQueries({ queryKey: ["adaptive"] });
       } catch (error: any) {
-        setSelectedAnswer(null);
-        setStepError(error?.message || "Could not check this answer. Please retry.");
+        if (isCurrentRequest()) {
+          setSelectedAnswer(null);
+          setStepError(error?.message || "Could not check this answer. Please retry.");
+        }
       } finally {
-        setSaving(false);
+        if (isCurrentRequest()) setSaving(false);
       }
     },
-    [lesson, lessonSlug, currentStep, answerResult, saving, queryClient]
+    [lesson, lessonSlug, currentStep, answerResult, saving, queryClient, beginStepRequest]
   );
 
   const handleTextAnswer = useCallback(async () => {
@@ -370,10 +415,13 @@ export default function LessonPlayer() {
     const step = lesson.steps[currentStep];
     if (!["predict_output", "fill_blank", "sql_lab"].includes(step.step_type)) return;
 
+    const isCurrentRequest = beginStepRequest();
+    if (!isCurrentRequest) return;
     setStepError("");
     setSaving(true);
     try {
       const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(textAnswer)} );
+      if (!isCurrentRequest()) return;
       const result = response?.data ?? response;
       if (!result || typeof result.correct !== "boolean") throw new Error(result?.explanation || "The answer could not be graded.");
       if (result.correct) {
@@ -381,8 +429,10 @@ export default function LessonPlayer() {
           lesson_id: lessonSlug,
           step_id: step.step_id ?? String(currentStep),
         });
+        if (!isCurrentRequest()) return;
         if (!checkpoint.checkpoint_saved) throw new Error("Your answer was checked, but your position was not saved. Please retry.");
       }
+      if (!isCurrentRequest()) return;
       setAttemptedCount((count) => count + 1);
       if (result.correct) setCorrectCount((count) => count + 1);
       const explanation = [result.feedback, result.explanation].filter(Boolean).join("\n\n");
@@ -397,21 +447,24 @@ export default function LessonPlayer() {
       setShowExplanation(true);
       void queryClient.invalidateQueries({ queryKey: ["adaptive"] });
     } catch (error: any) {
-      setStepError(error?.message || "Could not check this answer. Please retry.");
+      if (isCurrentRequest()) setStepError(error?.message || "Could not check this answer. Please retry.");
     } finally {
-      setSaving(false);
+      if (isCurrentRequest()) setSaving(false);
     }
-  }, [lesson, lessonSlug, currentStep, textAnswer, answerResult, saving, queryClient]);
+  }, [lesson, lessonSlug, currentStep, textAnswer, answerResult, saving, queryClient, beginStepRequest]);
 
   const handleSequenceAnswer = useCallback(async () => {
     if (!lesson || answerResult !== null || saving) return;
     const step = lesson.steps[currentStep];
     if (step.step_type !== "order_steps") return;
 
+    const isCurrentRequest = beginStepRequest();
+    if (!isCurrentRequest) return;
     setStepError("");
     setSaving(true);
     try {
       const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(sequenceOrder)} );
+      if (!isCurrentRequest()) return;
       const result = response?.data ?? response;
       if (!result || typeof result.correct !== "boolean") throw new Error(result?.explanation || "The sequence could not be graded.");
       if (result.correct) {
@@ -419,8 +472,10 @@ export default function LessonPlayer() {
           lesson_id: lessonSlug,
           step_id: step.step_id ?? String(currentStep),
         });
+        if (!isCurrentRequest()) return;
         if (!checkpoint.checkpoint_saved) throw new Error("Your answer was checked, but your position was not saved. Please retry.");
       }
+      if (!isCurrentRequest()) return;
       setAttemptedCount((count) => count + 1);
       if (result.correct) setCorrectCount((count) => count + 1);
       setAnswerResult({
@@ -432,11 +487,11 @@ export default function LessonPlayer() {
       setShowExplanation(true);
       void queryClient.invalidateQueries({ queryKey: ["adaptive"] });
     } catch (error: any) {
-      setStepError(error?.message || "Could not check this sequence. Please retry.");
+      if (isCurrentRequest()) setStepError(error?.message || "Could not check this sequence. Please retry.");
     } finally {
-      setSaving(false);
+      if (isCurrentRequest()) setSaving(false);
     }
-  }, [lesson, lessonSlug, currentStep, sequenceOrder, answerResult, saving, queryClient]);
+  }, [lesson, lessonSlug, currentStep, sequenceOrder, answerResult, saving, queryClient, beginStepRequest]);
 
   const handleRunCodeLab = useCallback(async () => {
     if (!lesson || saving) return;
@@ -447,6 +502,8 @@ export default function LessonPlayer() {
       return;
     }
 
+    const isCurrentRequest = beginStepRequest();
+    if (!isCurrentRequest) return;
     setStepError("");
     setSaving(true);
     setCodeLabResult(null);
@@ -454,6 +511,7 @@ export default function LessonPlayer() {
     setShowExplanation(false);
     try {
       const run = await runBrowserCode("javascript", codeDraft, "", 3000);
+      if (!isCurrentRequest()) return;
       if (!run.success) {
         setCodeLabResult({ success: false, passed: false, stdout: run.stdout || "", stderr: run.stderr || "" });
         setStepError(run.stderr || "The code could not be run. Check the error and try again.");
@@ -463,6 +521,7 @@ export default function LessonPlayer() {
       // The expected output stays on the server. This check is formative only;
       // it does not award XP or certify placement mastery.
       const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(run.stdout || "")} );
+      if (!isCurrentRequest()) return;
       const grade = response?.data;
       if (!grade) throw new Error("The output could not be checked.");
       const passed = Boolean(grade.correct);
@@ -478,15 +537,19 @@ export default function LessonPlayer() {
       setShowExplanation(true);
       void queryClient.invalidateQueries({ queryKey: ["adaptive"] });
     } catch (error: any) {
-      setCodeLabResult({ success: false, passed: false, stdout: "", stderr: error?.message || "The browser runner could not start." });
-      setStepError(error?.message || "The browser runner could not start. Please retry.");
+      if (isCurrentRequest()) {
+        setCodeLabResult({ success: false, passed: false, stdout: "", stderr: error?.message || "The browser runner could not start." });
+        setStepError(error?.message || "The browser runner could not start. Please retry.");
+      }
     } finally {
-      setSaving(false);
+      if (isCurrentRequest()) setSaving(false);
     }
-  }, [lesson, lessonSlug, currentStep, saving, runBrowserCode, codeDraft, queryClient]);
+  }, [lesson, lessonSlug, currentStep, saving, runBrowserCode, codeDraft, queryClient, beginStepRequest]);
 
   const retryCurrentStep = useCallback(() => {
     if (!lesson) return;
+    invalidatePendingStepRequests();
+    setSaving(false);
     setAnswerResult(null);
     setShowExplanation(false);
     setSelectedAnswer(null);
@@ -497,14 +560,13 @@ export default function LessonPlayer() {
     if (step.step_type === "order_steps") {
       setSequenceOrder((step.options || []).map((_, index) => index));
     }
-  }, [lesson, currentStep]);
+  }, [lesson, currentStep, invalidatePendingStepRequests]);
 
   const goNext = useCallback(async () => {
     if (!lesson) return;
     const step = lesson.steps[currentStep];
     const mustAttempt = ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "code_lab", "sql_lab", "debug_choice", "api_scenario", "visual_lab"].includes(step.step_type);
-    const visualNeedsInteraction = step.step_type === "visual_lab"
-      && Boolean(step.widget_id && WIDGET_REGISTRY[step.widget_id]?.component);
+    const visualNeedsInteraction = hasRegisteredVisualWidget(step);
     const stepCompleted = step.step_type === "code_lab"
       ? Boolean(codeLabResult?.passed)
       : step.step_type === "sql_lab"
@@ -522,6 +584,8 @@ export default function LessonPlayer() {
       );
       return;
     }
+    const isCurrentRequest = beginStepRequest();
+    if (!isCurrentRequest) return;
     setSaving(true);
     setStepError("");
     try {
@@ -529,15 +593,18 @@ export default function LessonPlayer() {
         lesson_id: lessonSlug,
         step_id: step.step_id ?? String(currentStep),
       });
+      if (!isCurrentRequest()) return;
       if (!checkpoint.checkpoint_saved) {
         throw new Error("Your position was not saved. Please retry before continuing.");
       }
     } catch (error: any) {
-      setStepError(error?.message || "Your position could not be saved. Check your connection and retry.");
+      if (isCurrentRequest()) setStepError(error?.message || "Your position could not be saved. Check your connection and retry.");
       return;
     } finally {
-      setSaving(false);
+      if (isCurrentRequest()) setSaving(false);
     }
+    if (!isCurrentRequest()) return;
+    invalidatePendingStepRequests();
     if (currentStep < lesson.steps.length - 1) {
       setCurrentStep((s) => s + 1);
       setSelectedAnswer(null);
@@ -547,9 +614,11 @@ export default function LessonPlayer() {
       setPhase("assessment");
       setAssessmentError("");
     }
-  }, [lesson, lessonSlug, currentStep, answerResult, codeLabResult, saving, ctInteracted]);
+  }, [lesson, lessonSlug, currentStep, answerResult, codeLabResult, saving, ctInteracted, beginStepRequest, invalidatePendingStepRequests]);
 
   const goBack = useCallback(() => {
+    invalidatePendingStepRequests();
+    setSaving(false);
     if (phase === "assessment") {
       setPhase("learn");
       setAssessmentAnswers({});
@@ -563,10 +632,12 @@ export default function LessonPlayer() {
       setAnswerResult(null);
       setShowExplanation(false);
     }
-  }, [currentStep, phase]);
+  }, [currentStep, phase, invalidatePendingStepRequests]);
 
   const handleComplete = useCallback(async () => {
     if (!lesson || saving) return;
+    const isCurrentRequest = beginStepRequest();
+    if (!isCurrentRequest) return;
     setSaving(true);
     setAssessmentError("");
     try {
@@ -574,16 +645,17 @@ export default function LessonPlayer() {
         lesson_id: lessonSlug,
         answers: assessmentAnswers,
       });
+      if (!isCurrentRequest()) return;
       setAssessmentResult(result);
       setAssessmentError(result.passed
         ? ""
         : "Review the explanations and retry the knowledge check.");
     } catch (error: any) {
-      setAssessmentError(error?.message || "Unable to check answers.");
+      if (isCurrentRequest()) setAssessmentError(error?.message || "Unable to check answers.");
     } finally {
-      setSaving(false);
+      if (isCurrentRequest()) setSaving(false);
     }
-  }, [lesson, lessonSlug, assessmentAnswers, saving]);
+  }, [lesson, lessonSlug, assessmentAnswers, saving, beginStepRequest]);
 
     const handleRepairAndRetest = useCallback(async () => {
       if (!lesson) return;
@@ -801,8 +873,8 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
-  const StepWidget = step.widget_id ? WIDGET_REGISTRY[step.widget_id]?.component : null;
-  const visualNeedsInteraction = step.step_type === "visual_lab" && Boolean(step.widget_id);
+  const StepWidget = hasRegisteredVisualWidget(step) ? WIDGET_REGISTRY[step.widget_id!]?.component : null;
+  const visualNeedsInteraction = hasRegisteredVisualWidget(step);
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
   );
@@ -1012,16 +1084,14 @@ export default function LessonPlayer() {
                   output={simulationView?.output}
                   variables={simulationView?.variables}
                   current_line={simulationView?.current_line}
-                  onComplete={(correct: boolean = true) => {
-                    const passed = Boolean(correct);
-                    setCtInteracted(passed);
-                    setAnswerResult({
-                      correct: passed,
-                      correctIndex: null,
-                      explanation: passed
+                  onComplete={(correct: boolean) => {
+                    recordInteractionOutcome(
+                      activeStepKey,
+                      correct === true,
+                      correct === true
                         ? "Visual interaction complete. Continue to the next step."
                         : "The visual check is not complete yet. Adjust the model and try again.",
-                    });
+                    );
                   }}
                   onAction={handleVisualAction}
                 />
@@ -1033,7 +1103,7 @@ export default function LessonPlayer() {
           {step.step_type === "visual_lab" && step.widget_id && !StepWidget && (
             <section role="status" className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
               <p className="font-semibold">This interactive visual is not available in this release.</p>
-              <p className="mt-1">The written visual model above remains available. No interaction or mastery evidence was recorded.</p>
+              <p className="mt-1">The written visual model above remains available. You may continue, but this step is not counted as interactive evidence or mastery.</p>
             </section>
           )}
 
@@ -1380,12 +1450,7 @@ export default function LessonPlayer() {
                   <AbstractionBuilder
                     task={step.props?.task ?? "identify_irrelevant"}
                     onComplete={(result: any) => {
-                      setCtInteracted(true);
-                      setAnswerResult({
-                        correct: Boolean(result?.correct),
-                        correctIndex: null,
-                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
-                      });
+                      recordInteractionOutcome(activeStepKey, result?.correct === true, result?.explanation ?? "Interaction complete. Continue to the next step.");
                     }}
                   />
                 )}
@@ -1393,12 +1458,7 @@ export default function LessonPlayer() {
                   <DecompositionBuilder
                     task={step.props?.task ?? "split_subtasks"}
                     onComplete={(result: any) => {
-                      setCtInteracted(true);
-                      setAnswerResult({
-                        correct: Boolean(result?.correct),
-                        correctIndex: null,
-                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
-                      });
+                      recordInteractionOutcome(activeStepKey, result?.correct === true, result?.explanation ?? "Interaction complete. Continue to the next step.");
                     }}
                   />
                 )}
@@ -1406,12 +1466,7 @@ export default function LessonPlayer() {
                   <PatternMatcher
                     task={step.props?.task ?? "find_similarities"}
                     onComplete={(result: any) => {
-                      setCtInteracted(true);
-                      setAnswerResult({
-                        correct: Boolean(result?.correct),
-                        correctIndex: null,
-                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
-                      });
+                      recordInteractionOutcome(activeStepKey, result?.correct === true, result?.explanation ?? "Interaction complete. Continue to the next step.");
                     }}
                   />
                 )}
@@ -1419,12 +1474,7 @@ export default function LessonPlayer() {
                   <TruthTableBuilder
                     task={step.props?.task ?? "boolean_logic"}
                     onComplete={(result: any) => {
-                      setCtInteracted(true);
-                      setAnswerResult({
-                        correct: Boolean(result?.correct),
-                        correctIndex: null,
-                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
-                      });
+                      recordInteractionOutcome(activeStepKey, result?.correct === true, result?.explanation ?? "Interaction complete. Continue to the next step.");
                     }}
                   />
                 )}
@@ -1432,12 +1482,7 @@ export default function LessonPlayer() {
                   <MemoryDiagram
                     task={step.props?.task ?? "variable_model"}
                     onComplete={(result: any) => {
-                      setCtInteracted(true);
-                      setAnswerResult({
-                        correct: Boolean(result?.correct),
-                        correctIndex: null,
-                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
-                      });
+                      recordInteractionOutcome(activeStepKey, result?.correct === true, result?.explanation ?? "Interaction complete. Continue to the next step.");
                     }}
                   />
                 )}
@@ -1445,12 +1490,7 @@ export default function LessonPlayer() {
                   <AlgorithmDesigner
                     task={step.props?.task ?? "step_by_step"}
                     onComplete={(result: any) => {
-                      setCtInteracted(true);
-                      setAnswerResult({
-                        correct: Boolean(result?.correct),
-                        correctIndex: null,
-                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
-                      });
+                      recordInteractionOutcome(activeStepKey, result?.correct === true, result?.explanation ?? "Interaction complete. Continue to the next step.");
                     }}
                   />
                 )}
@@ -1461,12 +1501,7 @@ export default function LessonPlayer() {
                       variant="outline"
                       size="sm"
                       onClick={() => {
-                        setCtInteracted(true);
-                        setAnswerResult({
-                          correct: true,
-                          correctIndex: null,
-                          explanation: "Code trace reviewed. Continue to the next step.",
-                        });
+                        recordInteractionOutcome(activeStepKey, true, "Code trace reviewed. Continue to the next step.");
                       }}
                       disabled={ctInteracted}
                     >
@@ -1484,12 +1519,7 @@ export default function LessonPlayer() {
                 lessonId={lessonSlug}
                 lessonData={step}
                 onComplete={() => {
-                  setCtInteracted(true);
-                  setAnswerResult({
-                    correct: true,
-                    correctIndex: null,
-                    explanation: "Page interaction complete. Continue to the next step.",
-                  });
+                  recordInteractionOutcome(activeStepKey, true, "Page interaction complete. Continue to the next step.");
                 }}
               />
             )}
