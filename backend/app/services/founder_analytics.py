@@ -19,6 +19,7 @@ PAGES = frozenset({
 AREAS = frozenset({"today", "journey", "practice", "companies", "assessments", "interview", "progress", "profile"})
 DEVICES = frozenset({"desktop", "mobile", "tablet", "unknown"})
 SOURCES = frozenset({"direct", "search", "social", "referral", "internal", "unknown"})
+MAX_IDEMPOTENCY_KEY_LENGTH = 255
 
 # Journey telemetry is deliberately narrower than the general product event
 # endpoint. It is an observation, never grading evidence.
@@ -88,8 +89,34 @@ async def event_layout(db: AsyncSession) -> str:
     raise RuntimeError("Analytics event schema is not recognized")
 
 
+def _normalize_idempotency_key(value: str | None) -> str | None:
+    """Keep the client key opaque and bounded; blank keys are legacy writes."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    if not value:
+        return None
+    return value[:MAX_IDEMPOTENCY_KEY_LENGTH]
+
+
+async def _insert_event(db: AsyncSession, *, sql: str, values: dict,
+                        idempotency_key: str | None) -> bool:
+    """Insert once when keyed, returning whether this request created a row.
+
+    The unique index from the analytics idempotency migration is the authority.
+    ``ON CONFLICT DO NOTHING`` makes retries safe under concurrent requests;
+    checking first would still permit a race between two browser retries.
+    """
+    if idempotency_key is None:
+        await db.execute(text(sql), values)
+        return True
+    result = await db.execute(text(sql + " ON CONFLICT DO NOTHING RETURNING id"), values)
+    return result.scalar_one_or_none() is not None
+
+
 async def record_page(db: AsyncSession, *, path: str, user_id: UUID | None,
-                      device: str, source: str, country: str) -> None:
+                      device: str, source: str, country: str,
+                      idempotency_key: str | None = None) -> bool:
     import json
     now = datetime.now(timezone.utc)
     country = country.upper()
@@ -97,6 +124,9 @@ async def record_page(db: AsyncSession, *, path: str, user_id: UUID | None,
     meta = {"path": path, "device": device if device in DEVICES else "unknown",
             "source": source if source in SOURCES else "unknown", "country": country,
             "analytics_consent": "granted"}
+    idempotency_key = _normalize_idempotency_key(idempotency_key)
+    if idempotency_key is not None:
+        meta["idempotency_key"] = idempotency_key
     values = {"path": path, "uid": user_id, "meta": json.dumps(meta),
               "now": now, "date": now.date().isoformat(), "hour": now.hour}
     if await event_layout(db) == "legacy":
@@ -105,11 +135,13 @@ async def record_page(db: AsyncSession, *, path: str, user_id: UUID | None,
     else:
         sql = """insert into analytics_events (event_type,user_id,properties,created_at)
                  values ('page_view',:uid,cast(:meta as jsonb),:now)"""
-    await db.execute(text(sql), values)
+    return await _insert_event(db, sql=sql, values=values,
+                               idempotency_key=idempotency_key)
 
 
 async def record_event(db: AsyncSession, *, event: str, properties: dict,
-                       user_id: UUID | None) -> None:
+                       user_id: UUID | None,
+                       idempotency_key: str | None = None) -> bool:
     """Persist a privacy-minimal allowlisted product event in either schema."""
     import json
 
@@ -121,6 +153,9 @@ async def record_event(db: AsyncSession, *, event: str, properties: dict,
     }
     safe_properties["path"] = clean_page(str(safe_properties.get("path", "/"))) or ""
     safe_properties["analytics_consent"] = "granted"
+    idempotency_key = _normalize_idempotency_key(idempotency_key)
+    if idempotency_key is not None:
+        safe_properties["idempotency_key"] = idempotency_key
     values = {"event": safe_event, "uid": user_id,
               "props": json.dumps(safe_properties), "now": now,
               "date": now.date().isoformat(), "hour": now.hour,
@@ -131,20 +166,23 @@ async def record_event(db: AsyncSession, *, event: str, properties: dict,
     else:
         sql = """insert into analytics_events (event_type,user_id,properties,created_at)
                  values (:event,:uid,cast(:props as jsonb),:now)"""
-    await db.execute(text(sql), values)
+    return await _insert_event(db, sql=sql, values=values,
+                               idempotency_key=idempotency_key)
 
 
 async def record_journey_signal(db: AsyncSession, *, event: str, properties: dict,
                                 user_id: UUID | None,
-                                analytics_consent: str | None) -> bool:
+                                analytics_consent: str | None,
+                                idempotency_key: str | None = None) -> bool:
     """Persist one consented, non-authoritative journey observation."""
     if analytics_consent != "granted":
         return False
     normalized = normalize_journey_signal(event, properties)
     if normalized is None:
         return False
-    await record_event(db, event=event, properties=normalized, user_id=user_id)
-    return True
+    return await record_event(db, event=event, properties=normalized,
+                              user_id=user_id,
+                              idempotency_key=idempotency_key)
 
 
 async def founder_overview(db: AsyncSession, days: int) -> dict:

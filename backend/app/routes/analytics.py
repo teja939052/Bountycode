@@ -1,12 +1,12 @@
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 from typing import Literal
-from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
 from app.services.founder_analytics import (
     REPAIR_RETEST_COMPLETED,
     clean_page,
+    normalize_journey_signal,
     record_event,
     record_journey_signal,
     record_page,
@@ -56,6 +56,7 @@ class PageViewEvent(BaseModel):
     properties: dict = Field(default_factory=dict)
     timestamp: str | None = None
     analytics_consent: Literal["granted"] | None = None
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=255)
 
 
 @router.post("/track", status_code=202)
@@ -78,20 +79,30 @@ async def track_page_view(
         normalized_path = clean_page(body.path)
         if normalized_path is None:
             return {"accepted": False}
-        await record_page(session, path=normalized_path, user_id=user_id,
-                          device="unknown", source="unknown", country="")
+        inserted = await record_page(
+            session, path=normalized_path, user_id=user_id,
+            device="unknown", source="unknown", country="",
+            idempotency_key=body.idempotency_key,
+        )
     elif body.event == REPAIR_RETEST_COMPLETED:
-        accepted = await record_journey_signal(
+        if normalize_journey_signal(body.event, properties) is None:
+            return {"accepted": False}
+        inserted = await record_journey_signal(
             session,
             event=body.event,
             properties=properties,
             user_id=user_id,
             analytics_consent=body.analytics_consent,
+            idempotency_key=body.idempotency_key,
         )
-        if not accepted:
-            return {"accepted": False}
     else:
         properties.pop("code", None)
         properties["path"] = body.path or properties.get("path", "")
-        await record_event(session, event=body.event, properties=properties, user_id=user_id)
-    return {"accepted": True}
+        inserted = await record_event(
+            session, event=body.event, properties=properties,
+            user_id=user_id, idempotency_key=body.idempotency_key,
+        )
+    response = {"accepted": True}
+    if body.idempotency_key:
+        response["deduplicated"] = not inserted
+    return response
