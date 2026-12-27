@@ -7,7 +7,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 from app.middleware.auth import get_current_user
-from app.services.ai_core import chat_completion, parse_json
 
 router = APIRouter(prefix="/api/v1/visualizations", tags=["visualizations"])
 
@@ -1026,77 +1025,39 @@ async def generate_visualization(
     test_case_input: str,
     user=Depends(get_current_user),
 ):
-    """Generate a step-by-step visualization for a problem's execution."""
+    """Return provenance-labelled source landmarks for a trusted problem.
+
+    This endpoint used to ask an AI model to invent variable values, output and
+    complexity for the stored solution.  That made a dry run look like runtime
+    evidence even though the code was never executed.  Until an isolated
+    execution worker is connected here, return the same bounded static
+    inspection used by ``/trace`` and keep execution fields absent.
+    """
     # In-memory canonical store only (Residency Rule): never MongoDB.
     from app.services import question_store
     question = question_store.get_question_for_serving(question_id)
     if not question:
         raise HTTPException(status_code=404, detail="Question not found")
 
-    title = question.get("question_title", "Unknown")
-    statement = question.get("statement", "")
-    topics = question.get("topics", [])
     solution = question.get("solution", {})
-    solution_code = solution.get("code", "")
+    solution_code = solution.get("code", "") if isinstance(solution, dict) else ""
+    language = str(solution.get("language", "python")).lower() if isinstance(solution, dict) else "python"
+    from app.services.source_analysis import inspect_source
 
-    prompt = f"""You are an algorithm visualization expert. Generate a step-by-step dry run for this coding problem.
-
-Problem: {title}
-Statement: {statement}
-Topics: {', '.join(topics)}
-Solution Code:
-```python
-{solution_code}
-```
-
-Input for this run: {test_case_input}
-
-Generate a detailed step-by-step execution trace in this EXACT JSON format:
-{{
-  "title": "{title}",
-  "algorithm": "name of the algorithm used",
-  "input": "{test_case_input}",
-  "steps": [
-    {{
-      "step": 1,
-      "line": <line number in code>,
-      "action": "description of what this line does",
-      "variables": {{"var1": "value1", "var2": "value2"}},
-      "highlight": "which part of the code to highlight",
-      "explanation": "why this step is important"
-    }}
-  ],
-  "output": "final output of the algorithm",
-  "complexity": {{
-    "time": "O(n)",
-    "space": "O(1)"
-  }},
-  "key_insights": ["insight1", "insight2"]
-}}
-
-Make the steps clear, educational, and easy to follow. Show variable states at each step."""
-
-    try:
-        result = await chat_completion(
-            messages=[{"role": "user", "content": prompt}],
-            use_cache=True,
-            max_tokens=2000,
-        )
-        visualization = parse_json(result)
-    except Exception:
-        visualization = {
-            "title": title,
-            "algorithm": "Unknown",
-            "input": test_case_input,
-            "steps": [
-                {"step": 1, "action": "Initialize variables", "variables": {}, "explanation": "Start the algorithm"}
-            ],
-            "output": "N/A",
-            "complexity": {"time": "O(n)", "space": "O(1)"},
-            "key_insights": ["Visualization generation failed. Please try again."],
-        }
-
-    return visualization
+    landmarks = inspect_source(solution_code, language)
+    return {
+        "title": question.get("question_title", "Unknown"),
+        "input": test_case_input,
+        "trace_kind": landmarks.get("trace_kind", "unavailable"),
+        "execution_verified": False,
+        "source": landmarks.get("source", "unavailable"),
+        "steps": landmarks.get("steps", []),
+        "message": landmarks.get(
+            "message",
+            "No execution trace is available. Run the code in the supported execution workspace.",
+        ),
+        "error": landmarks.get("error"),
+    }
 
 
 @router.post("/trace")
