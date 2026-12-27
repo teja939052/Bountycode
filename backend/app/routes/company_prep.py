@@ -163,10 +163,45 @@ async def company_readiness(company:str,role:str=Query(""),user=Depends(get_curr
         "note":"Measured skill coverage only; no employer-certified readiness."}
 
 @router.post("/{company}/start-assessment")
-async def start_company_assessment(company:str,ai_mode:str=Query("prohibited"),user=Depends(get_current_user)):
-    if not get_company_blueprint(company):
-        raise HTTPException(404,"Company blueprint not found")
-    raise HTTPException(503,"Full timed company mock integration is not verified; use independent concept checks")
+async def start_company_assessment(
+    company: str,
+    role: str = Query(""),
+    total_questions: int = Query(20, ge=5, le=40),
+    duration_minutes: int | None = Query(None, ge=10, le=200),
+    user=Depends(get_current_user),
+    session=Depends(get_session),
+):
+    """Start the canonical server-authoritative company mock.
+
+    This endpoint is retained as the company-prep entry point, but it must not
+    create a second assessment implementation. Delegate to the same OA engine
+    used by ``/api/v1/oa/*`` so the blueprint, private answer keys, timer,
+    persistence, grading and diagnosis remain one source of truth.
+    """
+    key = company_id(company)
+    if key != "unified" and key not in BLUEPRINTS and key not in PLANNED:
+        raise HTTPException(404, "Unknown company lens")
+
+    from app.routes.oa import StartOARequest, start_oa
+
+    blueprint = get_company_blueprint(key) or {}
+    selected = selected_role(key, role)
+    resolved_role = selected or "swe"
+    resolved_duration = duration_minutes or int(blueprint.get("duration_minutes", 90) or 90)
+    return await start_oa(
+        company=key,
+        req=StartOARequest(
+            company=key,
+            role=resolved_role,
+            total_questions=total_questions,
+            duration_minutes=resolved_duration,
+            mode="calm",
+            integrity=False,
+            verified_only=True,
+        ),
+        user=user,
+        session=session,
+    )
 
 
 @router.get("/revision/catalog")
