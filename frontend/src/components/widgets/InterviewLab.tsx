@@ -9,7 +9,7 @@ type InterviewLabProps = {
 const DEFAULT_OPTIONS = ["Clarify the requirement", "Start coding immediately", "List trade-offs and constraints"];
 
 /** A deterministic interview-thinking scaffold; it is practice, never an employer verdict. */
-export default function InterviewLab({ onAction, onComplete, parameters }: InterviewLabProps) {
+export default function InterviewLab({ onAction, parameters }: InterviewLabProps) {
   const prompt = typeof parameters?.prompt === "string" ? parameters.prompt : "A service is slow under load. What do you do first?";
   const options = Array.isArray(parameters?.options) && parameters.options.every((item) => typeof item === "string")
     ? parameters.options as string[]
@@ -27,7 +27,6 @@ export default function InterviewLab({ onAction, onComplete, parameters }: Inter
     if (selected === null) return;
     setSubmitted(true);
     onAction?.("submit_reasoning", { index: selected, option: options[selected] });
-    onComplete?.(true);
   }
 
   return (
@@ -48,6 +47,7 @@ export default function InterviewLab({ onAction, onComplete, parameters }: Inter
         <button type="button" onClick={submit} disabled={selected === null || submitted} className="rounded-lg bg-brand-sky px-3 py-2 text-sm font-semibold text-white disabled:opacity-40">Record reasoning</button>
         {submitted && <span role="status" className="text-xs text-emerald-700">Practice response recorded for this visual.</span>}
       </div>
+      <p className="text-xs leading-5 text-text-secondary">This practice visual records your reasoning but does not issue a correctness or employer-readiness verdict.</p>
     </section>
   );
 }

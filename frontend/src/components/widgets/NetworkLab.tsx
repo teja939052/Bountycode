@@ -9,7 +9,7 @@ type NetworkLabProps = {
 const DEFAULT_HOPS = ["Browser", "DNS", "Router", "Server"];
 
 /** A bounded reference model for request routing; it never claims live network evidence. */
-export default function NetworkLab({ onAction, onComplete, parameters }: NetworkLabProps) {
+export default function NetworkLab({ onAction, parameters }: NetworkLabProps) {
   const hops = useMemo(() => {
     const raw = Array.isArray(parameters?.hops) ? parameters.hops as unknown[] : [];
     const configured = raw.filter((hop): hop is string => typeof hop === "string" && Boolean(hop.trim())).slice(0, 8);
@@ -23,7 +23,6 @@ export default function NetworkLab({ onAction, onComplete, parameters }: Network
     const next = Math.min(position + 1, hops.length - 1);
     setPosition(next);
     onAction?.("advance_packet", { hop: next, protocol, route: hops });
-    if (next === hops.length - 1) onComplete?.(true);
   }
 
   function reset() {
@@ -59,7 +58,7 @@ export default function NetworkLab({ onAction, onComplete, parameters }: Network
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={advance} disabled={complete} className="rounded-lg bg-brand-sky px-3 py-2 text-sm font-semibold text-white disabled:opacity-40">Next hop</button>
         <button type="button" onClick={reset} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">Reset</button>
-        <span className="text-xs text-text-secondary">{position + 1}/{hops.length} · {complete ? "response reached the server" : `packet at ${hops[position]}`}</span>
+        <span className="text-xs text-text-secondary">{position + 1}/{hops.length} · {complete ? "reference path complete" : `packet at ${hops[position]}`}</span>
       </div>
     </section>
   );
