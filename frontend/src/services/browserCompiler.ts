@@ -36,13 +36,13 @@ export function browserCompilerEnabled(language: string) {
   return supportsBrowserLanguage(language) && import.meta.env.VITE_BROWSER_COMPILER_ENABLED === "true";
 }
 export function initialCompilerLanguage(pathname: string): BrowserLanguage | null {
-  const match = pathname.match(/^\/compiler(?:\/(c|cpp|python|java))?(?:\/|$)/);
+  const match = pathname.match(/^\/compiler(?:\/(c|cpp|python|java)(?:\/examples)?)?\/?$/);
   if (match) return (match[1] as BrowserLanguage | undefined) ?? "python";
   return null;
 }
 export function compilerWarmupLanguages(pathname: string): BrowserLanguage[] {
-  const preferred = initialCompilerLanguage(pathname) ?? "c";
-  return initialCompilerLanguage(pathname) ? [preferred] : [];
+  const preferred = initialCompilerLanguage(pathname);
+  return preferred ? [preferred] : [];
 }
 // Conservative entrypoint check for LeetCode-style function-only templates.
 export function isStandaloneProgram(language: string, code: string): boolean {

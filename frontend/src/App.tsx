@@ -785,12 +785,10 @@ function PageSuspense({ children }) {
 
 function CompilerWarmupOnEntry() {
   const location = useLocation();
-  const started = useRef(false);
   useEffect(() => {
-    if (started.current) return;
-    started.current = true;
     const controllers: AbortController[] = [];
     const languages = compilerWarmupLanguages(location.pathname).filter(browserCompilerEnabled);
+    if (!languages.length) return;
     const start = () => {
       const language = languages[0];
       if (!language) return;

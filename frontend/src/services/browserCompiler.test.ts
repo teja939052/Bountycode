@@ -11,6 +11,8 @@ describe("compiler entry warmup routing", () => {
     expect(initialCompilerLanguage("/learn/python")).toBeNull();
     expect(compilerWarmupLanguages("/compiler/java")).toEqual(["java"]);
     expect(compilerWarmupLanguages("/")).toEqual([]);
+    expect(compilerWarmupLanguages("/compiler/ruby")).toEqual([]);
+    expect(compilerWarmupLanguages("/compiler/java/unknown")).toEqual([]);
   });
 });
 
