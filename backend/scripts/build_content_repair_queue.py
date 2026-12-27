@@ -169,12 +169,17 @@ def _bank_rows(backend_root: Path, registry: Iterable[Mapping[str, str]]) -> tup
                 "parse_error": parse_error,
             })
             continue
+        source_key_counts: Counter[str] = Counter()
         for row_number, item in enumerate(items, start=1):
             identity_kind, identity_group = _identity_group_id(item)
             prompt_group = _prompt_group_id(item)
             source_state = str(item.get("trust_status") or "MISSING").upper()
             rejection = _schema_rejection(item)
             missing = _missing_metadata(item)
+            record_key = _record_key(source, item)
+            source_key_counts[record_key] += 1
+            if source_key_counts[record_key] > 1:
+                record_key += f"|occurrence:{source_key_counts[record_key]}"
             rows.append({
                 "source": source,
                 "owner": entry.get("owner"),
@@ -184,7 +189,7 @@ def _bank_rows(backend_root: Path, registry: Iterable[Mapping[str, str]]) -> tup
                 "identity_kind": identity_kind,
                 "identity_group": identity_group,
                 "prompt_group": prompt_group,
-                "record_key": _record_key(source, item),
+                "record_key": record_key,
                 "source_content_hash": _sha256(_canonical_json(item)),
                 "trust_status": source_state,
                 "type": item.get("type") or item.get("question_type"),
@@ -217,6 +222,7 @@ def _queue_row(row: Mapping[str, Any], identity_groups: Mapping[str, list[str]],
     action = _action_for(issues=issues, source_state=source_state)
     return {
         "record_key": row["record_key"],
+        "source_content_hash": row["source_content_hash"],
         "source": row["source"],
         "row_number": row["row_number"],
         "id": row["id"],

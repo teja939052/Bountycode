@@ -330,13 +330,25 @@ export default function LessonPlayer() {
     setSimulationView(null);
   }, [currentStep, lessonSlug, lesson]);
 
+  useEffect(() => {
+    const step = lesson?.steps[currentStep];
+    if (!runtimeSession || !step?.simulation_engine_id) return;
+    let cancelled = false;
+    const request = latestStepRequestRef.current;
+    api.lessonRuntime.getSimulationView(runtimeSession.session_id, runtimeSession.student_id, `${lessonSlug}_step_${currentStep}`).then(result => {
+      if (!cancelled && activeStepKeyRef.current === activeStepKey && request === latestStepRequestRef.current && result?.view) setSimulationView(result.view);
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [lesson, lessonSlug, currentStep, runtimeSession, activeStepKey]);
+
   const handleVisualAction = useCallback(async (action: string, payload: Record<string, unknown> = {}) => {
     if (!lesson) return;
     const isCurrentRequest = beginStepRequest();
     if (!isCurrentRequest) return;
     setStepError("");
-    setCtInteracted(true);
     const activeStep = lesson.steps[currentStep];
+    // A trace navigation action is not a completed prediction.
+    if (activeStep?.widget_id !== "execution_stepper" && activeStep?.widget_id !== "execution_lab") setCtInteracted(true);
     if (!runtimeSession || !activeStep?.simulation_engine_id) return;
     try {
       const result = await api.lessonRuntime.submitInteraction(
@@ -1078,6 +1090,9 @@ export default function LessonPlayer() {
                 <StepWidget
                   {...(step.simulation_parameters || {})}
                   parameters={step.simulation_parameters}
+                  simulationView={simulationView}
+                  sessionId={runtimeSession?.session_id}
+                  sessionStudentId={runtimeSession?.student_id}
                   skillId={lesson.skill_id}
                   currentValue={simulationView?.current_value}
                   memory={simulationView?.memory}
@@ -1097,6 +1112,7 @@ export default function LessonPlayer() {
                   onAction={handleVisualAction}
                 />
               </Suspense>
+              {(step.widget_id === "execution_stepper" || step.widget_id === "execution_lab") && !ctInteracted && <button type="button" className="mt-2 text-sm underline" onClick={() => setCtInteracted(true)}>Continue without finishing the trace (no assessment credit)</button>}
               <p className="mt-2 text-xs leading-5 text-text-secondary">Explore the model, then continue. This interaction is formative and does not by itself change mastery, XP or readiness.</p>
             </section>
           )}
@@ -1134,7 +1150,7 @@ export default function LessonPlayer() {
           {currentStep===0 && searchParams.get("cresnel_review")==="1" && <Suspense fallback={<p role="status">Loading Cresnel review…</p>}><CresnelReview key={lessonSlug} lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
           {step.cresnel_lab && <Suspense fallback={<p role="status">Opening interactive experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
           <CresnelDoubts key={lessonSlug+":"+currentStep} lessonSlug={lessonSlug} title={step.title} facts={contextFacts(step,showExplanation?answerResult?.explanation:undefined,revealHints(step.hints,hintsRevealed))} feedback={answerResult?.correct}/>
-          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
+          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases} language={step.language || lesson.language}/>}
 
           {step.code && !step.language_lenses && !step.teaching_cases?.length && (
             <pre className="mb-4 overflow-x-auto rounded-xl border border-slate-200 bg-[#101820] p-4 text-sm leading-6 text-slate-100">

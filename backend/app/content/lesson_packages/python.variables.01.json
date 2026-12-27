@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "python.variables.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "coding.variables",
   "title": "Python Variables and Dynamic Typing",
   "estimated_minutes": 15,
@@ -11,9 +11,9 @@
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Python variables are references to objects",
+      "objective": "Trace a Python name being rebound from an integer to a string. Notice the two printed values.",
       "parameters": {
         "program": [
           {
@@ -50,14 +50,16 @@
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Python variables are references to objects",
-        "Variables can be reassigned to different types"
+        "Python objects have types; names can bind to objects of different types."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.variable_permanent_first_value"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -65,53 +67,64 @@
       "id": "predict",
       "intent": "predict",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the outcome for Python Variables and Dynamic Typing",
+      "objective": "Predict each printed value after a second name binds to an integer and the first name is rebound to a string.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "x",
+            "variable": "label",
             "expression": {
               "kind": "literal",
-              "value": 10
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "x"
+              "value": 42
             }
           },
           {
             "op": "assign",
-            "variable": "x",
+            "variable": "previous",
+            "expression": {
+              "kind": "variable",
+              "name": "label"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "label",
             "expression": {
               "kind": "literal",
-              "value": "hello"
+              "value": "ready"
             }
           },
           {
             "op": "print",
             "expression": {
               "kind": "variable",
-              "name": "x"
+              "name": "label"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "previous"
             }
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Python variables are references to objects",
-        "Variables can be reassigned to different types"
+        "Rebinding one name leaves the other name pointing to its original object."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.assignment_equality",
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

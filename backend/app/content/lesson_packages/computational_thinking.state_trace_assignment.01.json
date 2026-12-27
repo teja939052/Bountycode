@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "computational_thinking.state_trace_assignment.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "coding.variables",
   "title": "State Tracing: Assignment Changes Variable Values",
   "estimated_minutes": 25,
@@ -13,7 +13,7 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Trace a sequence of assignments by recording each variable's value.",
+      "objective": "Trace a and b. The right side uses the current values before the left side changes.",
       "parameters": {
         "program": [
           {
@@ -36,72 +36,120 @@
             "op": "assign",
             "variable": "a",
             "expression": {
-              "kind": "arithmetic",
-              "left": "a",
-              "op": "+",
-              "right": "b"
+              "kind": "binary",
+              "left": {
+                "kind": "variable",
+                "name": "a"
+              },
+              "operator": "+",
+              "right": {
+                "kind": "variable",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "a"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "b"
             }
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Write down a and b after every line."
+        "After each line, note which variable changed and which did not."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.assignment_equality",
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict final a after a=5; b=3; a=a+b.",
+      "objective": "Before stepping, predict total and extra after updating total. Then check the print results.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "a",
+            "variable": "total",
             "expression": {
               "kind": "literal",
-              "value": 5
+              "value": 9
             }
           },
           {
             "op": "assign",
-            "variable": "b",
+            "variable": "extra",
             "expression": {
               "kind": "literal",
-              "value": 3
+              "value": 4
             }
           },
           {
             "op": "assign",
-            "variable": "a",
+            "variable": "total",
             "expression": {
-              "kind": "arithmetic",
-              "left": "a",
-              "op": "+",
-              "right": "b"
+              "kind": "binary",
+              "left": {
+                "kind": "variable",
+                "name": "total"
+              },
+              "operator": "+",
+              "right": {
+                "kind": "variable",
+                "name": "extra"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "total"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "extra"
             }
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "inspect"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "5 + 3 = 8."
+        "Evaluate the entire right side first; only then update the left side."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.assignment_equality",
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -134,9 +182,10 @@
     "objective_hint": "State Tracing: Assignment Changes Variable Values",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "authored_prerequisite_lesson_ids": [
+      "computational_thinking.variables_and_state.01"
+    ]
   },
-  "prerequisites": [
-    "computational_thinking.variables_and_state.01"
-  ]
+  "prerequisites": []
 }

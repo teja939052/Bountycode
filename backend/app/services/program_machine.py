@@ -5,6 +5,7 @@ MAX_STEPS = 512
 MAX_PROGRAM = 128
 MAX_INT = 10**12
 MAX_ARRAY = 64
+MAX_STRING = 256
 
 class MachineError(ValueError):
     pass
@@ -17,6 +18,7 @@ def integer(v):
 def value(v):
     if type(v) is bool: return v
     if type(v) is int: return integer(v)
+    if type(v) is str and len(v) <= MAX_STRING: return v
     if type(v) is list and len(v) <= MAX_ARRAY:
         return [integer(x) for x in v]
     raise MachineError('unsupported value')

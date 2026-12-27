@@ -217,7 +217,8 @@ class ProgrammingStateEngine(SimulationEngine):
         )
 
 
-register_simulation_engine(ProgrammingStateEngine())
+# The canonical programming_state_v1 registration lives in lesson_runtime.ProgramMachineEngine.
+# Keep the legacy class importable for old direct callers, but never overwrite the bounded runtime.
 
 # ═════════════════════════════════════════════════════════════════════════════
 # 2. c_memory_v1 — C memory & pointer simulation engine

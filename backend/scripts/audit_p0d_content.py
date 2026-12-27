@@ -34,10 +34,12 @@ def build_report(backend_root: str | Path) -> dict:
     banks = inventory["banks"]
     trust_states: Counter[str] = Counter()
     rejected_by_reason: Counter[str] = Counter()
+    coding_contract: Counter[str] = Counter()
 
     for bank in banks:
         trust_states.update(bank.get("source_trust_states", {}))
         rejected_by_reason.update(bank.get("rejected_by_reason", {}))
+        coding_contract.update(bank.get("coding_submission_case_contract", {}))
 
     return {
         "report_schema_version": REPORT_SCHEMA_VERSION,
@@ -58,6 +60,8 @@ def build_report(backend_root: str | Path) -> dict:
             ),
             "source_trust_states": dict(sorted(trust_states.items())),
             "rejected_by_reason": dict(sorted(rejected_by_reason.items())),
+            "coding_submission_case_contract": dict(sorted(coding_contract.items())),
+            "coding_submission_case_contract_note": "Source case transport only; not execution, human review, or release readiness.",
             "duplicates": {
                 "within_bank": {
                     "id_groups": sum(bank.get("duplicate_id_groups", 0) for bank in banks),

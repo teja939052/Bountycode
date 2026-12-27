@@ -104,3 +104,41 @@ def test_intake_and_traversal_are_not_release_banks():
     from app.services import question_store as store
     assert store.get_source_question("app/data/intake/aptitude_generated_v2.json", "x") is None
     assert store.get_source_question("../../etc/passwd", "x") is None
+
+
+@pytest.mark.parametrize("patch", [
+    {"correct_answer": 1},
+    {"correct_answer": True},
+    {"correct_answer": ""},
+    {"options": [{"text": "10", "is_correct": False}, {"text": "20", "is_correct": False}]},
+    {"options": [{"text": "10", "is_correct": "true"}, {"text": "20"}]},
+    {"options": ["Option 1", "Option 2"], "correct_answer": None},
+])
+def test_conflicting_or_placeholder_grading_keys_cannot_release(patch):
+    raw = {**raw_question(), **patch}
+    assert resolve_release(raw, metadata(raw)) is None
+
+
+def test_legacy_integer_answer_must_match_explicit_index():
+    q = {**raw_question(), "correct_answer": 0}
+    assert resolve_release(q, metadata(q)) is not None
+
+
+@pytest.mark.parametrize("hidden", [
+    "not a case", {"input": "a", "expected": "b"}, [None], [{"expected": "b"}],
+    [{"input": "a"}], [{"input": "a", "expected": 0, "expected_output": 1}],
+])
+def test_malformed_hidden_cases_cannot_release(hidden):
+    raw = {"id": "code-valid", "type": "coding", "topic": "arrays", "difficulty": "easy",
+           "question": "Return the maximum.", "hidden_test_cases": hidden}
+    assert resolve_release(raw, metadata(raw)) is None
+
+
+def test_conflicting_hidden_case_aliases_cannot_release():
+    raw = {"id": "code-valid", "type": "coding", "topic": "arrays", "difficulty": "easy",
+           "question": "Return the maximum.",
+           "hidden_test_cases": [{"input": "", "expected": ""}],
+           "hidden_testcases": [{"input": "", "expected": "different"}]}
+    assert resolve_release(raw, metadata(raw)) is None
+    raw["hidden_testcases"] = raw["hidden_test_cases"]
+    assert resolve_release(raw, metadata(raw)) is not None

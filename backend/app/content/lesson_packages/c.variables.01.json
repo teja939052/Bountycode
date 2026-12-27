@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "c.variables.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "coding.variables",
   "title": "C Variables and Types",
   "estimated_minutes": 15,
@@ -11,9 +11,9 @@
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "C variables store values of a specific type in memory",
+      "objective": "Trace the value of an integer variable before and after reassignment. This lab models values; a C compiler checks types.",
       "parameters": {
         "program": [
           {
@@ -33,31 +33,33 @@
           },
           {
             "op": "assign",
-            "variable": "price",
+            "variable": "age",
             "expression": {
               "kind": "literal",
-              "value": 99
+              "value": 26
             }
           },
           {
             "op": "print",
             "expression": {
               "kind": "variable",
-              "name": "price"
+              "name": "age"
             }
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "C variables store values of a specific type in memory",
-        "Each variable has a name, type, and value"
+        "In C, a variable has a declared type. Reassigning an int changes its stored value."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.variable_permanent_first_value"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -65,26 +67,11 @@
       "id": "predict",
       "intent": "predict",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the outcome for C Variables and Types",
+      "objective": "Predict the two printed integer values when one variable copies the current value of another, then the original changes.",
       "parameters": {
         "program": [
-          {
-            "op": "assign",
-            "variable": "age",
-            "expression": {
-              "kind": "literal",
-              "value": 25
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "age"
-            }
-          },
           {
             "op": "assign",
             "variable": "price",
@@ -94,24 +81,50 @@
             }
           },
           {
+            "op": "assign",
+            "variable": "saved_price",
+            "expression": {
+              "kind": "variable",
+              "name": "price"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "price",
+            "expression": {
+              "kind": "literal",
+              "value": 80
+            }
+          },
+          {
             "op": "print",
             "expression": {
               "kind": "variable",
               "name": "price"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "saved_price"
             }
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "C variables store values of a specific type in memory",
-        "Each variable has a name, type, and value"
+        "Assignment of an int copies its value; it does not create a permanent link."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.assignment_equality",
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

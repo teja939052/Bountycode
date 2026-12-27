@@ -242,3 +242,111 @@ async def test_exploration_does_not_consume_scored_retry_budget(monkeypatch):
     )
     assert second_answer is None
     assert error == "max_retries_exceeded"
+
+
+@pytest.mark.asyncio
+async def test_advancing_responses_replay_exact_authoritative_state(monkeypatch):
+    lesson = {
+        "id": "transition-replay",
+        "content_version": "1.0.0",
+        "steps": [{"step_type": "explain"}, {"step_type": "explain"}],
+    }
+    runtime, row, repo, session_id, student_id = make_runtime(monkeypatch, lesson)
+    for index, expected in enumerate((LessonState.PRESENTING, LessonState.COMPLETED)):
+        step_id = f"{lesson['id']}_step_{index}"
+        payload = {"submission_id": f"continue-{index}"}
+        first, error = await runtime.submit_interaction(session_id, student_id, "continue", payload, requested_step_id=step_id)
+        assert error is None
+        assert first.next_state == expected
+        assert row.step_results[step_id]["next_state"] == expected
+        updates = len(repo.updates)
+        replay, error = await runtime.submit_interaction(session_id, student_id, "continue", payload, requested_step_id=step_id)
+        assert error is None
+        assert replay == first
+        assert len(repo.updates) == updates
+        assert row.current_step_index == index + 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "engine_id,params,answer",
+    [
+        ("bfs_v1", {"graph": {"A": ["B","C"], "B": ["A"], "C": [], "D": []}, "start": "A"}, {"visit_order": ["A", "B", "C"]}),
+        ("round_robin_v1", {"processes": [["p1", 0, 4], ["p2", 1, 2]], "quantum": 2}, {"avg_waiting_time": 1.5}),
+        ("programming_state_v1", {"program": [{"op": "print", "expression": {"kind": "literal", "value": 6}}, {"op": "halt"}]}, {"predicted_output": [6]}),
+    ],
+)
+async def test_domain_runtime_persists_deterministic_steps_and_scores_trusted_inputs(monkeypatch, engine_id, params, answer):
+    lesson = {"id": "domain-lab", "content_version": "1.0.0", "steps": [{
+        "step_type": "visual_lab", "simulation_engine_id": engine_id, "simulation_parameters": params,
+    }]}
+    runtime, row, _, session_id, student_id = make_runtime(monkeypatch, lesson)
+    step_id = f"{lesson['id']}_step_0"
+    # Omitted answers must not match default grading keys.
+    result, error = await runtime.submit_interaction(session_id, student_id, "submit_answer", {})
+    assert error is None and result.correct is not True
+    assert row.current_step_index == 0
+    before, error = await runtime.get_simulation_public_view(session_id, student_id, step_id)
+    assert error is None
+    assert "parameters" not in before and "history" not in before
+    for action in ("step_forward", "step_backward"):
+        result, error = await runtime.submit_interaction(session_id, student_id, action, {"seed": 88})
+        assert error is None and result.next_state == LessonState.ACTING
+    after, error = await runtime.get_simulation_public_view(session_id, student_id, step_id)
+    assert error is None and before == after
+    result, error = await runtime.submit_interaction(session_id, student_id, "submit_answer", answer)
+    assert error is None and result.correct is True and row.completed
+
+
+@pytest.mark.asyncio
+async def test_percentage_submission_uses_persisted_scenario_and_diagnostic_state(monkeypatch):
+    lesson = {"id": "percentage-lab", "content_version": "1.0.0", "steps": [{
+        "step_type": "visual_lab", "simulation_engine_id": "percentage_v1",
+        "simulation_parameters": {"base": 500, "up": 10, "down": 20},
+    }]}
+    runtime, row, _, session_id, student_id = make_runtime(monkeypatch, lesson, max_retries=4)
+    step_id = f"{lesson['id']}_step_0"
+    wrong, error = await runtime.submit_interaction(session_id, student_id, "submit_answer", {"answer": 960})
+    assert error is None and wrong.correct is False
+    assert row.simulation_states[step_id]["diagnosis"]["correct"] is False
+    invalid, error = await runtime.submit_interaction(session_id, student_id, "submit_answer", {"answer": "abc"})
+    assert error is None and invalid.correct is not True
+    right, error = await runtime.submit_interaction(session_id, student_id, "submit_answer", {"answer": 440})
+    assert error is None and right.correct is True
+    assert row.simulation_states[step_id]["diagnosis"]["correct"] is True
+    assert row.completed
+
+
+@pytest.mark.asyncio
+async def test_initial_public_view_persists_only_trusted_owned_state(monkeypatch):
+    lesson = simulation_lesson()
+    runtime, row, repo, session_id, student_id = make_runtime(monkeypatch, lesson)
+    step_id = f"{lesson['id']}_step_0"
+    view, error = await runtime.get_simulation_public_view(session_id, str(uuid4()), step_id)
+    assert view is None and error == "session_ownership_mismatch"
+    view, error = await runtime.get_simulation_public_view(session_id, student_id, "other_lesson_step_0")
+    assert view is None and error == "invalid_step_id"
+    assert not repo.updates
+    view, error = await runtime.get_simulation_public_view(session_id, student_id, step_id)
+    assert error is None and view == {"count": 0, "parameters": {"starting_value": 42}}
+    assert row.simulation_states[step_id]["count"] == 0
+    assert not row.submissions
+    assert len(repo.updates) == 1
+    again, error = await runtime.get_simulation_public_view(session_id, student_id, step_id)
+    assert error is None and again == view and len(repo.updates) == 1
+
+
+@pytest.mark.asyncio
+async def test_authored_choice_with_optional_simulation_uses_explicit_choice_key(monkeypatch):
+    lesson = {"id": "program-choice", "content_version": "1.0.0", "steps": [{
+        "step_type": "predict_output",
+        "simulation_engine_id": "programming_state_v1",
+        # This step has no separate simulation parameters, only an authored keyed choice.
+        "options": [{"id": "a", "text": "2", "correct": True}, {"id": "b", "text": "3", "correct": False}],
+    }]}
+    runtime, row, _, session_id, student_id = make_runtime(monkeypatch, lesson)
+    wrong, error = await runtime.submit_interaction(session_id, student_id, "select_option", {"selected_option_id": "b"})
+    assert error is None and wrong.correct is False
+    right, error = await runtime.submit_interaction(session_id, student_id, "select_option", {"selected_option_id": "a"})
+    assert error is None and right.correct is True and row.completed
+    assert row.simulation_states == {}

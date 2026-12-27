@@ -61,6 +61,16 @@ def required_metadata(item: dict[str, Any]) -> tuple[str, ...]:
     return tuple(required)
 
 
+def _stdio_cases_compatible(cases: Any) -> bool:
+    """Mirror the existing submission case transport, not educational correctness."""
+    return isinstance(cases, list) and all(
+        isinstance(case, dict)
+        and isinstance(case.get("input"), str)
+        and isinstance(case.get("expected", case.get("expected_output")), str)
+        for case in cases
+    )
+
+
 def audit_questions(items: Iterable[dict[str, Any]], *, source: str = "source") -> dict[str, Any]:
     """Return deterministic, non-mutating quality counts for a bank payload."""
     rows = list(items)
@@ -69,6 +79,7 @@ def audit_questions(items: Iterable[dict[str, Any]], *, source: str = "source") 
     rejected: list[dict[str, Any]] = []
     missing_fields: Counter[str] = Counter()
     source_states: Counter[str] = Counter()
+    coding_contract: Counter[str] = Counter()
 
     for index, item in enumerate(rows):
         question_id = item.get("id")
@@ -84,9 +95,23 @@ def audit_questions(items: Iterable[dict[str, Any]], *, source: str = "source") 
             if not _has_value(item, field):
                 missing_fields[field] += 1
         try:
-            normalize_question(item)
+            normalized = normalize_question(item)
         except (TypeError, ValueError) as exc:
             rejected.append({"index": index, "id": question_id, "reason": str(exc)})
+        else:
+            if normalized["format"] == "code":
+                coding_contract["schema_valid_code"] += 1
+                hidden = item.get("hidden_test_cases") or item.get("hidden_testcases")
+                visible = item.get("visible_test_cases") or []
+                hidden_compatible = _stdio_cases_compatible(hidden)
+                if not hidden_compatible:
+                    coding_contract["hidden_stdio_incompatible"] += 1
+                if not _stdio_cases_compatible(visible):
+                    coding_contract["visible_stdio_incompatible"] += 1
+                if hidden_compatible and _stdio_cases_compatible(visible):
+                    coding_contract["stdio_case_transport_compatible"] += 1
+                if item.get("visible_testcases") and not item.get("visible_test_cases"):
+                    coding_contract["legacy_visible_alias_not_used_by_submission"] += 1
 
     duplicate_id_groups = {key: value for key, value in ids.items() if len(value) > 1}
     duplicate_prompt_groups = {key: value for key, value in prompts.items() if len(value) > 1}
@@ -104,6 +129,7 @@ def audit_questions(items: Iterable[dict[str, Any]], *, source: str = "source") 
         "missing_metadata": dict(sorted(missing_fields.items())),
         "source_trust_states": dict(sorted(source_states.items())),
         "source_marked_unapproved": unapproved,
+        "coding_submission_case_contract": dict(sorted(coding_contract.items())),
     }
 
 
@@ -127,6 +153,7 @@ def audit_bank_file(path: str | Path) -> dict[str, Any]:
             "missing_metadata": {},
             "source_trust_states": {},
             "source_marked_unapproved": 0,
+            "coding_submission_case_contract": {},
         }
     items = _items_from_payload(payload)
     return audit_questions(items, source=str(file_path))
@@ -136,8 +163,8 @@ def audit_registered_banks(backend_root: str | Path) -> dict[str, Any]:
     """Audit every declared bank and expose cross-bank duplicate counts."""
     root = Path(backend_root).resolve()
     reports = []
-    all_ids: dict[str, list[str]] = defaultdict(list)
-    all_prompts: dict[str, list[str]] = defaultdict(list)
+    all_ids: dict[str, set[str]] = defaultdict(set)
+    all_prompts: dict[str, set[str]] = defaultdict(set)
     for row in BANK_OWNERSHIP:
         path = root / row["bank"]
         report = audit_bank_file(path)
@@ -152,10 +179,10 @@ def audit_registered_banks(backend_root: str | Path) -> dict[str, Any]:
             continue
         for item in _items_from_payload(payload):
             if isinstance(item.get("id"), str):
-                all_ids[item["id"]].append(str(path))
+                all_ids[item["id"]].add(str(path))
             prompt_key = _prompt_key(item)
             if prompt_key:
-                all_prompts[prompt_key].append(str(path))
+                all_prompts[prompt_key].add(str(path))
 
     cross_ids = {key: value for key, value in all_ids.items() if len(value) > 1}
     cross_prompts = {key: value for key, value in all_prompts.items() if len(value) > 1}

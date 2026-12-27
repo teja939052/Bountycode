@@ -28,7 +28,7 @@ from typing import Any, Mapping, Sequence
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from app.services.question_release import normalize_question  # noqa: E402
+from app.services.question_release import digest, normalize_question  # noqa: E402
 
 from build_content_repair_queue import (  # noqa: E402
     _load_items,
@@ -85,6 +85,8 @@ def _source_row(
     item = items[row_number - 1]
     if not isinstance(item, dict):
         raise ValueError("SOURCE_ROW_NOT_OBJECT")
+    if digest(item) != row.get("source_content_hash"):
+        raise ValueError("SOURCE_CONTENT_HASH_CHANGED")
     return item
 
 
@@ -211,7 +213,8 @@ def execute_batch(
     queue_report = build_queue(root)
     all_rows = queue_report["queue"]
     batch_rows = all_rows[offset: offset + limit]
-    deduplicated_keys = _duplicate_record_keys(batch_rows)
+    # Deduplicate using full queue order, so offset batches do not reset groups.
+    deduplicated_keys = _duplicate_record_keys(all_rows)
     source_cache: dict[str, list[dict[str, Any]]] = {}
     outcomes: list[dict[str, Any]] = []
     counts = Counter()
@@ -247,6 +250,7 @@ def execute_batch(
                 fields, evidence_error = _explicit_evidence(raw)
                 if evidence_error:
                     if _passes_schema_validation(raw):
+                        validated = True
                         counts["validated"] += 1
                         outcome = "QUARANTINED"
                         reason = evidence_error

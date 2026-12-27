@@ -35,3 +35,36 @@ async def test_start_session_returns_persisted_resume_cursor(monkeypatch):
     assert response.current_step_index == 3
     assert response.state == "presenting"
     assert response.completed is False
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "action,payload",
+    [
+        ("join", {"join_type": "left", "table": "orders"}),
+        ("filter", {"table": "orders", "condition": {"status": "paid"}}),
+        ("aggregate", {"table": "orders", "agg_column": "status"}),
+        ("submit_query", {"rows": [{"status": "paid", "count": 2}]}),
+        ("submit_answer", {"answer": "440"}),
+        ("probe", {"probe_answer": 500}),
+        ("submit_answer", {"predicted_output": [6]}),
+        ("submit_answer", {"visit_order": ["A", "B"]}),
+        ("submit_answer", {"avg_waiting_time": 1.5}),
+    ],
+)
+async def test_interact_preserves_domain_action_payload(monkeypatch, action, payload):
+    from app.services.lesson_runtime import InteractionResult
+
+    async def submit_interaction(**kwargs):
+        assert kwargs["action"] == action
+        assert kwargs["action_payload"] == {"submission_id": "domain-action", **payload}
+        assert kwargs["requested_step_id"] == "lesson_step_0"
+        return InteractionResult(feedback="recorded"), None
+
+    monkeypatch.setattr(lesson_runtime_route.LESSON_RUNTIME, "submit_interaction", submit_interaction)
+    response = await lesson_runtime_route.interact(
+        session_id=uuid4(),
+        req=lesson_runtime_route.InteractRequest(action=action, step_id="lesson_step_0", submission_id="domain-action", **payload),
+        user={"id": str(uuid4())},
+    )
+    assert response.feedback == "recorded"

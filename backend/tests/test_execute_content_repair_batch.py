@@ -124,3 +124,34 @@ def test_evidence_contract_rejects_unknown_fields(tmp_path):
     assert report["summary"]["reason_counts"] == {"UNSUPPORTED_MECHANICAL_EVIDENCE_FIELDS": 1}
     assert report["summary"]["mechanically_repaired"] == 0
     assert report["summary"]["still_quarantined"] == 1
+
+
+def test_identical_rows_and_offset_batches_share_duplicate_selection(tmp_path, monkeypatch):
+    row = _valid_question("same prompt")
+    (tmp_path / "fixture.json").write_text(json.dumps([row, row]), encoding="utf-8")
+    original = BATCH.build_queue
+    monkeypatch.setattr(BATCH, "build_queue", lambda root: original(root, registry=[
+        {"bank": "fixture.json", "owner": "fixture", "trust": "UNVERIFIED"}
+    ]))
+    full = BATCH.execute_batch(tmp_path, limit=2)
+    first = BATCH.execute_batch(tmp_path, limit=1)
+    second = BATCH.execute_batch(tmp_path, limit=1, offset=1)
+    assert full["records"] == first["records"] + second["records"]
+    assert len({record["record_key"] for record in full["records"]}) == 2
+    assert full["summary"]["deduplicated_candidates"] == 1
+    assert full["summary"]["validated"] == 1
+    assert sum(record["validated"] for record in full["records"]) == 1
+
+
+def test_batch_rejects_changed_source_between_selection_and_execution(tmp_path, monkeypatch):
+    bank = tmp_path / "fixture.json"
+    row = _valid_question("Original")
+    bank.write_text(json.dumps([row]), encoding="utf-8")
+    queue = BATCH.build_queue(tmp_path, registry=[
+        {"bank": "fixture.json", "owner": "fixture", "trust": "UNVERIFIED"}
+    ])
+    bank.write_text(json.dumps([{**row, "question": "Different"}]), encoding="utf-8")
+    monkeypatch.setattr(BATCH, "build_queue", lambda _: queue)
+    batch = BATCH.execute_batch(tmp_path, limit=1)
+    assert batch["records"][0]["reason_code"] == "SOURCE_CONTENT_HASH_CHANGED"
+    assert batch["summary"]["validated"] == 0

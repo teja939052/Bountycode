@@ -9,6 +9,7 @@ from copy import deepcopy
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$")
 _TYPES = {"mcq", "aptitude", "logical", "reasoning", "verbal", "pseudocode", "coding", "sql", "interview", "behavioral", "hr", "short_answer"}
 _LANGUAGES = {"c", "cpp", "python", "java", "sql"}
+_PLACEHOLDER_CHOICE = re.compile(r"^option\s+(?:[a-j]|[1-9]|10)$", re.IGNORECASE)
 
 
 def digest(question: dict) -> str:
@@ -34,9 +35,33 @@ def _options(raw):
         if not _text(value):
             raise ValueError("invalid option text")
         result.append(value.strip())
+    if all(_PLACEHOLDER_CHOICE.fullmatch(x) for x in result):
+        raise ValueError("placeholder options")
     if len({x.casefold() for x in result}) != len(result):
         raise ValueError("duplicate option text")
     return result
+
+
+def _hidden_cases(raw: dict, *, missing_reason: str) -> list:
+    """Check source-declared grading cases; never infer aliases or expected values."""
+    primary = raw.get("hidden_test_cases")
+    legacy = raw.get("hidden_testcases")
+    if primary is not None and legacy is not None and primary != legacy:
+        raise ValueError("conflicting hidden case aliases")
+    cases = primary if primary is not None else legacy
+    if not cases:
+        raise ValueError(missing_reason)
+    if not isinstance(cases, list):
+        raise ValueError("invalid hidden grading cases")
+    for case in cases:
+        if not isinstance(case, dict) or "input" not in case:
+            raise ValueError("invalid hidden grading case")
+        if "expected" not in case and "expected_output" not in case:
+            raise ValueError("missing hidden expected output")
+        if ("expected" in case and "expected_output" in case
+                and case["expected"] != case["expected_output"]):
+            raise ValueError("conflicting hidden expected output")
+    return cases
 
 
 def normalize_question(raw: dict) -> dict:
@@ -64,6 +89,9 @@ def normalize_question(raw: dict) -> dict:
             if type(index) is not int or not 0 <= index < len(opts):
                 raise ValueError("invalid correct_index")
             keys.append(index)
+        for option in raw["options"]:
+            if isinstance(option, dict) and "is_correct" in option and type(option["is_correct"]) is not bool:
+                raise ValueError("invalid marked answer")
         marked = [i for i, x in enumerate(raw["options"]) if isinstance(x, dict) and x.get("is_correct") is True]
         if marked:
             if len(marked) != 1:
@@ -75,17 +103,27 @@ def normalize_question(raw: dict) -> dict:
             if len(matches) != 1:
                 raise ValueError("answer text does not identify one option")
             keys.extend(matches)
+        elif type(answer) is int:
+            # Historical drafts duplicate the explicit index as an integer.
+            # It is not a standalone answer-key format.
+            if raw.get("correct_index") is None or answer != raw["correct_index"]:
+                raise ValueError("conflicting integer answer key")
+        elif answer is not None:
+            raise ValueError("invalid answer type")
         if not keys or len(set(keys)) != 1:
             raise ValueError("missing or conflicting answer key")
+        selected = raw["options"][keys[0]]
+        if isinstance(selected, dict) and selected.get("is_correct") is False:
+            raise ValueError("conflicting marked answer")
         q.update(options=opts, correct_index=keys[0], format="single")
     elif kind == "coding":
         q["format"] = "code"
-        if not (raw.get("hidden_test_cases") or raw.get("hidden_testcases")):
-            raise ValueError("missing hidden coding cases")
+        _hidden_cases(raw, missing_reason="missing hidden coding cases")
     elif kind == "sql":
         q["format"] = "sql"
-        if not raw.get("sql_schema") or not (raw.get("hidden_test_cases") or raw.get("hidden_testcases")):
+        if not raw.get("sql_schema"):
             raise ValueError("missing SQL schema or hidden cases")
+        _hidden_cases(raw, missing_reason="missing SQL schema or hidden cases")
     elif kind in {"interview", "behavioral", "hr"}:
         q["format"] = "interview"
         if not raw.get("rubric"):

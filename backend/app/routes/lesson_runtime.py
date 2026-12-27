@@ -89,6 +89,17 @@ class InteractRequest(BaseModel):
     ratio: Optional[float] = None
     rate: Optional[float] = None
     time: Optional[float] = None
+    # Domain-specific deterministic actions (values remain untrusted).
+    join_type: Optional[str] = Field(default=None, max_length=16)
+    table: Optional[str] = Field(default=None, max_length=128)
+    condition: Optional[Dict[str, Any]] = Field(default=None, max_length=64)
+    agg_column: Optional[str] = Field(default=None, max_length=128)
+    rows: Optional[list[Dict[str, Any]]] = Field(default=None, max_length=256)
+    answer: Optional[str | int | float] = None
+    probe_answer: Optional[str | int | float] = None
+    predicted_output: Optional[list] = Field(default=None, max_length=512)
+    visit_order: Optional[list[str]] = Field(default=None, max_length=32)
+    avg_waiting_time: Optional[float] = None
     # Simulation submission actions
     predicted_variables: Optional[Dict[str, Any]] = None
     predicted_array: Optional[list] = None
@@ -151,52 +162,10 @@ async def interact(
     """Submit a student interaction. Server-authoritative evaluation."""
     student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
 
-    # Build action_payload from the request, excluding None values
-    action_payload: Dict[str, Any] = {}
-    if req.submission_id:
-        action_payload["submission_id"] = req.submission_id
-    if req.seed is not None:
-        action_payload["seed"] = req.seed
-    if req.pointer is not None:
-        action_payload["pointer"] = req.pointer
-    if req.position is not None:
-        action_payload["position"] = req.position
-    if req.index1 is not None:
-        action_payload["index1"] = req.index1
-    if req.index2 is not None:
-        action_payload["index2"] = req.index2
-    if req.variable is not None:
-        action_payload["variable"] = req.variable
-    if req.value is not None:
-        action_payload["value"] = req.value
-    if req.entity is not None:
-        action_payload["entity"] = req.entity
-    if req.percentage is not None:
-        action_payload["percentage"] = req.percentage
-    if req.ratio is not None:
-        action_payload["ratio"] = req.ratio
-    if req.rate is not None:
-        action_payload["rate"] = req.rate
-    if req.time is not None:
-        action_payload["time"] = req.time
-    if req.predicted_variables is not None:
-        action_payload["predicted_variables"] = req.predicted_variables
-    if req.predicted_array is not None:
-        action_payload["predicted_array"] = req.predicted_array
-    if req.order is not None:
-        action_payload["order"] = req.order
-    if req.predicted_value is not None:
-        action_payload["predicted_value"] = req.predicted_value
-    if req.submitted_result is not None:
-        action_payload["submitted_result"] = req.submitted_result
-    if req.submitted_assignment is not None:
-        action_payload["submitted_assignment"] = req.submitted_assignment
-    if req.selected_index is not None:
-        action_payload["selected_index"] = req.selected_index
-    if req.selected_option_id is not None:
-        action_payload["selected_option_id"] = req.selected_option_id
-    if req.code is not None:
-        action_payload["code"] = req.code
+    # Forward validated fields without maintaining a second divergent allowlist.
+    action_payload = req.model_dump(exclude={"action", "step_id"}, exclude_none=True)
+    if not action_payload.get("submission_id"):
+        action_payload.pop("submission_id", None)
 
     result, error = await LESSON_RUNTIME.submit_interaction(
         session_id=str(session_id),
@@ -261,15 +230,15 @@ async def reveal_hint(session_id: UUID, req: HintRequest, user=Depends(get_curre
 
 @router.get("/{session_id}/view/{step_id:path}", response_model=ViewResponse)
 async def get_simulation_view(
-    session_id: str = FastAPIPath(..., min_length=1),
-    step_id: str = FastAPIPath(..., min_length=1),
+    session_id: UUID = FastAPIPath(...),
+    step_id: str = FastAPIPath(..., min_length=1, max_length=300),
     user=Depends(get_current_user),
 ):
     """Get the public view of simulation state for a step. Never leaks private data."""
     student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
 
     view, error = await LESSON_RUNTIME.get_simulation_public_view(
-        session_id=session_id,
+        session_id=str(session_id),
         student_id=student_id,
         step_id=step_id,
     )
@@ -291,6 +260,10 @@ async def get_simulation_view(
             raise HTTPException(status_code=400, detail="No simulation engine")
         if error == "engine_not_available":
             raise HTTPException(status_code=404, detail="Engine not available")
+        if error == "lesson_version_changed":
+            raise HTTPException(status_code=409, detail="Lesson version changed; reload required")
+        if error == "invalid_simulation_configuration":
+            raise HTTPException(status_code=422, detail="This simulation is not available")
         raise HTTPException(status_code=400, detail=error)
 
     return ViewResponse(view=view)

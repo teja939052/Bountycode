@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import React from "react";
-import {afterEach,describe,it,expect} from "vitest";
-import {cleanup,fireEvent,render,screen} from "@testing-library/react";
+import {afterEach,describe,it,expect,vi} from "vitest";
+import {act,cleanup,fireEvent,render,screen,waitFor} from "@testing-library/react";
 import TeachingCaseLab,{normalizeTeachingOutput} from "./TeachingCaseLab";
-afterEach(cleanup);
+const runtime=vi.hoisted(()=>({run:vi.fn()}));
+vi.mock("../../services/browserCompiler",()=>({browserCompilerEnabled:()=>true,isStandaloneProgram:()=>true,runBrowserCode:runtime.run}));
+afterEach(()=>{cleanup();runtime.run.mockReset()});
 const cases=[
  {label:"Case A",code:"int n=3;",illustrative_output:"3\n",reasoning:"First trace."},
  {label:"Case B",code:"int n=8;",illustrative_output:"8\n",reasoning:"Second trace."}
@@ -28,5 +30,35 @@ describe("authored dynamic teaching cases",()=>{
   fireEvent.click(screen.getByRole("button",{name:"Compare prediction"}));
   expect(screen.getByText("Not quite. Compare your prediction with the authored output.")).toBeTruthy();
   expect(screen.getByText("Second trace.")).toBeTruthy();
+ });
+});
+
+describe("isolated teaching compiler",()=>{
+ const result={success:true,stdout:"3\n",stderr:"",exit_code:0,execution_time:1,source:"browser-practice",verified:false};
+ it.each(["c","cpp","python","java"])("executes %s through the existing runtime without awarding mastery",async language=>{
+  runtime.run.mockResolvedValue(result);
+  render(<TeachingCaseLab cases={cases} language={language}/>);
+  fireEvent.click(screen.getByRole("button",{name:"Run actual example"}));
+  expect(await screen.findByText("Observed output matches the authored example.")).toBeTruthy();
+  expect(runtime.run).toHaveBeenCalledWith(language,cases[0].code,"",expect.any(AbortSignal));
+  expect(screen.getByText("0 / 2 variants predicted correctly in this session")).toBeTruthy();
+ });
+ it("cancels and ignores an old result after changing the example",async()=>{
+  let resolve!:(value:typeof result)=>void;
+  runtime.run.mockImplementation(()=>new Promise(r=>{resolve=r}));
+  render(<TeachingCaseLab cases={cases} language="java"/>);
+  fireEvent.click(screen.getByRole("button",{name:"Run actual example"}));
+  await waitFor(()=>expect(runtime.run).toHaveBeenCalled());
+  const signal=runtime.run.mock.calls[0][3] as AbortSignal;
+  fireEvent.click(screen.getByRole("button",{name:"Case B"}));
+  expect(signal.aborted).toBe(true);
+  await act(async()=>resolve(result));
+  expect(screen.queryByText("Observed compiler result")).toBeNull();
+ });
+ it("keeps truncated and failing observations distinct from a prediction pass",async()=>{
+  runtime.run.mockResolvedValue({...result,output_truncated:true});
+  render(<TeachingCaseLab cases={cases} language="java"/>);
+  fireEvent.click(screen.getByRole("button",{name:"Run actual example"}));
+  expect(await screen.findByText("Output truncated; comparison unavailable.")).toBeTruthy();
  });
 });

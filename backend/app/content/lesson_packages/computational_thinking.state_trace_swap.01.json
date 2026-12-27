@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "computational_thinking.state_trace_swap.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "coding.variables",
   "title": "State Tracing: Swapping Two Variables Needs a Temporary",
   "estimated_minutes": 25,
@@ -13,7 +13,7 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Swapping a and b directly (a=b; b=a) loses the original a. A temporary variable preserves it.",
+      "objective": "Compare original and final values while swapping two variables with a temporary. Look for the saved original.",
       "parameters": {
         "program": [
           {
@@ -55,28 +55,46 @@
               "kind": "variable",
               "name": "temp"
             }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "a"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "b"
+            }
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "temp holds a's original value while a is overwritten."
+        "A temporary preserves the value that would otherwise be overwritten."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.assignment_equality",
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict final (a, b) after the swap.",
+      "objective": "Predict what goes wrong when the temporary is omitted. Step through the incorrect swap and inspect both values.",
       "parameters": {
         "program": [
           {
@@ -84,7 +102,7 @@
             "variable": "a",
             "expression": {
               "kind": "literal",
-              "value": 10
+              "value": 7
             }
           },
           {
@@ -92,15 +110,7 @@
             "variable": "b",
             "expression": {
               "kind": "literal",
-              "value": 20
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "temp",
-            "expression": {
-              "kind": "variable",
-              "name": "a"
+              "value": 13
             }
           },
           {
@@ -116,20 +126,38 @@
             "variable": "b",
             "expression": {
               "kind": "variable",
-              "name": "temp"
+              "name": "a"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "a"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "b"
             }
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "inspect"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "a becomes 20, b becomes 10."
+        "At each assignment, read the current value—not its initial value."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.assignment_equality",
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -146,9 +174,7 @@
         "submit"
       ],
       "assessment_ref": "computational_thinking.state_trace_swap.01.assess",
-      "hints": [
-        "temp = x; x = y; y = temp."
-      ],
+      "hints": [],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -162,9 +188,10 @@
     "objective_hint": "State Tracing: Swapping Two Variables Needs a Temporary",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "authored_prerequisite_lesson_ids": [
+      "computational_thinking.state_trace_assignment.01"
+    ]
   },
-  "prerequisites": [
-    "computational_thinking.state_trace_assignment.01"
-  ]
+  "prerequisites": []
 }
