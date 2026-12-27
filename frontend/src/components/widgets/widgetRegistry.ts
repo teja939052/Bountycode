@@ -39,6 +39,20 @@ const AlgorithmVisualizer = lazy(() => import("./AlgorithmVisualizer"));
 
 // New programming widgets
 const ArrayManipulationLab = lazy(() => import("./ArrayManipulationLab"));
+const ArrayLab = lazy(() => import("./ArrayLab"));
+const DataStructureLab = lazy(() => import("./DataStructureLab"));
+const MathLab = lazy(() => import("./MathLab"));
+const SystemLab = lazy(() => import("./SystemLab"));
+const NetworkLab = lazy(() => import("./NetworkLab"));
+const GitLab = lazy(() => import("./GitLab"));
+const LanguageLab = lazy(() => import("./LanguageLab"));
+const InterviewLab = lazy(() => import("./InterviewLab"));
+const DPDiscoveryLab = lazy(() => import("./DPDiscoveryLab"));
+const PointerArithmeticLab = lazy(() => import("./POINTERLAB"));
+const ProbabilityLab = lazy(() => import("./ProbabilityLab"));
+const SQLLab = lazy(() => import("./SQLLab"));
+const TreeLab = lazy(() => import("./TreeLab"));
+const StackQueueLab = lazy(() => import("./StackQueueLab"));
 const LinkedListLab = lazy(() => import("./LinkedListLab"));
 const StackLab = lazy(() => import("./StackLab"));
 const QueueLab = lazy(() => import("./QueueLab"));
@@ -269,6 +283,34 @@ export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
     description: "Recursion call stack visualization for factorial",
     category: "dsa",
   },
+
+  // Canonical lesson-package IDs. These aliases keep the backend content
+  // contract stable while reusing the same visual components above.
+  slider: { component: MathSlider, description: "Mathematical slider laboratory", category: "aptitude" },
+  execution_lab: { component: ExecutionStepper, description: "Variables, conditions and loops laboratory", category: "programming" },
+  memory_lab: { component: MemoryPointer, description: "Pointers, references and memory laboratory", category: "programming" },
+  array_lab: { component: ArrayLab, description: "Array traversal and two-pointer laboratory", category: "programming" },
+  data_structure_lab: { component: DataStructureLab, description: "Stack, queue, list and heap laboratory", category: "dsa" },
+  math_lab: { component: MathLab, description: "Applied arithmetic laboratory", category: "aptitude" },
+  constraint_lab: { component: ConstraintArranger, description: "Constraint reasoning laboratory", category: "reasoning" },
+  relational_lab: { component: SQLLab, description: "Relational query laboratory", category: "sql" },
+  system_lab: { component: SystemLab, description: "CPU scheduling laboratory", category: "programming" },
+  network_lab: { component: NetworkLab, description: "Reference network request laboratory", category: "internet" },
+  git_lab: { component: GitLab, description: "Git branching and merge laboratory", category: "programming" },
+  language_lab: { component: LanguageLab, description: "Language construction laboratory", category: "general" },
+  interview_lab: { component: InterviewLab, description: "Interview reasoning laboratory", category: "general" },
+  sorting_lab: { component: SortingLab, description: "Sorting algorithm laboratory", category: "dsa" },
+  dp_lab: { component: DPLab, description: "Dynamic programming table laboratory", category: "dsa" },
+  graph_lab: { component: GraphLab, description: "Graph traversal laboratory", category: "dsa" },
+  tree_lab: { component: TreeLab, description: "Tree operation laboratory", category: "dsa" },
+  linked_list_lab: { component: LinkedListLab, description: "Linked-list operation laboratory", category: "dsa" },
+  hash_table_lab: { component: HashTableLab, description: "Hash-table operation laboratory", category: "dsa" },
+  stack_queue_lab: { component: StackQueueLab, description: "Stack and queue laboratory", category: "dsa" },
+  sql_lab: { component: SQLLab, description: "SQL query laboratory", category: "sql" },
+  recursion_lab: { component: RecursionLab, description: "Recursion call-stack laboratory", category: "dsa" },
+  dp_discovery_lab: { component: DPDiscoveryLab, description: "Dynamic-programming discovery laboratory", category: "dsa" },
+  pointer_arithmetic_lab: { component: PointerArithmeticLab, description: "C pointer-arithmetic laboratory", category: "programming" },
+  probability_lab: { component: ProbabilityLab, description: "Probability sampling laboratory", category: "aptitude" },
 };
 
 export function getWidget(widgetId: string): WidgetRegistryEntry | undefined {
