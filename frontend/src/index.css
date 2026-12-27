@@ -10,27 +10,59 @@
 
 @layer base {
   :root {
-    /* ── Base (Golden Hour — warm dark canvas) ── */
-    --pp-canvas: #F7FAF7;
-    --pp-surface: #FFFFFF;
-    --pp-surface-hover: #E6EFE8;
-    --pp-border: #D1DED5;
-    --pp-border-soft: #E4EBE6;
-    --pp-border-focus: #F97316;
+    /* ── Canonical learner semantic tokens ── */
+    --bc-canvas: #FAF8F4;
+    --bc-canvas-rgb: 250 248 244;
+    --bc-workspace: #FFFFFF;
+    --bc-workspace-rgb: 255 255 255;
+    --bc-surface-muted: #F4F0E8;
+    --bc-surface-muted-rgb: 244 240 232;
+    --bc-ink: #252B32;
+    --bc-ink-rgb: 37 43 50;
+    --bc-ink-secondary: #4E5964;
+    --bc-ink-muted: #69757F;
+    --bc-border: #DCE2E7;
+    --bc-border-rgb: 220 226 231;
+    --bc-border-soft: #E9EDF0;
+    --bc-brand: #E87524;
+    --bc-brand-rgb: 232 117 36;
+    --bc-brand-hover: #C85F18;
+    --bc-brand-soft: rgb(232 117 36 / 0.12);
+    --bc-mastery: #267B52;
+    --bc-mastery-rgb: 38 123 82;
+    --bc-mastery-soft: rgb(38 123 82 / 0.12);
+    --bc-warning: #B7791F;
+    --bc-warning-rgb: 183 121 31;
+    --bc-error: #C4473A;
+    --bc-error-rgb: 196 71 58;
+    --bc-info: #2E6FA3;
+    --bc-info-rgb: 46 111 163;
+    --bc-editor-bg: #111827;
+    --bc-editor-panel: #1F2937;
+    --bc-editor-ink: #F9FAFB;
+    --bc-editor-border: #374151;
+
+    /* ── Existing aliases, resolved from the canonical tokens ── */
+    --pp-canvas: var(--bc-canvas);
+    --pp-surface: var(--bc-workspace);
+    --pp-surface-hover: var(--bc-surface-muted);
+    --pp-border: var(--bc-border);
+    --pp-border-soft: var(--bc-border-soft);
+    --pp-border-focus: var(--bc-brand);
 
     /* ── Text ── WCAG AA contrast on all surfaces ── */
-    --pp-text: #172A24;
-    --pp-text-secondary: #40564D;
-    --pp-text-muted: #52665D;
-    --pp-text-dim: #52665D;
+    --pp-text: var(--bc-ink);
+    --pp-text-secondary: var(--bc-ink-secondary);
+    --pp-text-muted: var(--bc-ink-muted);
+    --pp-text-dim: var(--bc-ink-muted);
     --pp-text-inverse: #FFFFFF;
 
     /* ── Primary brand (vibrant orange — energetic) ── */
-    --pp-primary: #F97316;
-    --pp-primary-dark: #EA580C;
-    --pp-primary-deep: #C2410C;
-    --pp-primary-soft: rgba(249, 115, 22, 0.10);
-    --pp-primary-glow: rgba(249, 115, 22, 0.25);
+    --pp-primary: var(--bc-brand);
+    --pp-primary-dark: var(--bc-brand-hover);
+    --pp-primary-deep: var(--bc-brand-hover);
+    --pp-primary-soft: var(--bc-brand-soft);
+    --pp-primary-glow: rgb(var(--bc-brand-rgb) / 0.25);
     --pp-primary-text: #FFFFFF;
 
     /* ── Subject accent colors ── */
@@ -59,14 +91,14 @@
     --pp-subject-boss-glow: rgba(239, 68, 68, 0.25);
 
     /* ── Semantic ── */
-    --pp-success: #22C55E;
-    --pp-success-soft: rgba(34, 197, 94, 0.10);
-    --pp-warning: #F59E0B;
-    --pp-warning-soft: rgba(245, 158, 11, 0.10);
-    --pp-error: #EF4444;
-    --pp-error-soft: rgba(239, 68, 68, 0.10);
-    --pp-info: #3B82F6;
-    --pp-info-soft: rgba(59, 130, 246, 0.10);
+    --pp-success: var(--bc-mastery);
+    --pp-success-soft: var(--bc-mastery-soft);
+    --pp-warning: var(--bc-warning);
+    --pp-warning-soft: rgb(var(--bc-warning-rgb) / 0.10);
+    --pp-error: var(--bc-error);
+    --pp-error-soft: rgb(var(--bc-error-rgb) / 0.10);
+    --pp-info: var(--bc-info);
+    --pp-info-soft: rgb(var(--bc-info-rgb) / 0.10);
 
     /* ── Legacy aliases ── */
     --pp-blue: #3B82F6;
@@ -103,7 +135,7 @@
     --pp-sky-wash: #DDF4FF;
     --pp-charcoal: #252627;
     --pp-graphite: #2D2E2F;
-    --pp-editor: #1E1E1E;
+    --pp-editor: var(--bc-editor-bg);
 
     /* ── Shadows ── */
     --pp-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.15), 0 2px 8px rgba(15, 23, 42, 0.10);

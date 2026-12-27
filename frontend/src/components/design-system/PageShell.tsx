@@ -10,9 +10,11 @@ interface PageShellProps extends React.HTMLAttributes<HTMLDivElement> {
 export const PageShell = forwardRef<HTMLDivElement, PageShellProps>(
   ({ theme = "default", container = true, maxWidth = "7xl", padding = "py-8 px-6 sm:px-8", className = "", children, ...props }, ref) => {
     const themeStyles: Record<string, string> = {
-      default: "bg-canvas min-h-screen",
-      focus: "bg-[#0d1117] min-h-screen text-text-primary",
-      dark: "bg-charcoal min-h-screen text-text-primary",
+      default: "bg-canvas min-h-screen text-text-primary",
+      // Focus pages are learner workspaces and follow the selected light theme.
+      focus: "bg-canvas min-h-screen text-text-primary",
+      // Explicit dark variant is retained for editor-only compositions.
+      dark: "bg-editor min-h-screen text-white",
     };
 
     return (

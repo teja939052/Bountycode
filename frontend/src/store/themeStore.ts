@@ -1,443 +1,239 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-export type ThemeMode =
-  | "meadow" | "dark" | "transparent" | "blue" | "emerald" | "sunset"
-  | "cyber" | "aurora" | "ember" | "synthwave" | "retro" | "ocean" | "lavender"
-  | "candy" | "neon" | "forest" | "nature" | "crystal-light" | "crystal-dark";
+export const THEME_MODES = ["orange", "ocean", "forest", "plum"] as const;
+export type ThemeMode = (typeof THEME_MODES)[number];
+
+export const DEFAULT_THEME: ThemeMode = "orange";
 
 export interface ThemeInfo {
   id: ThemeMode;
   name: string;
-  pro: boolean;
+  description: string;
   preview: { from: string; to: string };
 }
 
+type ThemeTokens = Record<string, string>;
+
+const theme = (tokens: {
+  canvas: string;
+  canvasRgb: string;
+  workspace: string;
+  workspaceRgb: string;
+  mutedSurface: string;
+  mutedSurfaceRgb: string;
+  ink: string;
+  inkRgb: string;
+  inkSecondary: string;
+  inkMuted: string;
+  border: string;
+  borderRgb: string;
+  borderSoft: string;
+  brand: string;
+  brandRgb: string;
+  brandHover: string;
+  brandSoft: string;
+  mastery: string;
+  masteryRgb: string;
+  masterySoft: string;
+  warning: string;
+  warningRgb: string;
+  error: string;
+  errorRgb: string;
+  info: string;
+  infoRgb: string;
+}): ThemeTokens => ({
+  "--bc-canvas": tokens.canvas,
+  "--bc-canvas-rgb": tokens.canvasRgb,
+  "--bc-workspace": tokens.workspace,
+  "--bc-workspace-rgb": tokens.workspaceRgb,
+  "--bc-surface-muted": tokens.mutedSurface,
+  "--bc-surface-muted-rgb": tokens.mutedSurfaceRgb,
+  "--bc-ink": tokens.ink,
+  "--bc-ink-rgb": tokens.inkRgb,
+  "--bc-ink-secondary": tokens.inkSecondary,
+  "--bc-ink-muted": tokens.inkMuted,
+  "--bc-border": tokens.border,
+  "--bc-border-rgb": tokens.borderRgb,
+  "--bc-border-soft": tokens.borderSoft,
+  "--bc-brand": tokens.brand,
+  "--bc-brand-rgb": tokens.brandRgb,
+  "--bc-brand-hover": tokens.brandHover,
+  "--bc-brand-soft": tokens.brandSoft,
+  "--bc-mastery": tokens.mastery,
+  "--bc-mastery-rgb": tokens.masteryRgb,
+  "--bc-mastery-soft": tokens.masterySoft,
+  "--bc-warning": tokens.warning,
+  "--bc-warning-rgb": tokens.warningRgb,
+  "--bc-error": tokens.error,
+  "--bc-error-rgb": tokens.errorRgb,
+  "--bc-info": tokens.info,
+  "--bc-info-rgb": tokens.infoRgb,
+
+  // Compiler/editor surfaces are intentionally dark in every learner theme.
+  "--bc-editor-bg": "#111827",
+  "--bc-editor-panel": "#1F2937",
+  "--bc-editor-ink": "#F9FAFB",
+  "--bc-editor-border": "#374151",
+  "--bc-motion-duration": "150ms",
+});
+
+export const THEME_CSS_VARS: Record<ThemeMode, ThemeTokens> = {
+  orange: theme({
+    canvas: "#FAF8F4",
+    canvasRgb: "250 248 244",
+    workspace: "#FFFFFF",
+    workspaceRgb: "255 255 255",
+    mutedSurface: "#F4F0E8",
+    mutedSurfaceRgb: "244 240 232",
+    ink: "#252B32",
+    inkRgb: "37 43 50",
+    inkSecondary: "#4E5964",
+    inkMuted: "#69757F",
+    border: "#DCE2E7",
+    borderRgb: "220 226 231",
+    borderSoft: "#E9EDF0",
+    brand: "#E87524",
+    brandRgb: "232 117 36",
+    brandHover: "#C85F18",
+    brandSoft: "rgb(232 117 36 / 0.12)",
+    mastery: "#267B52",
+    masteryRgb: "38 123 82",
+    masterySoft: "rgb(38 123 82 / 0.12)",
+    warning: "#B7791F",
+    warningRgb: "183 121 31",
+    error: "#C4473A",
+    errorRgb: "196 71 58",
+    info: "#2E6FA3",
+    infoRgb: "46 111 163",
+  }),
+  ocean: theme({
+    canvas: "#F3F8FC",
+    canvasRgb: "243 248 252",
+    workspace: "#FFFFFF",
+    workspaceRgb: "255 255 255",
+    mutedSurface: "#EAF3F8",
+    mutedSurfaceRgb: "234 243 248",
+    ink: "#1E3345",
+    inkRgb: "30 51 69",
+    inkSecondary: "#496477",
+    inkMuted: "#6D8492",
+    border: "#D4E2EC",
+    borderRgb: "212 226 236",
+    borderSoft: "#E5EFF5",
+    brand: "#2176AE",
+    brandRgb: "33 118 174",
+    brandHover: "#185D8E",
+    brandSoft: "rgb(33 118 174 / 0.12)",
+    mastery: "#267B52",
+    masteryRgb: "38 123 82",
+    masterySoft: "rgb(38 123 82 / 0.12)",
+    warning: "#B7791F",
+    warningRgb: "183 121 31",
+    error: "#C4473A",
+    errorRgb: "196 71 58",
+    info: "#2176AE",
+    infoRgb: "33 118 174",
+  }),
+  forest: theme({
+    canvas: "#F3F8F4",
+    canvasRgb: "243 248 244",
+    workspace: "#FFFFFF",
+    workspaceRgb: "255 255 255",
+    mutedSurface: "#EAF3EC",
+    mutedSurfaceRgb: "234 243 236",
+    ink: "#23362A",
+    inkRgb: "35 54 42",
+    inkSecondary: "#4D6654",
+    inkMuted: "#6E8275",
+    border: "#D6E5D9",
+    borderRgb: "214 229 217",
+    borderSoft: "#E6F0E8",
+    brand: "#2F7D57",
+    brandRgb: "47 125 87",
+    brandHover: "#246344",
+    brandSoft: "rgb(47 125 87 / 0.12)",
+    mastery: "#267B52",
+    masteryRgb: "38 123 82",
+    masterySoft: "rgb(38 123 82 / 0.12)",
+    warning: "#A66B1A",
+    warningRgb: "166 107 26",
+    error: "#B5453B",
+    errorRgb: "181 69 59",
+    info: "#2E6FA3",
+    infoRgb: "46 111 163",
+  }),
+  plum: theme({
+    canvas: "#FAF7FC",
+    canvasRgb: "250 247 252",
+    workspace: "#FFFFFF",
+    workspaceRgb: "255 255 255",
+    mutedSurface: "#F3ECF8",
+    mutedSurfaceRgb: "243 236 248",
+    ink: "#30283A",
+    inkRgb: "48 40 58",
+    inkSecondary: "#5B5066",
+    inkMuted: "#786D82",
+    border: "#E5DBEE",
+    borderRgb: "229 219 238",
+    borderSoft: "#F0EAF5",
+    brand: "#7B4BA2",
+    brandRgb: "123 75 162",
+    brandHover: "#633A84",
+    brandSoft: "rgb(123 75 162 / 0.12)",
+    mastery: "#267B52",
+    masteryRgb: "38 123 82",
+    masterySoft: "rgb(38 123 82 / 0.12)",
+    warning: "#A66B1A",
+    warningRgb: "166 107 26",
+    error: "#B5453B",
+    errorRgb: "181 69 59",
+    info: "#2E6FA3",
+    infoRgb: "46 111 163",
+  }),
+};
+
 export const THEME_INFO: ThemeInfo[] = [
-  { id: "meadow", name: "Meadow", pro: false, preview: { from: "#4F8F57", to: "#7BB661" } },
-  { id: "dark", name: "Cosmic Dark", pro: false, preview: { from: "#6C63FF", to: "#00D4AA" } },
-  { id: "sunset", name: "Sunset", pro: false, preview: { from: "#F4A261", to: "#E8725C" } },
-  { id: "cyber", name: "Cyberpunk", pro: true, preview: { from: "#FF00FF", to: "#00D4FF" } },
-  { id: "aurora", name: "Aurora", pro: true, preview: { from: "#43C9A3", to: "#9B5DE8" } },
-  { id: "ember", name: "Ember", pro: true, preview: { from: "#FF6B35", to: "#D7263D" } },
-  { id: "synthwave", name: "Synthwave", pro: true, preview: { from: "#FF00FF", to: "#00E5FF" } },
-  { id: "retro", name: "Retro Arcade", pro: true, preview: { from: "#FF6B6B", to: "#4ECDC4" } },
-  { id: "ocean", name: "Ocean Depths", pro: true, preview: { from: "#06B6D4", to: "#0C4A63" } },
-  { id: "lavender", name: "Lavender Dream", pro: true, preview: { from: "#A78BFA", to: "#EC4899" } },
-  { id: "candy", name: "Candy Crush", pro: false, preview: { from: "#ff6b6b", to: "#845ec2" } },
-  { id: "neon", name: "Neon Nights", pro: true, preview: { from: "#FF00FF", to: "#39FF14" } },
-  { id: "forest", name: "Enchanted Forest", pro: false, preview: { from: "#2d5a30", to: "#7BB661" } },
-  { id: "nature", name: "Nature", pro: false, preview: { from: "#16A34A", to: "#DCFCE7" } },
-  { id: "crystal-light", name: "Crystal Light", pro: false, preview: { from: "#58cc02", to: "#ffffff" } },
+  { id: "orange", name: "Orange", description: "Warm, focused and energetic.", preview: { from: "#E87524", to: "#FAF8F4" } },
+  { id: "ocean", name: "Ocean", description: "Cool, calm and clear.", preview: { from: "#2176AE", to: "#F3F8FC" } },
+  { id: "forest", name: "Forest", description: "Grounded, steady and fresh.", preview: { from: "#2F7D57", to: "#F3F8F4" } },
+  { id: "plum", name: "Plum", description: "Quiet, thoughtful and warm.", preview: { from: "#7B4BA2", to: "#FAF7FC" } },
 ];
 
-const commonTransparent: Record<string, string> = {
-  "--glass-bg": "rgba(0,0,0,0.25)",
-  "--glass-blur": "20px",
-  "--shadow-color": "rgba(0,0,0,0.4)",
-  "--border-subtle": "rgba(255,255,255,0.12)",
-  "--border-default": "rgba(255,255,255,0.08)",
-};
+export function normalizeThemeMode(value: unknown): ThemeMode {
+  return typeof value === "string" && (THEME_MODES as readonly string[]).includes(value)
+    ? (value as ThemeMode)
+    : DEFAULT_THEME;
+}
 
-const transparentVars: Record<string, string> = {
-  "--text-primary": "#F0F4FF",
-  "--text-secondary": "#C8D6E5",
-  "--text-muted": "#8899AA",
-  "--text-dim": "#556677",
-  "--accent-primary": "#4895EF",
-  "--accent-secondary": "#2A9D8F",
-  "--accent-glow": "rgba(72,149,239,0.4)",
-  "--bg-base": "transparent",
-  "--bg-card": "rgba(255,255,255,0.08)",
-  "--bg-surface": "rgba(255,255,255,0.04)",
-  ...commonTransparent,
-};
+export function getThemeVars(mode?: unknown): ThemeTokens {
+  return THEME_CSS_VARS[normalizeThemeMode(mode)];
+}
 
 interface ThemeState {
   mode: ThemeMode;
-  setMode: (mode: ThemeMode) => void;
-  toggleMode: (mode: ThemeMode) => void;
+  setMode: (mode: unknown) => void;
+  toggleMode: (mode: unknown) => void;
 }
-
-// Kept for reference/documentation; the app always renders LIGHT_THEME_VARS.
-export const THEME_CSS_VARS: Record<ThemeMode, Record<string, string>> = {
-  meadow: {
-    "--bg-base": "#F6F3EA",
-    "--bg-card": "#FFFFFF",
-    "--bg-surface": "#FAFAF6",
-    "--text-primary": "#1F2937",
-    "--text-secondary": "#4B5563",
-    "--text-muted": "#6B7280",
-    "--text-dim": "#9CA3AF",
-    "--accent-primary": "#4F8F57",
-    "--accent-secondary": "#7BB661",
-    "--accent-glow": "rgba(79,143,87,0.22)",
-    "--border-subtle": "rgba(79,143,87,0.14)",
-    "--border-default": "#E5E0D3",
-    "--glass-bg": "rgba(255,255,255,0.78)",
-    "--glass-blur": "18px",
-    "--shadow-color": "rgba(31,41,55,0.08)",
-    "--space-black": "#FAFAF6",
-  },
-  dark: {
-    "--bg-base": "#0B1020",
-    "--bg-card": "#1A1F2E",
-    "--bg-surface": "#111827",
-    "--text-primary": "#F9FAFB",
-    "--text-secondary": "#D1D5DB",
-    "--text-muted": "#9CA3AF",
-    "--text-dim": "#6B7280",
-    "--accent-primary": "#6C63FF",
-    "--accent-secondary": "#00D4AA",
-    "--accent-glow": "rgba(108,99,255,0.3)",
-    "--border-subtle": "rgba(108,99,255,0.1)",
-    "--border-default": "#2D3748",
-    "--glass-bg": "rgba(26,31,46,0.7)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(108,99,255,0.1)",
-    "--space-black": "#0B1020",
-  },
-  transparent: transparentVars,
-  blue: {
-    "--bg-base": "#0A1628",
-    "--bg-card": "#132240",
-    "--bg-surface": "#0D1B30",
-    "--text-primary": "#E8F0FE",
-    "--text-secondary": "#B0C4DE",
-    "--text-muted": "#7A9BB5",
-    "--text-dim": "#4A6A80",
-    "--accent-primary": "#4895EF",
-    "--accent-secondary": "#2A9D8F",
-    "--accent-glow": "rgba(72,149,239,0.35)",
-    "--border-subtle": "rgba(72,149,239,0.12)",
-    "--border-default": "#1E3A5F",
-    "--glass-bg": "rgba(19,34,64,0.75)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(72,149,239,0.12)",
-    "--space-black": "#0A1628",
-  },
-  emerald: {
-    "--bg-base": "#0A1A14",
-    "--bg-card": "#132B20",
-    "--bg-surface": "#0D1F16",
-    "--text-primary": "#E8F5EE",
-    "--text-secondary": "#A8D5BA",
-    "--text-muted": "#6B9B7A",
-    "--text-dim": "#3D6B4F",
-    "--accent-primary": "#2A9D8F",
-    "--accent-secondary": "#34D399",
-    "--accent-glow": "rgba(42,157,143,0.35)",
-    "--border-subtle": "rgba(42,157,143,0.12)",
-    "--border-default": "#1E3D2E",
-    "--glass-bg": "rgba(19,43,32,0.75)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(42,157,143,0.12)",
-    "--space-black": "#0A1A14",
-  },
-  sunset: {
-    "--bg-base": "#1A0F0A",
-    "--bg-card": "#2B1E16",
-    "--bg-surface": "#1F1410",
-    "--text-primary": "#FDF0E8",
-    "--text-secondary": "#D4B896",
-    "--text-muted": "#A07850",
-    "--text-dim": "#6B4E2E",
-    "--accent-primary": "#F4A261",
-    "--accent-secondary": "#E8725C",
-    "--accent-glow": "rgba(244,162,97,0.35)",
-    "--border-subtle": "rgba(244,162,97,0.12)",
-    "--border-default": "#3D2A1E",
-    "--glass-bg": "rgba(43,30,22,0.75)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(244,162,97,0.12)",
-    "--space-black": "#1A0F0A",
-  },
-  // Premium themes
-  cyber: {
-    "--bg-base": "#050014",
-    "--bg-card": "#14002B",
-    "--bg-surface": "#0A0022",
-    "--text-primary": "#F0F1FF",
-    "--text-secondary": "#C8C9E5",
-    "--text-muted": "#888AB0",
-    "--text-dim": "#555777",
-    "--accent-primary": "#FF00FF",
-    "--accent-secondary": "#00D4FF",
-    "--accent-glow": "rgba(255,0,255,0.35)",
-    "--border-subtle": "rgba(255,0,255,0.15)",
-    "--border-default": "#2D1B69",
-    "--glass-bg": "rgba(51,0,85,0.6)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(255,0,255,0.12)",
-    "--space-black": "#050014",
-  },
-  aurora: {
-    "--bg-base": "#0B1120",
-    "--bg-card": "#161F30",
-    "--bg-surface": "#0F1B2A",
-    "--text-primary": "#F0F8FF",
-    "--text-secondary": "#B8D4E5",
-    "--text-muted": "#7AA9B8",
-    "--text-dim": "#4A6A80",
-    "--accent-primary": "#43C9A3",
-    "--accent-secondary": "#9B5DE8",
-    "--accent-glow": "rgba(67,201,163,0.35)",
-    "--border-subtle": "rgba(67,201,163,0.12)",
-    "--border-default": "#1E3A5F",
-    "--glass-bg": "rgba(15,27,42,0.6)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(67,201,163,0.12)",
-    "--space-black": "#0B1120",
-  },
-  ember: {
-    "--bg-base": "#1A0402",
-    "--bg-card": "#2B100A",
-    "--bg-surface": "#1F0A06",
-    "--text-primary": "#FFF8F0",
-    "--text-secondary": "#E5C9A8",
-    "--text-muted": "#B88A62",
-    "--text-dim": "#8A5A2A",
-    "--accent-primary": "#FF6B35",
-    "--accent-secondary": "#D7263D",
-    "--accent-glow": "rgba(215,38,61,0.35)",
-    "--border-subtle": "rgba(215,38,61,0.12)",
-    "--border-default": "#3D1C06",
-    "--glass-bg": "rgba(38,14,4,0.6)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(215,38,61,0.12)",
-    "--space-black": "#1A0402",
-  },
-  synthwave: {
-    "--bg-base": "#09001A",
-    "--bg-card": "#1A002B",
-    "--bg-surface": "#110022",
-    "--text-primary": "#FFFAFF",
-    "--text-secondary": "#E8C9FF",
-    "--text-muted": "#C49BFF",
-    "--text-dim": "#9368FF",
-    "--accent-primary": "#FF00FF",
-    "--accent-secondary": "#00E5FF",
-    "--accent-glow": "rgba(255,0,255,0.4)",
-    "--border-subtle": "rgba(255,0,255,0.2)",
-    "--border-default": "#3A0042",
-    "--glass-bg": "rgba(58,0,66,0.6)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(255,0,255,0.15)",
-    "--space-black": "#09001A",
-  },
-  retro: {
-    "--bg-base": "#1A1A2E",
-    "--bg-card": "#16213E",
-    "--bg-surface": "#0F3460",
-    "--text-primary": "#F5F5F5",
-    "--text-secondary": "#E8E8E8",
-    "--text-muted": "#C49E6C",
-    "--text-dim": "#A0522D",
-    "--accent-primary": "#E94560",
-    "--accent-secondary": "#45A29E",
-    "--accent-glow": "rgba(233,69,96,0.35)",
-    "--border-subtle": "rgba(233,69,96,0.12)",
-    "--border-default": "#0F3460",
-    "--glass-bg": "rgba(15,52,96,0.6)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(233,69,96,0.12)",
-    "--space-black": "#1A1A2E",
-  },
-  ocean: {
-    "--bg-base": "#0B1E2F",
-    "--bg-card": "#103B66",
-    "--bg-surface": "#0B2C4D",
-    "--text-primary": "#E8F4F8",
-    "--text-secondary": "#A8D0E6",
-    "--text-muted": "#7AA8C1",
-    "--text-dim": "#4A6B8A",
-    "--accent-primary": "#06B6D4",
-    "--accent-secondary": "#0C4A63",
-    "--accent-glow": "rgba(6,182,212,0.35)",
-    "--border-subtle": "rgba(6,182,212,0.15)",
-    "--border-default": "#0B2C4D",
-    "--glass-bg": "rgba(11,44,77,0.65)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(6,182,212,0.12)",
-    "--space-black": "#0B1E2F",
-  },
-  lavender: {
-    "--bg-base": "#0F0A1F",
-    "--bg-card": "#1C1430",
-    "--bg-surface": "#140E2A",
-    "--text-primary": "#F8F4FF",
-    "--text-secondary": "#D8C9F0",
-    "--text-muted": "#AA96C8",
-    "--text-dim": "#7A64A3",
-    "--accent-primary": "#A78BFA",
-    "--accent-secondary": "#EC4899",
-    "--accent-glow": "rgba(167,139,250,0.35)",
-    "--border-subtle": "rgba(167,139,250,0.15)",
-    "--border-default": "#2D2352",
-    "--glass-bg": "rgba(26,19,58,0.6)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(167,139,250,0.12)",
-    "--space-black": "#0F0A1F",
-  },
-  candy: {
-    "--bg-base": "#0f0f1a",
-    "--bg-card": "#1a1a2e",
-    "--bg-surface": "#252540",
-    "--text-primary": "#ffffff",
-    "--text-secondary": "#e0e0ff",
-    "--text-muted": "#a0a0b8",
-    "--text-dim": "#6b6b80",
-    "--accent-primary": "#ff6b6b",
-    "--accent-secondary": "#845ec2",
-    "--accent-glow": "rgba(255,107,107,0.4)",
-    "--border-subtle": "rgba(255,255,255,0.12)",
-    "--border-default": "rgba(255,255,255,0.08)",
-    "--glass-bg": "rgba(26,26,46,0.6)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(255,107,107,0.15)",
-    "--space-black": "#0f0f1a",
-  },
-  neon: {
-    "--bg-base": "#0a0a0a",
-    "--bg-card": "#111111",
-    "--bg-surface": "#1a1a1a",
-    "--text-primary": "#ffffff",
-    "--text-secondary": "#e0e0e0",
-    "--text-muted": "#888888",
-    "--text-dim": "#555555",
-    "--accent-primary": "#FF00FF",
-    "--accent-secondary": "#39FF14",
-    "--accent-glow": "rgba(255,0,255,0.5)",
-    "--border-subtle": "rgba(255,0,255,0.2)",
-    "--border-default": "#2a2a2a",
-    "--glass-bg": "rgba(20,20,20,0.7)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(255,0,255,0.2)",
-    "--space-black": "#0a0a0a",
-  },
-  forest: {
-    "--bg-base": "#0a1a0f",
-    "--bg-card": "#132b1a",
-    "--bg-surface": "#0d1f12",
-    "--text-primary": "#e8f5ee",
-    "--text-secondary": "#b8dcc8",
-    "--text-muted": "#6b9b7a",
-    "--text-dim": "#3d6b4f",
-    "--accent-primary": "#4F8F57",
-    "--accent-secondary": "#7BB661",
-    "--accent-glow": "rgba(79,143,87,0.35)",
-    "--border-subtle": "rgba(79,143,87,0.15)",
-    "--border-default": "#1e3d2e",
-    "--glass-bg": "rgba(19,43,26,0.6)",
-    "--glass-blur": "20px",
-    "--shadow-color": "rgba(79,143,87,0.15)",
-    "--space-black": "#0a1a0f",
-  },
-  nature: {
-    "--bg-base": "#F6FAF7",
-    "--bg-card": "#FFFFFF",
-    "--bg-surface": "#EEF6F0",
-    "--text-primary": "#17211B",
-    "--text-secondary": "#66736A",
-    "--text-muted": "#66736A",
-    "--text-dim": "#94A3B8",
-    "--accent-primary": "#16A34A",
-    "--accent-secondary": "#166534",
-    "--accent-glow": "rgba(22,163,74,0.15)",
-    "--accent-tertiary": "#DCFCE7",
-    "--accent-warm": "#F59E0B",
-    "--border-subtle": "rgba(22,163,74,0.15)",
-    "--border-default": "#E1EAE3",
-    "--glass-bg": "rgba(255,255,255,0.7)",
-    "--glass-blur": "18px",
-    "--shadow-color": "rgba(22,163,74,0.08)",
-    "--space-black": "#F6FAF7",
-    "--nature-glow": "rgba(22,163,74,0.2)",
-  },
-  "crystal-light": {
-    "--bg-base": "#ffffff",
-    "--bg-card": "#ffffff",
-    "--bg-surface": "#f8f9fa",
-    "--text-primary": "#4b4b4b",
-    "--text-secondary": "#777777",
-    "--text-muted": "#afafaf",
-    "--text-dim": "#94a3b8",
-    "--accent-primary": "#58cc02",
-    "--accent-secondary": "#1cb0f6",
-    "--accent-glow": "rgba(88,204,2,0.15)",
-    "--accent-tertiary": "#d7ffb8",
-    "--accent-warm": "#f59e0b",
-    "--border-subtle": "#e2e8f0",
-    "--border-default": "#afafaf",
-    "--glass-bg": "rgba(255,255,255,0.85)",
-    "--glass-blur": "12px",
-    "--shadow-color": "rgba(0,0,0,0.06)",
-    "--space-black": "#ffffff",
-  },
-  "crystal-dark": {
-    "--bg-base": "#0f172a",
-    "--bg-card": "#1e293b",
-    "--bg-surface": "#1e293b",
-    "--text-primary": "#f1f5f9",
-    "--text-secondary": "#cbd5e1",
-    "--text-muted": "#94a3b8",
-    "--text-dim": "#64748b",
-    "--accent-primary": "#58cc02",
-    "--accent-secondary": "#1cb0f6",
-    "--accent-glow": "rgba(88,204,2,0.2)",
-    "--accent-tertiary": "#d7ffb8",
-    "--accent-warm": "#f59e0b",
-    "--border-subtle": "rgba(255,255,255,0.08)",
-    "--border-default": "#334155",
-    "--glass-bg": "rgba(30,41,59,0.7)",
-    "--glass-blur": "16px",
-    "--shadow-color": "rgba(0,0,0,0.3)",
-    "--space-black": "#0f172a",
-  },
-};
 
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({
-      mode: "crystal-light",
-      setMode: (mode) => set({ mode }),
+      mode: DEFAULT_THEME,
+      setMode: (mode) => set({ mode: normalizeThemeMode(mode) }),
       toggleMode: (mode) =>
-        set((state) => ({ mode: state.mode === mode ? "crystal-dark" : mode })),
+        set((state) => {
+          const next = normalizeThemeMode(mode);
+          return { mode: state.mode === next ? DEFAULT_THEME : next };
+        }),
     }),
     {
       name: "bountycode-theme-v2",
       partialize: (state) => ({ mode: state.mode }),
-    }
-  )
+      merge: (persisted, current) => ({
+        ...current,
+        mode: normalizeThemeMode((persisted as { mode?: unknown } | undefined)?.mode),
+      }),
+    },
+  ),
 );
-
-/**
- * The app ships ONE bright theme. Legacy theme ids are kept for backwards
- * compatibility with persisted settings, but every id resolves to this light
- * palette so a stale "dark"/"night" preference can never repaint the app.
- */
-export const LIGHT_THEME_VARS: Record<string, string> = {
-  "--bg-base": "#FFFFFF",
-  "--bg-card": "#FFFFFF",
-  "--bg-surface": "#F7FAF7",
-  "--text-primary": "#17211B",
-  "--text-secondary": "#4B5563",
-  "--text-muted": "#68736B",
-  "--text-dim": "#52665D",
-  "--accent-primary": "#14734C",
-  "--accent-secondary": "#5BA7A0",
-  "--accent-glow": "rgba(34,197,94,0.15)",
-  "--accent-tertiary": "#DCFCE7",
-  "--accent-warm": "#EAB74D",
-  "--border-subtle": "#E6EDE7",
-  "--border-default": "#DCE8DE",
-  "--glass-bg": "rgba(255,255,255,0.85)",
-  "--glass-blur": "14px",
-  "--shadow-color": "rgba(17,33,27,0.08)",
-  "--space-black": "#FFFFFF",
-  "--nature-glow": "rgba(34,197,94,0.2)",
-};
-
-export function getThemeVars(_mode?: ThemeMode) {
-  return LIGHT_THEME_VARS;
-}

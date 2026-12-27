@@ -10,36 +10,36 @@ export default {
       colors: {
         // ── Light application surfaces; code editors use explicit dark colors ──
         canvas: {
-          DEFAULT: "#F7FAF7",
-          soft: "#F0F5F1",
-          surface: "#FFFFFF",
-          surfaceHover: "#E6EFE8"
+          DEFAULT: "rgb(var(--bc-canvas-rgb) / <alpha-value>)",
+          soft: "rgb(var(--bc-surface-muted-rgb) / <alpha-value>)",
+          surface: "rgb(var(--bc-workspace-rgb) / <alpha-value>)",
+          surfaceHover: "rgb(var(--bc-surface-muted-rgb) / <alpha-value>)"
         },
         border: {
-          DEFAULT: "#D1DED5",
-          soft: "#E4EBE6",
-          focus: "#14734C",
-          primary: "#14734C",
+          DEFAULT: "rgb(var(--bc-border-rgb) / <alpha-value>)",
+          soft: "rgb(var(--bc-border-rgb) / <alpha-value>)",
+          focus: "var(--bc-brand)",
+          primary: "var(--bc-brand)",
         },
         text: {
-          DEFAULT: "#172A24",
-          primary: "#172A24",
-          secondary: "#40564D",
-          muted: "#52665D",
-          dim: "#52665D",
+          DEFAULT: "rgb(var(--bc-ink-rgb) / <alpha-value>)",
+          primary: "rgb(var(--bc-ink-rgb) / <alpha-value>)",
+          secondary: "var(--bc-ink-secondary)",
+          muted: "var(--bc-ink-muted)",
+          dim: "var(--bc-ink-muted)",
           inverse: "#FFFFFF",
         },
 
-        surface: { DEFAULT: "#FFFFFF", base: "#FFFFFF", "2": "#F0F5F1", elevated: "#F7FAF7" },
-        brand: { sky: "#176A82", secondary: "#276749", primary: "#14734C", gold: "#A66512" },
+        surface: { DEFAULT: "var(--bc-workspace)", base: "var(--bc-workspace)", "2": "var(--bc-surface-muted)", elevated: "var(--bc-canvas)" },
+        brand: { sky: "var(--bc-info)", secondary: "var(--bc-mastery)", primary: "var(--bc-brand)", gold: "var(--bc-warning)" },
         // ── Primary brand (vibrant orange — energetic, student-friendly) ──
         primary: {
-          DEFAULT: "#B45309",
-          dark: "#92400E",
-          deep: "#78350F",
-          soft: "rgba(249, 115, 22, 0.10)",
-          softer: "rgba(249, 115, 22, 0.05)",
-          glow: "rgba(249, 115, 22, 0.25)",
+          DEFAULT: "rgb(var(--bc-brand-rgb) / <alpha-value>)",
+          dark: "var(--bc-brand-hover)",
+          deep: "var(--bc-brand-hover)",
+          soft: "rgb(var(--bc-brand-rgb) / 0.10)",
+          softer: "rgb(var(--bc-brand-rgb) / 0.05)",
+          glow: "rgb(var(--bc-brand-rgb) / 0.25)",
           text: "#FFFFFF",
         },
 
@@ -79,24 +79,24 @@ export default {
 
         // ── Semantic ──
         success: {
-          DEFAULT: "#22C55E",
-          soft: "rgba(34, 197, 94, 0.10)",
-          text: "#166534",
+          DEFAULT: "rgb(var(--bc-mastery-rgb) / <alpha-value>)",
+          soft: "var(--bc-mastery-soft)",
+          text: "var(--bc-mastery)",
         },
         warning: {
-          DEFAULT: "#F59E0B",
-          soft: "rgba(245, 158, 11, 0.10)",
-          text: "#92400E",
+          DEFAULT: "rgb(var(--bc-warning-rgb) / <alpha-value>)",
+          soft: "rgb(var(--bc-warning-rgb) / 0.10)",
+          text: "var(--bc-warning)",
         },
         error: {
-          DEFAULT: "#EF4444",
-          soft: "rgba(239, 68, 68, 0.10)",
-          text: "#991B1B",
+          DEFAULT: "rgb(var(--bc-error-rgb) / <alpha-value>)",
+          soft: "rgb(var(--bc-error-rgb) / 0.10)",
+          text: "var(--bc-error)",
         },
         info: {
-          DEFAULT: "#3B82F6",
-          soft: "rgba(59, 130, 246, 0.10)",
-          text: "#1E40AF",
+          DEFAULT: "rgb(var(--bc-info-rgb) / <alpha-value>)",
+          soft: "rgb(var(--bc-info-rgb) / 0.10)",
+          text: "var(--bc-info)",
         },
 
         // ── Legacy aliases (backward compat) ──
