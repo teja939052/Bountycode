@@ -53,7 +53,11 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                 async with factory() as db:
                     user=User(email="learner@example.invalid",name="Learner",password_hash="fixture")
                     other=User(email="other@example.invalid",name="Other",password_hash="fixture")
-                    skill=Skill(name="coding.variables.pg_release_fixture",topic="coding",difficulty="medium")
+                    # The fixture must use a real canonical skill.  The release
+                    # catalogue intentionally rejects arbitrary fixture-only
+                    # skill IDs, so a suffixed test name makes the catalogue
+                    # appear empty and hides the actual round-trip contract.
+                    skill=Skill(name="coding.variables",topic="coding",difficulty="medium")
                     db.add_all([user,other,skill])
                     await db.flush()
                     fixtures={}
