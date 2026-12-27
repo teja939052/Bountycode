@@ -40,6 +40,7 @@ export const WIDGET_TYPES = [
   "code_sandbox",
   "constraint_puzzle",
   "memory_pointer",
+  "memory_layout",
   "sorting_lab",
   "execution_lab",
   "memory_lab",

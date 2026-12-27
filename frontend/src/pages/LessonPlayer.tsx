@@ -34,6 +34,7 @@ import type {StudyProfile} from "../components/learning/experience/contracts";
 import LessonExplanation from "../components/learning/LessonExplanation";
 import NotebookText from "../components/learning/NotebookText";
 import CaptainConcept from "../components/learning/CaptainConcept";
+import NotebookWorkspace, { NOTEBOOK_BEATS } from "../components/learning/NotebookWorkspace";
 
 
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
@@ -140,7 +141,7 @@ type AnswerResult = {
   sqlResults?: Array<Record<string, unknown>>;
 } | null;
 
-const LESSON_BEATS = ["Feel", "Discover", "Predict", "Build", "Break", "Transfer", "Return"] as const;
+const LESSON_BEATS = NOTEBOOK_BEATS;
 const LESSON_BEAT_INDEX = new Map(LESSON_BEATS.map((beat, index) => [beat.toLowerCase(), index]));
 const INTENT_TO_BEAT: Record<string, string> = {
   discover: "discover",
@@ -246,6 +247,7 @@ export default function LessonPlayer() {
     success: boolean; passed: boolean; stdout: string; stderr: string;
   } | null>(null);
   const [hintsRevealed, setHintsRevealed] = useState(0);
+  const [experienceRevision, setExperienceRevision] = useState(0);
   const { execute: runBrowserCode } = useBrowserRuntime();
   const lessonStartedAt = useRef<number>(Date.now());
   const progressLoaded = useRef(false);
@@ -610,6 +612,7 @@ export default function LessonPlayer() {
   const retryCurrentStep = useCallback(() => {
     if (!lesson) return;
     invalidatePendingStepRequests();
+    setExperienceRevision((revision) => revision + 1);
     setSaving(false);
     setAnswerResult(null);
     setShowExplanation(false);
@@ -958,9 +961,30 @@ export default function LessonPlayer() {
     ? `This lesson's runnable examples use ${authoredLanguages.join(", ")}. Use the compiler for independent practice in ${preferredLanguageLabel}.`
     : `Use the compiler for independent solutions in ${preferredLanguageLabel}.`;
   const beatRoute = lessonBeatRoute(lesson.steps, currentStep, lesson.lesson_beats);
+  const beatStepIndexes = LESSON_BEATS.map((beat) => lesson.steps.findIndex((candidate) => {
+    const intentBeat = INTENT_TO_BEAT[String(candidate.instructional_intent || "").trim().toLowerCase()];
+    return String(candidate.cresnel_phase || intentBeat || "").trim().toLowerCase() === beat.toLowerCase();
+  }));
+  const selectNotebookBeat = (beatIndex: number) => {
+    const targetStep = beatStepIndexes[beatIndex];
+    if (targetStep === undefined || targetStep < 0 || targetStep === currentStep) return;
+    invalidatePendingStepRequests();
+    setCurrentStep(targetStep);
+    setSelectedAnswer(null);
+    setAnswerResult(null);
+    setShowExplanation(false);
+    setStepError("");
+  };
+  const hasAuthoredVisual = Boolean(StepWidget || step.cresnel_lab);
+  const hasAuthoredTrace = Boolean(
+    step.widget_id === "execution_stepper"
+      || step.widget_id === "execution_lab"
+      || step.component_id === "code_tracer",
+  );
+  const notebookEnabled = Boolean(beatRoute);
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8">
+    <div className={`${notebookEnabled ? "max-w-5xl" : "max-w-3xl"} mx-auto px-4 py-8`}>
       <div className="mb-6">
         {resumedFromStep && (
           <p className="mb-3 rounded-lg border border-brand-sky/20 bg-brand-sky/5 px-3 py-2 text-xs text-brand-sky">
@@ -1103,9 +1127,21 @@ export default function LessonPlayer() {
         </details>
       ) : null}
 
+      <NotebookWorkspace
+        enabled={notebookEnabled}
+        title={step.title}
+        beatIndex={beatRoute?.current ?? currentStep}
+        concept={(step.content || step.question || step.title).trim()}
+        progress={progress}
+        authoredVisual={hasAuthoredVisual}
+        authoredTrace={hasAuthoredTrace}
+        onBeatSelect={selectNotebookBeat}
+        onReplay={() => setExperienceRevision((revision) => revision + 1)}
+        onReset={retryCurrentStep}
+      >
       <AnimatePresence mode="wait">
         <motion.div
-          key={currentStep}
+          key={`${currentStep}:${experienceRevision}`}
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -20 }}
@@ -1633,6 +1669,7 @@ export default function LessonPlayer() {
           </div>
         </motion.div>
       </AnimatePresence>
+      </NotebookWorkspace>
     </div>
   );
 }

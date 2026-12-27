@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "computational_thinking.loop_tracing.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "pseudocode.tracing",
   "title": "Loop Tracing: Watch the Counter Change",
   "estimated_minutes": 25,
@@ -162,6 +162,57 @@
         "1*1=1, 1*2=2, 2*3=6, 6*4=24."
       ],
       "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Break a dry run with a skipped update and find why the loop never reaches the expected total.",
+      "parameters": {
+        "program": [
+          {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 1}},
+          {"op": "assign", "variable": "total", "expression": {"kind": "literal", "value": 0}},
+          {"op": "assign", "variable": "total", "expression": {"kind": "binary_op", "left": {"kind": "variable", "name": "total"}, "operator": "+", "right": {"kind": "variable", "name": "i"}}},
+          {"op": "assign", "variable": "i", "expression": {"kind": "variable", "name": "i"}},
+          {"op": "print", "expression": {"kind": "variable", "name": "total"}}
+        ],
+        "question": "Which line fails to make progress toward the next iteration?",
+        "options": [
+          {"id": "a", "text": "The assignment that leaves i unchanged"},
+          {"id": "b", "text": "The total initialization"},
+          {"id": "c", "text": "The print statement"}
+        ]
+      },
+      "allowed_actions": ["step_forward", "step_backward", "reset", "select_option"],
+      "assessment_ref": null,
+      "hints": ["A loop needs a state change that eventually makes its condition false."],
+      "misconception_ids": ["ct.loop_missing_progress"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Retrieve the two values that must be recorded on each loop iteration.",
+      "parameters": {
+        "question": "A useful dry-run table records the current counter and what else?",
+        "options": [
+          {"id": "a", "text": "Every variable that changes"},
+          {"id": "b", "text": "Only the final output"},
+          {"id": "c", "text": "The source file name"}
+        ]
+      },
+      "allowed_actions": ["select_option"],
+      "assessment_ref": null,
+      "hints": ["Record changing state after each instruction, not only the final line."],
+      "misconception_ids": ["ct.dry_run.final_value_only"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }

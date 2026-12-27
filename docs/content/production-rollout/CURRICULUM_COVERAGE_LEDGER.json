@@ -1,5 +1,5 @@
 {
-  "current_commit": "66c2f77c285248234ccb7cf633069541b56de711",
+  "current_commit": "566548d5f125a21711c3d5c00d680d9d368c2739",
   "ledger_id": "bountycode.curriculum_coverage",
   "purpose": "Read-only evidence ledger for lesson packages, staged Kinetic drafts and historical recovery sources.",
   "records": [
@@ -243110,7 +243110,8 @@
           "evidence": [
             "activity:assess:widget:code_sandbox",
             "activity:debug:widget:array_lab",
-            "activity:discover:widget:array_lab"
+            "activity:discover:widget:array_lab",
+            "activity:transfer:widget:code_sandbox"
           ],
           "note": "widget declaration; not a browser screenshot or runtime trace",
           "state": "declared"
@@ -243161,25 +243162,31 @@
           "state": "missing"
         },
         "predict": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:predict"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "return": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:return"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "transfer": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:transfer"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         }
       },
       "source": {
         "path": "backend/app/content/lesson_packages/c.arrays.bounds.01.json",
         "provenance_state": "missing",
-        "sha256": "70462e46d3a44104c41c52632b766a17dd926eced08e64d933e02acf44f43ccd",
+        "sha256": "400746666ab7c6062b0c3b9b8231afa3e1981ded429b98ebf3bc2822f480bdb7",
         "source_provenance": null
       }
     },
@@ -244837,6 +244844,7 @@
         },
         "engine": {
           "evidence": [
+            "activity:break:engine:programming_state_v1",
             "activity:discover:engine:programming_state_v1",
             "activity:predict:engine:programming_state_v1"
           ],
@@ -244857,9 +244865,11 @@
         },
         "visual": {
           "evidence": [
+            "activity:break:widget:execution_stepper",
             "activity:construct:widget:code_sandbox",
             "activity:discover:widget:execution_stepper",
-            "activity:predict:widget:execution_stepper"
+            "activity:predict:widget:execution_stepper",
+            "activity:transfer:widget:code_sandbox"
           ],
           "note": "widget declaration; not a browser screenshot or runtime trace",
           "state": "declared"
@@ -244884,9 +244894,11 @@
       },
       "seven_beats": {
         "break": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:break"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "build": {
           "evidence": [
@@ -244915,20 +244927,24 @@
           "state": "covered"
         },
         "return": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:return"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "transfer": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:transfer"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         }
       },
       "source": {
         "path": "backend/app/content/lesson_packages/c.loops.for.01.json",
         "provenance_state": "missing",
-        "sha256": "c907e99dcf03181ec329a777daa113c4689c600d71c383836d9882cf47d56dca",
+        "sha256": "95806d3e563277666983a09c9afb8d7cb5d55e947cfdf026462e6bb7cdda994b",
         "source_provenance": null
       }
     },
@@ -248175,6 +248191,7 @@
         },
         "engine": {
           "evidence": [
+            "activity:break:engine:programming_state_v1",
             "activity:discover:engine:programming_state_v1",
             "activity:predict:engine:programming_state_v1"
           ],
@@ -248196,8 +248213,10 @@
         "visual": {
           "evidence": [
             "activity:assess:widget:code_sandbox",
+            "activity:break:widget:execution_stepper",
             "activity:discover:widget:execution_stepper",
-            "activity:predict:widget:execution_stepper"
+            "activity:predict:widget:execution_stepper",
+            "activity:transfer:widget:code_sandbox"
           ],
           "note": "widget declaration; not a browser screenshot or runtime trace",
           "state": "declared"
@@ -248222,9 +248241,11 @@
       },
       "seven_beats": {
         "break": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:break"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "build": {
           "evidence": [
@@ -248253,20 +248274,24 @@
           "state": "covered"
         },
         "return": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:return"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "transfer": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:transfer"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         }
       },
       "source": {
         "path": "backend/app/content/lesson_packages/coding.variables.intro.01.json",
         "provenance_state": "missing",
-        "sha256": "81598f7c07d3d8a5e91b85ee38c5381bf26071b5c4400a14acf04348ce0a8ef0",
+        "sha256": "5d8d68a17c02ce49e023472b2cb7419a06e2d537a2dcbf9412adf792f780d980",
         "source_provenance": null
       }
     },
@@ -249030,9 +249055,11 @@
       },
       "seven_beats": {
         "break": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:break"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "build": {
           "evidence": [
@@ -249061,9 +249088,11 @@
           "state": "covered"
         },
         "return": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:return"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "transfer": {
           "evidence": [
@@ -249076,7 +249105,7 @@
       "source": {
         "path": "backend/app/content/lesson_packages/computational_thinking.conditional_execution.01.json",
         "provenance_state": "missing",
-        "sha256": "6cbaa56ec8adf67b5a7650d8c5a865e5debfb24d445b5f6cd6e884656a8cfc70",
+        "sha256": "648621d82e5c9d09f64ec6a55a5dacb76494ce998151be3fb3c4d6a305d81f1a",
         "source_provenance": null
       }
     },
@@ -250390,9 +250419,11 @@
           "state": "blocked"
         },
         "engine": {
-          "evidence": [],
+          "evidence": [
+            "activity:break:engine:programming_state_v1"
+          ],
           "note": "canonical simulation engine declaration; not a run result",
-          "state": "missing"
+          "state": "registered"
         },
         "repair": {
           "blocker_ids": [
@@ -250408,6 +250439,7 @@
         },
         "visual": {
           "evidence": [
+            "activity:break:widget:execution_stepper",
             "activity:discover:widget:execution_stepper",
             "activity:transfer:widget:code_sandbox"
           ],
@@ -250435,9 +250467,11 @@
       },
       "seven_beats": {
         "break": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:break"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "build": {
           "evidence": [
@@ -250466,9 +250500,11 @@
           "state": "covered"
         },
         "return": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:return"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "transfer": {
           "evidence": [
@@ -250481,7 +250517,7 @@
       "source": {
         "path": "backend/app/content/lesson_packages/computational_thinking.loop_tracing.01.json",
         "provenance_state": "missing",
-        "sha256": "202c2a08166b9a8d5d8ae78ce68d27274d51170d6c16773b15e2ec95fde192b6",
+        "sha256": "4e28c77adf2c13e148578507da26b1b98b2258306ae851a280eb0bd7f2725687",
         "source_provenance": null
       }
     },
@@ -260240,9 +260276,11 @@
         },
         "visual": {
           "evidence": [
+            "activity:break:widget:array_lab",
             "activity:construct:widget:code_sandbox",
             "activity:discover:widget:array_lab",
-            "activity:predict:widget:array_lab"
+            "activity:predict:widget:array_lab",
+            "activity:transfer:widget:code_sandbox"
           ],
           "note": "widget declaration; not a browser screenshot or runtime trace",
           "state": "declared"
@@ -260267,9 +260305,11 @@
       },
       "seven_beats": {
         "break": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:break"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "build": {
           "evidence": [
@@ -260298,20 +260338,24 @@
           "state": "covered"
         },
         "return": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:return"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "transfer": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:transfer"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         }
       },
       "source": {
         "path": "backend/app/content/lesson_packages/dsa.arrays.two_pointers.01.json",
         "provenance_state": "missing",
-        "sha256": "24325c7e3844872f2ea5bf6790b13e091bb45a555cafc42466a5ab18fd69ab85",
+        "sha256": "a5172cd54ccbbe38009d58ca42d569ea55f718616c8b570e89c174afe8568bcf",
         "source_provenance": null
       }
     },
@@ -273903,9 +273947,13 @@
           "state": "blocked"
         },
         "engine": {
-          "evidence": [],
+          "evidence": [
+            "activity:debug:engine:programming_state_v1",
+            "activity:discover:engine:array_algorithm_v1",
+            "activity:predict:engine:programming_state_v1"
+          ],
           "note": "canonical simulation engine declaration; not a run result",
-          "state": "missing"
+          "state": "registered"
         },
         "repair": {
           "blocker_ids": [
@@ -273921,9 +273969,11 @@
         },
         "visual": {
           "evidence": [
-            "activity:assess:widget:code_sandbox",
-            "activity:debug:widget:array_lab",
-            "activity:discover:widget:array_lab"
+            "activity:construct:widget:code_sandbox",
+            "activity:debug:widget:execution_stepper",
+            "activity:discover:widget:array_manipulation",
+            "activity:predict:widget:execution_stepper",
+            "activity:transfer:widget:code_sandbox"
           ],
           "note": "widget declaration; not a browser screenshot or runtime trace",
           "state": "declared"
@@ -273956,7 +274006,7 @@
         },
         "build": {
           "evidence": [
-            "activity:assess"
+            "activity:construct"
           ],
           "note": "canonical instructional intent; not completion or human review",
           "state": "covered"
@@ -273974,25 +274024,31 @@
           "state": "missing"
         },
         "predict": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:predict"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "return": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:retrieve"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "transfer": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:transfer"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         }
       },
       "source": {
         "path": "backend/app/content/lesson_packages/java.arrays.02.json",
         "provenance_state": "missing",
-        "sha256": "b6c179a852f7db790a29e3af611257315280238e6cc958b9bcf0e1a9ef2fa47d",
+        "sha256": "80e27b1f1b67ecaede30b26ca8a77db5ddc8accf655b30b7307b191f3be3622e",
         "source_provenance": null
       }
     },
@@ -277138,9 +277194,12 @@
           "state": "blocked"
         },
         "engine": {
-          "evidence": [],
+          "evidence": [
+            "activity:debug:engine:programming_state_v1",
+            "activity:discover:engine:programming_state_v1"
+          ],
           "note": "canonical simulation engine declaration; not a run result",
-          "state": "missing"
+          "state": "registered"
         },
         "repair": {
           "blocker_ids": [
@@ -277156,8 +277215,10 @@
         },
         "visual": {
           "evidence": [
-            "activity:assess:widget:code_sandbox",
-            "activity:discover:widget:execution_stepper"
+            "activity:construct:widget:code_sandbox",
+            "activity:debug:widget:execution_stepper",
+            "activity:discover:widget:execution_stepper",
+            "activity:transfer:widget:code_sandbox"
           ],
           "note": "widget declaration; not a browser screenshot or runtime trace",
           "state": "declared"
@@ -277182,13 +277243,15 @@
       },
       "seven_beats": {
         "break": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:debug"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "build": {
           "evidence": [
-            "activity:assess"
+            "activity:construct"
           ],
           "note": "canonical instructional intent; not completion or human review",
           "state": "covered"
@@ -277206,25 +277269,31 @@
           "state": "missing"
         },
         "predict": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:predict"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "return": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:retrieve"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "transfer": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:transfer"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         }
       },
       "source": {
         "path": "backend/app/content/lesson_packages/java.methods.01.json",
         "provenance_state": "missing",
-        "sha256": "a3b42c2f51c0b43d2ff88494ed2e9cccc11d17fb53a78f78f9ec60615bd55471",
+        "sha256": "f76c791d1728a1e37d5688882f765c0a118e77fbabef413b4b2b57c8d3d7d638",
         "source_provenance": null
       }
     },
@@ -277481,7 +277550,6 @@
         },
         "engine": {
           "evidence": [
-            "activity:discover:engine:java_dispatch_v1",
             "activity:predict:engine:java_dispatch_v1"
           ],
           "note": "canonical simulation engine declaration; not a run result",
@@ -277501,7 +277569,8 @@
         },
         "visual": {
           "evidence": [
-            "activity:construct:widget:code_sandbox"
+            "activity:construct:widget:code_sandbox",
+            "activity:transfer:widget:code_sandbox"
           ],
           "note": "widget declaration; not a browser screenshot or runtime trace",
           "state": "declared"
@@ -277526,9 +277595,11 @@
       },
       "seven_beats": {
         "break": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:debug"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "build": {
           "evidence": [
@@ -277539,7 +277610,6 @@
         },
         "discover": {
           "evidence": [
-            "activity:contrast",
             "activity:discover"
           ],
           "note": "canonical instructional intent; not completion or human review",
@@ -277558,20 +277628,24 @@
           "state": "covered"
         },
         "return": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:retrieve"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "transfer": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:transfer"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         }
       },
       "source": {
         "path": "backend/app/content/lesson_packages/java.polymorphism.dispatch.01.json",
         "provenance_state": "missing",
-        "sha256": "62a362601936d6d31b8a22d9e464485d7895a5cf89775956e39ea5c2b73b830e",
+        "sha256": "5779979eb13b5e339c23bdde8a94b83f023b9c2ddfd41e8123c8e61f6914343f",
         "source_provenance": null
       }
     },
@@ -278044,36 +278118,35 @@
       "evidence": {
         "assessment": {
           "blocker_ids": [
-            "schema_validation_failed"
+            "assessment_key_missing"
           ],
           "evidence": [],
           "state": "blocked"
         },
         "compiler": {
           "blocker_ids": [
-            "schema_validation_failed"
+            "compiler_execution_evidence_missing"
           ],
           "evidence": [],
           "state": "blocked"
         },
         "diagnostic": {
           "blocker_ids": [
-            "schema_validation_failed"
+            "diagnostic_runtime_evidence_missing"
           ],
           "evidence": [],
           "state": "blocked"
         },
         "engine": {
           "evidence": [
-            "activity:interactive_lab:engine:java_dispatch_v1",
-            "activity:predict_output:engine:java_dispatch_v1"
+            "activity:predict:engine:java_dispatch_v1"
           ],
           "note": "canonical simulation engine declaration; not a run result",
           "state": "registered"
         },
         "repair": {
           "blocker_ids": [
-            "schema_validation_failed"
+            "repair_runtime_evidence_missing"
           ],
           "evidence": [],
           "state": "blocked"
@@ -278085,9 +278158,8 @@
         },
         "visual": {
           "evidence": [
-            "activity:coding_workshop:widget:code_sandbox",
-            "activity:debugging_arena:widget:code_sandbox",
-            "activity:interactive_lab:widget:memory_pointer"
+            "activity:construct:widget:code_sandbox",
+            "activity:transfer:widget:code_sandbox"
           ],
           "note": "widget declaration; not a browser screenshot or runtime trace",
           "state": "declared"
@@ -278097,7 +278169,14 @@
       "record_type": "versioned_package",
       "release": {
         "blockers": [
-          "schema_validation_failed"
+          "assessment_key_missing",
+          "browser_runtime_evidence_missing",
+          "canonical_contract_invalid",
+          "compiler_execution_evidence_missing",
+          "diagnostic_runtime_evidence_missing",
+          "human_review_evidence_missing",
+          "release_metadata_missing",
+          "repair_runtime_evidence_missing"
         ],
         "human_review": "not_recorded",
         "publication_status": null,
@@ -278106,45 +278185,57 @@
       },
       "seven_beats": {
         "break": {
-          "evidence": [],
-          "note": "canonical_package_invalid:ValidationError",
-          "state": "missing"
+          "evidence": [
+            "activity:debug"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "build": {
-          "evidence": [],
-          "note": "canonical_package_invalid:ValidationError",
-          "state": "missing"
+          "evidence": [
+            "activity:construct"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "discover": {
-          "evidence": [],
-          "note": "canonical_package_invalid:ValidationError",
-          "state": "missing"
+          "evidence": [
+            "activity:discover"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "feel": {
           "evidence": [],
-          "note": "canonical_package_invalid:ValidationError",
+          "note": "no activity with the canonical instructional intent",
           "state": "missing"
         },
         "predict": {
-          "evidence": [],
-          "note": "canonical_package_invalid:ValidationError",
-          "state": "missing"
+          "evidence": [
+            "activity:predict"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "return": {
-          "evidence": [],
-          "note": "canonical_package_invalid:ValidationError",
-          "state": "missing"
+          "evidence": [
+            "activity:retrieve"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "transfer": {
-          "evidence": [],
-          "note": "canonical_package_invalid:ValidationError",
-          "state": "missing"
+          "evidence": [
+            "activity:transfer"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         }
       },
       "source": {
         "path": "backend/app/content/lesson_packages/java.references.dispatch.vertical.01.json",
         "provenance_state": "missing",
-        "sha256": "f564f9aaf0f8e92c5ca13d40660b1baa33043fed2f780f531c8d3fc6c034123a",
+        "sha256": "f0a0493f8352592f5deb905343af13e66b3cfa1a0116c5d7506827f787bc45e1",
         "source_provenance": null
       }
     },
@@ -278418,7 +278509,8 @@
         },
         "visual": {
           "evidence": [
-            "activity:apply:widget:code_sandbox"
+            "activity:construct:widget:code_sandbox",
+            "activity:transfer:widget:code_sandbox"
           ],
           "note": "widget declaration; not a browser screenshot or runtime trace",
           "state": "declared"
@@ -278443,13 +278535,15 @@
       },
       "seven_beats": {
         "break": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:debug"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "build": {
           "evidence": [
-            "activity:apply"
+            "activity:construct"
           ],
           "note": "canonical instructional intent; not completion or human review",
           "state": "covered"
@@ -278474,20 +278568,24 @@
           "state": "covered"
         },
         "return": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:retrieve"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         },
         "transfer": {
-          "evidence": [],
-          "note": "no activity with the canonical instructional intent",
-          "state": "missing"
+          "evidence": [
+            "activity:transfer"
+          ],
+          "note": "canonical instructional intent; not completion or human review",
+          "state": "covered"
         }
       },
       "source": {
         "path": "backend/app/content/lesson_packages/java.types_objects.01.json",
         "provenance_state": "missing",
-        "sha256": "250bd41b294ad3d9b9dd0017f185b9afb0e5df4ae1c72a7c1b722c5a72082a2d",
+        "sha256": "c4f2bc63c658483ff9bea6bfb061898efe92f0278d3d797f654abd2145fa19dd",
         "source_provenance": null
       }
     },
@@ -299917,21 +300015,21 @@
       "human_reviewed": 0,
       "module_blockers": {
         "assessment_activity_missing": 36,
-        "assessment_key_missing": 508,
-        "browser_runtime_evidence_missing": 544,
-        "canonical_contract_invalid": 33,
-        "compiler_execution_evidence_missing": 444,
+        "assessment_key_missing": 509,
+        "browser_runtime_evidence_missing": 545,
+        "canonical_contract_invalid": 34,
+        "compiler_execution_evidence_missing": 445,
         "content_public_activity_missing": 14,
-        "diagnostic_runtime_evidence_missing": 544,
-        "human_review_evidence_missing": 544,
+        "diagnostic_runtime_evidence_missing": 545,
+        "human_review_evidence_missing": 545,
         "independent_assessment_missing": 36,
-        "release_metadata_missing": 544,
-        "repair_runtime_evidence_missing": 544,
-        "schema_validation_failed": 4
+        "release_metadata_missing": 545,
+        "repair_runtime_evidence_missing": 545,
+        "schema_validation_failed": 3
       },
       "package_files": 548,
       "release_eligible": 0,
-      "schema_valid": 544,
+      "schema_valid": 545,
       "unique_lesson_ids": 548
     },
     "evidence_states": {
@@ -299950,8 +300048,8 @@
         "missing": 2248
       },
       "engine": {
-        "missing": 2763,
-        "registered": 33
+        "missing": 2760,
+        "registered": 36
       },
       "repair": {
         "blocked": 548,
@@ -300030,30 +300128,31 @@
       },
       "versioned_package": {
         "break": {
-          "covered": 27,
-          "missing": 521
+          "covered": 36,
+          "missing": 512
         },
         "build": {
-          "covered": 495,
-          "missing": 53
+          "covered": 496,
+          "missing": 52
         },
         "discover": {
-          "covered": 517,
-          "missing": 31
+          "covered": 518,
+          "missing": 30
         },
         "feel": {
           "missing": 548
         },
         "predict": {
-          "covered": 269,
-          "missing": 279
+          "covered": 273,
+          "missing": 275
         },
         "return": {
-          "missing": 548
+          "covered": 11,
+          "missing": 537
         },
         "transfer": {
-          "covered": 24,
-          "missing": 524
+          "covered": 33,
+          "missing": 515
         }
       }
     },

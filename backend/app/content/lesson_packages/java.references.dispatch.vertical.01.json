@@ -1,237 +1,155 @@
 {
   "schema_version": 1,
   "lesson_id": "java.references.dispatch.vertical.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "java.classes_objects_java",
-  "title": "Java Object References and Method Dispatch",
-  "description": "Learn how Java object references work, compile-time vs runtime types, method overriding vs overloading, and dynamic dispatch through interactive simulation.",
-  "estimated_minutes": 30,
+  "title": "Java References and Dynamic Dispatch",
+  "description": "Trace what a Java reference can call, which object receives the call, and how null changes the safe path.",
+  "estimated_minutes": 35,
   "experience": "discovery_lab",
   "language": "java",
   "activities": [
     {
-      "id": "concept_studio",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "decision_card",
+      "widget_id": "memory_layout",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand Java object references: variables hold references to objects on the heap, not the objects themselves.",
+      "objective": "Inspect reference variables, heap objects and the method available through a static type.",
       "parameters": {
-        "explanation": "In Java, object variables hold references (memory addresses) to objects on the heap. String s = \"hello\"; — s holds a reference to a String object. When you assign s2 = s, both refer to the same object. Java references cannot be null-checked for pointer arithmetic — there's no pointer arithmetic in Java. Method overriding (same signature in subclass) uses dynamic dispatch at runtime based on the actual object type. Method overloading (same name, different parameters) is resolved at compile time based on the reference type.",
-        "key_point": "Reference type determines what you can call; object type determines which overridden method actually runs."
-      },
-      "allowed_actions": ["inspect", "reset"],
-      "assessment_ref": null,
-      "hints": [
-        "Java variables hold references to heap objects, not the objects themselves.",
-        "Two reference variables can point to the same object.",
-        "Overriding is runtime polymorphism; overloading is compile-time."
-      ],
-      "misconception_ids": ["java.misconception.reference_holds_object", "java.misconception.overriding_is_overloading"],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
-    },
-    {
-      "id": "interactive_lab",
-      "intent": "discover",
-      "widget_id": "memory_pointer",
-      "simulation_engine_id": "java_dispatch_v1",
-      "scored": false,
-      "objective": "Observe Java method dispatch: overriding resolves at runtime based on actual object type.",
-      "parameters": {
-        "classes": [
-          {
-            "name": "Animal",
-            "super": null,
-            "methods": {
-              "speak": {"name": "speak", "class": "Animal", "code": "System.out.println(\"Animal sound\")"},
-              "type": {"name": "type", "class": "Animal", "code": "return \"Animal\""}
-            },
-            "constructors": ["Animal()"]
-          },
-          {
-            "name": "Dog",
-            "super": "Animal",
-            "methods": {
-              "speak": {"name": "speak", "class": "Dog", "code": "System.out.println(\"Woof\")"}
-            },
-            "constructors": ["Dog()"]
-          },
-          {
-            "name": "Cat",
-            "super": "Animal",
-            "methods": {
-              "speak": {"name": "speak", "class": "Cat", "code": "System.out.println(\"Meow\")"}
-            },
-            "constructors": ["Cat()"]
-          }
+        "stack": [
+          {"name": "first", "value": "Animal ref → 0x2000", "address": "frame:first"},
+          {"name": "second", "value": "Animal ref → 0x2004", "address": "frame:second"}
         ],
-        "objects": [
-          {
-            "id": "animal1",
-            "class": "Animal",
-            "fields": {}
-          },
-          {
-            "id": "dog1",
-            "class": "Dog",
-            "fields": {}
-          },
-          {
-            "id": "cat1",
-            "class": "Cat",
-            "fields": {}
-          }
+        "heap": [
+          {"name": "dog1 : Dog", "value": "speak() → Dog.speak", "address": "0x2000", "referencedBy": ["first"]},
+          {"name": "cat1 : Cat", "value": "speak() → Cat.speak", "address": "0x2004", "referencedBy": ["second"]}
         ]
       },
-      "allowed_actions": ["invoke_method", "inspect_object", "inspect_class", "reset"],
+      "allowed_actions": ["inspect_object", "inspect_class", "invoke_method", "reset"],
       "assessment_ref": null,
-      "hints": [
-        "animal1.speak() prints \"Animal sound\" — Animal object, Animal method.",
-        "dog1.speak() prints \"Woof\" — Dog object overrides speak().",
-        "If you have Animal ref = new Dog(); ref.speak() — prints \"Woof\" due to dynamic dispatch on actual object type."
-      ],
-      "misconception_ids": ["java.misconception.static_type_dispatch", "java.misconception.overriding_vs_overloading"],
+      "hints": ["A reference is a route to an object; its declared type and the object's class answer different questions."],
+      "misconception_ids": ["java.primitive_vs_reference", "java.overloading_vs_overriding"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "predict_output",
+      "id": "predict",
       "intent": "predict",
       "widget_id": "decision_card",
       "simulation_engine_id": "java_dispatch_v1",
-      "scored": true,
-      "objective": "Predict which class's overridden method is called through a superclass reference.",
+      "scored": false,
+      "objective": "Predict the runtime method for a superclass reference that points to a subclass object.",
       "parameters": {
-        "question": "Animal a = new Dog(); a.speak(); What prints?",
-        "options": [
-          {"id": "a", "text": "Animal sound"},
-          {"id": "b", "text": "Woof"},
-          {"id": "c", "text": "Compile error"},
-          {"id": "d", "text": "Runtime error"}
+        "classes": [
+          {"name": "Animal", "super": null, "methods": [{"name": "speak", "class": "Animal"}]},
+          {"name": "Dog", "super": "Animal", "methods": [{"name": "speak", "class": "Dog"}]}
         ],
-        "correct_index": 1,
-        "expected_answer": "Woof"
+        "objects": [{"id": "dog1", "class": "Dog", "fields": {}}],
+        "reference_bindings": {"animal": {"static_type": "Animal", "object_id": "dog1"}},
+        "question": "Animal animal = new Dog(); animal.speak(); What should the dispatch trace show?",
+        "options": [
+          {"id": "animal", "text": "Animal.speak"},
+          {"id": "dog", "text": "Dog.speak"},
+          {"id": "error", "text": "No method can be selected"}
+        ]
       },
-      "allowed_actions": ["select_option", "submit"],
-      "assessment_ref": "java.references.dispatch.vertical.01.predict.assess",
-      "hints": [
-        "a is declared as Animal but actually holds a Dog object.",
-        "Method overriding uses dynamic dispatch — the actual object's class determines which method runs.",
-        "Dog overrides speak(), so \"Woof\" prints."
-      ],
-      "misconception_ids": ["java.misconception.static_type_dispatch"],
+      "allowed_actions": ["invoke_method", "inspect", "reset"],
+      "assessment_ref": null,
+      "hints": ["The call is legal through Animal, then the override is selected from the Dog object."],
+      "misconception_ids": ["java.overloading_vs_overriding"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "coding_workshop",
+      "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Implement a Java class hierarchy with method overriding and demonstrate dynamic dispatch.",
-      "parameters": {
-        "starter_code": "class Shape {\n    double area() { return 0; }\n}\n\nclass Circle extends Shape {\n    double radius;\n    Circle(double r) { radius = r; }\n    // TODO: Override area() to return Math.PI * radius * radius\n}\n\nclass Rectangle extends Shape {\n    double width, height;\n    Rectangle(double w, double h) { width = w; height = h; }\n    // TODO: Override area() to return width * height\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Shape[] shapes = {new Circle(5), new Rectangle(4, 3)};\n        for (Shape s : shapes) {\n            System.out.println(s.area());\n        }\n    }\n}",
-        "language": "java",
-        "test_cases": [
-          {"input": [], "expected": "78.53981633974483\\n12.0"}
-        ]
-      },
+      "objective": "Construct a Java Shape hierarchy and use one base reference to call overridden methods.",
+      "parameters": {},
       "allowed_actions": ["write_code", "run_tests", "submit"],
-      "assessment_ref": "java.references.dispatch.vertical.01.dispatch.assess",
-      "hints": [
-        "Override area() in Circle: return Math.PI * radius * radius;",
-        "Override area() in Rectangle: return width * height;",
-        "The Shape[] array holds references; s.area() dispatches to the actual object's method at runtime."
-      ],
-      "misconception_ids": ["java.misconception.static_type_dispatch", "java.misconception.overriding_is_overloading"],
+      "assessment_ref": "java.references.dispatch.vertical.01.construct.v2",
+      "hints": ["Keep the base method signature unchanged in each subclass; the actual object supplies the implementation."],
+      "misconception_ids": ["java.overloading_vs_overriding"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "debugging_arena",
+      "id": "debug",
       "intent": "debug",
+      "widget_id": "memory_layout",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Debug a null reference before it reaches a method call.",
+      "parameters": {
+        "stack": [
+          {"name": "label", "value": "null", "address": "frame:label"}
+        ],
+        "heap": [],
+        "source": "String label = null;\nSystem.out.println(label.length());",
+        "repair_prompt": "Choose whether to initialize label, guard the call, or explain the null state before calling length()."
+      },
+      "allowed_actions": ["inspect", "select_repair", "reset"],
+      "assessment_ref": null,
+      "hints": ["A null reference has no object whose method can run. Make the state safe before dereferencing."],
+      "misconception_ids": ["java.primitive_vs_reference"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
-      "scored": true,
-      "objective": "Find and fix the NullPointerException bug.",
+      "scored": false,
+      "objective": "Transfer reference and dispatch reasoning to a notification hierarchy.",
       "parameters": {
-        "buggy_code": "public class Main {\n    public static void main(String[] args) {\n        String s = null;\n        System.out.println(s.length());  // BUG: NullPointerException\n    }\n}",
-        "language": "java",
-        "expected_failure": "NullPointerException at s.length()"
+        "starter_code": "class Notification { void send() { System.out.println(\"generic\"); } }\nclass Email extends Notification {\n  // Override send with email-specific output.\n}\npublic class Main {\n  public static void main(String[] args) {\n    Notification n = new Email();\n    n.send();\n  }\n}",
+        "task": "Add the override and write one sentence distinguishing the reference type from the object type.",
+        "focus": "polymorphism in a service-style domain"
       },
-      "allowed_actions": ["write_code", "run_tests", "submit"],
-      "assessment_ref": "java.references.dispatch.vertical.01.debug.assess",
-      "hints": [
-        "s is null — it doesn't refer to any String object.",
-        "Calling a method on null throws NullPointerException.",
-        "Check for null before calling methods: if (s != null) { s.length(); }"
-      ],
-      "misconception_ids": ["java.misconception.null_reference"],
+      "allowed_actions": ["write_code", "run_tests", "write_explanation", "reset"],
+      "assessment_ref": null,
+      "hints": ["The base reference is enough to call send(); Email determines the overridden behavior."],
+      "misconception_ids": ["java.overloading_vs_overriding"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assessment_arena",
-      "intent": "assessment",
+      "id": "retrieve",
+      "intent": "retrieve",
       "widget_id": "decision_card",
       "simulation_engine_id": null,
-      "scored": true,
-      "objective": "Demonstrate independent understanding of Java references and dispatch.",
+      "scored": false,
+      "objective": "Retrieve the safe order for reasoning about a Java method call.",
       "parameters": {
-        "questions": [
-          {
-            "id": "q1",
-            "question": "Animal a = new Dog(); a.speak() — which speak() runs?",
-            "options": [
-              "Animal.speak()",
-              "Dog.speak()",
-              "Both",
-              "Compile error"
-            ],
-            "correct_index": 1,
-            "explanation": "Dynamic dispatch uses the actual object type (Dog), not the reference type (Animal)."
-          },
-          {
-            "id": "q2",
-            "question": "What does a Java object variable hold?",
-            "options": [
-              "The object itself",
-              "A reference (memory address) to the object",
-              "A copy of the object",
-              "Nothing"
-            ],
-            "correct_index": 1,
-            "explanation": "Java object variables hold references to heap objects."
-          }
-        ]
+        "question": "When you see ref.method(), which two questions should you ask first?",
+        "options": [
+          {"id": "two_types", "text": "What can the reference type call, and what object type receives the call?"},
+          {"id": "memory_only", "text": "What is the variable's memory address only?"},
+          {"id": "name_only", "text": "What is the variable name and how long is it?"}
+        ],
+        "delay_label": "Recall before reopening the dispatch trace"
       },
-      "allowed_actions": ["select_option", "submit"],
-      "assessment_ref": "java.references.dispatch.vertical.01.assessment.assess",
-      "hints": [],
-      "misconception_ids": [],
+      "allowed_actions": ["select_option", "reset"],
+      "assessment_ref": null,
+      "hints": ["Static access and runtime dispatch are separate steps in the reasoning chain."],
+      "misconception_ids": ["java.overloading_vs_overriding"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
-  "misconception_ids": [
-    "java.misconception.reference_holds_object",
-    "java.misconception.overriding_is_overloading",
-    "java.misconception.static_type_dispatch",
-    "java.misconception.null_reference"
-  ],
+  "misconception_ids": ["java.primitive_vs_reference", "java.overloading_vs_overriding"],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "java.classes_objects_java",
-    "objective_hint": "Java Object References and Method Dispatch",
+    "objective_hint": "Java References and Dynamic Dispatch",
     "repair_suitable": true,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
-  "prerequisites": [
-    "java.classes_objects_java",
-    "java.methods_01"
-  ]
+  "prerequisites": ["java.classes_objects_java", "java.methods_01"]
 }

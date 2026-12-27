@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "computational_thinking.conditional_execution.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "coding.conditionals",
   "title": "Conditional Execution: if / else",
   "estimated_minutes": 20,
@@ -138,6 +138,28 @@
       "personalization_metadata": {}
     },
     {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Break the boundary case in an age check and identify why age 18 must enter the adult branch.",
+      "parameters": {
+        "question": "The rule uses age > 18. For age = 18, what is the bug?",
+        "options": [
+          {"id": "a", "text": "The boundary is excluded; use age >= 18"},
+          {"id": "b", "text": "The else branch should be removed"},
+          {"id": "c", "text": "The comparison must use age < 18"}
+        ]
+      },
+      "allowed_actions": ["select_option"],
+      "assessment_ref": null,
+      "hints": ["Test the smallest input that should pass: exactly 18."],
+      "misconception_ids": ["conditional.strict_boundary"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
       "id": "transfer",
       "intent": "transfer",
       "widget_id": "code_sandbox",
@@ -158,6 +180,28 @@
         "Use >= 18 for the adult check; the else covers everyone younger."
       ],
       "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Retrieve the branch rule after a gap by classifying boundary and non-boundary inputs.",
+      "parameters": {
+        "question": "For if score >= 60, which input follows the then branch?",
+        "options": [
+          {"id": "a", "text": "59"},
+          {"id": "b", "text": "60"},
+          {"id": "c", "text": "-1"}
+        ]
+      },
+      "allowed_actions": ["select_option"],
+      "assessment_ref": null,
+      "hints": ["The equality sign includes the boundary itself."],
+      "misconception_ids": ["conditional.strict_boundary"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }

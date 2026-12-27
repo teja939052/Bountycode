@@ -1,83 +1,148 @@
 {
   "schema_version": 1,
   "lesson_id": "java.methods.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "java.classes_objects_java",
-  "title": "Java Methods \u2014 Definition and Invocation",
-  "estimated_minutes": 15,
+  "title": "Java Methods — Parameters, Returns and Calls",
+  "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Trace method call and return value",
+      "objective": "Trace how arguments enter a method and how the returned value becomes the caller's value.",
       "parameters": {
         "program": [
-          {
-            "op": "assign",
-            "variable": "x",
-            "expression": {
-              "kind": "literal",
-              "value": 10
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "x"
-            }
-          }
-        ]
+          {"op": "assign", "variable": "base", "expression": {"kind": "literal", "value": 4}},
+          {"op": "assign", "variable": "extra", "expression": {"kind": "literal", "value": 3}},
+          {"op": "assign", "variable": "total", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "base"}, "right": {"kind": "variable", "name": "extra"}}},
+          {"op": "print", "expression": {"kind": "variable", "name": "total"}}
+        ],
+        "call_frame": {"method": "add", "parameters": ["base", "extra"], "return_value": "total"}
       },
-      "allowed_actions": [
-        "step_forward",
-        "step_backward"
-      ],
+      "allowed_actions": ["step_forward", "step_backward", "reset"],
       "assessment_ref": null,
-      "hints": [
-        "Follow the simulation step by step to understand the concept."
-      ],
-      "misconception_ids": [],
+      "hints": ["A parameter receives the argument; return sends a value back to the caller."],
+      "misconception_ids": ["java.pass_by_value"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict whether a method call changes the caller's variable when the method returns a new value.",
+      "parameters": {
+        "question": "int result = add(4, 3); where add returns a + b. What should result hold?",
+        "options": [
+          {"id": "seven", "text": "7, the value returned by add"},
+          {"id": "four", "text": "4, because parameters cannot be used in expressions"},
+          {"id": "void", "text": "Nothing, because every method call is void"}
+        ],
+        "reveal_mode": "after_student_choice"
+      },
+      "allowed_actions": ["select_option", "inspect", "reset"],
+      "assessment_ref": null,
+      "hints": ["The caller can store the expression value produced by a non-void method."],
+      "misconception_ids": ["java.pass_by_value"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Write methods with parameters and return values",
+      "objective": "Implement a Java method with parameters and a return value, then call it from main.",
       "parameters": {},
-      "allowed_actions": [
-        "run_tests",
-        "submit"
-      ],
-      "assessment_ref": "java.methods.01.assess",
-      "hints": [],
-      "misconception_ids": [],
+      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "assessment_ref": "java.methods.01.construct.v2",
+      "hints": ["Write the return type and parameter list first; return the computed value instead of printing inside the method."],
+      "misconception_ids": ["java.pass_by_value"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Locate the method-call mistake that discards a return value.",
+      "parameters": {
+        "program": [
+          {"op": "assign", "variable": "answer", "expression": {"kind": "literal", "value": 0}},
+          {"op": "assign", "variable": "computed", "expression": {"kind": "literal", "value": 12}},
+          {"op": "print", "expression": {"kind": "variable", "name": "answer"}}
+        ],
+        "buggy_line": "add(5, 7);",
+        "repair_prompt": "Trace where the return value must be assigned so the caller can print it."
+      },
+      "allowed_actions": ["step_forward", "step_backward", "inspect", "reset"],
+      "assessment_ref": null,
+      "hints": ["Calling a non-void method and ignoring its result is different from assigning that result."],
+      "misconception_ids": ["java.pass_by_value"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Transfer the method model to a validation helper that returns a boolean.",
+      "parameters": {
+        "starter_code": "public class Main {\n  static boolean isPassing(int score) {\n    // Return whether score reaches the passing threshold.\n    return false;\n  }\n\n  public static void main(String[] args) {\n    System.out.println(isPassing(72));\n  }\n}",
+        "task": "Replace the placeholder return with a condition that works for both passing and failing scores.",
+        "focus": "return values can be booleans, not only numbers"
+      },
+      "allowed_actions": ["write_code", "run_tests", "reset"],
+      "assessment_ref": null,
+      "hints": ["The method should return the comparison itself; main decides how to display it."],
+      "misconception_ids": ["java.pass_by_value"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Retrieve the difference between returning a value and printing a value.",
+      "parameters": {
+        "question": "What does return do inside a non-void Java method?",
+        "options": [
+          {"id": "send", "text": "Sends a value back to the caller and ends that method call"},
+          {"id": "screen", "text": "Always prints the value to the console"},
+          {"id": "loop", "text": "Repeats the method until the value changes"}
+        ],
+        "delay_label": "Recall before viewing the trace again"
+      },
+      "allowed_actions": ["select_option", "reset"],
+      "assessment_ref": null,
+      "hints": ["Printing is an output side effect; returning is how a method produces a caller-visible value."],
+      "misconception_ids": ["java.pass_by_value"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
-  "misconception_ids": [],
+  "misconception_ids": ["java.pass_by_value"],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "java.classes_objects_java",
-    "objective_hint": "method definition",
-    "misconception_reference": null,
-    "hint_reference": null,
-    "repair_suitable": false,
+    "objective_hint": "Java Methods — Parameters, Returns and Calls",
+    "repair_suitable": true,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true,
-    "authored_prerequisite_lesson_ids": [
-      "java.classes.objects.02"
-    ]
+    "independent_assessment_eligible": true
   },
-  "prerequisites": []
+  "prerequisites": ["java.classes_objects_java"]
 }

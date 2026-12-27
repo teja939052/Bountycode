@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "coding.variables.intro.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "coding.variables",
   "title": "Variables and Assignment",
   "estimated_minutes": 15,
@@ -145,6 +145,89 @@
       "assessment_ref": "coding.variables.intro.01.assess",
       "hints": [],
       "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Break the mistaken belief that assignment keeps two variables linked: trace the stale copy and locate the misconception.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "a",
+            "expression": {"kind": "literal", "value": 4}
+          },
+          {
+            "op": "assign",
+            "variable": "b",
+            "expression": {"kind": "variable", "name": "a"}
+          },
+          {
+            "op": "assign",
+            "variable": "a",
+            "expression": {"kind": "literal", "value": 7}
+          },
+          {
+            "op": "print",
+            "expression": {"kind": "variable", "name": "b"}
+          }
+        ]
+      },
+      "allowed_actions": ["step_forward", "step_backward", "reset"],
+      "assessment_ref": null,
+      "hints": [
+        "b received a value when it was assigned; it is not an alias for a.",
+        "The final print reads b, not the later value of a."
+      ],
+      "misconception_ids": ["ct.assignment_permanent_relationship"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Transfer assignment to a small billing example by storing a subtotal, changing a discount and explaining which value stays unchanged.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "subtotal = 800\ndiscounted = subtotal\n# change subtotal, then print both values\n",
+        "test_cases": []
+      },
+      "allowed_actions": ["write_code", "submit"],
+      "assessment_ref": null,
+      "hints": [
+        "Treat the assignment as a value copy, then state why discounted does not change by itself."
+      ],
+      "misconception_ids": ["ct.assignment_permanent_relationship"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Retrieve the rule after a short gap: predict the copied value before seeing the trace.",
+      "parameters": {
+        "question": "x = 3; y = x; x = 10. What does y contain?",
+        "options": [
+          {"id": "a", "text": "3"},
+          {"id": "b", "text": "10"},
+          {"id": "c", "text": "It depends on the print order"}
+        ]
+      },
+      "allowed_actions": ["select_option"],
+      "assessment_ref": null,
+      "hints": ["Assignment copies the current value; it does not create a live link."],
+      "misconception_ids": ["ct.assignment_permanent_relationship"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }

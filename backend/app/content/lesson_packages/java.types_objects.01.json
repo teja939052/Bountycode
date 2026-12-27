@@ -1,94 +1,148 @@
 {
   "schema_version": 1,
   "lesson_id": "java.types_objects.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "java.classes_objects_java",
   "title": "Java: Primitive Types vs Object References",
-  "estimated_minutes": 25,
+  "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "decision_card",
+      "widget_id": "memory_layout",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "int is a primitive holding a value; String is a reference to an object.",
+      "objective": "Separate a primitive value from a reference that points to an object.",
       "parameters": {
-        "question": "A String variable holds ____.",
-        "options": [
-          {
-            "id": "a",
-            "text": "a reference to a String object"
-          },
-          {
-            "id": "b",
-            "text": "the characters directly"
-          }
+        "stack": [
+          {"name": "count", "value": "2 (primitive)", "address": "frame:count"},
+          {"name": "word", "value": "ref → 0x1000", "address": "frame:word"}
+        ],
+        "heap": [
+          {"name": "String#1", "value": "\"hi\"", "address": "0x1000", "referencedBy": ["word"]}
         ]
       },
-      "allowed_actions": [
-        "select_option"
-      ],
+      "allowed_actions": ["inspect", "reset"],
       "assessment_ref": null,
-      "hints": [
-        "Primitive types hold values; class types hold references."
-      ],
-      "misconception_ids": [],
+      "hints": ["A primitive stores its value in the variable; an object variable stores a reference to an object."],
+      "misconception_ids": ["java.primitive_vs_reference"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict how many String objects: String a = \"hi\"; String b = a;",
+      "objective": "Predict what changes when two variables share one String reference.",
       "parameters": {
-        "question": "Objects =",
-        "expected": 1
+        "question": "After String a = \"hi\"; String b = a;, how many String objects are referenced?",
+        "options": [
+          {"id": "one", "text": "One object, with two references to it"},
+          {"id": "two", "text": "Two objects, one for each variable"},
+          {"id": "none", "text": "No object until a method is called"}
+        ],
+        "reveal_mode": "after_student_choice"
       },
-      "allowed_actions": [
-        "enter_value",
-        "submit"
-      ],
+      "allowed_actions": ["select_option", "inspect", "reset"],
       "assessment_ref": null,
-      "hints": [
-        "b copies the reference, not a new object."
-      ],
-      "misconception_ids": [],
+      "hints": ["Assignment copies the reference value; it does not clone the object."],
+      "misconception_ids": ["java.primitive_vs_reference"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "apply",
+      "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Write Java code declaring an int and a String and printing both.",
+      "objective": "Write a Java program that declares a primitive and an object reference, then prints observable values.",
       "parameters": {},
-      "allowed_actions": [
-        "write_code",
-        "submit"
-      ],
-      "assessment_ref": "java.types_objects.01.assess",
-      "hints": [
-        "int x = 5; String s = \"hi\";"
-      ],
-      "misconception_ids": [],
+      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "assessment_ref": "java.types_objects.01.construct.v2",
+      "hints": ["Use an int for a primitive and a String for an object reference. Keep the output explicit."],
+      "misconception_ids": ["java.primitive_vs_reference"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "memory_layout",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Debug an aliasing explanation without confusing reassignment with object mutation.",
+      "parameters": {
+        "stack": [
+          {"name": "first", "value": "ref → 0x1004 (after reassignment)", "address": "frame:first"},
+          {"name": "second", "value": "ref → 0x1000", "address": "frame:second"}
+        ],
+        "heap": [
+          {"name": "String#ready", "value": "\"ready\"", "address": "0x1000", "referencedBy": ["second"]},
+          {"name": "String#go", "value": "\"go\"", "address": "0x1004", "referencedBy": ["first"]}
+        ],
+        "source": "String first = new String(\"ready\");\nString second = first;\nfirst = \"go\";"
+      },
+      "allowed_actions": ["inspect", "step_forward", "step_backward", "reset"],
+      "assessment_ref": null,
+      "hints": ["Reassigning first changes first's reference; it does not move second."],
+      "misconception_ids": ["java.primitive_vs_reference"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Apply the value-versus-reference distinction to a small Student object scenario.",
+      "parameters": {
+        "starter_code": "class Student { String name; }\n\npublic class Main {\n  public static void main(String[] args) {\n    Student a = new Student();\n    Student b = a;\n    // Predict what a.name observes after b.name is assigned.\n  }\n}",
+        "task": "Add one assignment and one print statement, then explain why both references observe the same field.",
+        "allowed_actions_after_run": ["inspect_output", "write_explanation"]
+      },
+      "allowed_actions": ["write_code", "run_tests", "reset"],
+      "assessment_ref": null,
+      "hints": ["Both variables point to the same Student object until one reference is reassigned."],
+      "misconception_ids": ["java.primitive_vs_reference"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Retrieve the rule that predicts whether assignment copies a value or a reference.",
+      "parameters": {
+        "question": "Which rule should you use when reading Java assignment code?",
+        "options": [
+          {"id": "primitive", "text": "Primitive assignment copies a value; object assignment copies a reference"},
+          {"id": "clone", "text": "Every assignment clones the object"},
+          {"id": "address", "text": "Primitive variables always store heap addresses"}
+        ],
+        "delay_label": "Recall before reopening the explanation"
+      },
+      "allowed_actions": ["select_option", "reset"],
+      "assessment_ref": null,
+      "hints": ["Start by asking whether the declared type is primitive or a class type."],
+      "misconception_ids": ["java.primitive_vs_reference"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
-  "misconception_ids": [],
+  "misconception_ids": ["java.primitive_vs_reference"],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "java.classes_objects_java",
     "objective_hint": "Java: Primitive Types vs Object References",
-    "repair_suitable": false,
+    "repair_suitable": true,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "c.loops.for.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "coding.for_loops",
   "title": "C for Loops",
   "estimated_minutes": 20,
@@ -86,6 +86,77 @@
       "assessment_ref": "c.loops.for.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Break an off-by-one loop and trace why i <= 3 reads one iteration too many.",
+      "parameters": {
+        "program": [
+          {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 0}},
+          {"op": "branch", "condition": {"kind": "binary", "operator": "<=", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "literal", "value": 3}}, "if_true": 2, "if_false": 5},
+          {"op": "print", "expression": {"kind": "variable", "name": "i"}},
+          {"op": "assign", "variable": "i", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "literal", "value": 1}}},
+          {"op": "jump", "target": 1},
+          {"op": "halt"}
+        ],
+        "question": "For i = 0; i <= 3; i++, how many iterations run?",
+        "options": [
+          {"id": "a", "text": "3"},
+          {"id": "b", "text": "4"},
+          {"id": "c", "text": "It never stops"}
+        ]
+      },
+      "allowed_actions": ["select_option"],
+      "assessment_ref": null,
+      "hints": ["The boundary value 3 is included by <=; count 0, 1, 2 and 3."],
+      "misconception_ids": ["c.loops.off_by_one"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Transfer loop boundaries to printing the indexes of a four-element array exactly once.",
+      "parameters": {
+        "language": "c",
+        "starter_code": "int values[4] = {2, 4, 6, 8};\nfor (int i = 0; i < 4; i++) {\n    // print i and values[i]\n}\n",
+        "test_cases": []
+      },
+      "allowed_actions": ["write_code", "submit"],
+      "assessment_ref": null,
+      "hints": ["Start at zero and stop before four."],
+      "misconception_ids": ["c.loops.off_by_one"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Retrieve the loop execution order after a gap.",
+      "parameters": {
+        "question": "What happens after a for-loop body finishes?",
+        "options": [
+          {"id": "a", "text": "The update runs, then the condition is checked"},
+          {"id": "b", "text": "The body runs again without checking"},
+          {"id": "c", "text": "The initialization runs again"}
+        ]
+      },
+      "allowed_actions": ["select_option"],
+      "assessment_ref": null,
+      "hints": ["A for loop updates its counter before the next condition check."],
+      "misconception_ids": ["c.loops.update_order"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }

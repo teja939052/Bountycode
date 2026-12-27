@@ -155,6 +155,10 @@ WIDGET_CAPABILITY_CONTRACTS = {
         "empty_check_fields": ["initial_values"],
         "supported_intents": ["discover", "predict", "construct"],
     },
+    "memory_layout": {
+        "required_params": ["stack", "heap"],
+        "supported_intents": ["discover", "predict", "debug", "construct"],
+    },
     "data_structure_lab": {
         "required_params": ["structure", "operation"],
         "supported_intents": ["discover", "predict", "construct"],

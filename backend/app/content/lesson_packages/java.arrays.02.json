@@ -1,96 +1,146 @@
 {
   "schema_version": 1,
   "lesson_id": "java.arrays.02",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "coding.arrays",
-  "title": "Java Arrays \u2014 Declaration and Access",
-  "estimated_minutes": 15,
+  "title": "Java Arrays — Indexes, Loops and Boundaries",
+  "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "array_lab",
-      "simulation_engine_id": null,
+      "widget_id": "array_manipulation",
+      "simulation_engine_id": "array_algorithm_v1",
       "scored": false,
-      "objective": "Observe fixed-size array indexing",
-      "parameters": {
-        "algorithm": "traverse",
-        "array": [
-          5,
-          10,
-          15,
-          20,
-          25
-        ]
-      },
-      "allowed_actions": [
-        "step_forward",
-        "step_backward"
-      ],
+      "objective": "Observe how an index selects one array cell and how a traversal moves through the array.",
+      "parameters": {"array": [12, 7, 19, 4], "algorithm": "traverse", "pointers": {"index": 0}},
+      "allowed_actions": ["move_pointer", "inspect", "reset"],
       "assessment_ref": null,
-      "hints": [
-        "Follow the simulation step by step to understand the concept."
-      ],
-      "misconception_ids": [],
+      "hints": ["The first cell is index 0; each move changes the index, not the array length."],
+      "misconception_ids": ["prog.off_by_one"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Predict which branch a Java loop takes before it reaches the array boundary.",
+      "parameters": {
+        "program": [
+          {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 0}},
+          {"op": "assign", "variable": "limit", "expression": {"kind": "literal", "value": 3}},
+          {"op": "branch", "condition": {"kind": "binary", "operator": "<", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "variable", "name": "limit"}}, "if_true": 3, "if_false": 5},
+          {"op": "print", "expression": {"kind": "variable", "name": "i"}},
+          {"op": "jump", "target": 5},
+          {"op": "halt"}
+        ],
+        "language_note": "Java uses i < values.length for a safe zero-based traversal."
+      },
+      "allowed_actions": ["step_forward", "step_backward", "reset"],
+      "assessment_ref": null,
+      "hints": ["With length 3, valid indexes are 0, 1 and 2; index 3 is outside the array."],
+      "misconception_ids": ["prog.off_by_one"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a Java loop that visits every array element exactly once and computes an aggregate.",
+      "parameters": {},
+      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "assessment_ref": "java.arrays.02.construct.v2",
+      "hints": ["Start at index 0 and stop before values.length. Do not use <= for the upper bound."],
+      "misconception_ids": ["prog.off_by_one"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "debug",
       "intent": "debug",
-      "widget_id": "array_lab",
-      "simulation_engine_id": null,
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Identify ArrayIndexOutOfBoundsException",
+      "objective": "Find the boundary mistake that reads one cell past the end of a Java array.",
       "parameters": {
-        "algorithm": "traverse",
-        "array": [
-          5,
-          10,
-          15
-        ]
+        "program": [
+          {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 0}},
+          {"op": "assign", "variable": "length", "expression": {"kind": "literal", "value": 4}},
+          {"op": "branch", "condition": {"kind": "binary", "operator": "<=", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "variable", "name": "length"}}, "if_true": 3, "if_false": 6},
+          {"op": "print", "expression": {"kind": "variable", "name": "i"}},
+          {"op": "assign", "variable": "i", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "literal", "value": 1}}},
+          {"op": "jump", "target": 2},
+          {"op": "halt"}
+        ],
+        "array": [12, 7, 19, 4],
+        "buggy_code": "int[] values = {12, 7, 19, 4};\nfor (int i = 0; i <= values.length; i++) {\n  System.out.println(values[i]);\n}",
+        "symptom": "The traversal eventually requests an index that the array does not contain.",
+        "repair_prompt": "Change only the loop condition and trace the final valid index."
       },
-      "allowed_actions": [
-        "step_forward",
-        "step_backward"
-      ],
+      "allowed_actions": ["inspect", "select_range", "trace", "reset"],
       "assessment_ref": null,
-      "hints": [],
-      "misconception_ids": [
-        "java.arrays.out_of_bounds"
-      ],
+      "hints": ["length is a count; the last index is length - 1. Stop before length."],
+      "misconception_ids": ["prog.off_by_one"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
-      "intent": "construct",
+      "id": "transfer",
+      "intent": "transfer",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
-      "scored": true,
-      "objective": "Declare and access Java arrays",
-      "parameters": {},
-      "allowed_actions": [
-        "run_tests",
-        "submit"
-      ],
-      "assessment_ref": "java.arrays.02.assess",
-      "hints": [],
-      "misconception_ids": [],
+      "scored": false,
+      "objective": "Transfer safe traversal to a search that stops early when a matching value is found.",
+      "parameters": {
+        "starter_code": "int[] scores = {42, 58, 71, 63};\nboolean found = false;\n// Traverse safely and set found when score 71 is reached.",
+        "task": "Add the loop and the boundary-safe condition. Explain why a break is safe after a match.",
+        "focus": "array traversal plus conditional exit"
+      },
+      "allowed_actions": ["write_code", "run_tests", "write_explanation", "reset"],
+      "assessment_ref": null,
+      "hints": ["Use i < scores.length, then compare scores[i] with 71 before deciding whether to stop."],
+      "misconception_ids": ["prog.off_by_one"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Retrieve the array-boundary rule without reopening the worked example.",
+      "parameters": {
+        "question": "Which condition visits every valid index of an array called values?",
+        "options": [
+          {"id": "safe", "text": "i >= 0 && i < values.length"},
+          {"id": "too_far", "text": "i <= values.length"},
+          {"id": "one_based", "text": "i > 0 && i <= values.length"}
+        ],
+        "delay_label": "Recall after a short break"
+      },
+      "allowed_actions": ["select_option", "reset"],
+      "assessment_ref": null,
+      "hints": ["Zero is a valid first index; length itself is not a valid index."],
+      "misconception_ids": ["java.misconception.off_by_one"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
-  "misconception_ids": [],
+  "misconception_ids": ["prog.off_by_one"],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
-    "canonical_skill": "java.arrays",
-    "objective_hint": "fixed-size array",
-    "misconception_reference": null,
-    "hint_reference": null,
-    "repair_suitable": false,
+    "canonical_skill": "coding.arrays",
+    "objective_hint": "Java Arrays — Indexes, Loops and Boundaries",
+    "repair_suitable": true,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },

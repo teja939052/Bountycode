@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "dsa.arrays.two_pointers.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "dsa.two_pointers",
   "title": "Two Pointers",
   "estimated_minutes": 20,
@@ -150,6 +150,71 @@
       "assessment_ref": "dsa.arrays.two_pointers.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "array_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Break the two-pointer invariant with an incorrect pointer move and identify the first repeated state.",
+      "parameters": {
+        "algorithm": "two_pointers",
+        "array": [1, 2, 3, 4, 5],
+        "question": "If left and right both move right after a mismatch, what can be skipped?",
+        "options": [
+          {"id": "a", "text": "A possible pair at the new right boundary"},
+          {"id": "b", "text": "Nothing; both moves are always safe"},
+          {"id": "c", "text": "The array length"}
+        ]
+      },
+      "allowed_actions": ["step_forward", "step_backward", "reset", "select_option"],
+      "assessment_ref": null,
+      "hints": ["A pointer move is justified only by the invariant and the sortedness assumption."],
+      "misconception_ids": ["dsa.two_pointers.unjustified_move"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Transfer two-pointer reasoning to checking whether a sorted array contains a pair with a target sum.",
+      "parameters": {
+        "language": "python",
+        "starter_code": "def has_pair(values, target):\n    # move left and right using the sorted order\n    pass\n",
+        "test_cases": []
+      },
+      "allowed_actions": ["write_code", "submit"],
+      "assessment_ref": null,
+      "hints": ["If the current sum is too small, move left; if it is too large, move right."],
+      "misconception_ids": ["dsa.two_pointers.unjustified_move"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Retrieve the pointer invariant after a gap.",
+      "parameters": {
+        "question": "In a sorted pair-sum search, what does moving left rightward do to the current sum?",
+        "options": [
+          {"id": "a", "text": "It can increase the sum"},
+          {"id": "b", "text": "It always decreases the sum"},
+          {"id": "c", "text": "It changes the target"}
+        ]
+      },
+      "allowed_actions": ["select_option"],
+      "assessment_ref": null,
+      "hints": ["The array is sorted, so a larger left value cannot lower the sum."],
+      "misconception_ids": ["dsa.two_pointers.unjustified_move"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }

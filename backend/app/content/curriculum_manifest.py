@@ -89,6 +89,7 @@ WIDGET_TYPES = (
     "constraint_puzzle",    # assign entities under constraints
     "memory_pointer",       # inspect and dereference memory addresses
     "sorting_lab",          # interactive sorting laboratory
+    "memory_layout",        # inspect stack references and heap objects
     "execution_lab",        # variables, conditions, loops, functions, pseudocode
     "memory_lab",           # pointers, references, allocation, scope
     "array_lab",            # traversal, insertion, deletion, two pointers, sliding window

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "c.arrays.bounds.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "c.arrays_c",
   "title": "C Arrays \u2014 Bounds and Indexing",
   "estimated_minutes": 15,
@@ -33,6 +33,28 @@
         "Follow the simulation step by step to understand the concept."
       ],
       "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the final valid index before stepping through an array of length five.",
+      "parameters": {
+        "question": "For int values[5], which index is the last valid access?",
+        "options": [
+          {"id": "a", "text": "4"},
+          {"id": "b", "text": "5"},
+          {"id": "c", "text": "6"}
+        ]
+      },
+      "allowed_actions": ["select_option"],
+      "assessment_ref": null,
+      "hints": ["C arrays start at zero, so five cells occupy indexes 0 through 4."],
+      "misconception_ids": ["c.arrays.one_based_indexing"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -78,6 +100,47 @@
       "assessment_ref": "c.arrays.bounds.01.assess",
       "hints": [],
       "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Transfer bounds reasoning to a loop that prints every element exactly once without reading past the array.",
+      "parameters": {
+        "language": "c",
+        "starter_code": "int values[4] = {8, 3, 5, 1};\nfor (int i = 0; i < 4; i++) {\n    // print values[i]\n}\n",
+        "test_cases": []
+      },
+      "allowed_actions": ["write_code", "submit"],
+      "assessment_ref": null,
+      "hints": ["Use i < 4, not i <= 4, because index 4 is outside the four cells."],
+      "misconception_ids": ["c.arrays.one_based_indexing", "c.arrays.out_of_bounds"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Retrieve zero-based bounds after a gap by choosing the safe loop condition.",
+      "parameters": {
+        "question": "For an array with n elements, which condition keeps index i safe?",
+        "options": [
+          {"id": "a", "text": "i <= n"},
+          {"id": "b", "text": "i < n"},
+          {"id": "c", "text": "i == n"}
+        ]
+      },
+      "allowed_actions": ["select_option"],
+      "assessment_ref": null,
+      "hints": ["The last valid index is n - 1, so stop before i reaches n."],
+      "misconception_ids": ["c.arrays.one_based_indexing", "c.arrays.out_of_bounds"],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
