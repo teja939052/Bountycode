@@ -62,6 +62,31 @@ describe("offline question event durability", () => {
     expect((await queue.getState("student-a")).total).toBe(0);
   });
 
+  it("creates one event-instance key and reuses it across retries", async () => {
+    let now = 0;
+    const queue = createOfflineQuestionEventQueue({
+      store: memoryStore(),
+      now: () => now,
+      makeId: () => "evt-instance-1",
+    });
+
+    const queued = await queue.enqueue("student-a", consented({ surface: "mistake_notebook" }));
+    expect(queued.idempotencyKey).toBe("offline-question:evt-instance-1");
+
+    const first = await queue.flush("student-a", async (event) => {
+      expect(event.idempotency_key).toBe("offline-question:evt-instance-1");
+      return { status: 503, message: "retry" };
+    });
+    expect(first.retried).toBe(1);
+
+    now = 1000;
+    const second = await queue.flush("student-a", async (event) => {
+      expect(event.idempotency_key).toBe("offline-question:evt-instance-1");
+      return { accepted: true };
+    });
+    expect(second.acknowledged).toBe(1);
+  });
+
   it("backs off retryable failures without losing the envelope", async () => {
     let now = 0;
     const queue = createOfflineQuestionEventQueue({ store: memoryStore(), now: () => now, makeId: () => "evt-retry" });

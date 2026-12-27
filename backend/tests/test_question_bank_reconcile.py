@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 
 import pytest
 
 from app.scripts.question_bank_reconcile import main
 from app.services.question_bank_reconcile import (
+    INVENTORY_MODE,
     MANIFEST_VERSION,
     build_reconciliation_manifest,
     parse_batch_selector,
@@ -201,3 +203,87 @@ def test_batch_selector_is_deterministic_and_bounded():
         parse_batch_selector("3", 3)
     with pytest.raises(ValueError, match="start < end"):
         parse_batch_selector("2:2", 3)
+
+
+def test_opt_in_inventory_discovers_only_unregistered_question_shapes(tmp_path):
+    data = tmp_path / "app" / "data"
+    content = tmp_path / "app" / "content"
+    data.mkdir(parents=True)
+    (data / "lessons").mkdir()
+    (content / "curriculum").mkdir(parents=True)
+
+    discovered = data / "recovered_questions.json"
+    discovered.write_text(json.dumps([_mcq("recovered-1")]), encoding="utf-8")
+    content_discovered = content / "questions" / "raw" / "recovered_bank.json"
+    content_discovered.parent.mkdir(parents=True)
+    content_discovered.write_text(
+        json.dumps({"questions": [_mcq("recovered-2", type="coding", options=None, correct_answer=None)]}),
+        encoding="utf-8",
+    )
+    lesson_json = data / "lessons" / "lesson_questions.json"
+    lesson_json.write_text(json.dumps([_mcq("lesson-1")]), encoding="utf-8")
+    curriculum_json = content / "curriculum" / "question_bank.json"
+    curriculum_json.write_text(json.dumps([_mcq("curriculum-1")]), encoding="utf-8")
+    unrelated_json = data / "unrelated.json"
+    unrelated_json.write_text(json.dumps([_mcq("unrelated-1")]), encoding="utf-8")
+    report_json = data / "questions_misc.json"
+    report_json.write_text(json.dumps({"summary": {"questions": 1}}), encoding="utf-8")
+
+    before = {
+        path: path.read_bytes()
+        for path in (discovered, content_discovered, lesson_json, curriculum_json, unrelated_json, report_json)
+    }
+    manifest = build_reconciliation_manifest(backend_root=tmp_path, inventory_mode=True)
+
+    assert manifest["mode"] == INVENTORY_MODE
+    assert manifest["scope"]["source"] == "filesystem_inventory_opt_in"
+    assert manifest["scope"]["canonical_registry_preserved"] is True
+    assert manifest["summary"]["discovered_sources"] == 2
+    assert manifest["summary"]["quarantined_sources"] == 2
+    assert manifest["summary"]["discovered_question_shaped_records"] == 2
+    assert manifest["summary"]["non_question_shape_candidates"] == 1
+    assert {row["path"] for row in manifest["sources"]} == {
+        "app/content/questions/raw/recovered_bank.json",
+        "app/data/recovered_questions.json",
+    }
+    assert all(row["decision"] == "QUARANTINE" for row in manifest["sources"])
+    assert all(row["quarantine_reason"] == "discovered_outside_canonical_registry" for row in manifest["sources"])
+    assert manifest["file_hashes"]["app/data/recovered_questions.json"] == hashlib.sha256(
+        before[discovered]
+    ).hexdigest()
+    assert manifest["sources"][0]["records"] == 1
+    assert all("options" not in row for row in manifest["sources"])
+
+    serialized = json.dumps(manifest, sort_keys=True)
+    assert "What is 20% of 50?" not in serialized
+    assert '"correct_answer"' not in serialized
+    assert "lesson-1" not in serialized
+    assert all(path.read_bytes() == payload for path, payload in before.items())
+
+
+def test_default_reconciliation_stays_registry_driven(tmp_path):
+    data = tmp_path / "app" / "data"
+    data.mkdir(parents=True)
+    candidate = data / "recovered_questions.json"
+    candidate.write_text(json.dumps([_mcq("recovered-1")]), encoding="utf-8")
+
+    manifest = build_reconciliation_manifest(backend_root=tmp_path)
+
+    assert manifest["scope"]["source"] == "question_governance.BANK_OWNERSHIP"
+    assert "app/data/recovered_questions.json" not in {row["path"] for row in manifest["source_files"]}
+    assert "records" in manifest
+
+
+def test_cli_inventory_mode_emits_quarantine_only_source_summary(tmp_path, capsys):
+    data = tmp_path / "app" / "data"
+    data.mkdir(parents=True)
+    path = data / "recovered_questions.json"
+    path.write_text(json.dumps([_mcq("cli-recovered")]), encoding="utf-8")
+
+    assert main(["--backend-root", str(tmp_path), "--inventory", "--pretty"]) == 0
+    manifest = json.loads(capsys.readouterr().out)
+
+    assert manifest["mode"] == "INVENTORY_ONLY"
+    assert manifest["summary"]["discovered_sources"] == 1
+    assert manifest["sources"][0]["decision"] == "QUARANTINE"
+    assert "What is 20% of 50?" not in json.dumps(manifest)

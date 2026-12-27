@@ -35,6 +35,10 @@ authorize database writes to live systems or promotion of unverified content.
 | 12 | Controlled branch integration | PENDING | Requires integration testing with `integration/bountycode-p0e` |
 | 13 | End-to-end release certification | PENDING | Requires real database/compiler/mobile evidence |
 | 14 | Correctness and privacy closure | COMPLETE | 98 focused backend tests pass across compiler, analytics, intelligence, visualization and idempotency; 15 focused UI tests and TypeScript pass |
+| 15 | Mistake Notebook event-instance idempotency | COMPLETE | Notebook delegates identity to the durable queue; 16 focused frontend tests prove a generated key survives a retry and is not reused as an owner/event constant |
+| 16 | Opt-in question-source recovery inventory | COMPLETE | Real filesystem scan covered 1,603 JSON files and 164 conservative unregistered sources / 85,526 question-shaped records; hash/counts only, all quarantined, no payloads or promotion; 11 focused tests pass |
+| 17 | Analytics query performance indexes | COMPLETE | Additive owner/time indexes for learning attempts, coding submissions and analytics events; 13 static PostgreSQL SQL/privacy tests pass; no live database used |
+| 18 | Native compiler evidence harness | PARTIAL | 13 tests collected: 6 real Python/contract/process tests passed and 7 explicitly skipped because gcc, g++, javac and java are unavailable; this is not native-runtime certification |
 
 ## Baseline observations
 
@@ -50,6 +54,11 @@ authorize database writes to live systems or promotion of unverified content.
 - Local PostgreSQL, Docker Desktop, and native `gcc`, `g++`, `javac`, and `java`
   runtimes were unavailable during this batch. PostgreSQL/compiler E2E remains
   pending; no live database or BountyOps system was touched.
+
+- The opt-in source inventory found 85,526 question-shaped records across 164
+  unregistered files. These are recovery evidence only: every source remains
+  quarantined until the independent correctness, provenance and contract gates
+  are satisfied. This count is not a verified-question or publication count.
 
 ## Batch 1 evidence
 

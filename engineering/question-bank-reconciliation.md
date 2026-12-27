@@ -52,6 +52,33 @@ The manifest is printed to stdout. `--output PATH` may be used to save the
 manifest as a separate evidence artifact; it never overwrites a bank unless an
 operator explicitly chooses that path.
 
+## Opt-in source inventory
+
+The default command remains governed by `question_governance.BANK_OWNERSHIP`.
+Use inventory mode only when looking for unregistered, potentially recoverable
+question sources:
+
+```powershell
+cd backend
+python -m app.scripts.question_bank_reconcile --inventory --pretty
+```
+
+Inventory mode scans only JSON below `app/data/` and `app/content/`. A file
+must have a question-bank path signal (for example `questions`, `bank`,
+`placement`, `coding`, `dsa`, `aptitude`, `sql`, or `interview`), must not be
+under excluded lesson/curriculum/report paths, and must use the existing bank
+container shape: a JSON list or an object with a `questions` list. Records are
+counted as question-shaped only when they have a non-empty `id`, a prompt/text
+alias, and a supported question type. This is shape evidence, not a trust
+decision.
+
+The inventory output contains relative source paths, exact SHA-256 hashes,
+container/shape labels, and counts only. It never emits question payloads,
+answers, options, tests, or record IDs. Every discovered source is marked
+`QUARANTINE`; the mode never serves, promotes, rewrites, or registers content.
+Lesson packages, curriculum JSON, reports, and other non-bank-shaped files are
+not discovered. `--inventory` cannot be combined with `--bank`.
+
 ## Decision and trust boundary
 
 This manifest never promotes, deletes, rewrites, or publishes a question. A

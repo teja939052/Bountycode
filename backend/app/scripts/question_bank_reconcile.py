@@ -45,6 +45,16 @@ def _parser() -> argparse.ArgumentParser:
         help="also include offline pipeline artifacts from the governance inventory",
     )
     parser.add_argument(
+        "--inventory",
+        "--inventory-mode",
+        action="store_true",
+        dest="inventory_mode",
+        help=(
+            "opt-in discovery of unregistered question-shaped JSON under app/data and app/content; "
+            "emits hashes/counts only and quarantines every discovered source"
+        ),
+    )
+    parser.add_argument(
         "--batch-size",
         type=int,
         default=500,
@@ -70,6 +80,8 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
+    if args.inventory_mode and args.banks:
+        parser.error("--inventory cannot be combined with --bank")
     try:
         manifest = build_reconciliation_manifest(
             args.banks,
@@ -77,6 +89,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             batch_size=args.batch_size,
             batch_selector=args.batch_selector,
             include_offline_artifacts=args.include_offline_artifacts,
+            inventory_mode=args.inventory_mode,
         )
     except (OSError, ValueError, RuntimeError) as exc:
         parser.error(str(exc))

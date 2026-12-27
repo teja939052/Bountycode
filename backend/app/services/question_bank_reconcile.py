@@ -14,6 +14,7 @@ eligible to serve students.
 from __future__ import annotations
 
 from collections import defaultdict
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -23,6 +24,7 @@ from app.services.question_bank_audit import (
     DEFAULT_BATCH_SIZE,
     audit_question_banks,
     content_fingerprint,
+    governed_bank_specs,
     iter_batches,
 )
 from app.services.question_release import normalize_question
@@ -32,12 +34,303 @@ MANIFEST_VERSION = "question-bank-reconciliation.v1"
 POLICY_VERSION = "question-bank-reconciliation-policy.v1"
 ALL_BATCHES = "all"
 
+# Inventory is deliberately a separate, opt-in projection.  It is not a second
+# bank registry and it never feeds question_store or a release operation.
+INVENTORY_MODE = "INVENTORY_ONLY"
+_INVENTORY_ROOTS = ("app/data", "app/content")
+_INVENTORY_PATH_SIGNALS = frozenset(
+    {
+        "aptitude",
+        "bank",
+        "banks",
+        "candidate",
+        "candidates",
+        "coding",
+        "dsa",
+        "interview",
+        "leetcode",
+        "mcq",
+        "placement",
+        "problem",
+        "problems",
+        "question",
+        "questions",
+        "quiz",
+        "reasoning",
+        "release",
+        "releases",
+        "sql",
+        "striver",
+        "verbal",
+    }
+)
+_INVENTORY_PATH_EXCLUSIONS = frozenset(
+    {
+        "audit",
+        "backups",
+        "blog",
+        "blogs",
+        "catalog",
+        "curriculum",
+        "curricula",
+        "learning",
+        "lesson",
+        "lessons",
+        "lesson_packages",
+        "manifest",
+        "manifests",
+        "metadata",
+        "navigation",
+        "private",
+        "quality_reports",
+        "research",
+        "report",
+        "reports",
+        "resource",
+        "resources",
+        "world",
+        "worlds",
+    }
+)
+_QUESTION_TYPES = frozenset(
+    {
+        "aptitude",
+        "behavioral",
+        "coding",
+        "hr",
+        "interview",
+        "logical",
+        "mcq",
+        "pseudocode",
+        "reasoning",
+        "short_answer",
+        "sql",
+        "verbal",
+    }
+)
+_PROMPT_FIELDS = ("question", "prompt", "text", "question_text")
+
 _BATCH_RANGE = re.compile(r"^(?P<start>\d+):(?P<end>\d+)$")
 _BATCH_INCLUSIVE = re.compile(r"^(?P<start>\d+)-(?P<end>\d+)$")
 
 
 def _default_backend_root() -> Path:
     return Path(__file__).resolve().parents[2]
+
+
+def _path_tokens(path: Path) -> set[str]:
+    return {
+        token
+        for part in path.parts
+        for token in re.split(r"[^a-z0-9]+", part.lower())
+        if token
+    }
+
+
+def _inventory_path_allowed(relative_path: Path) -> bool:
+    """Return whether a path is a conservative inventory candidate.
+
+    JSON under ``app/data`` and ``app/content`` is not inherently a question
+    bank: lesson packages, curriculum projections and reports also live there.
+    A path must carry a question-bank signal and must not carry a known
+    lesson/content-artifact signal before its JSON shape is inspected.
+    """
+
+    if relative_path.suffix.lower() != ".json":
+        return False
+    tokens = _path_tokens(relative_path.with_suffix(""))
+    if tokens & _INVENTORY_PATH_EXCLUSIONS:
+        return False
+    return bool(tokens & _INVENTORY_PATH_SIGNALS)
+
+
+def _canonical_registry_paths() -> frozenset[str]:
+    return frozenset(
+        str(spec.bank).replace("\\", "/")
+        for spec in governed_bank_specs(include_offline_artifacts=False)
+    )
+
+
+def _inventory_records(payload: Any) -> tuple[str, list[Any]] | None:
+    """Extract only the two bank containers accepted by the audit.
+
+    In particular, a lesson object with a ``lessons``/``activities`` list is
+    not treated as a question source merely because it is valid JSON.
+    """
+
+    if isinstance(payload, list):
+        return "json_array", payload
+    if isinstance(payload, Mapping) and isinstance(payload.get("questions"), list):
+        return "questions_envelope", payload["questions"]
+    return None
+
+
+def _question_shape(record: Any) -> str | None:
+    """Classify a recoverable question-shaped record without exposing it."""
+
+    if not isinstance(record, Mapping):
+        return None
+    raw_id = record.get("id")
+    prompt = next(
+        (
+            value
+            for field in _PROMPT_FIELDS
+            for value in (record.get(field),)
+            if isinstance(value, str) and value.strip()
+        ),
+        None,
+    )
+    kind = record.get("type") or record.get("question_type")
+    if not isinstance(raw_id, str) or not raw_id.strip() or prompt is None:
+        return None
+    if not isinstance(kind, str) or kind not in _QUESTION_TYPES:
+        return None
+
+    # Keep the distinction useful to reviewers without copying any content.
+    # A canonical shape is only a deterministic schema check; it is not a
+    # trust, serving, or promotion decision.
+    try:
+        normalize_question(dict(record))
+    except (TypeError, ValueError):
+        return "question_like"
+    return "canonical_question_shape"
+
+
+def _inventory_source_row(path: Path, relative_path: str) -> dict[str, Any] | None:
+    """Return a hash-and-counts-only row for one discovered source file."""
+
+    raw_bytes = path.read_bytes()
+    payload = json.loads(raw_bytes.decode("utf-8-sig"))
+
+    extracted = _inventory_records(payload)
+    if extracted is None:
+        return None
+    json_shape, records = extracted
+    shape_counts: dict[str, int] = defaultdict(int)
+    for record in records:
+        shape = _question_shape(record)
+        if shape:
+            shape_counts[shape] += 1
+    question_count = sum(shape_counts.values())
+    if not question_count:
+        return None
+
+    file_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+    return {
+        "path": relative_path,
+        "sha256": file_sha256,
+        "file_sha256": file_sha256,
+        "json_shape": json_shape,
+        "records": len(records),
+        "question_shaped_records": question_count,
+        "schema_shape_counts": dict(sorted(shape_counts.items())),
+        "decision": "QUARANTINE",
+        "quarantine_reason": "discovered_outside_canonical_registry",
+    }
+
+
+def discover_question_sources(*, backend_root: str | Path | None = None) -> dict[str, Any]:
+    """Discover unregistered question-shaped JSON sources by path and shape.
+
+    This is intentionally a source inventory, not a question-bank audit.  It
+    reports only relative paths, source hashes and counts.  Every discovered
+    source is quarantined, and the canonical ``BANK_OWNERSHIP`` registry is
+    never changed by this function.
+    """
+
+    root = Path(backend_root).resolve() if backend_root is not None else _default_backend_root()
+    registered = _canonical_registry_paths()
+    scanned_json_files = 0
+    path_candidate_files = 0
+    registered_files_skipped = 0
+    non_question_shape_candidates = 0
+    unreadable_candidates = 0
+    sources: list[dict[str, Any]] = []
+
+    for root_name in _INVENTORY_ROOTS:
+        directory = (root / root_name).resolve()
+        if not directory.exists():
+            continue
+        if not directory.is_relative_to(root):
+            raise ValueError(f"inventory root escapes backend root: {root_name}")
+        for path in sorted(directory.rglob("*.json"), key=lambda item: item.as_posix().lower()):
+            if not path.is_file():
+                continue
+            resolved = path.resolve()
+            if not resolved.is_relative_to(root):
+                continue
+            relative_path = resolved.relative_to(root).as_posix()
+            scanned_json_files += 1
+            if not _inventory_path_allowed(Path(relative_path)):
+                continue
+            path_candidate_files += 1
+            if relative_path in registered:
+                registered_files_skipped += 1
+                continue
+            try:
+                row = _inventory_source_row(resolved, relative_path)
+            except (OSError, UnicodeError, json.JSONDecodeError, ValueError):
+                unreadable_candidates += 1
+                continue
+            if row is None:
+                non_question_shape_candidates += 1
+                continue
+            sources.append(row)
+
+    sources.sort(key=lambda row: str(row["path"]))
+    file_hashes = {str(row["path"]): str(row["sha256"]) for row in sources}
+    shape_counts: dict[str, int] = defaultdict(int)
+    question_records = 0
+    for row in sources:
+        question_records += int(row["question_shaped_records"])
+        for shape, count in row["schema_shape_counts"].items():
+            shape_counts[str(shape)] += int(count)
+
+    return {
+        "manifest_version": MANIFEST_VERSION,
+        "policy_version": POLICY_VERSION,
+        "mode": INVENTORY_MODE,
+        "deterministic": True,
+        "read_only": True,
+        "database_accessed": False,
+        "content_mutated": False,
+        "promotion_performed": False,
+        "question_payloads_included": False,
+        "scope": {
+            "backend_root": root.as_posix(),
+            "source": "filesystem_inventory_opt_in",
+            "governed_roots": list(_INVENTORY_ROOTS),
+            "path_policy": "question-bank path signal plus bank-shaped JSON container",
+            "schema_policy": "id + prompt/text alias + supported question type",
+            "canonical_registry_preserved": True,
+            "quarantine_default": True,
+        },
+        "summary": {
+            "scanned_json_files": scanned_json_files,
+            "path_candidate_files": path_candidate_files,
+            "registered_files_skipped": registered_files_skipped,
+            "non_question_shape_candidates": non_question_shape_candidates,
+            "unreadable_candidates": unreadable_candidates,
+            "discovered_sources": len(sources),
+            "discovered_question_shaped_records": question_records,
+            "quarantined_sources": len(sources),
+            "schema_shape_counts": dict(sorted(shape_counts.items())),
+        },
+        "sources": sources,
+        "file_hashes": dict(sorted(file_hashes.items())),
+        "decision_policy": {
+            "discovered_source": "QUARANTINE",
+            "meaning": "source evidence only; never eligible to serve or promote",
+            "no_automatic_promotion": True,
+            "payloads_emitted": False,
+        },
+    }
+
+
+def build_inventory_manifest(*, backend_root: str | Path | None = None) -> dict[str, Any]:
+    """Explicit inventory-mode entry point used by the reconciliation CLI."""
+
+    return discover_question_sources(backend_root=backend_root)
 
 
 def _resolve_path(raw_path: str | Path, backend_root: Path) -> tuple[Path, str]:
@@ -298,6 +591,7 @@ def build_reconciliation_manifest(
     batch_size: int = DEFAULT_BATCH_SIZE,
     batch_selector: str | None = ALL_BATCHES,
     include_offline_artifacts: bool = False,
+    inventory_mode: bool = False,
 ) -> dict[str, Any]:
     """Build a versioned reconciliation manifest without mutating any source.
 
@@ -305,7 +599,17 @@ def build_reconciliation_manifest(
     complete finding count, then a second pass retains every bounded issue
     reference so each record decision can be traced to the audit.  The second
     pass remains read-only and does not copy question payloads into the output.
+
+    ``inventory_mode`` is an explicit, separate source-discovery mode.  It
+    scans only conservative candidates under ``app/data`` and ``app/content``
+    and returns hashes/counts with a quarantine decision for every source; it
+    does not run the serving-bank audit or alter the canonical registry.
     """
+
+    if inventory_mode:
+        if bank_paths is not None:
+            raise ValueError("inventory mode cannot be combined with explicit bank paths")
+        return build_inventory_manifest(backend_root=backend_root)
 
     if not isinstance(bank_paths, type(None)):
         bank_paths = tuple(bank_paths)
@@ -574,9 +878,12 @@ reconcile_question_banks = build_reconciliation_manifest
 
 __all__ = [
     "ALL_BATCHES",
+    "INVENTORY_MODE",
     "MANIFEST_VERSION",
     "POLICY_VERSION",
+    "build_inventory_manifest",
     "build_reconciliation_manifest",
+    "discover_question_sources",
     "parse_batch_selector",
     "reconcile_question_banks",
 ]

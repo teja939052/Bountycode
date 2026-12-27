@@ -179,7 +179,8 @@ export default function MistakeNotebook() {
         kind: "question",
         eventType,
         payload: { surface: "mistake_notebook" },
-        idempotencyKey: `mistake-notebook:${owner}:${eventType}`,
+        // The queue owns event identity: it creates a fresh key per visit and
+        // persists that key so reconnect retries remain idempotent.
         analyticsConsent: "granted",
       });
       await flushQueue(owner);
