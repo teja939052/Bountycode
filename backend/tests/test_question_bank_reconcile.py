@@ -201,4 +201,3 @@ def test_batch_selector_is_deterministic_and_bounded():
         parse_batch_selector("3", 3)
     with pytest.raises(ValueError, match="start < end"):
         parse_batch_selector("2:2", 3)
-
