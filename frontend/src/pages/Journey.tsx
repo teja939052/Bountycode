@@ -1,44 +1,27 @@
-import { useState, useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowLeft,
-  ArrowRight,
-  BookOpen,
   CheckCircle2,
-  XCircle,
   Lock,
-  Sparkles,
   Lightbulb,
-  Clock,
   Zap,
   Target,
   Trophy,
   Crown,
-  Map,
   Compass,
   ChevronRight,
   Play,
-  Star,
-  Heart,
-  Flame,
-  Sword,
-  Shield,
   Brain,
-  Rocket,
   AlertTriangle,
-  Code2,
-  Award,
-  TrendingUp,
-  Activity,
   GraduationCap,
   Eye,
-  EyeOff,
 } from "lucide-react";
-import api from "../services/api";
-import Spinner from "../components/ui/Spinner";
+import { useState, useEffect } from "react";
+
 import CelebrationOverlay from "../components/CelebrationOverlay";
+import Spinner from "../components/ui/Spinner";
 import useReducedMotion from "../hooks/useReducedMotion";
+import api from "../services/api";
 
 const DIFFICULTY_COLORS = {
   easy: { bg: "bg-green-500/10", text: "text-green-600", border: "border-green-500/30" },
@@ -55,8 +38,74 @@ const PROVENANCE_LABELS = {
   synthetic: { label: "Synthetic", color: "text-gray-500" },
 };
 
+type JourneyMission = {
+  id: string;
+  name?: string;
+  title?: string;
+  difficulty?: string;
+  unlocked?: boolean;
+  is_boss?: boolean;
+  xp_reward?: number;
+  my_mastery?: number;
+  gate_passed?: boolean;
+  player_mastery?: number;
+  gate_threshold?: number;
+  progression?: { boss_variant?: boolean; mission_id?: string; xp_reward?: number };
+  assessment?: {
+    difficulty?: string;
+    test_cases?: Array<{ input?: string; expected?: string; edge?: string }>;
+  };
+  learning?: {
+    concept?: string;
+    mental_model?: string;
+    why_this_matters?: string;
+    real_world?: string[];
+  };
+  career?: { provenance?: { level: string; note?: string } };
+  problem?: string;
+  assistance?: {
+    hint_1?: string;
+    hint_2?: string;
+    hint_3?: string;
+    common_mistakes?: string[];
+    [key: string]: string | string[] | undefined;
+  };
+  solution?: { code?: string; time_complexity?: string; space_complexity?: string };
+};
+
+type JourneyTown = {
+  id: string;
+  icon?: string;
+  display_name?: string;
+  description?: string;
+  mmissions?: boolean;
+  missions?: JourneyMission[];
+};
+
+type JourneyWorld = {
+  display_name?: string;
+  description?: string;
+  towns: JourneyTown[];
+};
+
+type JourneyProgress = {
+  xp: { total: number; level: { title: string; level: number } };
+  mastery: { skills_mastered: unknown[]; skills: Record<string, unknown> };
+  readiness: { score: number; label: string };
+};
+
+type JourneyResult = {
+  success?: boolean;
+  gate_passed?: boolean;
+  xp?: { awarded?: number };
+  mastery?: { gate_passed?: boolean; new_score?: number };
+  readiness?: JourneyProgress["readiness"];
+};
+
+type JourneyPayload = Record<string, unknown>;
+
 // Mastery Ring
-function MasteryRing({ score, size = 80, label = "mastery" }) {
+function MasteryRing({ score, size = 80, label = "mastery" }: { score?: number; size?: number; label?: string }) {
   const r = (size - 8) / 2;
   const c = 2 * Math.PI * r;
   const off = c - (score || 0) * c;
@@ -86,7 +135,7 @@ function MasteryRing({ score, size = 80, label = "mastery" }) {
 }
 
 // Mission / Boss card
-function MissionCard({ mission, onClick }) {
+function MissionCard({ mission, onClick }: { mission: JourneyMission; onClick: (mission: JourneyMission) => void }) {
   const diff = DIFFICULTY_COLORS[mission.difficulty] || DIFFICULTY_COLORS.medium;
   return (
     <motion.button
@@ -140,7 +189,7 @@ function MissionCard({ mission, onClick }) {
 }
 
 // Town Card (used in World view)
-function TownCard({ town, onSelect }) {
+function TownCard({ town, onSelect }: { town: JourneyTown; onSelect: (mission: JourneyMission) => void }) {
   return (
     <div className="bg-surface-card/60 border border-brand-primary/10 rounded-2xl p-5">
       <div className="flex items-start gap-3 mb-4">
@@ -163,7 +212,11 @@ function TownCard({ town, onSelect }) {
 }
 
 // World Map view
-function WorldMap({ data, onSelectMission, progress }) {
+function WorldMap({ data, onSelectMission, progress }: {
+  data: { world: JourneyWorld | null };
+  onSelectMission: (mission: JourneyMission) => void;
+  progress: JourneyProgress | null;
+}) {
   if (!data || !data.world) return null;
   return (
     <div className="space-y-6">
@@ -217,12 +270,16 @@ function WorldMap({ data, onSelectMission, progress }) {
 }
 
 // Mission Detail (Practice)
-function MissionView({ mission, onComplete, onBack }) {
+function MissionView({ mission, onComplete, onBack }: {
+  mission: JourneyMission;
+  onComplete: (payload: JourneyPayload) => Promise<JourneyResult | null>;
+  onBack: () => void;
+}) {
   const reduced = useReducedMotion();
   const [hintLevel, setHintLevel] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
   const [revealedHints, setRevealedHints] = useState([]);
-  const [showConcept, setShowConcept] = useState(true);
+  const [showConcept] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
   const [startTime] = useState(Date.now());
@@ -489,8 +546,11 @@ function MissionView({ mission, onComplete, onBack }) {
 }
 
 // Boss view (transfer test)
-function BossView({ boss, onAttempt, onBack }) {
-  const reduced = useReducedMotion();
+function BossView({ boss, onAttempt, onBack }: {
+  boss: JourneyMission;
+  onAttempt: (payload: JourneyPayload) => Promise<JourneyResult | null>;
+  onBack: () => void;
+}) {
   const [hintLevel, setHintLevel] = useState(0);
   const [startTime] = useState(Date.now());
   const [submitting, setSubmitting] = useState(false);
@@ -631,7 +691,6 @@ function BossView({ boss, onAttempt, onBack }) {
 
 // Main
 export default function Journey() {
-  const navigate = useNavigate();
   const [stage, setStage] = useState("world"); // world, mission, boss
   const [world, setWorld] = useState(null);
   const [progress, setProgress] = useState(null);
@@ -639,7 +698,6 @@ export default function Journey() {
   const [activeBoss, setActiveBoss] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const reduced = useReducedMotion();
 
   const loadAll = async () => {
     setLoading(true);
