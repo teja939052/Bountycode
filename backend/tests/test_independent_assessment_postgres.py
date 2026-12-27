@@ -1,12 +1,10 @@
-"""Isolated PostgreSQL smoke test. Only fixture questions are certified in this test.
+"""Canonical PostgreSQL smoke test. Only fixture questions are certified in this test.
 
 The release resolver reads real metadata and checks the hash of the fixture.
-A per-test schema is rolled back; this test never writes a production database.
-This checks ORM schema integration, not production migration compatibility.
+The canonical Supabase migrations are applied to a disposable local database;
+the test transaction is rolled back and never writes a production database.
 """
-import os
 from uuid import UUID, uuid4
-from urllib.parse import urlsplit
 import pytest
 from sqlalchemy import select, func, text
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
@@ -24,17 +22,19 @@ from app.content.lesson_access import lesson_skill_id
 from app.content.curriculum.kinetic_intake import load_kinetic_intake
 from app.database import get_session
 from app.middleware.auth import get_current_user
+from tests.pg_release_fixture import (
+    canonical_database_url,
+    ensure_canonical_schema,
+    sqlalchemy_database_url,
+)
 
 @pytest.mark.asyncio
 async def test_independent_assessment_roundtrip(monkeypatch):
     from app.content import lesson_release
     monkeypatch.setattr(lesson_release,"load_approvals",lambda:{})
-    url=os.environ.get("SUPABASE_DB_URL","")
-    parsed=urlsplit(url)
-    if parsed.hostname not in {"localhost","127.0.0.1"} or parsed.path!="/bountycode_test":
-        pytest.skip("PostgreSQL integration database is not configured; set SUPABASE_DB_URL to an isolated local bountycode_test database")
-    engine=create_async_engine(url)
-    schema="check_"+uuid4().hex
+    url = canonical_database_url()
+    await ensure_canonical_schema(url)
+    engine=create_async_engine(sqlalchemy_database_url(url))
     try:
         async with engine.connect() as conn:
             async with conn.begin() as outer:
@@ -43,21 +43,17 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                 ))).one()
                 assert identity[0] == "bountycode_test"
                 assert identity[1], "The disposable PostgreSQL service must identify its test role"
-                await conn.execute(text("CREATE SCHEMA "+schema))
-                await conn.execute(text("SET LOCAL search_path TO "+schema))
-                assert (await conn.execute(text("SELECT current_schema()"))).scalar_one() == schema
-                assert (await conn.execute(text("SELECT current_schemas(false)"))).scalar_one() == [schema]
-                assert all(t.schema is None for t in Base.metadata.tables.values())
-                await conn.run_sync(lambda sync: Base.metadata.create_all(sync, checkfirst=False))
+                assert (await conn.execute(text("SELECT current_schema()"))).scalar_one() == "public"
+                assert (await conn.execute(text("SELECT current_schemas(false)"))).scalar_one() == ["public"]
                 actual = set((await conn.execute(text(
                     "SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname = :schema"
-                ), {"schema": schema})).scalars().all())
+                ), {"schema": "public"})).scalars().all())
                 assert {t.name for t in Base.metadata.tables.values()} <= actual
                 factory=async_sessionmaker(bind=conn,expire_on_commit=False,join_transaction_mode="create_savepoint")
                 async with factory() as db:
                     user=User(email="learner@example.invalid",name="Learner",password_hash="fixture")
                     other=User(email="other@example.invalid",name="Other",password_hash="fixture")
-                    skill=Skill(name="coding.variables",topic="coding",difficulty="medium")
+                    skill=Skill(name="coding.variables.pg_release_fixture",topic="coding",difficulty="medium")
                     db.add_all([user,other,skill])
                     await db.flush()
                     fixtures={}

@@ -28,21 +28,21 @@ from app.models.learning import (
     LearningEvidence,
 )
 from app.services.postgres_learning import PostgresLearningService
-from tests.pg_release_fixture import release_pg
+from tests.pg_release_fixture import canonical_release_pg
 
 
 @pytest.mark.integration
 @pytest.mark.asyncio
-async def test_failure_retest_mastery_and_revision_are_persisted(release_pg, monkeypatch):
+async def test_failure_retest_mastery_and_revision_are_persisted(canonical_release_pg, monkeypatch):
     """A failed independent check opens repair; a new independent retest
     updates mastery and schedules revision, all in PostgreSQL.
     """
-    factory, user_id = release_pg
+    factory, user_id = canonical_release_pg
     assessment_session_id = uuid4()
 
     async with factory.begin() as session:
         skill = Skill(
-            name="dsa.arrays",
+            name="dsa.arrays.pg_release_fixture",
             topic="dsa",
             sub_topic="arrays",
             difficulty="easy",
