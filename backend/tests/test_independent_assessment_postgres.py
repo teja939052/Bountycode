@@ -5,7 +5,7 @@ A per-test schema is rolled back; this test never writes a production database.
 This checks ORM schema integration, not production migration compatibility.
 """
 import os
-from uuid import uuid4
+from uuid import UUID, uuid4
 from urllib.parse import urlsplit
 import pytest
 from sqlalchemy import select, func, text
@@ -268,7 +268,11 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert answered.json()["result"]["correct"] is True
                         assert answered.json()["repair_resolution_verified"] is True
                         assert (await client.post(check_path + "/answer", json=payload)).json() == answered.json()
-                        assert (await client.get("/api/v1/repair/missions")).json()["missions"][0]["status"] == "completed"
+                        assert (await client.get("/api/v1/repair/missions")).json()["missions"] == []
+                        completed_mission = (await db.execute(select(RepairMission).where(
+                            RepairMission.id == UUID(mission_id)
+                        ))).scalar_one()
+                        assert completed_mission.status == "completed"
                         assert (await client.post(followup_path)).status_code == 409
                         for model in (LearningAttempt, LearningEvidence, BKTObservation):
                             assert (await db.execute(select(func.count()).select_from(model))).scalar_one() == 3

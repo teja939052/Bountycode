@@ -581,7 +581,7 @@ class PostgresLearningService:
                     "hints_used": hints_used,
                     "attempt_number": attempt_number,
                     "diagnosis_codes": diagnosis_codes,
-                    "repair_id": None,  # set below if repair opens
+                    "repair_id": str(repair_mission.id) if repair_mission else None,
                     "question_id": question_id,
                 },
                 "evidence_type": evidence_type,
