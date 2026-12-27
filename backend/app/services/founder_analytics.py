@@ -185,6 +185,20 @@ async def founder_overview(db: AsyncSession, days: int) -> dict:
         count(*) filter(where completed is true) as lesson_completions,
         count(distinct user_id) as lesson_users
         from learning_sessions where created_at >= :start and created_at <= :now"""))[0]
+    module_attempt_metrics = (await rows("""select
+        count(*) filter(where item.submission->>'is_submission' = 'true')
+            as module_attempts,
+        count(*) filter(where item.submission->>'is_submission' = 'true'
+            and item.submission #>> '{result,correct}' = 'true') as module_passes,
+        count(distinct learning_session.user_id) filter(
+            where item.submission->>'is_submission' = 'true') as module_attempt_users
+        from learning_sessions as learning_session
+        cross join lateral jsonb_array_elements(
+            case when jsonb_typeof(learning_session.submissions) = 'array'
+                 then learning_session.submissions else '[]'::jsonb end
+        ) as item(submission)
+        where learning_session.created_at >= :start
+          and learning_session.created_at <= :now"""))[0]
     independent_metrics = (await rows("""select
         count(*) filter(where evidence_type = 'independent'
             and attempt_metadata->>'server_graded' = 'true') as independent_attempts,
@@ -253,7 +267,10 @@ async def founder_overview(db: AsyncSession, days: int) -> dict:
             "starts": int(lesson_metrics["lesson_starts"] or 0),
             "completions": int(lesson_metrics["lesson_completions"] or 0),
             "completion_rate": _ratio(lesson_metrics["lesson_completions"], lesson_metrics["lesson_starts"]),
-            "definition": "durable learning_sessions created and completed in the selected window",
+            "module_attempts": int(module_attempt_metrics["module_attempts"] or 0),
+            "module_passes": int(module_attempt_metrics["module_passes"] or 0),
+            "module_attempt_users": int(module_attempt_metrics["module_attempt_users"] or 0),
+            "definition": "durable learning_sessions created and completed in the selected window; module attempts are server-persisted scored submissions and remain formative, not independent evidence",
         },
         "independent_mastery": {
             "attempts": int(independent_metrics["independent_attempts"] or 0),
