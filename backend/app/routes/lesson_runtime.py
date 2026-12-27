@@ -67,6 +67,9 @@ class StartSessionResponse(BaseModel):
     lesson_id: str
     student_id: str
     version: str
+    current_step_index: int = Field(..., ge=0)
+    state: str
+    completed: bool
 
 
 class InteractRequest(BaseModel):
@@ -133,6 +136,9 @@ async def start_session(
         lesson_id=session["lesson_id"],
         student_id=session["student_id"],
         version=session["version"],
+        current_step_index=session["current_step_index"],
+        state=session["state"],
+        completed=session["completed"],
     )
 
 

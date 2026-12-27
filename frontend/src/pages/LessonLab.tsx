@@ -168,12 +168,21 @@ export default function LessonLab() {
 
         setLesson(lessonContent);
 
-        // Start a runtime session for this lesson
-        if (lessonContent.canonical_skill) {
+        // Start/resume the durable runtime session by the canonical module ID.
+        // The skill is metadata; using it here creates a different session key.
+        if (slug) {
           try {
-            const started = await api.lessonRuntime.startSession(lessonContent.canonical_skill);
+            const started = await api.lessonRuntime.startSession(slug);
+            const maxStepIndex = Math.max(lessonContent.steps.length - 1, 0);
+            const resumedStepIndex = Number.isInteger(started.current_step_index)
+              ? Math.max(0, Math.min(started.current_step_index, maxStepIndex))
+              : 0;
+            setCurrentStepIndex(resumedStepIndex);
             setSessionId(started.session_id);
             setSessionStudentId(started.student_id);
+            if (started.completed || started.state === "completed") {
+              setPhase("completed");
+            }
           } catch {
             // fail-open - lesson can still run without backend session
           }

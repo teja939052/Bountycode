@@ -65,7 +65,13 @@ describe("LessonLab learning contract", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => lesson }));
-    mocks.api.lessonRuntime.startSession.mockResolvedValue({ session_id: "session-1", student_id: "student-1" });
+    mocks.api.lessonRuntime.startSession.mockResolvedValue({
+      session_id: "session-1",
+      student_id: "student-1",
+      current_step_index: 0,
+      state: "presenting",
+      completed: false,
+    });
     mocks.api.lessonRuntime.submitInteraction.mockResolvedValue({ correct: true, score: 10, max_score: 10, feedback: "Correct", next_state: "completed", misconception_id: null });
     mocks.learningContext.mockResolvedValue({ skill_id: "aptitude.percentages", status: "available", assessment_available: 1, open_repair_count: 0, mastery: null });
     mocks.studyToday.mockResolvedValue({ missions: [], revision: 1, next_action_id: null });
@@ -79,5 +85,28 @@ describe("LessonLab learning contract", () => {
     expect(screen.queryByText(/You've mastered/)).not.toBeInTheDocument();
     expect(await screen.findByRole("link", { name: /Start or resume independent check/ })).toHaveAttribute("href", "/prepare/assessment/aptitude.percentages");
     expect(mocks.learningContext).toHaveBeenCalledWith("percentages-01");
+  });
+
+  it("starts by module ID and resumes the server-owned step", async () => {
+    const resumedLesson = {
+      ...lesson,
+      steps: [
+        lesson.steps[0],
+        { id: "build-1", step_type: "build", title: "Build the change" },
+      ],
+    };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => resumedLesson }));
+    mocks.api.lessonRuntime.startSession.mockResolvedValue({
+      session_id: "session-1",
+      student_id: "student-1",
+      current_step_index: 1,
+      state: "presenting",
+      completed: false,
+    });
+
+    renderLesson();
+
+    expect(await screen.findByRole("heading", { name: "Build the change" })).toBeInTheDocument();
+    expect(mocks.api.lessonRuntime.startSession).toHaveBeenCalledWith("percentages-01");
   });
 });
