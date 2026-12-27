@@ -501,12 +501,14 @@ export default function LessonPlayer() {
     if (!lesson) return;
     const step = lesson.steps[currentStep];
     const mustAttempt = ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "code_lab", "sql_lab", "debug_choice", "api_scenario", "visual_lab"].includes(step.step_type);
+    const visualNeedsInteraction = step.step_type === "visual_lab"
+      && Boolean(step.widget_id && WIDGET_REGISTRY[step.widget_id]?.component);
     const stepCompleted = step.step_type === "code_lab"
       ? Boolean(codeLabResult?.passed)
       : step.step_type === "sql_lab"
         ? Boolean(answerResult?.correct)
         : step.step_type === "visual_lab"
-          ? ctInteracted
+          ? !visualNeedsInteraction || ctInteracted
         : Boolean(answerResult?.correct);
     if (mustAttempt && !stepCompleted) {
       setStepError(
@@ -798,6 +800,7 @@ export default function LessonPlayer() {
 
   const step = lesson.steps[currentStep];
   const StepWidget = step.widget_id ? WIDGET_REGISTRY[step.widget_id]?.component : null;
+  const visualNeedsInteraction = step.step_type === "visual_lab" && Boolean(step.widget_id);
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
   );
@@ -1022,6 +1025,13 @@ export default function LessonPlayer() {
                 />
               </Suspense>
               <p className="mt-2 text-xs leading-5 text-text-secondary">Explore the model, then continue. This interaction is formative and does not by itself change mastery, XP or readiness.</p>
+            </section>
+          )}
+
+          {step.step_type === "visual_lab" && step.widget_id && !StepWidget && (
+            <section role="status" className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+              <p className="font-semibold">This interactive visual is not available in this release.</p>
+              <p className="mt-1">The written visual model above remains available. No interaction or mastery evidence was recorded.</p>
             </section>
           )}
 
@@ -1502,7 +1512,7 @@ export default function LessonPlayer() {
               disabled={saving || (
                 ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "debug_choice", "api_scenario"].includes(step.step_type)
                 && !answerResult?.correct
-               ) || (step.step_type === "code_lab" && !codeLabResult?.passed) || (step.step_type === "sql_lab" && !answerResult?.correct) || (step.step_type === "ct_interactive" && !ctInteracted) || (step.step_type === "visual_lab" && !ctInteracted)}
+               ) || (step.step_type === "code_lab" && !codeLabResult?.passed) || (step.step_type === "sql_lab" && !answerResult?.correct) || (step.step_type === "ct_interactive" && !ctInteracted) || (step.step_type === "visual_lab" && visualNeedsInteraction && !ctInteracted)}
               className="rounded-xl bg-brand-sky px-4 py-2 text-sm text-white hover:bg-brand-sky/90 disabled:opacity-50"
             >
               {saving ? (
