@@ -33,6 +33,8 @@ async def student_question_analytics(
     request: Request,
     response: Response,
     days: int = Query(30, ge=1, le=365),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(100, ge=1, le=100),
     analytics_consent: Literal["granted", "denied"] | None = Query(default=None),
     user=Depends(get_current_user),
     session: AsyncSession = Depends(get_session_no_commit),
@@ -44,6 +46,8 @@ async def student_question_analytics(
         user["id"],
         window_days=days,
         consent_granted=_consent_granted(request, analytics_consent),
+        detail_page=page,
+        detail_page_size=page_size,
     )
 
 
@@ -52,6 +56,8 @@ async def student_question_analytics_alias(
     request: Request,
     response: Response,
     days: int = Query(30, ge=1, le=365),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(100, ge=1, le=100),
     analytics_consent: Literal["granted", "denied"] | None = Query(default=None),
     user=Depends(get_current_user),
     session: AsyncSession = Depends(get_session_no_commit),
@@ -63,6 +69,8 @@ async def student_question_analytics_alias(
         user["id"],
         window_days=days,
         consent_granted=_consent_granted(request, analytics_consent),
+        detail_page=page,
+        detail_page_size=page_size,
     )
 
 
@@ -71,6 +79,8 @@ async def founder_question_analytics(
     request: Request,
     response: Response,
     days: int = Query(30, ge=1, le=365),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(100, ge=1, le=100),
     analytics_consent: Literal["granted", "denied"] | None = Query(default=None),
     _admin=Depends(require_admin),
     session: AsyncSession = Depends(get_session_no_commit),
@@ -93,4 +103,6 @@ async def founder_question_analytics(
         session,
         window_days=days,
         consent_granted=True,
+        detail_page=page,
+        detail_page_size=page_size,
     )

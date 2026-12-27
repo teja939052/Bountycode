@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import api from "../services/api";
+import { questionAnalyticsApi, type QuestionAnalyticsResponse } from "../services/api/questionAnalytics";
 import useAuthStore from "../store/authStore";
 import ActivityHeatmap from "../components/ActivityHeatmap";
 import PredictorGauge from "../components/PredictorGauge";
@@ -117,6 +118,28 @@ function DiffChip({ difficulty }) {
   );
 }
 
+type QuestionMetric = Record<string, unknown>;
+
+function questionMetric(response: QuestionAnalyticsResponse | null, key: string): QuestionMetric {
+  const value = response?.metrics?.[key];
+  return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+}
+
+function questionMetricValue(metric: QuestionMetric, key: string) {
+  const value = metric[key];
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function questionMetricText(metric: QuestionMetric) {
+  return typeof metric.reason === "string" && metric.reason ? metric.reason : "Not enough persisted evidence for this metric.";
+}
+
+function analyticsConsent(): "granted" | "denied" {
+  return typeof window !== "undefined" && window.localStorage.getItem("cookie_consent") === "accepted"
+    ? "granted"
+    : "denied";
+}
+
 export default function PersonalDashboard() {
   const { user } = useAuthStore();
   const [loading, setLoading] = useState(true);
@@ -150,6 +173,9 @@ export default function PersonalDashboard() {
   const [plan, setPlan] = useState(null);
   const [pd, setPd] = useState(null);
   const [analyticsOverview, setAnalyticsOverview] = useState(null);
+  const [questionAnalytics, setQuestionAnalytics] = useState<QuestionAnalyticsResponse | null>(null);
+  const [questionAnalyticsError, setQuestionAnalyticsError] = useState("");
+  const [questionAnalyticsLoading, setQuestionAnalyticsLoading] = useState(true);
 
   useEffect(() => {
     loadAll();
@@ -176,6 +202,7 @@ export default function PersonalDashboard() {
         api.gamification.getReadinessScore(),
         api.getProfileStats(),
         api.get("/api/v1/profile/readiness-score"),
+        questionAnalyticsApi.getMine(30, analyticsConsent()),
       ]);
 
       if (fast[0]?.status === "fulfilled") setOverview(fast[0].value);
@@ -192,6 +219,13 @@ export default function PersonalDashboard() {
       if (fast[13]?.status === "fulfilled") setGamReadiness(fast[13].value);
       if (fast[14]?.status === "fulfilled") setProfileStats(fast[14].value);
       if (fast[15]?.status === "fulfilled") setProfileReadiness(fast[15].value);
+      if (fast[16]?.status === "fulfilled") {
+        setQuestionAnalytics(fast[16].value as QuestionAnalyticsResponse);
+        setQuestionAnalyticsError("");
+      } else if (fast[16]?.status === "rejected") {
+        setQuestionAnalyticsError(fast[16].reason instanceof Error ? fast[16].reason.message : "Question evidence is unavailable.");
+      }
+      setQuestionAnalyticsLoading(false);
     } catch {} finally {
       setLoading(false);
     }
@@ -284,6 +318,16 @@ export default function PersonalDashboard() {
   const bossesDefeated = tower?.bosses_defeated || [];
   const nextBossLevel = ((Math.floor(level / 10) + 1) * 10) <= 100 ? ((Math.floor(level / 10) + 1) * 10) : null;
   const hasBossAvailable = towerBossLevel && !bossesDefeated.includes(towerBossLevel);
+
+  const questionAttemptsMetric = questionMetric(questionAnalytics, "attempts");
+  const questionAccuracyMetric = questionMetric(questionAnalytics, "accuracy");
+  const questionRepairMetric = questionMetric(questionAnalytics, "repair_effectiveness");
+  const questionRetentionMetric = questionMetric(questionAnalytics, "retention");
+  const questionAttempts = questionMetricValue(questionAttemptsMetric, "count");
+  const questionAccuracy = questionMetricValue(questionAccuracyMetric, "rate");
+  const questionRepairRate = questionMetricValue(questionRepairMetric, "rate");
+  const questionRetentionRate = questionMetricValue(questionRetentionMetric, "rate");
+  const questionEvidenceInsufficient = [questionAttemptsMetric, questionAccuracyMetric].some((item) => item.status === "insufficient_data");
 
   if (loading) {
     return (
@@ -451,6 +495,46 @@ export default function PersonalDashboard() {
             </motion.div>
           ))}
         </div>
+
+        {/* ── Question intelligence ── */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28 }} className={cardCls}>
+          <SectionHeader
+            icon={<Target size={14} />}
+            title="Question evidence"
+            subtitle="Server-persisted question and repair metrics · last 30 days"
+            action={<Link to="/mistake-notebook" className="text-xs text-cyber-blue hover:text-cyber-blue/80">Open notebook <ArrowRight size={12} className="inline ml-1" /></Link>}
+          />
+          {questionAnalyticsLoading && <p role="status" className="text-xs text-brand-muted py-4">Loading question evidence…</p>}
+          {!questionAnalyticsLoading && questionAnalyticsError && (
+            <div className="rounded-lg border border-red-500/20 bg-red-500/5 p-3 text-xs text-red-700" role="alert">
+              <strong>Question evidence unavailable.</strong> {questionAnalyticsError}
+            </div>
+          )}
+          {!questionAnalyticsLoading && !questionAnalyticsError && questionAnalytics && (
+            <>
+              {questionEvidenceInsufficient && (
+                <div className="mb-3 rounded-lg border border-amber-500/20 bg-amber-500/5 p-3 text-xs text-amber-800" role="status">
+                  <strong>Insufficient evidence.</strong> Keep practicing independently; unknown is not the same as weak.
+                </div>
+              )}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {[
+                  { label: "Attempts", value: questionAttempts === null ? "Unavailable" : questionAttempts, detail: questionAttempts === null ? questionMetricText(questionAttemptsMetric) : "persisted attempts" },
+                  { label: "Accuracy", value: questionAccuracy === null ? "Unavailable" : `${(questionAccuracy * 100).toFixed(1)}%`, detail: questionAccuracy === null ? questionMetricText(questionAccuracyMetric) : "server-graded pass rate" },
+                  { label: "Repair improved", value: questionRepairRate === null ? "Unavailable" : `${(questionRepairRate * 100).toFixed(1)}%`, detail: questionRepairRate === null ? questionMetricText(questionRepairMetric) : "linked before/after pairs" },
+                  { label: "Retention", value: questionRetentionRate === null ? "Unavailable" : `${(questionRetentionRate * 100).toFixed(1)}%`, detail: questionRetentionRate === null ? questionMetricText(questionRetentionMetric) : "passed on a later UTC date" },
+                ].map((item) => (
+                  <div key={item.label} className="rounded-lg border border-black/5 bg-surface-2 p-3">
+                    <div className="text-[10px] uppercase tracking-wide text-brand-muted">{item.label}</div>
+                    <div className={`mt-1 text-lg font-bold ${item.value === "Unavailable" ? "text-brand-muted" : "text-text-primary"}`}>{item.value}</div>
+                    <div className="mt-1 text-[10px] text-gray-500 line-clamp-2">{item.detail}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-[10px] text-brand-muted">Metrics are read-only projections from server-persisted attempts. They do not include question content or client-only claims.</p>
+            </>
+          )}
+        </motion.div>
 
         {/* ── Main two-column grid ── */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-3 sm:gap-4">
