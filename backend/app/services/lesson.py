@@ -57,9 +57,15 @@ class LessonService:
             engine = CodeExecutionEngine()
             result = await engine.execute_code(code=code, language=language, stdin=stdin)
             data = result if isinstance(result, dict) else {}
+            # The canonical compiler returns process output as ``stdout``.
+            # Keep the lesson response's legacy ``output`` field, but do not
+            # drop real bytes when the embedded lesson path calls that engine.
+            output = data.get("stdout")
+            if output is None:
+                output = data.get("output", "")
             return {
                 "success": data.get("success", False),
-                "output": data.get("output", ""),
+                "output": output,
                 "error": data.get("error"),
                 "execution_time_ms": data.get("execution_time_ms"),
             }
