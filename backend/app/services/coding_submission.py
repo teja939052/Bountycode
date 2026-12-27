@@ -6,6 +6,7 @@ submission state is persisted in the existing coding_submissions table.
 """
 from __future__ import annotations
 
+import asyncio
 from typing import Any, Optional
 from uuid import UUID, uuid4
 
@@ -17,6 +18,15 @@ from app.services.postgres_assessments import PostgresAssessmentService
 from app.services.postgres_learning import PostgresLearningService
 from app.services.question_store import get_grading_question
 from app.models.learning import QuestionEncounter
+from app.services.compiler_contracts import (
+    CompilerContractError,
+    cancelled_execution_result,
+    normalize_question_contract,
+    normalize_language,
+    normalize_test_cases,
+    prepare_execution,
+    safe_execution_result,
+)
 
 
 class CodingSubmissionService:
@@ -26,38 +36,6 @@ class CodingSubmissionService:
         self.session = session
         self.assessments = PostgresAssessmentService(session)
         self.engine = CodeExecutionEngine()
-
-    @staticmethod
-    def _cases(question: dict[str, Any]) -> list[dict[str, Any]]:
-        visible = question.get("visible_test_cases") or []
-        hidden = question.get("hidden_test_cases") or question.get("hidden_testcases") or []
-        if not isinstance(visible, list) or not isinstance(hidden, list) or not hidden:
-            raise HTTPException(422, "Validated visible and hidden grading cases are required")
-
-        cases: list[dict[str, Any]] = []
-        for is_hidden, source in ((False, visible), (True, hidden)):
-            for case in source:
-                if not isinstance(case, dict) or not isinstance(case.get("input", ""), str):
-                    raise HTTPException(422, "Unsupported grading input")
-                expected = case.get("expected", case.get("expected_output"))
-                if not isinstance(expected, str):
-                    raise HTTPException(422, "Unsupported grading output")
-                cases.append({"input": case.get("input", ""), "expected": expected, "is_hidden": is_hidden})
-        return cases
-
-    @staticmethod
-    def _public_results(raw: dict[str, Any]) -> list[dict[str, Any]]:
-        """Keep hidden inputs, expected values and actual output private."""
-        result: list[dict[str, Any]] = []
-        for item in raw.get("results", raw.get("test_case_results", [])):
-            if not isinstance(item, dict) or item.get("is_hidden") is True:
-                continue
-            result.append({
-                key: item[key]
-                for key in ("test_case_index", "passed", "input", "expected", "actual", "error", "execution_time")
-                if key in item
-            })
-        return result
 
     async def submit(
         self,
@@ -75,12 +53,23 @@ class CodingSubmissionService:
         if question is None or question.get("format") != "code":
             raise HTTPException(404, "Released coding question not available")
 
-        normalized_language = language.lower().strip()
+        try:
+            normalized_language = normalize_language(language)
+        except CompilerContractError as exc:
+            raise HTTPException(422, str(exc)) from exc
         question_language = str(question.get("language") or "").lower().strip()
+        if question_language == "c++":
+            question_language = "cpp"
         if question_language and question_language != normalized_language:
             raise HTTPException(422, "Language does not match this question")
 
-        cases = self._cases(question)
+        try:
+            contract = normalize_question_contract(question, normalized_language)
+            cases = normalize_test_cases(question, contract)
+            prepared = prepare_execution(code, contract, cases)
+        except CompilerContractError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
         submission, deduplicated = await self.assessments.create_coding_submission(
             user_id=UUID(str(user_id)),
             question_id=question_id,
@@ -103,35 +92,80 @@ class CodingSubmissionService:
                 "xp_gained": 0,
                 "learning": {"deduplicated": True},
             }
-        result = await self.engine.execute_against_test_cases(
-            source_code=code,
-            language=normalized_language,
-            test_cases=cases,
-            function_name=str(question.get("function_name") or ""),
-        )
-        if result.get("success") is not True:
-            raise HTTPException(503, result.get("error") or "Grading is temporarily unavailable")
-
-        passed_count = int(result.get("passed_count") or 0)
-        total_count = int(result.get("total_count") or len(cases))
-        score = float(result.get("score") or 0)
-        solved = bool(result.get("all_passed")) and passed_count == total_count
-        public_results = self._public_results(result)
-        safe_result = {
-            "all_passed": solved,
-            "passed_count": passed_count,
-            "total_count": total_count,
-            "score": score,
-            "summary": result.get("summary") or f"{passed_count}/{total_count} test cases passed",
-            "results": public_results,
-        }
 
         # The repository stores code separately from execution evidence. Keep
-        # protected cases and answer keys out of PostgreSQL JSONB.
+        # protected cases and answer keys out of PostgreSQL JSONB. Flush before
+        # execution so an assessment draft is retained even when the executor
+        # times out or the request is cancelled.
         submission.code = code
         await self.session.flush()
-        status = "accepted" if solved else "wrong_answer"
+
+        try:
+            result = await self.engine.execute_against_test_cases(
+                source_code=prepared.source_code,
+                language=normalized_language,
+                test_cases=prepared.executor_cases(),
+                # Function/class contracts are adapted explicitly above. An
+                # empty function_name prevents the legacy executor from
+                # guessing or downgrading the contract.
+                function_name="",
+            )
+        except asyncio.CancelledError:
+            safe_result = cancelled_execution_result(contract, cases)
+            await self.assessments.update_submission_result(
+                submission.id, "cancelled", safe_result, 0
+            )
+            return {
+                "submission_id": str(submission.id),
+                "question_id": question_id,
+                "solved": False,
+                "status": "cancelled",
+                "score": 0.0,
+                "passed_count": 0,
+                "total_count": len(cases),
+                "summary": safe_result["summary"],
+                "results": [],
+                "xp_gained": 0,
+                "learning": {"cancelled": True, "deduplicated": False},
+            }
+
+        if not isinstance(result, dict):
+            result = {"success": False, "error": "Invalid grading result"}
+        safe_result = safe_execution_result(result, contract, cases)
+        state = safe_result["execution_state"]
+        passed_count = int(safe_result["passed_count"])
+        total_count = int(safe_result["total_count"])
+        score = float(safe_result["score"])
+        solved = bool(safe_result["all_passed"])
+
+        if result.get("success") is not True and state not in {"timeout", "cancelled"}:
+            # Keep the submitted draft and the failure state durable, but don't
+            # turn an unavailable judge into learning evidence.
+            await self.assessments.update_submission_result(
+                submission.id, "error", safe_result, score
+            )
+            raise HTTPException(503, result.get("error") or "Grading is temporarily unavailable")
+
+        status = "timeout" if state == "timeout" else ("accepted" if solved else "wrong_answer")
+        if state == "cancelled":
+            await self.assessments.update_submission_result(
+                submission.id, "cancelled", safe_result, 0
+            )
+            return {
+                "submission_id": str(submission.id),
+                "question_id": question_id,
+                "solved": False,
+                "status": "cancelled",
+                "score": 0.0,
+                "passed_count": passed_count,
+                "total_count": total_count,
+                "summary": safe_result["summary"],
+                "results": [],
+                "xp_gained": 0,
+                "learning": {"cancelled": True, "deduplicated": False},
+            }
         await self.assessments.update_submission_result(submission.id, status, safe_result, score)
+        public_results = safe_result["results"]
         if public_results:
             await self.assessments.store_execution_results(
                 submission.id,

@@ -57,6 +57,9 @@ import {academyApi} from "./academy.ts";
 import {tracksApi} from "./tracks.ts";
 import {examMemoriesApi} from "./examMemories.ts";
 import { founderMissionControlApi } from "./founderMissionControl.ts";
+import { generateQuestionVisualization } from "./questionVisualization.ts";
+import { questionIntelligenceApi } from "./questionIntelligence.ts";
+import { questionAnalyticsApi } from "./questionAnalytics.ts";
 
 const api = {
   auth: authApi,
@@ -146,6 +149,9 @@ const api = {
   tracks: tracksApi,
   examMemories: examMemoriesApi,
   founderMissionControl: founderMissionControlApi,
+  questionVisualization: { generate: generateQuestionVisualization },
+  questionIntelligence: questionIntelligenceApi,
+  questionAnalytics: questionAnalyticsApi,
 };
 
 export default api;
@@ -202,4 +208,7 @@ export {
   blogApi,
   lessonRuntimeApi,
   founderMissionControlApi,
+  generateQuestionVisualization,
+  questionIntelligenceApi,
+  questionAnalyticsApi,
 };

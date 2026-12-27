@@ -61,6 +61,7 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     # Analytics
     RouteEntry("app.routes.analytics", "router", "/api/v1/analytics", ["analytics"], True),
     RouteEntry("app.routes.analytics_admin", "router", "/api/v1/analytics/admin", ["analytics-admin"], True),
+    RouteEntry("app.routes.question_analytics", "router", "/api/v1/question-analytics", ["question-analytics"], True),
 
     # Aptitude
     RouteEntry("app.routes.aptitude", "router", "/api/v1/aptitude", ["aptitude"], True),
@@ -244,6 +245,8 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     # Questions
     RouteEntry("app.routes.questions", "router", "/api/v1/questions", ["question-bank"], True),
     RouteEntry("app.routes.questions_solve", "router", "/api/v1/questions", ["question-solve"], True),
+    RouteEntry("app.routes.question_intelligence", "router", "/api/v1/question-intelligence", ["question-intelligence"], True),
+    RouteEntry("app.routes.question_visualization", "router", "/api/v1/question-visualization", ["question-visualization"], True),
 
     # Quiz
     RouteEntry("app.routes.quiz", "router", "/api/v1/quiz", ["Quiz & Mock Interview"], True),

@@ -1,0 +1,306 @@
+"""Behavioral contracts for released coding submissions."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import subprocess
+import sys
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+from uuid import uuid4
+
+import pytest
+
+from app.services import coding_submission as submission_module
+from app.services.coding_submission import CodingSubmissionService
+from app.services.compiler_contracts import (
+    CompilerContractError,
+    normalize_contract,
+    normalize_test_cases,
+    prepare_execution,
+    safe_execution_result,
+)
+
+
+def _question(**overrides):
+    question = {
+        "id": "compiler-contract-1",
+        "format": "code",
+        "version": "contract-v1",
+        "skill_id": "python.functions",
+        "language": "python",
+        "visible_test_cases": [{"input": "", "expected": "1"}],
+        "hidden_test_cases": [{"input": "2", "expected": "3"}],
+    }
+    question.update(overrides)
+    return question
+
+
+class FakeSession:
+    def __init__(self):
+        self.added = []
+
+    def add(self, row):
+        self.added.append(row)
+
+    async def flush(self):
+        return None
+
+
+class FakeAssessments:
+    def __init__(self):
+        self.submission = SimpleNamespace(
+            id=uuid4(), status="pending", execution_result={}, score=None, code=""
+        )
+        self.updated = None
+
+    async def create_coding_submission(self, **_kwargs):
+        return self.submission, False
+
+    async def update_submission_result(self, submission_id, status, result, score):
+        self.updated = (submission_id, status, result, score)
+        self.submission.status = status
+        self.submission.execution_result = result
+        self.submission.score = score
+        return self.submission
+
+    async def store_execution_results(self, _submission_id, results):
+        self.execution_results = results
+        return results
+
+
+@pytest.mark.parametrize("language", ["c", "cpp", "python", "java"])
+def test_supported_languages_have_explicit_normalized_stdio_contract(language):
+    contract = normalize_contract({"language": language}, language)
+
+    assert contract.as_dict() == {
+        "version": "compiler-contract-v1",
+        "language": language,
+        "kind": "stdin_stdout",
+        "entrypoint": None,
+    }
+
+
+@pytest.mark.parametrize(
+    ("language", "raw"),
+    [
+        (
+            "c",
+            {"kind": "function", "name": "add", "parameters": ["int", "int"], "returns": "int"},
+        ),
+        (
+            "cpp",
+            {"kind": "function", "name": "add", "parameters": ["int", "int"], "returns": "int"},
+        ),
+        (
+            "python",
+            {"kind": "function", "name": "add", "parameters": ["int", "int"], "returns": "int"},
+        ),
+        (
+            "java",
+            {
+                "kind": "class",
+                "class_name": "Solution",
+                "name": "add",
+                "parameters": ["int", "int"],
+                "returns": "int",
+            },
+        ),
+    ],
+)
+def test_function_and_class_contracts_are_not_normalized_as_stdio(language, raw):
+    contract = normalize_contract(raw, language)
+
+    assert contract.kind in {"function", "class"}
+    assert contract.entrypoint is not None
+    assert contract.entrypoint.name == "add"
+    assert contract.as_dict()["entrypoint"]["parameters"] == ["int", "int"]
+
+
+def test_python_function_adapter_executes_and_returns_normalized_output():
+    question = _question(
+        language="python",
+        execution_contract={
+            "kind": "function",
+            "name": "add",
+            "parameters": ["int", "int"],
+            "returns": "int",
+        },
+        visible_test_cases=[{"input": "[2, 3]", "expected": "5"}],
+        hidden_test_cases=[{"input": "[10, -4]", "expected": "6"}],
+    )
+    contract = normalize_contract(question, "python")
+    cases = normalize_test_cases(question, contract)
+    prepared = prepare_execution(
+        "def add(a, b):\n    return a + b\n", contract, cases
+    )
+
+    completed = subprocess.run(
+        [sys.executable, "-c", prepared.source_code],
+        input=prepared.test_cases[0].input,
+        text=True,
+        capture_output=True,
+        timeout=5,
+        check=False,
+    )
+
+    assert completed.returncode == 0
+    assert completed.stdout.strip() == "5"
+    assert prepared.test_cases[0].input == "[2,3]"
+    assert prepared.test_cases[1].input == "[10,-4]"
+
+
+def test_safe_result_preserves_normalized_visible_output_and_redacts_hidden_output():
+    question = _question(
+        execution_contract={
+            "kind": "function",
+            "name": "add",
+            "parameters": ["int", "int"],
+            "returns": "int",
+        },
+        visible_test_cases=[{"input": "[2, 3]", "expected": "5"}],
+        hidden_test_cases=[{"input": "[10, -4]", "expected": "6"}],
+    )
+    contract = normalize_contract(question, "python")
+    cases = normalize_test_cases(question, contract)
+    result = safe_execution_result(
+        {
+            "success": True,
+            "all_passed": True,
+            "passed_count": 2,
+            "total_count": 2,
+            "score": 100,
+            "results": [
+                {"test_case_index": 1, "passed": True, "actual": "5", "execution_time": 1},
+                {"test_case_index": 2, "passed": True, "actual": "6", "execution_time": 1},
+            ],
+        },
+        contract,
+        cases,
+    )
+
+    assert result["execution_state"] == "completed"
+    assert result["all_passed"] is True
+    assert result["contract"]["kind"] == "function"
+    assert result["results"] == [
+        {
+            "test_case_index": 1,
+            "passed": True,
+            "input": "[2,3]",
+            "expected": "5",
+            "actual": "5",
+            "error": None,
+            "execution_time": 1,
+        }
+    ]
+    assert "6" not in json.dumps(result["results"])
+
+
+def test_assessment_draft_contract_is_read_without_being_downgraded():
+    question = _question(
+        assessment_draft={
+            "execution_contract": {
+                "kind": "class",
+                "class_name": "Solution",
+                "name": "solve",
+                "parameters": ["int"],
+                "returns": "int",
+            }
+        }
+    )
+
+    contract = normalize_contract(question, "python")
+
+    assert contract.kind == "class"
+    assert contract.entrypoint.class_name == "Solution"
+    assert contract.entrypoint.name == "solve"
+
+
+def test_rejects_function_signal_without_complete_contract_instead_of_using_stdio():
+    with pytest.raises(CompilerContractError, match="parameters"):
+        normalize_contract({"language": "python", "function_name": "solve"}, "python")
+
+
+@pytest.mark.parametrize(
+    "bad_hidden",
+    [
+        [{"input": "2"}],
+        [{"input": "2", "expected": "3", "is_hidden": False}],
+        "not-a-list",
+    ],
+)
+def test_rejects_invalid_hidden_case_shape_before_execution(bad_hidden):
+    question = _question(hidden_test_cases=bad_hidden)
+    contract = normalize_contract(question, "python")
+
+    with pytest.raises(CompilerContractError):
+        normalize_test_cases(question, contract)
+
+
+@pytest.mark.asyncio
+async def test_submission_persists_timeout_state_and_draft_before_learning(monkeypatch):
+    question = _question()
+    session = FakeSession()
+    assessments = FakeAssessments()
+    service = CodingSubmissionService(session)
+    service.assessments = assessments
+    service.engine = SimpleNamespace(
+        execute_against_test_cases=AsyncMock(
+            return_value={
+                "success": False,
+                "error": "Code execution timed out (possible infinite loop)",
+            }
+        )
+    )
+    writer = AsyncMock(return_value={"xp_awarded": 0, "event_id": "timeout-event"})
+    monkeypatch.setattr(submission_module, "get_grading_question", AsyncMock(return_value=question))
+    monkeypatch.setattr(
+        submission_module,
+        "PostgresLearningService",
+        lambda _session: SimpleNamespace(record_activity=writer),
+    )
+
+    result = await service.submit(
+        user_id=str(uuid4()),
+        question_id=question["id"],
+        code="while True: pass",
+        language="python",
+    )
+
+    assert assessments.submission.code == "while True: pass"
+    assert assessments.updated[1] == "timeout"
+    assert assessments.updated[2]["execution_state"] == "timeout"
+    assert result["status"] == "timeout"
+    assert result["learning"]["event_id"] == "timeout-event"
+
+
+@pytest.mark.asyncio
+async def test_submission_persists_cancelled_state_without_learning(monkeypatch):
+    question = _question()
+    session = FakeSession()
+    assessments = FakeAssessments()
+    service = CodingSubmissionService(session)
+    service.assessments = assessments
+    service.engine = SimpleNamespace(
+        execute_against_test_cases=AsyncMock(side_effect=asyncio.CancelledError())
+    )
+    writer = AsyncMock()
+    monkeypatch.setattr(submission_module, "get_grading_question", AsyncMock(return_value=question))
+    monkeypatch.setattr(
+        submission_module,
+        "PostgresLearningService",
+        lambda _session: SimpleNamespace(record_activity=writer),
+    )
+
+    result = await service.submit(
+        user_id=str(uuid4()),
+        question_id=question["id"],
+        code="print(1)",
+        language="python",
+    )
+
+    assert assessments.submission.code == "print(1)"
+    assert assessments.updated[1] == "cancelled"
+    assert result["status"] == "cancelled"
+    writer.assert_not_awaited()

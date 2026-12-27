@@ -40,6 +40,10 @@ def _dto(submission) -> dict:
         "passed_count": evidence.get("passed_count", 0),
         "total_count": evidence.get("total_count", 0),
         "score": submission.score,
+        "execution_state": evidence.get(
+            "execution_state", "pending" if submission.status == "pending" else "completed"
+        ),
+        "contract": evidence.get("contract"),
         "results": evidence.get("results", []),
         "created_at": submission.submitted_at.isoformat() if submission.submitted_at else None,
     }
