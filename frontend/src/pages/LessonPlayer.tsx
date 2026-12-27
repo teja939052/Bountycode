@@ -35,9 +35,11 @@ import LessonExplanation from "../components/learning/LessonExplanation";
 import NotebookText from "../components/learning/NotebookText";
 import CaptainConcept from "../components/learning/CaptainConcept";
 import NotebookWorkspace, { NOTEBOOK_BEATS } from "../components/learning/NotebookWorkspace";
+import ConceptSimulation from "../components/learning/ConceptSimulation";
 
 
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
+import useReducedMotion from "../hooks/useReducedMotion";
 import { Card } from "../components/design-system/Card";
 import { Button } from "../components/design-system/Button";
 import CodeTracer from "../components/learning/CodeTracer";
@@ -198,6 +200,7 @@ function hasRegisteredVisualWidget(step: Step | undefined): boolean {
 }
 
 export default function LessonPlayer() {
+  const reducedMotion = useReducedMotion();
   const { slug, lessonId: routeLessonId } = useParams();
   const queryClient = useQueryClient();
   const { data: learnerProfileResult } = useQuery({
@@ -1204,6 +1207,19 @@ export default function LessonPlayer() {
               </Suspense>
               {(step.widget_id === "execution_stepper" || step.widget_id === "execution_lab") && !ctInteracted && <button type="button" className="mt-2 text-sm underline" onClick={() => setCtInteracted(true)}>Continue without finishing the trace (no assessment credit)</button>}
               <p className="mt-2 text-xs leading-5 text-text-secondary">Explore the model, then continue. This interaction is formative and does not by itself change mastery, XP or readiness.</p>
+            </section>
+          )}
+
+          {!StepWidget && (step.simulation_parameters || step.simulation_engine_id) && (
+            <section className="mb-4 rounded-2xl border border-[#e8d6c3] bg-[#fffaf4] p-3" aria-label="Concept simulation">
+              <ConceptSimulation
+                params={step.simulation_parameters || {}}
+                widgetId={step.widget_id}
+                engineId={step.simulation_engine_id}
+                reducedMotion={reducedMotion}
+                onEvidence={() => setCtInteracted(true)}
+              />
+              <p className="mt-2 text-xs leading-5 text-text-secondary">Explore the state transitions, then continue. Formative exploration never substitutes for an independent assessment.</p>
             </section>
           )}
 
