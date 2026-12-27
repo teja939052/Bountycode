@@ -157,6 +157,12 @@ class SimulationEngine:
 
 SIMULATION_ENGINES: Dict[str, SimulationEngine] = {}
 
+# ``join_v1`` was emitted by an older intake package. Keep it as a read-only
+# compatibility alias; there is still exactly one relational implementation.
+SIMULATION_ENGINE_ALIASES = {
+    "join_v1": "relational_table_v1",
+}
+
 # Actions that submit an answer for grading. Exploration actions are persisted
 # for resume/idempotency, but they must not consume the answer retry budget.
 _SCORING_ACTIONS = frozenset({
@@ -197,7 +203,10 @@ def register_simulation_engine(engine: SimulationEngine) -> None:
 
 
 def get_simulation_engine(engine_id: str) -> Optional[SimulationEngine]:
-    return SIMULATION_ENGINES.get(engine_id)
+    if not isinstance(engine_id, str):
+        return None
+    canonical_id = SIMULATION_ENGINE_ALIASES.get(engine_id, engine_id)
+    return SIMULATION_ENGINES.get(canonical_id)
 
 
 # ─── Dynamic Activity Families ───────────────────────────────────────────
@@ -420,6 +429,8 @@ class LessonRuntime:
 
         All state is persisted to PostgreSQL. Enforces session ownership.
         """
+        if not isinstance(action_payload, dict):
+            return None, "invalid_action_payload"
         async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
             db_session = await repo.get_by_id_for_update(UUID(session_id))
@@ -780,7 +791,18 @@ class LessonRuntime:
         if step_id not in simulation_states:
             parameters = _step_value(step, "simulation_parameters", {}) or {}
             seed = uuid.uuid4().int & 0xFFFFFFFF
-            simulation_states[step_id] = engine.initialize(parameters, seed)
+            try:
+                simulation_states[step_id] = engine.initialize(parameters, seed)
+            except (TypeError, ValueError) as exc:
+                if SIMULATION_ENGINE_ALIASES.get(engine_id, engine_id) == "relational_table_v1":
+                    return InteractionResult(
+                        correct=False,
+                        score=0.0,
+                        max_score=1.0,
+                        feedback=f"Relational lab input is invalid: {exc}",
+                        next_state=LessonState.FEEDBACK,
+                    )
+                raise
         db_session.simulation_states = simulation_states
 
         state = simulation_states[step_id]
@@ -816,7 +838,18 @@ class LessonRuntime:
                     next_state=LessonState.FEEDBACK,
                 )
 
-            new_state = engine.transition(state, action, action_payload)
+            try:
+                new_state = engine.transition(state, action, action_payload)
+            except (TypeError, ValueError) as exc:
+                if SIMULATION_ENGINE_ALIASES.get(engine_id, engine_id) == "relational_table_v1":
+                    return InteractionResult(
+                        correct=False,
+                        score=0.0,
+                        max_score=1.0,
+                        feedback=f"Relational lab input is invalid: {exc}",
+                        next_state=LessonState.FEEDBACK,
+                    )
+                raise
             simulation_states[step_id] = new_state
             db_session.simulation_states = simulation_states
 
@@ -861,6 +894,7 @@ class LessonRuntime:
 
         # Simulation-derived expected values
         engine_id = _step_value(step, "simulation_engine_id")
+        engine_id = SIMULATION_ENGINE_ALIASES.get(engine_id, engine_id)
         if engine_id == "programming_state_v1":
             private_context["actual_variables"] = state.get("variables", {})
             private_context["expected_output"] = state.get("output", [])
@@ -871,6 +905,7 @@ class LessonRuntime:
             private_context["tolerance"] = 0.01
         elif engine_id == "relational_table_v1":
             private_context["expected_result"] = state.get("current_result")
+            private_context["query_executed"] = bool(state.get("query_executed", False))
         elif engine_id == "constraint_v1":
             # Expected assignment must come from trusted step definition only,
             # never from the client payload.
@@ -1364,12 +1399,163 @@ class JoinLaboratoryEngine(SimulationEngine):
     label = "Relational Join"
     subject = "sql"
 
+    _DEFAULT_TABLES = {
+        "students": [
+            {"id": 1, "name": "Arun", "dept_id": 1},
+            {"id": 2, "name": "Priya", "dept_id": 2},
+            {"id": 3, "name": "Ravi", "dept_id": 3},
+        ],
+        "departments": [
+            {"id": 1, "name": "CSE"},
+            {"id": 2, "name": "ECE"},
+        ],
+    }
+
+    @staticmethod
+    def _normalize_row_table(table_name: str, raw_rows: Any) -> Tuple[List[Dict[str, Any]], List[str]]:
+        """Normalize the two supported table encodings without guessing data."""
+        if not isinstance(raw_rows, list) or len(raw_rows) > 16:
+            raise ValueError(f"table '{table_name}' must contain at most 16 rows")
+
+        rows: List[Dict[str, Any]] = []
+        columns: List[str] = []
+        for raw_row in raw_rows:
+            if not isinstance(raw_row, dict):
+                raise ValueError(f"table '{table_name}' rows must be objects")
+            row = dict(raw_row)
+            row_columns = list(row)
+            if any(not isinstance(column, str) or not column.strip() for column in row_columns):
+                raise ValueError(f"table '{table_name}' column names must be non-empty strings")
+            if not columns:
+                columns = row_columns
+            elif row_columns != columns:
+                raise ValueError(f"table '{table_name}' rows must use the same columns")
+            rows.append(row)
+        return rows, columns
+
+    @classmethod
+    def _normalize_tables(cls, raw_tables: Any) -> Tuple[Dict[str, List[Dict[str, Any]]], Dict[str, List[str]]]:
+        """Accept canonical row maps and the existing list-of-table legacy shape."""
+        if isinstance(raw_tables, dict):
+            if not raw_tables:
+                raise ValueError("relational lab requires at least one table")
+            tables: Dict[str, List[Dict[str, Any]]] = {}
+            columns: Dict[str, List[str]] = {}
+            for name, raw_rows in raw_tables.items():
+                if not isinstance(name, str) or not name.strip() or name in tables:
+                    raise ValueError("table names must be unique, non-empty strings")
+                tables[name], columns[name] = cls._normalize_row_table(name, raw_rows)
+            return tables, columns
+
+        if isinstance(raw_tables, list):
+            if not raw_tables:
+                raise ValueError("relational lab requires at least one table")
+            tables = {}
+            columns = {}
+            for descriptor in raw_tables:
+                if not isinstance(descriptor, dict):
+                    raise ValueError("table descriptors must be objects")
+                name = descriptor.get("name")
+                declared_columns = descriptor.get("columns")
+                raw_rows = descriptor.get("rows")
+                if not isinstance(name, str) or not name.strip() or name in tables:
+                    raise ValueError("table names must be unique, non-empty strings")
+                if not isinstance(declared_columns, list) or any(
+                    not isinstance(column, str) or not column.strip() for column in declared_columns
+                ) or len(set(declared_columns)) != len(declared_columns):
+                    raise ValueError(f"table '{name}' needs unique column names")
+                if not isinstance(raw_rows, list) or len(raw_rows) > 16:
+                    raise ValueError(f"table '{name}' must contain at most 16 rows")
+                normalized_rows: List[Dict[str, Any]] = []
+                for raw_row in raw_rows:
+                    if isinstance(raw_row, dict):
+                        if list(raw_row) != declared_columns:
+                            raise ValueError(f"table '{name}' row columns do not match its schema")
+                        normalized_rows.append(dict(raw_row))
+                    elif isinstance(raw_row, list) and len(raw_row) == len(declared_columns):
+                        normalized_rows.append(dict(zip(declared_columns, raw_row)))
+                    else:
+                        raise ValueError(f"table '{name}' rows must match its schema")
+                tables[name] = normalized_rows
+                columns[name] = list(declared_columns)
+            return tables, columns
+
+        raise ValueError("tables must be an object or a list of table descriptors")
+
+    @classmethod
+    def _normalize_parameters(cls, parameters: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+        if parameters is None:
+            parameters = {}
+        if not isinstance(parameters, dict):
+            raise ValueError("relational lab parameters must be an object")
+
+        # The intake package used {left, right}; canonical content uses tables.
+        if "tables" in parameters:
+            raw_tables = parameters["tables"]
+        elif "left" in parameters or "right" in parameters:
+            if "left" not in parameters or "right" not in parameters:
+                raise ValueError("legacy join parameters require both left and right tables")
+            raw_tables = {"left": parameters["left"], "right": parameters["right"]}
+        else:
+            raw_tables = cls._DEFAULT_TABLES
+        tables, columns = cls._normalize_tables(raw_tables)
+
+        left_name = parameters.get("left_table")
+        if left_name is None:
+            left_name = "left" if "left" in tables and "right" in tables else next(iter(tables))
+        if not isinstance(left_name, str) or left_name not in tables:
+            raise ValueError("left_table must identify an available table")
+
+        right_name = parameters.get("right_table")
+        if right_name is None:
+            remaining = [name for name in tables if name != left_name]
+            right_name = remaining[0] if remaining else None
+        if right_name is not None and (not isinstance(right_name, str) or right_name not in tables):
+            raise ValueError("right_table must identify an available table")
+
+        if "left_key" in parameters:
+            left_key = parameters["left_key"]
+        elif "on_column" in parameters:
+            left_key = parameters["on_column"]
+        else:
+            left_key = "dept_id"
+        right_key = parameters["right_key"] if "right_key" in parameters else "id"
+        if not isinstance(left_key, str) or not left_key.strip() or not isinstance(right_key, str) or not right_key.strip():
+            raise ValueError("join keys must be non-empty strings")
+
+        raw_join_kind = parameters.get("join_kind")
+        if raw_join_kind is None:
+            raw_join_kind = "left" if parameters.get("operation") in {"left", "left_join"} else "inner"
+        if raw_join_kind not in {"inner", "left"}:
+            raise ValueError("join_kind must be 'inner' or 'left'")
+
+        return {
+            "tables": tables,
+            "table_columns": columns,
+            "left_table": left_name,
+            "right_table": right_name,
+            "left_key": left_key,
+            "right_key": right_key,
+            "join_kind": raw_join_kind,
+        }
+
+    @staticmethod
+    def _validate_column(state: Dict[str, Any], table_name: str, column: str) -> None:
+        if not isinstance(column, str) or not column.strip():
+            raise ValueError("column must be a non-empty string")
+        if table_name not in state["tables"]:
+            raise ValueError(f"unknown table '{table_name}'")
+        columns = state.get("table_columns", {}).get(table_name, [])
+        if column not in columns:
+            raise ValueError(f"unknown column '{table_name}.{column}'")
+
     @staticmethod
     def _result_rows(state: Dict[str, Any], pairs: List[List[Optional[int]]]) -> List[Dict[str, Any]]:
         left_name = state["left_table"]
         right_name = state["right_table"]
         left = state["tables"][left_name]
         right = state["tables"][right_name]
+        right_columns = state.get("table_columns", {}).get(right_name, [])
         rows: List[Dict[str, Any]] = []
         for left_index, right_index in pairs:
             row = {
@@ -1379,7 +1565,7 @@ class JoinLaboratoryEngine(SimulationEngine):
             if right_index is None:
                 row.update({
                     f"{right_name}.{column}": None
-                    for column in (right[0].keys() if right else [])
+                    for column in right_columns
                 })
             else:
                 row.update({
@@ -1393,39 +1579,28 @@ class JoinLaboratoryEngine(SimulationEngine):
         from copy import deepcopy
         from app.services.domain_laboratories import join_frames
 
-        params = deepcopy(parameters or {})
-        tables = params.get("tables") or {
-            "students": [
-                {"id": 1, "name": "Arun", "dept_id": 1},
-                {"id": 2, "name": "Priya", "dept_id": 2},
-                {"id": 3, "name": "Ravi", "dept_id": 3},
-            ],
-            "departments": [
-                {"id": 1, "name": "CSE"},
-                {"id": 2, "name": "ECE"},
-            ],
-        }
-        left_name = str(params.get("left_table") or next(iter(tables)))
-        right_name = str(params.get("right_table") or list(tables)[1])
-        left_key = str(params.get("left_key") or params.get("on_column") or "dept_id")
-        right_key = str(params.get("right_key") or "id")
-        join_kind = params.get("join_kind")
-        if join_kind not in {"inner", "left"}:
-            join_kind = "left" if params.get("operation") in {"left", "left_join"} else "inner"
-
-        normalized_tables = {
-            str(name): [dict(row) for row in rows]
-            for name, rows in tables.items()
-        }
-        joined = join_frames(
-            normalized_tables[left_name],
-            normalized_tables[right_name],
-            left_key,
-            right_key,
-            kind=join_kind,
-        )
+        params = self._normalize_parameters(deepcopy(parameters))
+        normalized_tables = params["tables"]
+        left_name = params["left_table"]
+        right_name = params["right_table"]
+        left_key = params["left_key"]
+        right_key = params["right_key"]
+        join_kind = params["join_kind"]
+        available_pairs: List[List[Optional[int]]] = []
+        frame_count = 0
+        if right_name is not None:
+            joined = join_frames(
+                normalized_tables[left_name],
+                normalized_tables[right_name],
+                left_key,
+                right_key,
+                kind=join_kind,
+            )
+            available_pairs = joined["pairs"]
+            frame_count = len(joined["frames"])
         return {
             "tables": normalized_tables,
+            "table_columns": params["table_columns"],
             "left_table": left_name,
             "right_table": right_name,
             "left_key": left_key,
@@ -1435,29 +1610,38 @@ class JoinLaboratoryEngine(SimulationEngine):
             "current_result": [],
             "operation_history": [],
             "query_executed": False,
-            "available_pairs": joined["pairs"],
-            "frame_count": len(joined["frames"]),
+            "available_pairs": available_pairs,
+            "frame_count": frame_count,
             "seed": seed,
         }
 
     def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
-        return ["join", "filter", "aggregate", "inspect_table", "reset"]
+        actions = ["filter", "aggregate", "inspect_table", "reset"]
+        if state.get("right_table") is not None:
+            actions.insert(0, "join")
+        return actions
 
     def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
         from copy import deepcopy
         from collections import Counter
         from app.services.domain_laboratories import join_frames
 
+        if not isinstance(action_payload, dict):
+            raise ValueError("relational action payload must be an object")
         new_state = deepcopy(state)
         tables = new_state["tables"]
         left_name = new_state["left_table"]
         right_name = new_state["right_table"]
         left = tables[left_name]
-        right = tables[right_name]
 
         if action == "join":
+            if right_name is None:
+                raise ValueError("join requires two tables")
+            right = tables[right_name]
             requested_kind = action_payload.get("join_type")
-            kind = requested_kind if requested_kind in {"inner", "left"} else new_state["join_kind"]
+            if requested_kind is not None and requested_kind not in {"inner", "left"}:
+                raise ValueError("join_type must be 'inner' or 'left'")
+            kind = requested_kind or new_state["join_kind"]
             joined = join_frames(
                 left,
                 right,
@@ -1470,22 +1654,35 @@ class JoinLaboratoryEngine(SimulationEngine):
             new_state["join_kind"] = kind
             detail = f"{kind.upper()} JOIN {left_name} with {right_name}"
         elif action == "filter":
-            table_name = str(action_payload.get("table") or left_name)
+            table_name = action_payload["table"] if "table" in action_payload else left_name
             condition = action_payload.get("condition")
-            rows = tables.get(table_name, [])
+            if not isinstance(table_name, str) or table_name not in tables:
+                raise ValueError("filter table is not available")
+            rows = tables[table_name]
             if not isinstance(condition, dict):
                 raise ValueError("filter condition must be an object")
+            for column in condition:
+                self._validate_column(new_state, table_name, column)
             filtered = [
                 dict(row) for row in rows
-                if all(row.get(column) == value for column, value in condition.items())
+                if all(
+                    value is not None
+                    and row.get(column) is not None
+                    and type(row.get(column)) is type(value)
+                    and row.get(column) == value
+                    for column, value in condition.items()
+                )
             ]
             new_state["current_pairs"] = []
             new_state["current_result"] = filtered
             detail = f"FILTER {table_name} WHERE {condition}"
         elif action == "aggregate":
-            table_name = str(action_payload.get("table") or left_name)
-            group_column = str(action_payload.get("agg_column") or new_state["left_key"])
-            groups = Counter(row.get(group_column) for row in tables.get(table_name, []))
+            table_name = action_payload["table"] if "table" in action_payload else left_name
+            if not isinstance(table_name, str) or table_name not in tables:
+                raise ValueError("aggregate table is not available")
+            group_column = action_payload["agg_column"] if "agg_column" in action_payload else new_state["left_key"]
+            self._validate_column(new_state, table_name, group_column)
+            groups = Counter(row.get(group_column) for row in tables[table_name])
             new_state["current_pairs"] = []
             new_state["current_result"] = [
                 {group_column: key, "count": count}
@@ -1493,9 +1690,11 @@ class JoinLaboratoryEngine(SimulationEngine):
             ]
             detail = f"COUNT {table_name} GROUP BY {group_column}"
         elif action == "inspect_table":
-            table_name = str(action_payload.get("table") or left_name)
+            table_name = action_payload["table"] if "table" in action_payload else left_name
+            if not isinstance(table_name, str) or table_name not in tables:
+                raise ValueError("inspect table is not available")
             new_state["current_pairs"] = []
-            new_state["current_result"] = [dict(row) for row in tables.get(table_name, [])]
+            new_state["current_result"] = [dict(row) for row in tables[table_name]]
             detail = f"INSPECT {table_name}"
         elif action == "reset":
             new_state["current_pairs"] = []
@@ -1513,21 +1712,54 @@ class JoinLaboratoryEngine(SimulationEngine):
         return new_state
 
     def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
-        return {
+        view = {
             "tables": state.get("tables", {}),
             "current_result": state.get("current_result", []),
             "result": state.get("current_result", []),
             "operation_history": state.get("operation_history", []),
             "query_executed": bool(state.get("query_executed", False)),
             "allowed_actions": self.allowed_actions(state),
+            "left_table": state.get("left_table"),
+            "right_table": state.get("right_table"),
         }
+        # Preserve the old join_v1 view shape for the intake adapter while the
+        # canonical client consumes the namespaced table map above.
+        if state.get("left_table") in state.get("tables", {}):
+            view["left"] = state["tables"][state["left_table"]]
+        if state.get("right_table") in state.get("tables", {}):
+            view["right"] = state["tables"][state["right_table"]]
+        return view
 
     def completion_condition(self, state: Dict[str, Any]) -> bool:
         return bool(state.get("query_executed", False))
 
     def evaluate_submission(self, submission: Dict[str, Any], private_context: Dict[str, Any]) -> InteractionResult:
+        if not isinstance(submission, dict):
+            return InteractionResult(
+                correct=False,
+                score=0.0,
+                max_score=1.0,
+                feedback="Submit the result rows as an array.",
+                next_state=LessonState.FEEDBACK,
+            )
+        if not private_context.get("query_executed", True):
+            return InteractionResult(
+                correct=False,
+                score=0.0,
+                max_score=1.0,
+                feedback="Run a relational operation before submitting its result.",
+                next_state=LessonState.FEEDBACK,
+            )
         expected_rows = private_context.get("expected_result") or []
-        actual_rows = submission.get("rows", submission.get("submitted_result", []))
+        actual_rows = submission.get("rows", submission.get("submitted_result"))
+        if not isinstance(actual_rows, list):
+            return InteractionResult(
+                correct=False,
+                score=0.0,
+                max_score=1.0,
+                feedback="Submit the result rows as an array.",
+                next_state=LessonState.FEEDBACK,
+            )
         correct = actual_rows == expected_rows
         return InteractionResult(
             correct=correct,

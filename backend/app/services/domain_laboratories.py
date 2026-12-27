@@ -44,8 +44,25 @@ def join_frames(left,right, left_key,right_key, *, kind='inner'):
     """Equality join, SQL NULL never equals NULL, duplicate rows preserved.
     Supports integer/string keys only, no collation/coercion, no SQL parser.
     """
-    if kind not in {'inner','left'} or not isinstance(left,list) or not isinstance(right,list) or len(left)>16 or len(right)>16: raise ValueError('invalid join')
-    if any(not isinstance(row,dict) or key not in row or (row[key] is not None and type(row[key]) not in (int,str)) for rows,key in ((left,left_key),(right,right_key)) for row in rows): raise ValueError('invalid join key')
+    if (
+        kind not in {'inner', 'left'}
+        or not isinstance(left, list)
+        or not isinstance(right, list)
+        or not isinstance(left_key, str)
+        or not left_key.strip()
+        or not isinstance(right_key, str)
+        or not right_key.strip()
+        or len(left) > 16
+        or len(right) > 16
+    ):
+        raise ValueError('invalid join')
+    for rows, key in ((left, left_key), (right, right_key)):
+        for row in rows:
+            if not isinstance(row, dict) or key not in row:
+                raise ValueError('invalid join key')
+            value = row[key]
+            if value is not None and type(value) not in (int, str):
+                raise ValueError('invalid join key')
     result=[]; frames=[]
     for i,l in enumerate(left):
         found=False
