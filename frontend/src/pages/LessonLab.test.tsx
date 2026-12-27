@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -103,7 +103,14 @@ describe("LessonLab learning contract", () => {
       ...lesson,
       steps: [
         lesson.steps[0],
-        { id: "build-1", step_type: "build", title: "Build the change" },
+        {
+          id: "build-1",
+          step_type: "build",
+          title: "Build the change",
+          widget_id: "execution_lab",
+          simulation_engine_id: "programming_state_v1",
+          simulation_parameters: { program: [{ op: "halt" }] },
+        },
       ],
     };
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => resumedLesson }));
@@ -114,11 +121,26 @@ describe("LessonLab learning contract", () => {
       state: "presenting",
       completed: false,
     });
+    mocks.api.lessonRuntime.getSimulationView.mockResolvedValue({
+      view: { status: "paused", current_line: 3, variables: { total: 42 } },
+    });
 
     renderLesson();
 
     expect(await screen.findByRole("heading", { name: "Build the change" })).toBeInTheDocument();
     expect(mocks.api.lessonRuntime.startSession).toHaveBeenCalledWith("percentages-01");
+    await waitFor(() => {
+      expect(mocks.api.lessonRuntime.getSimulationView).toHaveBeenCalledWith(
+        "session-1",
+        "student-1",
+        "percentages-01_step_1",
+      );
+      expect(mocks.widgetProps.current).toMatchObject({
+        simulationView: { status: "paused", current_line: 3, variables: { total: 42 } },
+        sessionId: "session-1",
+        sessionStudentId: "student-1",
+      });
+    });
   });
 
   it("advances an explanatory notebook step through the canonical runtime", async () => {

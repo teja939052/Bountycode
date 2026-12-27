@@ -91,6 +91,7 @@ export default function LessonLab() {
     let cancelled = false;
     const init = async () => {
       setLoading(true);
+      setSimulationView(null);
       try {
         // Load lesson content - try the vertical slice API first
         let lessonData: any = null;
@@ -180,6 +181,25 @@ export default function LessonLab() {
             setCurrentStepIndex(resumedStepIndex);
             setSessionId(started.session_id);
             setSessionStudentId(started.student_id);
+
+            // Rehydrate the public simulation state for the server-owned cursor.
+            // The runtime API addresses steps by lesson/index, not by the
+            // authored display id used by the notebook payload.
+            const resumedStep = lessonContent.steps[resumedStepIndex];
+            if (resumedStep?.simulation_engine_id) {
+              void (async () => {
+                try {
+                  const view = await api.lessonRuntime.getSimulationView(
+                    started.session_id,
+                    started.student_id,
+                    `${slug}_step_${resumedStepIndex}`,
+                  );
+                  if (!cancelled && view?.view) setSimulationView(view.view);
+                } catch {
+                  // fail-open - the widget can still render its authored state
+                }
+              })();
+            }
             if (started.completed || started.state === "completed") {
               setPhase("completed");
             }
@@ -228,7 +248,7 @@ export default function LessonLab() {
             const view = await api.lessonRuntime.getSimulationView(
               sessionId,
               sessionStudentId,
-              currentStep.id
+              `${slug}_step_${currentStepIndex}`
             );
             setSimulationView(view.view);
           } catch {
@@ -252,7 +272,7 @@ export default function LessonLab() {
         setStepError(err?.message || "Action failed");
       }
     },
-    [sessionId, sessionStudentId, currentStep?.id]
+    [sessionId, sessionStudentId, currentStep?.id, currentStepIndex, slug]
   );
 
   // Get the widget component for the current step
