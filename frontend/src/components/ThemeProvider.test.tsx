@@ -4,6 +4,7 @@ import {
   DEFAULT_THEME,
   getThemeVars,
   normalizeThemeMode,
+  THEME_INFO,
   useThemeStore,
 } from "../store/themeStore";
 import { applyThemeToDocument, ThemeProvider } from "./ThemeProvider";
@@ -38,8 +39,12 @@ describe("learner theme system", () => {
       "--bc-workspace": "#FFFFFF",
       "--bc-ink": "#252B32",
       "--bc-border": "#DCE2E7",
-      "--bc-brand": "#E87524",
-      "--bc-mastery": "#267B52",
+      "--bc-brand": "#B7470B",
+      "--bc-mastery": "#236F4A",
+    });
+    expect(THEME_INFO.find((theme) => theme.id === "orange")?.preview).toEqual({
+      from: "#E87524",
+      to: "#FAF8F4",
     });
   });
 
@@ -52,7 +57,11 @@ describe("learner theme system", () => {
     );
 
     expect(document.documentElement.dataset.theme).toBe("ocean");
-    expect(document.documentElement.style.getPropertyValue("--bc-brand")).toBe("#2176AE");
+    expect(document.documentElement.style.getPropertyValue("--bc-brand")).toBe("#185D8E");
+    expect(THEME_INFO.find((theme) => theme.id === "ocean")?.preview).toEqual({
+      from: "#2176AE",
+      to: "#F3F8FC",
+    });
     expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 
