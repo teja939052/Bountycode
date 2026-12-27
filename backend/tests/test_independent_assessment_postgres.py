@@ -122,7 +122,11 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert initial.status_code == 200
                         assert initial.json() == {
                             "skill_id": skill.name, "status": "available", "assessment_available": 3,
-                            "mastery": None, "open_repair_count": 0,
+                            "mastery": None, "open_repair_count": 0, "revision": None,
+                            "next_action": {
+                                "type": "prove", "skill_id": skill.name,
+                                "reason": "Complete a fresh independent assessment to add evidence.",
+                            },
                         }
                         # Every future authored batch inherits this real API contract.
                         drafts = load_kinetic_intake()
@@ -239,6 +243,8 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert after["mastery"] == {"level": "level_1", "recorded_attempts": 2}
                         assert after["assessment_available"] == 1
                         assert after["open_repair_count"] == 1
+                        assert after["next_action"]["type"] == "repair"
+                        assert after["next_action"]["skill_id"] == skill.name
                         missions = (await client.get("/api/v1/repair/missions")).json()["missions"]
                         assert len(missions) == 1 and missions[0]["skill_id"] == skill.name
                         assert missions[0]["description"] == failed_verdict["result"]["repair_plan"]["summary"]
@@ -275,6 +281,11 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert answered.json()["repair_resolution_verified"] is True
                         assert (await client.post(check_path + "/answer", json=payload)).json() == answered.json()
                         assert (await client.get("/api/v1/repair/missions")).json()["missions"] == []
+                        resolved_context = (await client.get(endpoint)).json()
+                        assert resolved_context["mastery"] == {"level": "level_1", "recorded_attempts": 3}
+                        assert resolved_context["open_repair_count"] == 0
+                        assert resolved_context["revision"]["scheduled"] is True
+                        assert resolved_context["next_action"]["type"] == "retain"
                         completed_mission = (await db.execute(select(RepairMission).where(
                             RepairMission.id == UUID(mission_id)
                         ))).scalar_one()
