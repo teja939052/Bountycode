@@ -253,7 +253,7 @@ export function createOfflineQuestionEventQueue({
   maxAttempts?: number;
 } = {}) {
   const storage = store || memoryQuestionEventStore();
-  let activeFlush: Promise<QuestionEventFlushReport> | null = null;
+  const activeFlushes = new Map<string, Promise<QuestionEventFlushReport>>();
 
   const list = async (owner: string) => {
     if (!validOwner(owner)) return [] as QueuedQuestionEvent[];
@@ -390,12 +390,14 @@ export function createOfflineQuestionEventQueue({
   };
 
   const flush = async (owner: string, send: (event: QuestionEventServerEnvelope, queued: QueuedQuestionEvent) => Promise<QuestionEventSendResponse>) => {
+    const activeFlush = activeFlushes.get(owner);
     if (activeFlush) return activeFlush;
-    activeFlush = flushNow(owner, send);
+    const currentFlush = flushNow(owner, send);
+    activeFlushes.set(owner, currentFlush);
     try {
-      return await activeFlush;
+      return await currentFlush;
     } finally {
-      activeFlush = null;
+      if (activeFlushes.get(owner) === currentFlush) activeFlushes.delete(owner);
     }
   };
 

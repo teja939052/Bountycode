@@ -704,25 +704,46 @@ def safe_execution_result(
     raw_items = raw_result.get("results", raw_result.get("test_case_results", []))
     if not isinstance(raw_items, list):
         raw_items = []
-    passed_count = raw_result.get("passed_count", 0)
-    total_count = raw_result.get("total_count", len(cases))
-    if type(passed_count) is not int or passed_count < 0:
-        passed_count = 0
-    if type(total_count) is not int or total_count < 0:
-        total_count = len(cases)
-    passed_count = min(passed_count, total_count)
-    state = execution_state(raw_result)
-    public_results: list[dict[str, Any]] = []
-    zero_based = any(
-        isinstance(item, Mapping) and item.get("test_case_index") == 0
-        for item in raw_items
+    expected_total = len(cases)
+    raw_passed_count = raw_result.get("passed_count")
+    raw_total_count = raw_result.get("total_count")
+    indices: list[int] = []
+    evidence_valid = (
+        expected_total > 0
+        and raw_result.get("success") is True
+        and type(raw_total_count) is int
+        and raw_total_count == expected_total
+        and type(raw_passed_count) is int
+        and 0 <= raw_passed_count <= expected_total
+        and len(raw_items) == expected_total
     )
+    if evidence_valid:
+        for item in raw_items:
+            if not isinstance(item, Mapping) or type(item.get("passed")) is not bool:
+                evidence_valid = False
+                break
+            index = item.get("test_case_index")
+            if type(index) is not int or not 1 <= index <= expected_total:
+                evidence_valid = False
+                break
+            indices.append(index)
+        evidence_valid = evidence_valid and sorted(indices) == list(range(1, expected_total + 1))
+
+    # Never let a malformed executor payload become a zero-score completed
+    # assessment.  The expected count comes from the released contract, not
+    # from an executor response that may be truncated or spoofed.
+    passed_count = raw_passed_count if evidence_valid else 0
+    total_count = expected_total
+    state = execution_state(raw_result)
+    if state == "completed" and not evidence_valid:
+        state = "failed"
+    public_results: list[dict[str, Any]] = []
     for position, item in enumerate(raw_items):
         if not isinstance(item, Mapping):
             continue
         raw_index = item.get("test_case_index")
         if type(raw_index) is int:
-            index = raw_index if zero_based else raw_index - 1
+            index = raw_index - 1
         else:
             index = position
         if index < 0 or index >= len(cases):
@@ -744,13 +765,18 @@ def safe_execution_result(
                 "execution_time": item.get("execution_time", 0),
             }
         )
-    summary = raw_result.get("summary")
+    summary = raw_result.get("summary") if evidence_valid else None
     if not isinstance(summary, str) or not summary:
-        summary = f"{passed_count}/{total_count} test cases passed"
+        summary = (
+            f"{passed_count}/{total_count} test cases passed"
+            if evidence_valid
+            else "Invalid grading evidence; assessment result was not accepted"
+        )
     safe: dict[str, Any] = {
         "contract": contract.as_dict(),
         "execution_state": state,
-        "all_passed": state == "completed" and passed_count == total_count,
+        "grading_valid": evidence_valid,
+        "all_passed": evidence_valid and state == "completed" and passed_count == total_count,
         "passed_count": passed_count,
         "total_count": total_count,
         "score": float(raw_result.get("score") or 0),
