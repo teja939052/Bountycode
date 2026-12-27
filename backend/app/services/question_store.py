@@ -36,6 +36,12 @@ TRUST_RANK = {TRUST_DRAFT: 0, TRUST_NORMALIZED: 1, TRUST_AUTOMATED_CHECKED: 2,
               TRUST_HUMAN_REVIEWED: 3, TRUST_VERIFIED: 4, TRUST_QUARANTINED: -1}
 
 
+def canonical_company_key(value: str) -> str:
+    """Resolve a user/company label through the canonical company lens."""
+    from app.services.company_lens import company_id
+    return company_id(value or "")
+
+
 def trust_rank(level):
     return TRUST_RANK.get(level, -999)
 

@@ -513,6 +513,62 @@ def _marking_for(company: str) -> dict:
     scheme["exam_key"] = exam_key
     return scheme
 
+
+def _public_oa_question(question: dict) -> dict:
+    """Project a stored OA question without exposing server-only fields."""
+    return {key: value for key, value in question.items() if not key.startswith("_")}
+
+
+def _resume_oa_payload(attempt) -> dict:
+    """Build the safe, resumable view of an owned OA attempt.
+
+    The persisted session retains grading keys and private test data. The
+    browser receives only the same public question projection as ``start``
+    plus the learner's own submitted answers, so a reload never changes the
+    authoritative session or creates a client grading path.
+    """
+    runtime = (attempt.blueprint or {}).get("__runtime") or {}
+    questions = [q for q in (attempt.questions or []) if isinstance(q, dict)]
+    question_ids = {q.get("question_uid") for q in questions}
+    answers = runtime.get("answers") or {}
+    public_answers = {}
+    for question_uid, answer in answers.items():
+        if question_uid not in question_ids or not isinstance(answer, dict):
+            continue
+        public_answers[question_uid] = {
+            key: answer[key]
+            for key in ("answer", "language", "time_taken", "test_cases")
+            if key in answer
+        }
+    blueprint = {
+        key: value for key, value in (attempt.blueprint or {}).items()
+        if key != "__runtime"
+    }
+    ends_at = runtime.get("ends_at")
+    if not ends_at and getattr(attempt, "ends_at", None):
+        ends_at = attempt.ends_at.isoformat()
+    duration = runtime.get("duration_minutes") or getattr(attempt, "duration_minutes", None)
+    return {
+        "session_id": str(attempt.id),
+        "company": attempt.company,
+        "track": runtime.get("track"),
+        "role": attempt.role,
+        "engine_version": runtime.get("engine_version", OA_ENGINE_VERSION),
+        "blueprint_version": runtime.get("blueprint_version", f"{attempt.company}:{OA_ENGINE_VERSION}"),
+        "mode": attempt.mode,
+        "blueprint": blueprint,
+        "marking_scheme": _marking_for(attempt.company),
+        "duration_minutes": duration,
+        "ends_at": ends_at,
+        "integrity_enabled": bool(attempt.integrity_enabled),
+        "total_questions": len(questions),
+        "questions": [_public_oa_question(q) for q in questions],
+        "answers": public_answers,
+        "answered_question_ids": list(public_answers),
+        "status": attempt.status,
+        "resumed": True,
+    }
+
 OA_FREE_LIMIT = 1  # mirrors FREE_TIER_COMPANY_MOCK_LIMIT
 OA_ENGINE_VERSION = "2026.11"
 
@@ -1424,6 +1480,27 @@ async def start_oa(
         ))
     except Exception:
         pass
+
+
+@router.get("/{session_id}/resume")
+async def resume_oa(
+    session_id: str,
+    user=Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """Restore an owned in-progress OA after a reload without re-starting it."""
+    try:
+        attempt_id = UUID(session_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid session ID")
+
+    assessment_service = PostgresAssessmentService(session)
+    attempt = await assessment_service.oa_session_repo.get_by_id(attempt_id)
+    if not attempt:
+        raise HTTPException(status_code=404, detail="OA session not found")
+    if str(attempt.user_id) != user["id"]:
+        raise HTTPException(status_code=403, detail="Not authorized")
+    return _resume_oa_payload(attempt)
 
 
 @router.post("/answer")

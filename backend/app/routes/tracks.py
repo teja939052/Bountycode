@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.middleware.auth import get_current_user
 from app.database import get_session
 from app.services import question_store
+from app.services.company_lens import directory
 from app.repositories.assessments import SolvedProblemRepository, QuestionAnswerRepository
 from app.routes.oa import _EXAM_STRUCTURE_FOR, _VERIFIED_TYPE_FOR_SECTION
 from uuid import UUID
@@ -26,7 +27,7 @@ _SECTION_TITLES = {
 
 
 def _display_topic(topic) -> str:
-    return question_store._display_topic(topic or "General")
+    return str(topic or "General").replace("_", " ").strip().title()
 
 
 def _spread_by_topic(pool, qtype, cap: int) -> list:
@@ -103,10 +104,11 @@ async def company_track_overview(
     coding_cap: int = 25,
 ):
     canon = question_store.canonical_company_key(company)
-    if canon not in _EXAM_STRUCTURE_FOR and canon not in question_store._COMPANY_TAG_ALIASES:
+    known_companies = {row["id"] for row in directory()}
+    if canon not in _EXAM_STRUCTURE_FOR and canon not in known_companies:
         raise HTTPException(status_code=404, detail=f"No track for company: {company}")
     structure = _EXAM_STRUCTURE_FOR.get(canon)
-    bank = question_store.company_verified_bank(canon)
+    bank = await question_store.company_verified_bank(canon)
     sections: List[dict] = []
     section_status: List[dict] = []
 
@@ -133,7 +135,7 @@ async def company_track_overview(
                 if not qtype:
                     continue
                 topical = {}
-                pool = bank["items"] + question_store.find({"type": qtype}).prefer_verified().to_list(600)
+                pool = bank["items"] + (await question_store.find({"type": qtype}))[:600]
                 for q in pool:
                     if q.get("type") != qtype:
                         continue
@@ -150,9 +152,15 @@ async def company_track_overview(
                 })
     else:
         # product/DSA-style track: top verified coding patterns drive the curriculum
-        patterns = question_store.get_pattern_stats()
+        coding_pool = await question_store.find({"type": "coding"})
+        pattern_counts: Dict[str, int] = {}
+        for question in coding_pool:
+            pattern = question.get("pattern")
+            if pattern:
+                pattern_counts[pattern] = pattern_counts.get(pattern, 0) + 1
+        patterns = [{"pattern": name, "count": count} for name, count in pattern_counts.items()]
         verified_by_pattern = {}
-        for q in question_store.find({}).prefer_verified().to_list(3000):
+        for q in coding_pool:
             if q.get("type") != "coding":
                 continue
             pat = q.get("pattern")
@@ -184,7 +192,7 @@ async def company_track_overview(
         if q.get("type") == "coding" and q.get("id") not in seen_ids:
             coding.append(q)
             seen_ids.add(q.get("id"))
-    for q in question_store.find({"type": "coding"}).only_verified().to_list(600):
+    for q in (await question_store.find({"type": "coding"}))[:600]:
         if q.get("id") not in seen_ids:
             coding.append(q)
             seen_ids.add(q.get("id"))

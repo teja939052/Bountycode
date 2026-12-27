@@ -30,6 +30,7 @@ export interface OASession {
   session_id: string;
   company: string;
   track?: string;
+  role?: string;
   mode: string;
   blueprint: Record<string, number>;
   marking_scheme?: unknown;
@@ -46,6 +47,10 @@ export interface OASession {
   section_switching?: boolean;
   engine_version?: string;
   blueprint_version?: string;
+  status?: "in_progress" | "expired" | "completed";
+  resumed?: boolean;
+  answers?: Record<string, { answer?: unknown; language?: string; time_taken?: number; test_cases?: unknown[] }>;
+  answered_question_ids?: string[];
 }
 
 export interface OATemplate {
@@ -101,6 +106,12 @@ export const oaApi = {
         integrity: req.integrity ?? false,
         verified_only: true,
       }),
+    });
+  },
+
+  async resume(sessionId: string): Promise<OASession> {
+    return request(`/api/v1/oa/${encodeURIComponent(sessionId)}/resume`, {
+      cache: "no-store",
     });
   },
 

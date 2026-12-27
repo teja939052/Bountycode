@@ -19,6 +19,7 @@ const optionList = (options: unknown): string[] => {
 };
 const label = (value: string) => value.replaceAll("_", " ");
 const questionText = (question: PublicQuestion) => question.question || question.prompt || "Question unavailable";
+const OA_SESSION_STORAGE_KEY = "bountycode:mock-oa:session";
 
 export default function MockOA() {
   const [params] = useSearchParams();
@@ -28,7 +29,7 @@ export default function MockOA() {
   const [count, setCount] = useState(10);
   const [duration, setDuration] = useState(30);
   const [session, setSession] = useState<OASession | null>(null);
-  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [answers, setAnswers] = useState<Record<string, unknown>>({});
   const [choice, setChoice] = useState<number | null>(null);
   const [result, setResult] = useState<OAResult | null>(null);
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -39,7 +40,7 @@ export default function MockOA() {
   useEffect(() => {
     let live = true;
     oaApi.getTemplates()
-      .then((response) => {
+      .then(async (response) => {
         if (!live) return;
         const next = Array.isArray(response.templates) ? response.templates : [];
         setTemplates(next);
@@ -48,6 +49,32 @@ export default function MockOA() {
           setCompany(selected.id);
           setRole(params.get("role") || selected.role || "swe");
           setDuration(Math.max(5, selected.duration_minutes || 30));
+        }
+
+        const savedSessionId = window.localStorage.getItem(OA_SESSION_STORAGE_KEY);
+        if (!savedSessionId) return;
+        try {
+          const resumed = await oaApi.resume(savedSessionId);
+          if (!live) return;
+          setCompany(resumed.company);
+          setRole(resumed.role || selected?.role || "swe");
+          setDuration(Math.max(5, resumed.duration_minutes || selected?.duration_minutes || 30));
+          if (resumed.status === "completed") {
+            setResult(await oaApi.getResult(savedSessionId));
+            window.localStorage.removeItem(OA_SESSION_STORAGE_KEY);
+            return;
+          }
+          if (resumed.status === "in_progress") {
+            setSession(resumed);
+            setAnswers(Object.fromEntries(
+              Object.entries(resumed.answers || {}).map(([questionId, value]) => [questionId, value.answer]),
+            ));
+          } else {
+            window.localStorage.removeItem(OA_SESSION_STORAGE_KEY);
+          }
+        } catch {
+          // A stale or revoked session must not block starting a fresh mock.
+          window.localStorage.removeItem(OA_SESSION_STORAGE_KEY);
         }
       })
       .catch((reason) => live && setError(reason instanceof Error ? reason.message : "OA templates unavailable"))
@@ -82,6 +109,7 @@ export default function MockOA() {
         verified_only: true,
       });
       setSession(started);
+      window.localStorage.setItem(OA_SESSION_STORAGE_KEY, started.session_id);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "The verified assessment could not start.");
     } finally { setBusy(false); }
@@ -102,13 +130,17 @@ export default function MockOA() {
   async function finish() {
     if (!session || busy) return;
     setBusy(true); setError("");
-    try { setResult(await oaApi.complete(session.session_id)); }
+    try {
+      setResult(await oaApi.complete(session.session_id));
+      window.localStorage.removeItem(OA_SESSION_STORAGE_KEY);
+    }
     catch (reason) { setError(reason instanceof Error ? reason.message : "The assessment result is not available yet."); }
     finally { setBusy(false); }
   }
 
   function reset() {
     setSession(null); setResult(null); setAnswers({}); setChoice(null); setError(""); setRemaining(null);
+    window.localStorage.removeItem(OA_SESSION_STORAGE_KEY);
   }
 
   return (
@@ -129,7 +161,7 @@ export default function MockOA() {
           </div>
           {selectedTemplate?.last_verified_at && <p className="text-xs text-text-secondary">Blueprint last verified: {selectedTemplate.last_verified_at}</p>}
           <button type="button" className="min-h-12 w-full rounded-lg bg-emerald-800 px-4 py-3 font-semibold text-white disabled:opacity-50" disabled={busy || !templates.length} onClick={() => void start()}>{busy ? "Opening server assessment…" : "Start verified mock OA"}</button>
-          <p className="text-xs text-text-secondary">The server owns question selection, timing, hidden answer keys, grading, diagnosis and readiness updates.</p>
+          <p className="text-xs text-text-secondary">The server owns question selection, timing, hidden answer keys, grading, diagnosis and readiness updates. If you reload, your in-progress assessment is restored from the server.</p>
         </section>
       ) : result ? (
         <section className="space-y-4 rounded-xl border p-5">
