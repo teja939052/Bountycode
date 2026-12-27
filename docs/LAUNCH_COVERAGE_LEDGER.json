@@ -1,0 +1,367 @@
+{
+  "coverage": [
+    {
+      "approval_status": "NOT_RECORDED",
+      "area": "journey_and_lesson_release",
+      "evidence_source_id": "lesson_release_tracker",
+      "evidence_status": "BLOCKED_BY_REPORTED_EVIDENCE"
+    },
+    {
+      "approval_status": "NOT_RECORDED",
+      "area": "practice_question_inventory",
+      "evidence_source_id": "question_inventory_baseline",
+      "evidence_status": "REPORTED"
+    },
+    {
+      "approval_status": "NOT_RECORDED",
+      "area": "practice_question_independent_verification",
+      "evidence_source_id": "question_independent_verification",
+      "evidence_status": "REPORTED"
+    },
+    {
+      "approval_status": "NOT_RECORDED",
+      "area": "practice_question_ground_truth",
+      "evidence_source_id": "question_ground_truth",
+      "evidence_status": "REPORTED"
+    },
+    {
+      "approval_status": "NOT_RECORDED",
+      "area": "practice_question_reconciliation",
+      "evidence_source_id": "question_reconciliation",
+      "evidence_status": "REPORTED"
+    }
+  ],
+  "ledger_id": "bountycode.launch_coverage",
+  "purpose": "Index existing launch-relevant audit evidence without making a release decision.",
+  "schema_version": 1,
+  "source_policy": {
+    "approvals": "Only an explicit approval field is copied; missing approval remains NOT_RECORDED.",
+    "counts": "Facts are copied verbatim per source and are never summed across sources.",
+    "release_claim": "This ledger does not authorize publication, deployment, or promotion."
+  },
+  "sources": [
+    {
+      "approval": {
+        "status": "NOT_RECORDED",
+        "value": null
+      },
+      "area": "journey_and_lesson_release",
+      "evidence_status": "BLOCKED_BY_REPORTED_EVIDENCE",
+      "facts": {
+        "audit": {
+          "blockers": {
+            "canonical_skill_missing_or_invalid": 137,
+            "four_language_instruction_missing": 4,
+            "independent_review_not_recorded": 2271,
+            "interactive_activity_spec_only": 150,
+            "practice_assessment_exact_reuse": 1,
+            "production_gate_closed": 2433,
+            "runtime_adapter_rejected": 51
+          },
+          "findings": {
+            "choice_hint_missing": 175,
+            "cross_lesson_exact_prompt_reuse": 800,
+            "interactive_lab_requires_browser_verification": 113,
+            "worked_code_execution_contract_incomplete": 38,
+            "worked_example_reused_as_practice": 246
+          },
+          "focused_tests": {
+            "backend/scripts/verify_java_cresnel_examples.py": "blocked: javac unavailable",
+            "backend/scripts/verify_programming_cresnel_examples.py": "blocked: gcc and g++ unavailable",
+            "tests/test_cresnel_catalogue.py": "passed",
+            "tests/test_curriculum_quality.py": "passed",
+            "tests/test_golden20_review_candidates.py": "passed",
+            "tests/test_lesson_package_contract.py": "passed",
+            "tests/test_lesson_release_audit.py": "passed"
+          },
+          "release_audit_scope": "Canonical lesson registry/world slugs and consolidated Kinetic staged lesson JSON"
+        },
+        "batch": {
+          "completed_micro_batches": [],
+          "current": "000",
+          "next_executable_action": "Repair the first eligible five-module foundation group only after the release contract and assessment coverage blockers are resolved.",
+          "status": "AUDIT_COMPLETE"
+        },
+        "blockers": [
+          {
+            "evidence": "docs/content/QUALITY_MISSION_ROLLOUT.md is absent from the checkout",
+            "id": "missing-quality-rollout-document",
+            "resolution": "Use the existing authoritative contracts and do not invent rollout policy.",
+            "severity": "high",
+            "status": "needs-owner-resolution"
+          },
+          {
+            "evidence": "The requested feature/learning-missions-quality-batch-01 branch is not present locally or under origin; current checkout is codex/runtime-worker-production-readiness",
+            "id": "wrong-starting-branch",
+            "resolution": "Continue on the current checkout without destructive switching; preserve unrelated working-tree changes.",
+            "severity": "medium",
+            "status": "documented"
+          },
+          {
+            "evidence": "The read-only release audit reports production_gate_open=0 and release_candidates_certified=0",
+            "id": "release-approval",
+            "resolution": "Do not promote staged content. Repair and validate candidates, then require human review.",
+            "severity": "high",
+            "status": "blocking-publication"
+          },
+          {
+            "evidence": "The pinned Java and programming Cresnel verifiers cannot start javac, gcc, or g++ on this machine",
+            "id": "native-toolchain-unavailable",
+            "resolution": "Run the pinned verifiers in a toolchain-enabled CI or development environment before changing candidate verification state.",
+            "severity": "high",
+            "status": "blocking-execution-validation"
+          }
+        ],
+        "current_branch": "codex/runtime-worker-production-readiness",
+        "current_commit": "HEAD",
+        "inventory": {
+          "automated_checks_clear": 0,
+          "cresnel_story_sidecar_batches": 8,
+          "cresnel_story_sidecar_lessons": 70,
+          "legacy_inventory_broken_prerequisite_links": 1013,
+          "legacy_inventory_template_filler_rows": 1023,
+          "legacy_inventory_total_rows": 1112,
+          "production_gate_open": 0,
+          "registered_or_staged_lesson_identities": 2433,
+          "release_candidates_certified": 0,
+          "staged_kinetic_records": 2204,
+          "unregistered_staged_records": 0,
+          "versioned_lesson_package_files": 548,
+          "versioned_package_automated_checks_clear": 337,
+          "versioned_package_canonical_contract_valid": 337,
+          "versioned_package_human_reviewed": 0,
+          "versioned_package_release_eligible": 0,
+          "versioned_package_schema_valid": 544
+        },
+        "program": "BountyCode autonomous learning production",
+        "started_at": "2026-12-11",
+        "starting_commit": "00a319a8",
+        "status_totals": {
+          "approved": 0,
+          "authored": 2433,
+          "content_validated": 0,
+          "deployed": 0,
+          "enriched": 0,
+          "execution_validated": 0,
+          "human_review_pending": 2271,
+          "integration_validated": 0,
+          "release_eligible": 0
+        },
+        "tracker_version": 1
+      },
+      "facts_are_verbatim": true,
+      "id": "lesson_release_tracker",
+      "path": "docs/content/production-rollout/EXECUTION_TRACKER.json",
+      "presence": "PRESENT",
+      "scope": "The checked-in Batch 000 lesson production audit and execution tracker.",
+      "sha256": "fc51fa2fe8e242511a9002ce5d3eedff1f46e63cd87e56687fc2212704e38338"
+    },
+    {
+      "approval": {
+        "status": "NOT_RECORDED",
+        "value": null
+      },
+      "area": "practice_question_inventory",
+      "evidence_status": "REPORTED",
+      "facts": {
+        "duplicate_clusters": 117,
+        "duplicate_id_records": 37,
+        "generated_at": "2026-11-18T07:49:14.666323+00:00",
+        "servable_by_trust": {
+          "reviewed": 574,
+          "verified": 829
+        },
+        "servable_by_type": {
+          "aptitude": 50,
+          "coding": 942,
+          "cs_fundamentals": 43,
+          "debugging": 4,
+          "interview": 148,
+          "logical": 15,
+          "pseudocode": 10,
+          "puzzle": 10,
+          "reasoning": 25,
+          "sql": 109,
+          "system_design": 12,
+          "verbal": 15,
+          "written_communication": 20
+        },
+        "servable_count": 1403,
+        "servable_rate": 8.8,
+        "skill_mapped": 11753,
+        "skill_unmapped": 4129,
+        "total_loaded": 15882,
+        "trust_breakdown": {
+          "automated_checked": 10581,
+          "needs_review": 2965,
+          "quarantined": 121,
+          "reviewed": 574,
+          "unverified": 693,
+          "verified": 948
+        },
+        "type_breakdown": {
+          "aptitude": 4022,
+          "coding": 8363,
+          "cs": 10,
+          "cs_fundamentals": 453,
+          "debugging": 209,
+          "interview": 148,
+          "logical": 1065,
+          "pseudocode": 10,
+          "puzzle": 10,
+          "reasoning": 25,
+          "sql": 950,
+          "system_design": 62,
+          "verbal": 535,
+          "written_communication": 20
+        },
+        "unique_ids": 15845
+      },
+      "facts_are_verbatim": true,
+      "id": "question_inventory_baseline",
+      "path": "backend/app/data/quality_reports/inventory_baseline.json",
+      "presence": "PRESENT",
+      "scope": "The checked-in question inventory baseline and its trust/servable breakdown.",
+      "sha256": "c7016bcbf073ba4c027abfd84526cc76f259d343657b8dd9aa029698ac119c23"
+    },
+    {
+      "approval": {
+        "status": "NOT_RECORDED",
+        "value": null
+      },
+      "area": "practice_question_independent_verification",
+      "evidence_status": "REPORTED",
+      "facts": {
+        "duplicates": 2957,
+        "edge_failed": 2030,
+        "edge_passed": 910,
+        "levels": {
+          "QUARANTINED": 2957,
+          "REVIEWED": 41,
+          "VERIFIED": 2
+        },
+        "oracle_failed": 0,
+        "oracle_passed": 1120,
+        "total": 3000
+      },
+      "facts_are_verbatim": true,
+      "id": "question_independent_verification",
+      "path": "backend/app/data/independent_verification_report.json",
+      "presence": "PRESENT",
+      "scope": "The checked-in independent-verification report; quarantined rows remain quarantined.",
+      "sha256": "471b034e82054b2328fbeefb9245e5702ff295f7db68464fbb2a04e96ae0c4ec"
+    },
+    {
+      "approval": {
+        "status": "NOT_RECORDED",
+        "value": null
+      },
+      "area": "practice_question_ground_truth",
+      "evidence_status": "REPORTED",
+      "facts": {
+        "mismatches_served": [
+          {
+            "detail": "oracle_disagreement:group-anagrams:MISMATCH exp='[[\"ate\",\"eat\",\"tea\"],[\"bat\"],[\"nat\",\"tan\"]]' got='[[eat,tea,ate],[tan,nat],[bat]]'",
+            "id": "q_03133",
+            "title": "Group Anagrams",
+            "trust": "verified"
+          }
+        ],
+        "oracle_entries": 28,
+        "rule": "mismatch on served content contradicts independent ground truth; no_source is a coverage gap, not a failure",
+        "servable_coding_scanned": 5595,
+        "states": {
+          "confirmed": 1,
+          "mismatch": 1,
+          "no_independent_source": 5593
+        }
+      },
+      "facts_are_verbatim": true,
+      "id": "question_ground_truth",
+      "path": "backend/app/data/ground_truth_report.json",
+      "presence": "PRESENT",
+      "scope": "The checked-in ground-truth coverage report, including its explicit gap rule.",
+      "sha256": "c8a0bfe0585ca35388d1bfc0bf7050081a659c8ef7107d524e64dd321f6f63dc"
+    },
+    {
+      "approval": {
+        "status": "NOT_RECORDED",
+        "value": null
+      },
+      "area": "practice_question_reconciliation",
+      "evidence_status": "REPORTED",
+      "facts": {
+        "by_type": {
+          "aptitude": {
+            "executable": 1041,
+            "servable": 927,
+            "total": 1041
+          },
+          "coding": {
+            "executable": 8067,
+            "servable": 5621,
+            "total": 8222
+          },
+          "cs": {
+            "executable": 0,
+            "servable": 0,
+            "total": 10
+          },
+          "cs_fundamentals": {
+            "executable": 190,
+            "servable": 190,
+            "total": 194
+          },
+          "debugging": {
+            "executable": 133,
+            "servable": 19,
+            "total": 133
+          },
+          "interview": {
+            "executable": 148,
+            "servable": 148,
+            "total": 148
+          },
+          "logical": {
+            "executable": 792,
+            "servable": 748,
+            "total": 792
+          },
+          "sql": {
+            "executable": 0,
+            "servable": 0,
+            "total": 932
+          },
+          "system_design": {
+            "executable": 24,
+            "servable": 24,
+            "total": 24
+          },
+          "verbal": {
+            "executable": 340,
+            "servable": 306,
+            "total": 340
+          }
+        },
+        "sql_servable_no_tc": 0,
+        "total": 11836,
+        "total_executable": 10735,
+        "total_servable": 7983,
+        "trust_status_breakdown": {
+          "automated_checked": 6892,
+          "needs_review": 2951,
+          "quarantined": 98,
+          "reviewed": 574,
+          "unverified": 697,
+          "verified": 624
+        }
+      },
+      "facts_are_verbatim": true,
+      "id": "question_reconciliation",
+      "path": "backend/app/data/reconciliation_report.json",
+      "presence": "PRESENT",
+      "scope": "The checked-in question reconciliation report; its totals are not merged with other audits.",
+      "sha256": "741b4e2f8effcdd3986e3b0d4c3d5bd8bf98c9154120a8c67fe80810ee3c0dde"
+    }
+  ]
+}
