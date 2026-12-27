@@ -7,14 +7,16 @@ submission state is persisted in the existing coding_submissions table.
 from __future__ import annotations
 
 from typing import Any, Optional
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.services.code_executor import CodeExecutionEngine
 from app.services.postgres_assessments import PostgresAssessmentService
+from app.services.postgres_learning import PostgresLearningService
 from app.services.question_store import get_grading_question
+from app.models.learning import QuestionEncounter
 
 
 class CodingSubmissionService:
@@ -79,13 +81,28 @@ class CodingSubmissionService:
             raise HTTPException(422, "Language does not match this question")
 
         cases = self._cases(question)
-        submission, _ = await self.assessments.create_coding_submission(
+        submission, deduplicated = await self.assessments.create_coding_submission(
             user_id=UUID(str(user_id)),
             question_id=question_id,
             code=code,
             language=normalized_language,
             idempotency_key=idempotency_key,
         )
+        if deduplicated:
+            stored = submission.execution_result or {}
+            return {
+                "submission_id": str(submission.id),
+                "question_id": question_id,
+                "solved": submission.status == "accepted" or stored.get("all_passed") is True,
+                "status": submission.status,
+                "score": float(submission.score or 0),
+                "passed_count": int(stored.get("passed_count") or 0),
+                "total_count": int(stored.get("total_count") or 0),
+                "summary": stored.get("summary") or "Submission already recorded",
+                "results": stored.get("results", []),
+                "xp_gained": 0,
+                "learning": {"deduplicated": True},
+            }
         result = await self.engine.execute_against_test_cases(
             source_code=code,
             language=normalized_language,
@@ -130,6 +147,45 @@ class CodingSubmissionService:
                 ],
             )
 
+        # A server-graded coding result is also a learning observation. Bind it
+        # to a server-created encounter so the canonical learning service may
+        # update mastery, SRS and repair state. Browser execution remains
+        # formative and never reaches this path as grading evidence.
+        assessment_session_id = uuid4()
+        encounter = QuestionEncounter(
+            user_id=UUID(str(user_id)),
+            assessment_session_id=assessment_session_id,
+            question_id=question_id,
+        )
+        self.session.add(encounter)
+        await self.session.flush()
+        learning_key = idempotency_key or f"coding-submission:{submission.id}"
+        learning = await PostgresLearningService(self.session).record_activity(
+            user_id=UUID(str(user_id)),
+            activity_type="practice",
+            score=min(10.0, max(0.0, score / 10.0)),
+            activity_data={
+                "skill_id": question.get("skill_id"),
+                "question_id": question_id,
+                "idempotency_key": learning_key,
+                "content_version": str(question.get("version") or "unknown"),
+                "grading_version": "released-coding-v1",
+                "language": normalized_language,
+                "submitted_answer": code,
+                "source": "released_coding_submission",
+                "server_graded": True,
+                "verification_version": "released-coding-v1",
+                "source_bank": question.get("source") or question.get("source_bank"),
+                "time_spent_seconds": 0,
+                "hints_used": 0,
+                "attempt_number": 1,
+                "metadata": {"submission_id": str(submission.id)},
+            },
+            award_reward=solved,
+            encounter_id=encounter.id,
+            assessment_session_id=assessment_session_id,
+        )
+
         return {
             "submission_id": str(submission.id),
             "question_id": question_id,
@@ -140,5 +196,11 @@ class CodingSubmissionService:
             "total_count": total_count,
             "summary": safe_result["summary"],
             "results": public_results,
-            "xp_gained": 0,
+            "xp_gained": int(learning.get("xp_awarded", 0) or 0),
+            "learning": {
+                "event_id": learning.get("event_id"),
+                "repair_id": learning.get("repair_id"),
+                "mastery_after": learning.get("mastery_after"),
+                "deduplicated": bool(learning.get("deduplicated", False)),
+            },
         }
