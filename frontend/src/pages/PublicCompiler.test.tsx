@@ -58,6 +58,26 @@ describe("public compiler execution lifecycle", () => {
     expect(runMock).not.toHaveBeenCalled();
   });
 
+  it("shows the live visualizer on arrival without executing the draft", () => {
+    workspace();
+    expect(screen.getByRole("region", {name: "BountyForge visual lens"})).toBeInTheDocument();
+    expect(runMock).not.toHaveBeenCalled();
+    expect(visualTraceMock).not.toHaveBeenCalled();
+  });
+
+  it("aborts a captured trace when its source is edited", async () => {
+    let resolve!: (value: any) => void;
+    visualTraceMock.mockImplementationOnce(() => new Promise(r => { resolve = r; }));
+    workspace();
+    fireEvent.click(screen.getByRole("button", {name: "Capture actual runtime trace"}));
+    const signal = visualTraceMock.mock.calls[0][3];
+    fireEvent.click(screen.getByRole("button", {name: "Light editor"}));
+    fireEvent.change(screen.getByRole("textbox", {name: "Source code"}), {target: {value: "print(42)"}});
+    expect(signal?.aborted).toBe(true);
+    await act(async () => resolve({version:"bountyforge-runtime-v1", evidence:"runtime-trace", complete:true, truncated:false, events:[], executionMs:1, language:"python"}));
+    expect(screen.queryByText("runtime-1")).not.toBeInTheDocument();
+  });
+
   it("runs quick mode by default when available and respects an explicit full run",async()=>{
     vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
     runMock.mockResolvedValueOnce({...result("9"),engine:"quick"}).mockResolvedValueOnce(result("9"));

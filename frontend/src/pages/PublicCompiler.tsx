@@ -9,6 +9,7 @@ import {
   type ReactNode,
   type ChangeEvent,
 } from "react";
+import "./publicCompilerStudio.css";
 import { Link, Navigate, useLocation, useMatch } from "react-router-dom";
 const Editor = lazy(() => import("@monaco-editor/react"));
 class EditorBoundary extends Component<
@@ -314,13 +315,14 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const [runtimeProfile, setRuntimeProfile] = useState<RuntimeProfile | null>(
     null,
   );
-  const [visualOpen, setVisualOpen] = useState(false);
+  const [visualOpen, setVisualOpen] = useState(true);
   const [visualizing, setVisualizing] = useState(false);
   const [visualTrace, setVisualTrace] = useState<CompilerVisualTrace | null>(
     null,
   );
   const [visualFrameIndex, setVisualFrameIndex] = useState(0);
   const [visualPlaying, setVisualPlaying] = useState(false);
+  const [visualInterval, setVisualInterval] = useState(800);
   const [runtimeVisualTrace, setRuntimeVisualTrace] = useState<BrowserVisualRuntimeTrace | null>(null);
   const [runtimeTraceLoading, setRuntimeTraceLoading] = useState(false);
   const [runtimeTraceError, setRuntimeTraceError] = useState("");
@@ -356,6 +358,10 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       precompileRef.current?.abort("draft-edited");
     latestDraft.current = value;
     setCode(value);
+    runtimeTraceControllerRef.current?.abort();
+    visualControllerRef.current?.abort();
+    setVisualTrace(null);
+    setVisualPlaying(false);
     setRuntimeVisualTrace(null);
     setRuntimeTraceError("");
     clearTimeout(draftTimer.current);
@@ -394,6 +400,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     setVisualizing(true);
     const analysisStartedAt = performance.now();
     const codeHash = compilerVisualCodeHash(code);
+    const debounce = window.setTimeout(() => {
     void getCachedVisualTrace("guest-public-compiler", language, codeHash)
       .then((cached) => cached ?? analyzeCompilerVisualTrace({ language, source: code }, controller.signal))
       .then((trace) => {
@@ -424,7 +431,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
           setVisualizing(false);
         }
       });
-    return () => controller.abort();
+    }, 180);
+    return () => { window.clearTimeout(debounce); controller.abort(); };
   }, [code, language, visualOpen]);
   useEffect(() => {
     if (!visualPlaying || !visualTrace?.frames.length) return;
@@ -436,9 +444,9 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         }
         return current + 1;
       });
-    }, 800); // 1.5x playback: 1200ms base / 1.5
+    }, visualInterval);
     return () => window.clearInterval(timer);
-  }, [visualPlaying, visualTrace]);
+  }, [visualPlaying, visualTrace, visualInterval]);
   // Keep runtime preparation alive while the student edits. The immutable
   // compiler assets are much more expensive to load than a draft compile.
   useEffect(() => {
@@ -708,6 +716,16 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
 
   const currentExample = useMemo(() => meta.examples[0], [meta.examples]);
   const activeVisualFrame = visualTrace?.frames[visualFrameIndex] ?? null;
+  useEffect(() => {
+    if (!editor?.createDecorationsCollection || !activeVisualFrame?.line || !visualOpen) return;
+    const line = activeVisualFrame.line;
+    const decoration = editor.createDecorationsCollection([{
+      range: {startLineNumber: line, startColumn: 1, endLineNumber: line, endColumn: 1},
+      options: {isWholeLine: true, className: "bf-active-source", glyphMarginClassName: "bf-active-gutter"},
+    }]);
+    editor.revealLineInCenterIfOutsideViewport?.(line);
+    return () => decoration.clear();
+  }, [editor, activeVisualFrame?.line, visualOpen]);
   const captureRuntimeTrace = async () => {
     if (runtimeTraceLoading) return;
     runtimeTraceControllerRef.current?.abort();
@@ -1019,7 +1037,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   }, [code, stdin, running, preparing, storageKey, quick]);
 
   return (
-    <div className="min-h-screen bg-[#f7faf7] text-[#17211b]">
+    <div className="bf-studio min-h-screen bg-[#f7faf7] text-[#17211b]">
       {allowPrepare && isMeteredConnection() && (
         <p
           role="status"
@@ -1102,7 +1120,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+      <main className="bf-main mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
         {quickAvailable && (
           <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-[#cfe2d4] bg-white px-4 py-3 text-sm text-[#36584c]">
             <label className="flex items-center gap-2 font-semibold">
@@ -1128,7 +1146,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             </span>
           </div>
         )}
-        <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="bf-intro mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-[#1f7a5c]">
               Powered by BountyForge
@@ -1155,7 +1173,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
           </div>
         </div>
         <div
-          className="mb-5 flex flex-wrap gap-2"
+          className="bf-languages mb-5 flex flex-wrap gap-2"
           aria-label="Compiler languages"
         >
           {languageIds.map((id) => (
@@ -1205,9 +1223,10 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             </div>
           </section>
         )}
+        <div className={`bf-split ${visualOpen ? "" : "bf-split-closed"}`}>
         <section
           ref={workspaceRef}
-          className={`overflow-hidden rounded-3xl border border-[#cfe2d4] bg-white shadow-[0_24px_70px_rgba(30,79,54,0.12)] ${fullscreen ? "fixed inset-3 z-50 flex flex-col" : ""}`}
+          className={`bf-editor-pane overflow-hidden rounded-3xl border border-[#cfe2d4] bg-white shadow-[0_24px_70px_rgba(30,79,54,0.12)] ${fullscreen ? "fixed inset-3 z-50 flex flex-col" : ""}`}
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3ece5] bg-[#fbfdfb] px-4 py-3">
             <div className="flex items-center gap-3">
@@ -1270,7 +1289,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             </div>
           </div>
           <div
-            className={`grid min-h-[560px] ${fullscreen ? "flex-1 lg:grid-cols-[1fr_360px]" : "lg:grid-cols-[1fr_360px]"}`}
+            className={`bf-editor-stack grid min-h-[560px] ${fullscreen ? "flex-1" : ""}`}
           >
             <div className="min-h-[420px] border-b border-[#e3ece5] bg-[#fbfdfb] lg:border-b-0 lg:border-r">
               {plainEditor ? (
@@ -1308,7 +1327,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                     <Editor
                       height={fullscreen ? "100%" : "560px"}
                       language={language === "cpp" ? "cpp" : language}
-                      theme="vs"
+                      theme="vs-dark"
                       value={code}
                       onChange={(value) => updateCode(value ?? "")}
                       onMount={setEditor}
@@ -1432,7 +1451,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         </section>
         {visualOpen && (
           <section
-            className="mt-5 overflow-hidden rounded-3xl border border-[#cfe2d4] bg-white shadow-sm"
+            className="bf-visual-pane mt-5 overflow-hidden rounded-3xl border border-[#cfe2d4] bg-white shadow-sm"
             aria-label="BountyForge visual lens"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3ece5] bg-[#fbfdfb] px-5 py-4">
@@ -1455,7 +1474,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             </div>
             {visualizing && <div className="px-5 py-8 text-sm font-semibold text-[#526158]" role="status">Building a visual replay off the execution path…</div>}
             {!visualizing && visualTrace && activeVisualFrame && (
-              <div className="grid gap-5 p-5 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="bf-visual-content grid gap-5 p-5">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <div>
@@ -1467,9 +1486,13 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                   <p className="mt-2 text-sm leading-6 text-[#526158]">{activeVisualFrame.detail}</p>
                   <div className="mt-4 flex items-center gap-2" aria-label="Execution Cinema controls">
                     <button type="button" onClick={() => { setVisualPlaying(false); setVisualFrameIndex((index) => Math.max(0, index - 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Previous visual frame"><ChevronLeft size={15} /></button>
-                    <button type="button" onClick={() => setVisualPlaying((playing) => !playing)} className="inline-flex items-center gap-2 rounded-lg bg-[#1f7a5c] px-3 py-2 text-xs font-bold text-white hover:bg-[#185d46]" aria-label={visualPlaying ? "Pause visual replay" : "Play visual replay"}>{visualPlaying ? <Pause size={14} /> : <Play size={14} />} {visualPlaying ? "Pause" : "Play"} · 1.5×</button>
+                    <button type="button" onClick={() => setVisualPlaying((playing) => !playing)} className="inline-flex items-center gap-2 rounded-lg bg-[#1f7a5c] px-3 py-2 text-xs font-bold text-white hover:bg-[#185d46]" aria-label={visualPlaying ? "Pause visual replay" : "Play visual replay"}>{visualPlaying ? <Pause size={14} /> : <Play size={14} />} {visualPlaying ? "Pause" : "Play"}</button>
                     <button type="button" onClick={() => { setVisualPlaying(false); setVisualFrameIndex((index) => Math.min(visualTrace.frames.length - 1, index + 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Next visual frame"><ChevronRight size={15} /></button>
                     <span className="text-xs text-[#718077]">Frame {visualFrameIndex + 1} / {visualTrace.frames.length}</span>
+                  </div>
+                  <div className="bf-timeline">
+                    <input aria-label="Visual replay position" type="range" min={0} max={Math.max(0, visualTrace.frames.length - 1)} value={visualFrameIndex} onChange={e => {setVisualPlaying(false); setVisualFrameIndex(Number(e.target.value));}} />
+                    <label>Speed <select aria-label="Visual replay speed" value={visualInterval} onChange={e => setVisualInterval(Number(e.target.value))}><option value={1600}>0.5×</option><option value={800}>1×</option><option value={400}>2×</option></select></label>
                   </div>
                   {activeVisualFrame.line && <p className="mt-2 font-mono text-xs text-[#718077]">Source line {activeVisualFrame.line}</p>}
                   {visualTrace.diagnostics.length > 0 && <div className="mt-4 rounded-2xl border border-[#f1d5a4] bg-[#fffaf0] p-3 text-sm text-[#8a5a22]"><strong>Why this matters:</strong> {visualTrace.diagnostics.join(" ")}</div>}
@@ -1485,7 +1508,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                 </div>
                 <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
                   <p className="text-xs font-black uppercase tracking-[0.18em] text-[#718077]">Memory landscape</p>
-                  {activeVisualFrame.array ? <div className="mt-4 flex flex-wrap gap-2">{activeVisualFrame.array.values.map((value, index) => <div key={`${index}-${value}`} className={`min-w-14 rounded-xl border p-2 text-center ${activeVisualFrame.array?.activeIndex === index ? "border-[#d6a553] bg-[#fff8e8]" : "border-[#dbe9df] bg-white"}`}><div className="font-mono text-xs text-[#718077]">[{index}]</div><div className="mt-1 font-mono font-black">{value}</div></div>)}</div> : <p className="mt-4 rounded-xl border border-dashed border-[#dbe9df] p-5 text-sm text-[#718077]">No memory structure is supported by this lens yet.</p>}
+                  {activeVisualFrame.array ? <div className="bf-memory mt-4 flex flex-wrap gap-2">{activeVisualFrame.array.values.map((value, index) => <div key={index} data-active={activeVisualFrame.array?.activeIndex === index} className={`min-w-14 rounded-xl border p-2 text-center ${activeVisualFrame.array?.activeIndex === index ? "border-[#d6a553] bg-[#fff8e8]" : "border-[#dbe9df] bg-white"}`}><div className="font-mono text-xs text-[#718077]">[{index}]</div><div className="mt-1 font-mono font-black">{value}</div></div>)}</div> : <p className="mt-4 rounded-xl border border-dashed border-[#dbe9df] p-5 text-sm text-[#718077]">No memory structure is supported by this lens yet.</p>}
                   {visualTrace.causalChain.length > 0 && <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-black uppercase tracking-[0.18em] text-[#718077]">Causal error chain</p><div className="mt-3 space-y-3">{visualTrace.causalChain.map((cause, index) => <button key={cause.id} type="button" onClick={() => { const frameIndex = visualTrace.frames.findIndex((item) => item.line === cause.line); if (frameIndex >= 0) setVisualFrameIndex(frameIndex); }} className="block w-full rounded-xl border border-[#f1d5a4] bg-[#fffaf0] p-3 text-left"><span className="text-[11px] font-black text-[#8a5a22]">{index + 1}. {cause.title}</span><span className="mt-1 block text-xs leading-5 text-[#526158]">{cause.detail}</span>{cause.line && <span className="mt-1 block font-mono text-[10px] text-[#718077]">Source line {cause.line} · {cause.evidence}</span>}</button>)}</div></div>}
                   <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718077]">Evidence</p><p className="mt-1 text-sm font-bold text-[#1f7a5c]">{visualTrace.evidence}</p><p className="mt-1 text-xs text-[#718077]">Draft hash {visualTrace.codeHash} · no AI call · no grading state changed</p></div>
                   <Suspense fallback={<div className="mt-5 border-t border-[#e3ece5] pt-4 text-xs text-[#718077]" role="status">Preparing the independent visual layers…</div>}>
@@ -1499,7 +1522,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             )}
           </section>
         )}
-        <div className="mt-5 grid gap-4 text-sm text-[#526158] sm:grid-cols-3">
+        </div>
+        <div className="bf-footer mt-5 grid gap-4 text-sm text-[#526158] sm:grid-cols-3">
           <div className="rounded-2xl border border-[#dbe9df] bg-white p-4">
             <ShieldCheck size={18} className="text-[#1f7a5c]" />
             <p className="mt-2 font-bold text-[#17211b]">Isolated practice</p>
