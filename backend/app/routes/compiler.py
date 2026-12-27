@@ -251,7 +251,12 @@ class SourceAnalysisRequest(BaseModel):
 
 
 @router.post("/source-analysis")
-async def source_analysis(req: SourceAnalysisRequest, user=Depends(get_current_user)):
-    """Static source landmarks only; no queue, execution or AI fallback."""
+async def source_analysis(req: SourceAnalysisRequest):
+    """Static source landmarks only; no queue, execution or AI fallback.
+
+    This bounded read-only inspection is intentionally public so the guest
+    compiler can offer source-linked learning without authentication. It never
+    executes, compiles, stores or grades submitted code.
+    """
     from app.services.source_analysis import inspect_source
     return inspect_source(req.code, req.language.lower())

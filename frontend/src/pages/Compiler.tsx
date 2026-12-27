@@ -13,6 +13,7 @@ import EvidenceTraceRenderer from "../components/learning/foundation-labs/Eviden
 import { compilerTraceToEvidenceTrace } from "../components/learning/foundation-labs/compilerTraceEvidence";
 import DiagnosticHints from "../components/learning/DiagnosticHints";
 import {normalizeTrace} from "../utils/tracePresentation.mjs";
+import {buildPythonTraceProgram,parsePythonTrace} from "../utils/pythonTraceHarness.mjs";
 import { playSound } from "../utils/soundEffects";
 import { useCompilerQueue } from "../hooks/useCompilerQueue";
 import { browserCompilerEnabled, runBrowserCode, runBrowserTests } from "../services/browserCompiler";
@@ -223,6 +224,7 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
   const [traceData, setTraceData] = useState<TraceData | null>(null);
   const [traceLoading, setTraceLoading] = useState(false);
   const traceEpoch = useRef(0);
+  const traceRunRef = useRef<AbortController | null>(null);
   const practiceEpoch=useRef(0);
   const practiceIdentity=runIdentity(language,code,stdin,testCases);
   const currentPractice=useRef(practiceIdentity);
@@ -245,8 +247,9 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
     return()=>{practiceEpoch.current++;};
   },[practiceIdentity]);
   useEffect(() => {
-    traceEpoch.current++; setTraceData(null); setTraceLoading(false);
-    return () => {traceEpoch.current++};
+    traceEpoch.current++; traceRunRef.current?.abort(); traceRunRef.current = null;
+    setTraceData(null); setTraceLoading(false);
+    return () => {traceEpoch.current++; traceRunRef.current?.abort();};
   }, [code, language, stdin]);
 
   // Editor settings
@@ -499,10 +502,36 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
     if (traceLoading || !code.trim()) return;
     const epoch = ++traceEpoch.current;
     const identity = traceIdentity;
+    const controller = new AbortController();
+    traceRunRef.current?.abort();
+    traceRunRef.current = controller;
     setTraceLoading(true);
     setError(null);
     try {
-      const data = await compilerApi.analyzeSource({code,language}) as TraceData;
+      let data: TraceData;
+      if (language === "python" && browserCompilerEnabled(language)) {
+        const nonce = crypto.randomUUID().replaceAll("-", "");
+        try {
+          const observed = await runBrowserCode(
+            language,
+            buildPythonTraceProgram(code, nonce),
+            stdin,
+            controller.signal,
+          );
+          const trace = parsePythonTrace(observed, nonce, code.split("\n").length) as TraceData & { success?: boolean };
+          data = trace.success
+            ? trace
+            : await compilerApi.analyzeSource({code, language}) as TraceData;
+        } catch (observationError) {
+          if (controller.signal.aborted) throw observationError;
+          // A browser runtime may still be warming or unavailable. Static
+          // landmarks remain useful, but must never be presented as runtime
+          // values or execution order.
+          data = await compilerApi.analyzeSource({code, language}) as TraceData;
+        }
+      } else {
+        data = await compilerApi.analyzeSource({code,language}) as TraceData;
+      }
       if (epoch !== traceEpoch.current || !isCurrentEvidenceRequest(identity, currentTrace.current)) return;
       const normalized = normalizeTrace(data, code.split("\n").length);
       // The common review component handles syntax errors and static structure.
@@ -521,6 +550,7 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
       setError({message: err instanceof Error ? err.message : "Analysis unavailable", type: "network"});
       setActiveTab("console");
     } finally {
+      if (traceRunRef.current === controller) traceRunRef.current = null;
       if (epoch === traceEpoch.current && isCurrentEvidenceRequest(identity, currentTrace.current)) setTraceLoading(false);
     }
   };

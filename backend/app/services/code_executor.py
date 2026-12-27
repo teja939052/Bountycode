@@ -654,9 +654,18 @@ int main() {
         """
         lang = (language or "").lower()
         if lang == "python":
-            # Parse only. Never execute submitted Python in the API process.
-            from app.services.static_code_analysis import analyze_python_structure
-            return analyze_python_structure(code)
+            # Runtime traces require a dedicated isolated worker. Static
+            # source landmarks are served by source_analysis.py instead; this
+            # execution endpoint must fail closed rather than imply a trace.
+            return {
+                "success": False,
+                "source": "disabled",
+                "trace_kind": "unavailable",
+                "execution_verified": False,
+                "steps": [],
+                "language": "python",
+                "error": "Python execution tracing requires an isolated worker and is temporarily unavailable.",
+            }
 
         if lang not in {"c", "cpp", "java", "javascript", "js"}:
             return {"success": False, "source": "unavailable", "steps": [],

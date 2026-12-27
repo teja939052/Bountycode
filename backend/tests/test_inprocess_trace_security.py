@@ -36,13 +36,14 @@ async def test_compiler_python_trace_endpoint_fails_closed_without_queueing():
 
 
 @pytest.mark.asyncio
-async def test_visualization_python_trace_endpoint_fails_closed():
-    with pytest.raises(HTTPException) as error:
-        await generate_code_trace(
-            TraceRequest(code="x = 1", language="python"),
-            user={"id": "test-user"},
-        )
-    assert error.value.status_code == 503
+async def test_visualization_trace_endpoint_returns_static_evidence_only():
+    result = await generate_code_trace(
+        TraceRequest(code="x = 1", language="python"),
+        user={"id": "test-user"},
+    )
+    assert result["source"] == "static_ast"
+    assert result["execution_verified"] is False
+    assert all(not step["variables"] for step in result["steps"])
 
 
 @pytest.mark.asyncio
@@ -70,7 +71,7 @@ async def test_source_inspection_does_not_reenable_unsafe_execution():
         ("cpp", "int main(){return 0;}", "static_lexical"),
         ("java", "class Main { void f(){return;} }", "static_lexical"),
     ]:
-        result = await source_analysis(SourceAnalysisRequest(code=code, language=language), user={"id": "test-user"})
+        result = await source_analysis(SourceAnalysisRequest(code=code, language=language))
         assert result["source"] == source
         assert result["execution_verified"] is False
         assert all(not s["variables"] for s in result["steps"])

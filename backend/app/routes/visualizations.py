@@ -1101,10 +1101,12 @@ Make the steps clear, educational, and easy to follow. Show variable states at e
 
 @router.post("/trace")
 async def generate_code_trace(req: TraceRequest, user=Depends(get_current_user)):
-    """Generate a step-by-step trace for arbitrary user code.
-    For Python: temporarily disabled pending isolated sandbox.
-    For other languages: uses AI-generated traces.
-    """
+    """Return bounded static landmarks until isolated tracing is available."""
+    # Runtime values must come from an isolated execution worker, never from
+    # an AI guess. Reuse the bounded source analyzer until that worker exists.
+    from app.services.source_analysis import inspect_source
+    return inspect_source(req.code, req.language.lower())
+
     # Untrusted Python code must never run with exec() in FastAPI.
     # Return an explicit error instead of sending it to the AI fallback:
     # that fallback cannot guarantee an execution-faithful trace either.
